@@ -1,127 +1,30 @@
 {
-  "arithmetic_scope_note": "exact_q_witnesses uses int/Fraction only (0 floats, 0 ast.Div); live_stdlib_crossover_checks and empirical_continuum_benchmarks use IEEE-754 float64.",
-  "certificate_sha256": "faac752668fe26c3a48905f4a995fbc5353dc7636616d0c898d6451b77298342",
-  "empirical_continuum_benchmarks": {
-    "curvature_triad_empirical": {
-      "cat_minus1_olfactory_h3_over_r3_stress": {
-        "Dravnieks_1985": 0.5929,
-        "Hallem_2006_pos": 0.6526,
-        "Leffingwell": 0.5489,
-        "Mainland_2015": 0.5793,
-        "Saito_2009": 0.5046
-      },
-      "cat_plus1_juno_pj4_riesz_e1": {
-        "north_8p1_n9": {
-          "matched_ring_null": 1064.269,
-          "matched_ring_opt": 260.083,
-          "observed_e1": 323.219,
-          "p_ring": 0.001,
-          "p_swath": 0.001,
-          "swath_null_e1": 562.829
-        },
-        "south_5p1_n6": {
-          "matched_ring_null": 368.535,
-          "matched_ring_opt": 105.233,
-          "observed_e1": 115.57,
-          "p_ring": 0.001,
-          "p_swath": 0.026,
-          "swath_null_e1": 190.579
-        }
-      }
-    },
-    "non_acoustic_field_continuum_9_of_9": {
-      "chime_frb_cat1": {
-        "null_mean": 0.0,
-        "p_perm": 0.001,
-        "r_dm_csc_b": 0.872,
-        "rows": 600
-      },
-      "datasets_passed_p_lt_001": 9,
-      "datasets_total": 9,
-      "galileo_europa_mag": {
-        "e14_r2": 0.511,
-        "e4_r2": 0.506,
-        "null_r2": 0.0,
-        "p_perm": 0.005
-      },
-      "gwosc_gw150914": {
-        "abs_r_h1l1": 0.627,
-        "chirp_mass_msun": 64.8,
-        "null_mean": 0.186,
-        "p_perm": 0.005
-      },
-      "leafvein_bel_vs_fev": {
-        "bel_cut_surv": 0.943,
-        "bel_loop_dens": 0.125,
-        "fev_loop_dens": 0.0,
-        "mst_cut_surv": 0.4,
-        "p_perm": 0.002
-      },
-      "noaa_itrdb_tree_rings": {
-        "delta2_tau": 0.0807,
-        "hurst_rs": 0.746,
-        "p_perm": 0.001,
-        "segments": 39,
-        "shuffled_hurst": 0.55
-      },
-      "noaa_ndbc_ocean_buoys": {
-        "beta": 3.36,
-        "buoys": 5,
-        "loglog_r2": 0.785,
-        "null_beta": 0.034,
-        "p_perm": 0.001,
-        "spectra": 160
-      },
-      "planck_2018_cmb_bao": {
-        "comb": 0.5101,
-        "null_mean": 0.0088,
-        "p_perm": 0.005,
-        "peaks_ell": [
-          232,
-          522,
-          785
-        ],
-        "rows": 2507
-      },
-      "saturn_lindblad_and_laplace": {
-        "io_eu_ga_laplace_err": 1.7e-08,
-        "mean_rel_err": 0.00137,
-        "null_rel_err": 0.01472,
-        "p_perm": 0.005
-      },
-      "turing_2d_morphogenesis": {
-        "bark_count": 24,
-        "bird_count": 4,
-        "butterfly_count": 40,
-        "p_band": 0.001,
-        "p_lap_kurt": 0.001
-      }
-    },
-    "universal_transform_crossover_law": {
-      "continuous_and_localized_fields": {
-        "duty_cycle_alpha_100_gain_db": 0.013,
-        "duty_cycle_alpha_le_050_gain_range_db": [
-          2.728,
-          3.368
-        ],
-        "kv_trajectory_slepian_packet_minus_h64_db": 2.959,
-        "natural_waves_d64_dct2_db": 29.935,
-        "natural_waves_d64_hadamard_db": 21.801,
-        "odontocete_autocov_kozyrev_actgram_db": 27.268,
-        "turing_d16_slepian_minus_had163_db": 1.317,
-        "turing_pde_d16_dct2_db": 32.78,
-        "turing_pde_d64_dct2_db": 37.03
-      },
-      "dense_neural_slabs_had163_actgram_ef": {
-        "gemma4_8b_layers": 42,
-        "gemma4_8b_lift_vs_blockh4_db": 6.039,
-        "gemma4_8b_lift_vs_had_db": 5.8671,
-        "qwen25_1p5b_layers": 28,
-        "qwen25_1p5b_lift_db": 4.8926,
-        "rank1_sink_h64_db": 23.027,
-        "rank1_sink_slepian_packet_db": 18.006
-      }
-    }
+  "arithmetic_scope_note": "exact_q_witnesses uses int/Fraction only (0 floats, 0 ast.Div); live_stdlib_crossover_checks uses deterministic IEEE-754 float64 with no RNG.",
+  "certificate_sha256": "641814e26fa4289c80ee3fc672d2eedb53bc84d178af641b741518b08019b94d",
+  "checks": {
+    "exact_c4_gromov_delta_1": true,
+    "exact_had16_3_minimax_t6": true,
+    "exact_kirchhoff_tree_vs_loop": true,
+    "exact_kozyrev_78_eigenfunctions": true,
+    "exact_padic_z8_gromov_delta_0": true,
+    "exact_pure_q_zero_float": true,
+    "exact_r5_tamper_kills_6": true,
+    "exact_s3_anti_excess_4": true,
+    "exact_s3_orth_excess_quarter": true,
+    "exact_tripod_det_g_minus4": true,
+    "live_burst_haar_lift_gt_4db": true,
+    "live_dense_slab_lift_gt_8db": true,
+    "live_extra_keys_absent": true,
+    "live_figure_dense_slab_contig_db_matches_pin": true,
+    "live_figure_dense_slab_had163_actgram_ef_db_matches_pin": true,
+    "live_figure_dense_slab_lift_db_matches_pin": true,
+    "live_figure_localized_burst_h16_db_matches_pin": true,
+    "live_figure_localized_burst_haar16_db_matches_pin": true,
+    "live_figure_localized_burst_haar16_lift_db_matches_pin": true,
+    "live_figure_turing_wave_dct2_db_matches_pin": true,
+    "live_figure_turing_wave_dct2_lift_db_matches_pin": true,
+    "live_figure_turing_wave_h16_db_matches_pin": true,
+    "live_turing_dct2_lift_gt_4db": true
   },
   "exact_q_witnesses": {
     "cat_0_euclidean_and_tensor": {
@@ -316,6 +219,7 @@
     }
   },
   "execution_profile": "cpu_only_stdlib_offline",
+  "live_figure_tolerance_db": 0.005,
   "live_stdlib_crossover_checks": {
     "dense_slab_contig_db": 25.7749,
     "dense_slab_had163_actgram_ef_db": 40.1212,
@@ -327,8 +231,9 @@
     "turing_wave_dct2_lift_db": 16.2196,
     "turing_wave_h16_db": 17.9614
   },
+  "not_reproduced_note": "Figures from external datasets or models are not computed here and are not in this receipt; see STUDY_REPORT.md section 4.",
   "overall_passed": true,
-  "payload_sha256": "475c7beb9244cfcb4f046068b49cd2e443c97c66b23cf7510d0de4d56b4009a3",
+  "payload_sha256": "7163bc0e8d1341571446506e9dcd2ec7de78f78fb608235b9d7d5a1ce1b18a1a",
   "schema_version": "continuum.curvature-triad-and-transform-crossover.v1",
   "study_slug": "curvature-triad-and-transform-crossover"
 }

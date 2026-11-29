@@ -5,9 +5,11 @@ Strictly separates:
   1. exact_q_witnesses (100% zero-float pure-Z/Q witnesses from exact_triad_witnesses.py).
   2. live_stdlib_crossover_checks (deterministic pure-stdlib floating-point simulations of
      dense rank-1 ActGram-EF + Had.16.3 vs localized burst 2-regime Haar vs DCT-II).
-  3. empirical_continuum_benchmarks (recorded empirical metrics across the 5 olfactory spaces,
-     9/9 non-acoustic cosmic/planetary/morphogenesis datasets, Juno PJ4 Riesz polygons, and
-     sparse-transform crossover tables).
+  3. checks (named booleans derived from 1 and 2; overall_passed is all(checks), never a literal).
+
+Figures from external datasets or models (olfactory spaces, Juno, Planck, GW150914, CHIME, NDBC,
+transformer SQNR tables, and so on) are NOT computed here, so they are not in the receipt and no check
+depends on them. STUDY_REPORT.md section 4 lists them as not reproduced.
 
 Exit codes: 0 on PASS/WROTE/JSON, 2 on invalid input, tampered receipt, or CLI error.
 """
@@ -81,7 +83,10 @@ def _invert_lower(mat: list[list[float]]) -> list[list[float]]:
 
 
 def run_live_crossover_simulations() -> dict[str, Any]:
-    """Verify live pure-stdlib dense-slab ActGram-EF + Had.16.3 vs localized/continuous crossovers."""
+    """Compute live pure-stdlib dense-slab ActGram-EF + Had.16.3 vs localized/continuous crossovers.
+
+    Returns float64 figures only; pass/fail is decided by evaluate_checks().
+    """
     # A. Dense correlated neural slab + rank-1 sink (8 groups of 16 = 128 cols)
     n = 128
     n_grp = 8
@@ -136,7 +141,6 @@ def run_live_crossover_simulations() -> dict[str, Any]:
 
     sqnr_contig = 10.0 * math.log10(sig_e / max(err_c, 1e-30))
     sqnr_had_ef = 10.0 * math.log10(sig_e / max(err_had_ef, 1e-30))
-    etw.require_ok(sqnr_had_ef - sqnr_contig > 8.0, "DENSE_SLAB_WIN", "Had.16.3 + ActGram-EF failed lift")
 
     # B. Continuous Turing-band field vs localized burst crossover (d=16, 4.0 bpw)
     d = 16
@@ -180,8 +184,6 @@ def run_live_crossover_simulations() -> dict[str, Any]:
     turing_dct = eval_unif(dct16, turing_wave)
     burst_h16 = eval_2reg(sylv16, burst)
     burst_haar = eval_2reg(haar16, burst)
-    etw.require_ok(turing_dct - turing_h16 > 4.0, "TURING_DCT_WIN", "DCT-II failed Turing wave lift")
-    etw.require_ok(burst_haar - burst_h16 > 4.0, "BURST_HAAR_WIN", "Haar failed burst lift")
 
     return {
         "dense_slab_contig_db": round(sqnr_contig, 4),
@@ -196,101 +198,99 @@ def run_live_crossover_simulations() -> dict[str, Any]:
     }
 
 
-def recorded_empirical_continuum() -> dict[str, Any]:
-    """Canonical empirical summaries across curvature triad, 9/9 field datasets, and transform crossover."""
+# Pinned live figures (dB, float64, deterministic, no RNG). The verifier recomputes every one of these
+# and compares to the pin within LIVE_FIGURE_TOL_DB, independently of the stored receipt.
+LIVE_FIGURE_TOL_DB = 0.005
+EXPECTED_LIVE_FIGURES: dict[str, float] = {
+    "dense_slab_contig_db": 25.7749,
+    "dense_slab_had163_actgram_ef_db": 40.1212,
+    "dense_slab_lift_db": 14.3463,
+    "turing_wave_h16_db": 17.9614,
+    "turing_wave_dct2_db": 34.181,
+    "turing_wave_dct2_lift_db": 16.2196,
+    "localized_burst_h16_db": 25.599,
+    "localized_burst_haar16_db": 33.5406,
+    "localized_burst_haar16_lift_db": 7.9416,
+}
+
+
+def _live_checks(live: dict[str, Any]) -> dict[str, bool]:
+    checks: dict[str, bool] = {}
+    for key, pin in EXPECTED_LIVE_FIGURES.items():
+        val = live.get(key)
+        ok = isinstance(val, float) and math.isfinite(val) and abs(val - pin) <= LIVE_FIGURE_TOL_DB
+        checks[f"live_figure_{key}_matches_pin"] = bool(ok)
+    checks["live_extra_keys_absent"] = set(live) == set(EXPECTED_LIVE_FIGURES)
+
+    def get(key: str) -> float:
+        val = live.get(key)
+        return val if isinstance(val, float) and math.isfinite(val) else float("nan")
+
+    checks["live_dense_slab_lift_gt_8db"] = get("dense_slab_lift_db") > 8.0
+    checks["live_turing_dct2_lift_gt_4db"] = get("turing_wave_dct2_db") - get("turing_wave_h16_db") > 4.0
+    checks["live_burst_haar_lift_gt_4db"] = get("localized_burst_haar16_db") - get("localized_burst_h16_db") > 4.0
+    return checks
+
+
+def _exact_checks(exact: dict[str, Any]) -> dict[str, bool]:
+    """Named booleans over the exact-witness result; each compares a computed value to an expected one."""
+    m1 = exact["cat_minus1_ultrametric"]
+    c0 = exact["cat_0_euclidean_and_tensor"]
+    p1 = exact["cat_plus1_s3_and_kirchhoff"]
+    xf = exact["transform_basis_separations"]
     return {
-        "curvature_triad_empirical": {
-            "cat_minus1_olfactory_h3_over_r3_stress": {
-                "Dravnieks_1985": 0.5929,
-                "Leffingwell": 0.5489,
-                "Saito_2009": 0.5046,
-                "Mainland_2015": 0.5793,
-                "Hallem_2006_pos": 0.6526,
-            },
-            "cat_plus1_juno_pj4_riesz_e1": {
-                "north_8p1_n9": {"observed_e1": 323.219, "swath_null_e1": 562.829, "p_swath": 0.0010, "matched_ring_opt": 260.083, "matched_ring_null": 1064.269, "p_ring": 0.0010},
-                "south_5p1_n6": {"observed_e1": 115.570, "swath_null_e1": 190.579, "p_swath": 0.0260, "matched_ring_opt": 105.233, "matched_ring_null": 368.535, "p_ring": 0.0010},
-            },
-        },
-        "non_acoustic_field_continuum_9_of_9": {
-            "datasets_passed_p_lt_001": 9,
-            "datasets_total": 9,
-            "planck_2018_cmb_bao": {"rows": 2507, "comb": 0.5101, "null_mean": 0.0088, "peaks_ell": [232, 522, 785], "p_perm": 0.0050},
-            "gwosc_gw150914": {"abs_r_h1l1": 0.627, "null_mean": 0.186, "chirp_mass_msun": 64.8, "p_perm": 0.0050},
-            "chime_frb_cat1": {"rows": 600, "r_dm_csc_b": 0.872, "null_mean": 0.0, "p_perm": 0.0010},
-            "noaa_ndbc_ocean_buoys": {"spectra": 160, "buoys": 5, "beta": 3.360, "loglog_r2": 0.785, "null_beta": 0.034, "p_perm": 0.0010},
-            "saturn_lindblad_and_laplace": {"mean_rel_err": 0.00137, "null_rel_err": 0.01472, "io_eu_ga_laplace_err": 1.70e-8, "p_perm": 0.0050},
-            "galileo_europa_mag": {"e4_r2": 0.506, "e14_r2": 0.511, "null_r2": 0.0, "p_perm": 0.0050},
-            "noaa_itrdb_tree_rings": {"segments": 39, "hurst_rs": 0.746, "shuffled_hurst": 0.550, "delta2_tau": 0.0807, "p_perm": 0.0010},
-            "leafvein_bel_vs_fev": {"bel_loop_dens": 0.125, "fev_loop_dens": 0.0, "bel_cut_surv": 0.943, "mst_cut_surv": 0.400, "p_perm": 0.0020},
-            "turing_2d_morphogenesis": {"butterfly_count": 40, "bird_count": 4, "bark_count": 24, "p_band": 0.0010, "p_lap_kurt": 0.0010},
-        },
-        "universal_transform_crossover_law": {
-            "dense_neural_slabs_had163_actgram_ef": {
-                "qwen25_1p5b_layers": 28,
-                "qwen25_1p5b_lift_db": 4.8926,
-                "gemma4_8b_layers": 42,
-                "gemma4_8b_lift_vs_had_db": 5.8671,
-                "gemma4_8b_lift_vs_blockh4_db": 6.0390,
-                "rank1_sink_h64_db": 23.027,
-                "rank1_sink_slepian_packet_db": 18.006,
-            },
-            "continuous_and_localized_fields": {
-                "natural_waves_d64_dct2_db": 29.935,
-                "natural_waves_d64_hadamard_db": 21.801,
-                "turing_pde_d16_dct2_db": 32.780,
-                "turing_pde_d64_dct2_db": 37.03,
-                "turing_d16_slepian_minus_had163_db": 1.317,
-                "kv_trajectory_slepian_packet_minus_h64_db": 2.959,
-                "duty_cycle_alpha_le_050_gain_range_db": [2.728, 3.368],
-                "duty_cycle_alpha_100_gain_db": 0.013,
-                "odontocete_autocov_kozyrev_actgram_db": 27.268,
-            },
-        },
+        "exact_pure_q_zero_float": exact["pure_q_zero_float"] is True,
+        "exact_padic_z8_gromov_delta_0": m1["padic_z8_gromov_delta_q"] == "0",
+        "exact_c4_gromov_delta_1": m1["c4_cycle_gromov_delta_q"] == "1",
+        "exact_kozyrev_78_eigenfunctions": m1["kozyrev_vladimirov_eigenfunctions_verified"] == 78,
+        "exact_tripod_det_g_minus4": c0["cat0_tripod"]["det_G"] == -4,
+        "exact_s3_orth_excess_quarter": p1["cat1_s3_orth_excess_pi2_sq"] == "1/4",
+        "exact_s3_anti_excess_4": p1["cat1_s3_anti_excess_pi2_sq"] == "4",
+        "exact_kirchhoff_tree_vs_loop": p1["kirchhoff_tree_vs_loop_cut_survival"] == ["0", "1/2"],
+        "exact_had16_3_minimax_t6": xf["had16_3_minimax_t6_q"] == "-3/7",
+        "exact_r5_tamper_kills_6": exact["r5_tamper_kills_count"] == 6,
     }
 
 
-def verify_empirical_continuum(emp: dict[str, Any]) -> None:
-    """Validate internal consistency and threshold invariants on empirical continuum summaries."""
-    f9 = emp["non_acoustic_field_continuum_9_of_9"]
-    etw.require_ok(f9["datasets_passed_p_lt_001"] == 9 and f9["datasets_total"] == 9, "EMP_9_OF_9", "count mismatch")
-    for k in (
-        "planck_2018_cmb_bao", "gwosc_gw150914", "chime_frb_cat1", "noaa_ndbc_ocean_buoys",
-        "saturn_lindblad_and_laplace", "galileo_europa_mag", "noaa_itrdb_tree_rings", "leafvein_bel_vs_fev",
-    ):
-        etw.require_ok(f9[k]["p_perm"] < 0.01, "EMP_P_VAL", f"{k} p_perm >= 0.01")
-    etw.require_ok(f9["turing_2d_morphogenesis"]["p_band"] < 0.01 and f9["turing_2d_morphogenesis"]["p_lap_kurt"] < 0.01, "EMP_TURING_P", "turing p >= 0.01")
-
-    juno = emp["curvature_triad_empirical"]["cat_plus1_juno_pj4_riesz_e1"]
-    etw.require_ok(juno["north_8p1_n9"]["observed_e1"] < juno["north_8p1_n9"]["swath_null_e1"], "EMP_JUNO_N", "North E1 >= null")
-    etw.require_ok(juno["south_5p1_n6"]["observed_e1"] < juno["south_5p1_n6"]["swath_null_e1"], "EMP_JUNO_S", "South E1 >= null")
-
-    xc = emp["universal_transform_crossover_law"]
-    etw.require_ok(xc["dense_neural_slabs_had163_actgram_ef"]["rank1_sink_h64_db"] > xc["dense_neural_slabs_had163_actgram_ef"]["rank1_sink_slepian_packet_db"], "EMP_SINK", "rank-1 sink ordering error")
-    etw.require_ok(xc["continuous_and_localized_fields"]["natural_waves_d64_dct2_db"] > xc["continuous_and_localized_fields"]["natural_waves_d64_hadamard_db"], "EMP_WAVES", "DCT-II < Hadamard")
+def evaluate_checks(exact: dict[str, Any], live: dict[str, Any]) -> dict[str, bool]:
+    """All named checks. overall_passed is derived from these, never written as a literal."""
+    checks = _exact_checks(exact)
+    checks.update(_live_checks(live))
+    return checks
 
 
-def build_receipt() -> dict[str, Any]:
-    """Compute exact pure-Q witnesses, live crossover simulations, empirical checks, and seal SHA-256."""
-    exact = etw.run_all_exact_witnesses(run_tamper_controls=True)
-    live_sim = run_live_crossover_simulations()
-    emp = recorded_empirical_continuum()
-    verify_empirical_continuum(emp)
-
+def assemble_receipt(exact: dict[str, Any], live: dict[str, Any]) -> dict[str, Any]:
+    """Seal exact + live results with derived checks. overall_passed may be False; see build_receipt."""
+    checks = evaluate_checks(exact, live)
     core: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "study_slug": "curvature-triad-and-transform-crossover",
         "execution_profile": "cpu_only_stdlib_offline",
-        "arithmetic_scope_note": "exact_q_witnesses uses int/Fraction only (0 floats, 0 ast.Div); live_stdlib_crossover_checks and empirical_continuum_benchmarks use IEEE-754 float64.",
+        "arithmetic_scope_note": "exact_q_witnesses uses int/Fraction only (0 floats, 0 ast.Div); live_stdlib_crossover_checks uses deterministic IEEE-754 float64 with no RNG.",
+        "not_reproduced_note": "Figures from external datasets or models are not computed here and are not in this receipt; see STUDY_REPORT.md section 4.",
         "exact_q_witnesses": exact,
-        "live_stdlib_crossover_checks": live_sim,
-        "empirical_continuum_benchmarks": emp,
-        "overall_passed": True,
+        "live_stdlib_crossover_checks": live,
+        "live_figure_tolerance_db": LIVE_FIGURE_TOL_DB,
+        "checks": checks,
+        "overall_passed": all(checks.values()),
     }
-    payload_sha = etw.sha256_bytes(etw.canonical_json_bytes(core))
+    try:
+        payload_sha = etw.sha256_bytes(etw.canonical_json_bytes(core))
+    except ValueError as exc:
+        raise etw.TriadError("RECEIPT_NONFINITE", f"receipt is not canonical JSON: {exc}") from exc
     sealed = dict(core)
     sealed["payload_sha256"] = payload_sha
     sealed["certificate_sha256"] = etw.sha256_bytes(etw.canonical_json_bytes(sealed))
+    return sealed
+
+
+def build_receipt() -> dict[str, Any]:
+    """Compute exact pure-Q witnesses and live simulations, derive checks, seal SHA-256. Refuses on any failed check."""
+    exact = etw.run_all_exact_witnesses(run_tamper_controls=True)
+    live = run_live_crossover_simulations()
+    sealed = assemble_receipt(exact, live)
+    failed = sorted(k for k, v in sealed["checks"].items() if not v)
+    etw.require_ok(not failed, "CHECKS_FAILED", "failed checks: " + ", ".join(failed))
     return sealed
 
 
@@ -298,6 +298,17 @@ def validate_receipt(receipt: Any) -> None:
     """Validate receipt schema, SHA-256 chain, invariants, and exact recomputation parity."""
     etw.require_ok(isinstance(receipt, dict), "RECEIPT_TYPE", "receipt must be JSON object")
     etw.require_ok(receipt.get("schema_version") == SCHEMA_VERSION, "RECEIPT_SCHEMA", "schema_version mismatch")
+    checks = receipt.get("checks")
+    etw.require_ok(
+        isinstance(checks, dict) and bool(checks) and all(isinstance(v, bool) for v in checks.values()),
+        "RECEIPT_CHECKS",
+        "checks must be a non-empty object of booleans",
+    )
+    etw.require_ok(
+        receipt.get("overall_passed") is all(checks.values()),
+        "RECEIPT_OVERALL_DERIVE",
+        "overall_passed does not equal all(checks)",
+    )
     etw.require_ok(receipt.get("overall_passed") is True, "RECEIPT_OVERALL", "overall_passed must be True")
 
     payload_sha = receipt.get("payload_sha256")
