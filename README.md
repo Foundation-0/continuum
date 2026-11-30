@@ -7,6 +7,7 @@ theory of reality as transformations within a single continuum
 |---|---|
 | [`periodic-table-invariants/`](periodic-table-invariants/README.md) | Self-contained, standard-library-only Python verifier for a 16-entry "Periodic Table of Invariants" (`PT-01`..`PT-16`), its standalone test suite, and the two committed JSON artifacts the verifier recomputes and checks byte-for-byte. |
 | [`.github/workflows/verify-periodic-table.yml`](.github/workflows/verify-periodic-table.yml) | CI job (Python 3.11 / 3.12 / 3.13) that runs the verifier and test suite. |
+| [`thesis/`](thesis/README.md) | The research framework as an essay, [`continuum.md`](thesis/continuum.md), with its claims labelled as known results, hypotheses or proposals. Not checked by CI. |
 | [`site/`](site/index.html) | The thesis as a single page on the Eido loom, published at <https://foundation-0.github.io/continuum/>. |
 
 ## Scope (what is and is not verified)
@@ -52,6 +53,6 @@ node tools/build-condensed.mjs  # regenerate site/condensed.json after editing v
 Pushes to `main` test and publish the site with GitHub Pages
 (`.github/workflows/pages.yml`).
 
-The research framework (#1) and the anthology of session forms (#2) are
-in open pull requests. The audited instruments the site draws on landed on
+The research framework from #1 is in [`thesis/`](thesis/README.md). The
+anthology of session forms (#2, now #23) is in an open pull request. The audited instruments the site draws on landed on
 main through #16, which superseded #3.
