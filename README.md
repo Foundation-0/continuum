@@ -7,6 +7,7 @@ theory of reality as transformations within a single continuum
 |---|---|
 | [`periodic-table-invariants/`](periodic-table-invariants/README.md) | Self-contained, standard-library-only Python verifier for a 16-entry "Periodic Table of Invariants" (`PT-01`..`PT-16`), its standalone test suite, and the two committed JSON artifacts the verifier recomputes and checks byte-for-byte. |
 | [`.github/workflows/verify-periodic-table.yml`](.github/workflows/verify-periodic-table.yml) | CI job (Python 3.11 / 3.12 / 3.13) that runs the verifier and test suite. |
+| [`audits/2026-11-22/`](audits/2026-11-22/README.md) | Dated whole-repository audit of 22 November 2026, with the independent checkers that produced its verdicts in `checks/`. |
 | [`site/`](site/index.html) | The thesis as a single page on the Eido loom, published at <https://foundation-0.github.io/continuum/>. |
 
 ## Scope (what is and is not verified)

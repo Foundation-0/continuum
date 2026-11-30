@@ -8,6 +8,15 @@ zero-shared-code checkers, kept beside this report in
 [`checks/`](checks/). Failed checker assumptions were repaired before any
 negative verdict.
 
+This report is a dated record. The inventory, PR states and the "no CI"
+line below describe the repository on 22 November 2026. Since then the
+instruments audited here landed on `main` through
+[PR #16](https://github.com/Foundation-0/continuum/pull/16), which
+superseded PR #3; the site in PR #4 merged; PR #2 was closed in favour of
+[PR #23](https://github.com/Foundation-0/continuum/pull/23); and `main`
+gained further studies and their CI workflows under `.github/workflows/`.
+The findings and rerun commands are unchanged.
+
 Issues filed from this audit:
 [session-material privacy decision](https://github.com/Foundation-0/continuum/issues/5),
 [missing license](https://github.com/Foundation-0/continuum/issues/6),
