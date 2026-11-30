@@ -14,6 +14,7 @@ near-perfect coupling for two independent linear drifts, while staying
 near zero for independent white noise. Exit 0 means the shadow
 reproduces on the original artifact.
 """
+import importlib.machinery
 import importlib.util
 import sys
 
@@ -27,7 +28,9 @@ except ImportError as exc:
 
 
 def main(path):
-    spec = importlib.util.spec_from_file_location("probe_original", path)
+    # An explicit source loader, so a suffix-less mktemp path loads too.
+    loader = importlib.machinery.SourceFileLoader("probe_original", path)
+    spec = importlib.util.spec_from_loader("probe_original", loader)
     if spec is None or spec.loader is None:
         raise SystemExit(f"could not load prototype from {path}")
     mod = importlib.util.module_from_spec(spec)
@@ -38,6 +41,8 @@ def main(path):
             "the loaded prototype needs numpy and scipy; under python -I "
             "install them on the isolated interpreter path (user-site is hidden)."
         ) from exc
+    except OSError as exc:
+        raise SystemExit(f"could not read prototype {path}: {exc.strerror}") from exc
     rng = np.random.default_rng(7)
     t = np.arange(900.0)
     drifts = mod.probe_window({
