@@ -1,0 +1,7 @@
+name = "SchurSteklov"
+version = "0.1.0"
+defaultTargets = ["SchurSteklov"]
+
+[[lean_lib]]
+name = "SchurSteklov"
+globs = ["SchurSteklov", "SchurSteklov.*"]

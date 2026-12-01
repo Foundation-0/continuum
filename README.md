@@ -10,6 +10,7 @@ theory of reality as transformations within a single continuum
 | [`thesis/`](thesis/README.md) | The research framework as an essay, [`continuum.md`](thesis/continuum.md), with its claims labelled as known results, hypotheses or proposals. Not checked by CI. |
 | [`audits/2026-11-22/`](audits/2026-11-22/README.md) | Dated whole-repository audit of 22 November 2026, with the independent checkers that produced its verdicts in `checks/`. |
 | [`site/`](site/index.html) | The thesis as a single page on the Eido loom, published at <https://foundation-0.github.io/continuum/>. |
+| [`packages/schur-steklov-galois/`](packages/schur-steklov-galois/README.md) | Pure-`Init` Lean 4.36.0 library (`SchurSteklov`, 230 theorems): all-even-$N$ Steklov–Schur Galois descent for $N \in \{2,4,6,8,12\}$, a 7-jet Picard ODE certificate, and the odd-Basel $\pi^2/8$ sandwich. Every theorem depends on at most `[propext, Quot.sound]`; an exact-`Fraction` Python cross-check and its negative-control suite are included. See its [verification receipt](packages/schur-steklov-galois/VERIFICATION_RECEIPT.md). MIT. Not checked by CI. |
 
 ## Scope (what is and is not verified)
 
