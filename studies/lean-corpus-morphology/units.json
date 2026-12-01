@@ -1,0 +1,883 @@
+{
+ "skipped": [
+  {
+   "files": 1,
+   "path": "studies/lean-corpus-morphology/instrument/KernelDump.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/continuum"
+  },
+  {
+   "files": 266,
+   "path": "lean",
+   "reason": "lakefile has external [[require]] (not pure-Init)",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/custom_axiom.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/native_decide.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/proves_defeq_not_syntactic.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/proves_weaker_statement.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/proves_with_sorry.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/refutes_wrong_polarity.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/settles_other_prop.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/settles_sorry_result.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/settles_sorry_statement.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/settles_theorem_not_def.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/fail/sorry_proof.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "tests/audit/pass/all_commands.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/math0"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/ExactFourier.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/MatrixFields.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/MatrixMultiplication.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/PinnedDistances.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/PlanarUnitDistances.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/QuantitativeVanDerWaerden.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/SidorenkoCounterexample.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  },
+  {
+   "files": 1,
+   "path": "notes/pinned-sources/lean/ComparatorChallenges/UniformFourier.lean",
+   "reason": "excluded directory rule",
+   "repo": "Foundation-0/formal-claims-audit"
+  }
+ ],
+ "units": [
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "TokenpageAbiosHandoff.lean"
+   ],
+   "id": "aletheia/evidence/track-s100-tokenpage-abios-scry-and-m1max-handoff",
+   "kind": "lake",
+   "path": "evidence/track-s100-tokenpage-abios-scry-and-m1max-handoff",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "CompilerAndLoomTomography.lean"
+   ],
+   "id": "aletheia/evidence/track-s101-bend2-ptx-loom-compiler-tomography",
+   "kind": "lake",
+   "path": "evidence/track-s101-bend2-ptx-loom-compiler-tomography",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "DrosophilaConnectomeOperators.lean"
+   ],
+   "id": "aletheia/evidence/track-s102-drosophila-malecns-connectome",
+   "kind": "lake",
+   "path": "evidence/track-s102-drosophila-malecns-connectome",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "ExoplanetsFrontierOperators.lean"
+   ],
+   "id": "aletheia/evidence/track-s103-exoplanets-frontier-audit",
+   "kind": "lake",
+   "path": "evidence/track-s103-exoplanets-frontier-audit",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "KroneckerFactoredEmbeddings.lean"
+   ],
+   "id": "aletheia/evidence/track-s104-kronecker-factored-embeddings",
+   "kind": "lake",
+   "path": "evidence/track-s104-kronecker-factored-embeddings",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "SphereDenomPiOperators.lean"
+   ],
+   "id": "aletheia/evidence/track-s106-sphere-denom-pi-formal",
+   "kind": "lake",
+   "path": "evidence/track-s106-sphere-denom-pi-formal",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "GeosphereWeftConservation.lean"
+   ],
+   "id": "aletheia/evidence/track-s110-geosphere-weft-conservation",
+   "kind": "lake",
+   "path": "evidence/track-s110-geosphere-weft-conservation",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "NaturalSystemsConservation.lean"
+   ],
+   "id": "aletheia/evidence/track-s112-natural-systems-stage-b-lean",
+   "kind": "lake",
+   "path": "evidence/track-s112-natural-systems-stage-b-lean",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "HoloSphereCellOpInvariants.lean"
+   ],
+   "id": "aletheia/evidence/track-s116-holosphere-cellop/lean",
+   "kind": "lake",
+   "path": "evidence/track-s116-holosphere-cellop/lean",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "HoloSphereSpinorBarrington.lean"
+   ],
+   "id": "aletheia/evidence/track-s119-barrington-su2-dag-compiler/lean",
+   "kind": "lake",
+   "path": "evidence/track-s119-barrington-su2-dag-compiler/lean",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "HoloSphereCrossSpineBridges.lean"
+   ],
+   "id": "aletheia/evidence/track-s120-cross-spine-bridge11-12/lean",
+   "kind": "lake",
+   "path": "evidence/track-s120-cross-spine-bridge11-12/lean",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "ThinCoordInterpose.lean"
+   ],
+   "id": "aletheia/evidence/track-s166-aletheia-cs27-cs29-hardening",
+   "kind": "lake",
+   "path": "evidence/track-s166-aletheia-cs27-cs29-hardening",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "AletheiaKernelCerts/Theorem1_HammingF64.lean",
+    "AletheiaKernelCerts/Theorem2_BlockH2Int8.lean",
+    "AletheiaKernelCerts/Theorem3_CS01BlindWindow.lean",
+    "AletheiaKernelCerts/Theorem4_CS21Landauer.lean",
+    "AletheiaKernelCerts/Theorem5_PolyaFermatSextic.lean"
+   ],
+   "id": "aletheia/evidence/track-s48-lean4-kernel-certified-bridge",
+   "kind": "lake",
+   "path": "evidence/track-s48-lean4-kernel-certified-bridge",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "SilqCS21Boundary.lean"
+   ],
+   "id": "aletheia/evidence/track-s54-silq-cs21-boundary-compiler",
+   "kind": "standalone",
+   "path": "evidence/track-s54-silq-cs21-boundary-compiler",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "ModularCertSoundness.lean"
+   ],
+   "id": "aletheia/evidence/track-s55-modular-cert-compressor-lean4",
+   "kind": "standalone",
+   "path": "evidence/track-s55-modular-cert-compressor-lean4",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "Wave2KernelCerts/Theorem1_BallF64CauchySchwarz.lean",
+    "Wave2KernelCerts/Theorem2_ZeroDWStateTransport.lean",
+    "Wave2KernelCerts/Theorem3_SchurMetrologyObstruction.lean"
+   ],
+   "id": "aletheia/evidence/track-s57-lean4-wave2-kernel-certs",
+   "kind": "lake",
+   "path": "evidence/track-s57-lean4-wave2-kernel-certs",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "CEERSiliconCerts/CEER_Cycle0_Theory.lean",
+    "CEERSiliconCerts/CEER_Cycle0_Verdict.lean",
+    "CEERSiliconCerts/CEER_Cycle1_Theory.lean",
+    "CEERSiliconCerts/CEER_Cycle1_Verdict.lean",
+    "CEERSiliconCerts/CEER_Cycle2_Theory.lean",
+    "CEERSiliconCerts/CEER_Cycle2_Verdict.lean"
+   ],
+   "id": "aletheia/evidence/track-s62-ceer-lean4-silicon-recursion",
+   "kind": "lake",
+   "path": "evidence/track-s62-ceer-lean4-silicon-recursion",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "CEER_Cycle0_Verdict.lean",
+    "CEER_Cycle1_Verdict.lean",
+    "CEER_Cycle2_Verdict.lean"
+   ],
+   "id": "aletheia/evidence/track-s62b-aletheia-ceer-engine",
+   "kind": "standalone",
+   "path": "evidence/track-s62b-aletheia-ceer-engine",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "CEERFoundations/Module1_UniversalHysteresisAndConcavity.lean",
+    "CEERFoundations/Module2_UniversalSchurDarkModeDrop.lean",
+    "CEERFoundations/Module3_UniversalLaplacianThermalCoupling.lean"
+   ],
+   "id": "aletheia/evidence/track-s62c-lean4-dissipative-epistemic-foundations",
+   "kind": "lake",
+   "path": "evidence/track-s62c-lean4-dissipative-epistemic-foundations",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "TwoWayTransfer.lean"
+   ],
+   "id": "aletheia/evidence/track-s65-two-way-barrier-and-jensen-compute-unlock",
+   "kind": "lake",
+   "path": "evidence/track-s65-two-way-barrier-and-jensen-compute-unlock",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "ProximityBarrierSilicon.lean"
+   ],
+   "id": "aletheia/evidence/track-s71-proximity-barrier-silicon-unlock",
+   "kind": "lake",
+   "path": "evidence/track-s71-proximity-barrier-silicon-unlock",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "MellinGluQuantMargin.lean"
+   ],
+   "id": "aletheia/evidence/track-s77-mellin-glu-wsp-quantization-tomography",
+   "kind": "lake",
+   "path": "evidence/track-s77-mellin-glu-wsp-quantization-tomography",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "RocketSongeUnslothLaws.lean"
+   ],
+   "id": "aletheia/evidence/track-s80-rocket-songe-unsloth-optimizations",
+   "kind": "lake",
+   "path": "evidence/track-s80-rocket-songe-unsloth-optimizations",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "AllToAllEpistemicMesh.lean"
+   ],
+   "id": "aletheia/evidence/track-s83-all-to-all-epistemic-mesh",
+   "kind": "lake",
+   "path": "evidence/track-s83-all-to-all-epistemic-mesh",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "HigherOrderEpistemicMesh.lean"
+   ],
+   "id": "aletheia/evidence/track-s84-higher-order-k16-mesh",
+   "kind": "lake",
+   "path": "evidence/track-s84-higher-order-k16-mesh",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "MeshTransformationsUnlock.lean"
+   ],
+   "id": "aletheia/evidence/track-s85-mesh-transformations-unlock",
+   "kind": "lake",
+   "path": "evidence/track-s85-mesh-transformations-unlock",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "SovereignStackFourthOrder.lean"
+   ],
+   "id": "aletheia/evidence/track-s86-sovereign-8gb-fourth-order-stack",
+   "kind": "lake",
+   "path": "evidence/track-s86-sovereign-8gb-fourth-order-stack",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "AletheiaMeshEngine.lean"
+   ],
+   "id": "aletheia/evidence/track-s88-aletheia-mesh-cli",
+   "kind": "lake",
+   "path": "evidence/track-s88-aletheia-mesh-cli",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "HeritageExactOperators.lean"
+   ],
+   "id": "aletheia/evidence/track-s90-heritage-exact-operators-lean4",
+   "kind": "lake",
+   "path": "evidence/track-s90-heritage-exact-operators-lean4",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "TranshistoricalK26AndTusiCure.lean"
+   ],
+   "id": "aletheia/evidence/track-s91-transhistorical-k26-convergence",
+   "kind": "lake",
+   "path": "evidence/track-s91-transhistorical-k26-convergence",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "RawArabicHigherOrderMesh.lean"
+   ],
+   "id": "aletheia/evidence/track-s92-raw-arabic-scientific-mesh",
+   "kind": "lake",
+   "path": "evidence/track-s92-raw-arabic-scientific-mesh",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "OmegaNineFourthsAndSpectrum.lean"
+   ],
+   "id": "aletheia/evidence/track-s93-openai-omega94-vs-vpvnp-forensics",
+   "kind": "lake",
+   "path": "evidence/track-s93-openai-omega94-vs-vpvnp-forensics",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "SpecialistFoundryCerts.lean"
+   ],
+   "id": "aletheia/evidence/track-s95-aletheia-specialist-foundry",
+   "kind": "lake",
+   "path": "evidence/track-s95-aletheia-specialist-foundry",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "BeyondLoraAndInklingLoop.lean"
+   ],
+   "id": "aletheia/evidence/track-s96-beyond-lora-and-inkling2-loop",
+   "kind": "lake",
+   "path": "evidence/track-s96-beyond-lora-and-inkling2-loop",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "RecursiveWeightSpaceHillClimb.lean"
+   ],
+   "id": "aletheia/evidence/track-s97-recursive-weight-space-hill-climb",
+   "kind": "lake",
+   "path": "evidence/track-s97-recursive-weight-space-hill-climb",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "TrustBoundaryUnification.lean"
+   ],
+   "id": "aletheia/evidence/track-s98-5org-trust-boundary-unification",
+   "kind": "lake",
+   "path": "evidence/track-s98-5org-trust-boundary-unification",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "OptiFabFiveOrgConvergence.lean"
+   ],
+   "id": "aletheia/evidence/track-s99-optifab-5org-convergence",
+   "kind": "lake",
+   "path": "evidence/track-s99-optifab-5org-convergence",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "5fd1a241a83ad3c151265bd2039a204055e71f4b",
+   "files": [
+    "VelocityBounds.lean"
+   ],
+   "id": "aletheia/studies/velocity-engine",
+   "kind": "lake",
+   "path": "studies/velocity-engine",
+   "repo": "Foundation-0/aletheia",
+   "set": "H"
+  },
+  {
+   "commit": "4ae533e541440c2a7551d7a9cb44c7a08dc2c44b",
+   "files": [
+    "GaugeShadow.lean"
+   ],
+   "id": "cave-expedition/studies/cave-shadow-gauge-obstruction",
+   "kind": "lake",
+   "path": "studies/cave-shadow-gauge-obstruction",
+   "repo": "Foundation-0/cave-expedition",
+   "set": "H"
+  },
+  {
+   "commit": "4ae533e541440c2a7551d7a9cb44c7a08dc2c44b",
+   "files": [
+    "FormalAtlas.lean",
+    "VerifyAxioms.lean",
+    "FormalAtlas/AtlasGraph.lean",
+    "FormalAtlas/AtlasTaxonomy.lean",
+    "FormalAtlas/Challenge.lean"
+   ],
+   "id": "cave-expedition/studies/formal-open-problem-atlas/lean",
+   "kind": "lake",
+   "path": "studies/formal-open-problem-atlas/lean",
+   "repo": "Foundation-0/cave-expedition",
+   "set": "H"
+  },
+  {
+   "commit": "d02c95b9885e0f3af26aae043f353433c181da2f",
+   "files": [
+    "KahlerSchurPTKrein.lean",
+    "VerifyAxioms.lean",
+    "KahlerSchurPTKrein/CholeskyDD.lean",
+    "KahlerSchurPTKrein/GaussInt.lean",
+    "KahlerSchurPTKrein/KahlerSchur.lean",
+    "KahlerSchurPTKrein/PTKrein.lean",
+    "KahlerSchurPTKrein/SingularAssociator.lean"
+   ],
+   "id": "continuum/packages/kahler-schur-ptkrein",
+   "kind": "lake",
+   "path": "packages/kahler-schur-ptkrein",
+   "repo": "Foundation-0/continuum",
+   "set": "D"
+  },
+  {
+   "commit": "d02c95b9885e0f3af26aae043f353433c181da2f",
+   "files": [
+    "PiDichotomy.lean",
+    "VerifyAxioms.lean",
+    "PiDichotomy/ChebyshevObstruction.lean",
+    "PiDichotomy/LeechDecoupling.lean",
+    "PiDichotomy/Polytopes.lean",
+    "PiDichotomy/RootSystems.lean",
+    "PiDichotomy/UniversalTheorem.lean"
+   ],
+   "id": "continuum/packages/pi-packing-covering-dichotomy",
+   "kind": "lake",
+   "path": "packages/pi-packing-covering-dichotomy",
+   "repo": "Foundation-0/continuum",
+   "set": "D"
+  },
+  {
+   "commit": "d02c95b9885e0f3af26aae043f353433c181da2f",
+   "files": [
+    "SchurSteklov.lean",
+    "VerifyAxioms.lean",
+    "SchurSteklov/AquariusA2.lean",
+    "SchurSteklov/ConcreteRings.lean",
+    "SchurSteklov/GaloisDescent.lean",
+    "SchurSteklov/PolyIdentity.lean",
+    "SchurSteklov/SteklovEnvelope.lean",
+    "SchurSteklov/TaylorJet7A12.lean"
+   ],
+   "id": "continuum/packages/schur-steklov-galois",
+   "kind": "lake",
+   "path": "packages/schur-steklov-galois",
+   "repo": "Foundation-0/continuum",
+   "set": "D"
+  },
+  {
+   "commit": "d02c95b9885e0f3af26aae043f353433c181da2f",
+   "files": [
+    "ExactPsd.lean",
+    "ExactPsd/DiagDom.lean",
+    "ExactPsd/SchurBareiss.lean"
+   ],
+   "id": "continuum/studies/exact-bareiss-diagdom-psd",
+   "kind": "lake",
+   "path": "studies/exact-bareiss-diagdom-psd",
+   "repo": "Foundation-0/continuum",
+   "set": "H"
+  },
+  {
+   "commit": "d02c95b9885e0f3af26aae043f353433c181da2f",
+   "files": [
+    "GalacticShadow.lean"
+   ],
+   "id": "continuum/studies/galactic-shadow-duality",
+   "kind": "lake",
+   "path": "studies/galactic-shadow-duality",
+   "repo": "Foundation-0/continuum",
+   "set": "H"
+  },
+  {
+   "commit": "d02c95b9885e0f3af26aae043f353433c181da2f",
+   "files": [
+    "GaugeShadow.lean",
+    "SchurOmitted.lean"
+   ],
+   "id": "continuum/studies/schur-omitted-gauge-invariance",
+   "kind": "lake",
+   "path": "studies/schur-omitted-gauge-invariance",
+   "repo": "Foundation-0/continuum",
+   "set": "H"
+  },
+  {
+   "commit": "d02c95b9885e0f3af26aae043f353433c181da2f",
+   "files": [
+    "TaylorAD.lean",
+    "VerifyAxioms.lean",
+    "TaylorAD/Challenge.lean",
+    "TaylorAD/EpochRegion.lean",
+    "TaylorAD/GuwHessian.lean",
+    "TaylorAD/RecipPow.lean",
+    "TaylorAD/SchurInertia.lean",
+    "TaylorAD/TaylorRing.lean"
+   ],
+   "id": "continuum/studies/taylor-tower-ad-schur-inertia",
+   "kind": "lake",
+   "path": "studies/taylor-tower-ad-schur-inertia",
+   "repo": "Foundation-0/continuum",
+   "set": "H"
+  },
+  {
+   "commit": "6b1347dd72201e31c724f8684cba6c341bae793b",
+   "files": [
+    "BoltzmannLumpability.lean",
+    "HarderNarasimhanPolygon.lean",
+    "MetaObserverShield.lean",
+    "RatQ.lean",
+    "VerifyAxioms.lean"
+   ],
+   "id": "formal-claims-audit/packages/boltzmann-lumpability-metashield",
+   "kind": "lake",
+   "path": "packages/boltzmann-lumpability-metashield",
+   "repo": "Foundation-0/formal-claims-audit",
+   "set": "D"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "StrassenSpectrumDSI.lean",
+    "VerifyAxioms.lean",
+    "StrassenSpectrumDSI/Chi2DPIPolymatroid.lean",
+    "StrassenSpectrumDSI/RatBetTreeDSI.lean",
+    "StrassenSpectrumDSI/RatQ.lean",
+    "StrassenSpectrumDSI/StrassenSpectrum.lean",
+    "StrassenSpectrumDSI/ThreeRegimeChannels.lean"
+   ],
+   "id": "math0/packages/strassen-spectrum-dsi",
+   "kind": "lake",
+   "path": "packages/strassen-spectrum-dsi",
+   "repo": "Foundation-0/math0",
+   "set": "D"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "ZPolyCounterexample.lean"
+   ],
+   "id": "math0/studies/affine-zpoly-counterexample",
+   "kind": "lake",
+   "path": "studies/affine-zpoly-counterexample",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "ContractiveBirkhoffAndCRT.lean",
+    "VerifyAxioms.lean"
+   ],
+   "id": "math0/studies/contractive-birkhoff-kashi-crt",
+   "kind": "lake",
+   "path": "studies/contractive-birkhoff-kashi-crt",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "BaseMathConvergence.lean"
+   ],
+   "id": "math0/studies/integer-mult/carbon-2026-11-13/base-math-convergence/research/conservation-quotient-bounds/formal",
+   "kind": "standalone",
+   "path": "studies/integer-mult/carbon-2026-11-13/base-math-convergence/research/conservation-quotient-bounds/formal",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "Frontier7000SpreadBounds.lean"
+   ],
+   "id": "math0/studies/integer-mult/carbon-2026-11-13/frontier7000-spread-scan/research/frontier7000-spread-scan/formal",
+   "kind": "standalone",
+   "path": "studies/integer-mult/carbon-2026-11-13/frontier7000-spread-scan/research/frontier7000-spread-scan/formal",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "PetersenAndDials.lean",
+    "VerifyAxioms.lean"
+   ],
+   "id": "math0/studies/petersen-snark-unit-dials-had163",
+   "kind": "lake",
+   "path": "studies/petersen-snark-unit-dials-had163",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "VpVnpMechanismCerts.lean"
+   ],
+   "id": "math0/studies/s75-vp-vnp-mechanism-tomography",
+   "kind": "standalone",
+   "path": "studies/s75-vp-vnp-mechanism-tomography",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "CircularPCLoopSchur.lean"
+   ],
+   "id": "math0/studies/s76-circular-pc-loop-schur-holonomy",
+   "kind": "lake",
+   "path": "studies/s76-circular-pc-loop-schur-holonomy",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "MotifScaffoldingDuality.lean"
+   ],
+   "id": "math0/studies/s81-motifbench-esmfold-grafting-duality",
+   "kind": "standalone",
+   "path": "studies/s81-motifbench-esmfold-grafting-duality",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "VpVnpPropagationCerts.lean"
+   ],
+   "id": "math0/studies/s82-vpvnp-cross-field-propagation",
+   "kind": "standalone",
+   "path": "studies/s82-vpvnp-cross-field-propagation",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "ConjecturesAndHeritage.lean",
+    "VerifyAxioms.lean"
+   ],
+   "id": "math0/studies/sidon-gramian-heritage",
+   "kind": "lake",
+   "path": "studies/sidon-gramian-heritage",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "LuminaBenchPureInitCompanion.lean"
+   ],
+   "id": "math0/studies/spectral-combinatorial-exact-witnesses",
+   "kind": "lake",
+   "path": "studies/spectral-combinatorial-exact-witnesses",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "CircCSS.lean",
+    "HalfTie.lean",
+    "TuranTrace.lean"
+   ],
+   "id": "math0/studies/turan-circcss-halftie-theorems",
+   "kind": "lake",
+   "path": "studies/turan-circcss-halftie-theorems",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  },
+  {
+   "commit": "df559baf3167ea8a11d01676673445474a88f3d9",
+   "files": [
+    "UltrametricExactCompanion.lean"
+   ],
+   "id": "math0/studies/ultrametric-tensor-rank-witnesses",
+   "kind": "lake",
+   "path": "studies/ultrametric-tensor-rank-witnesses",
+   "repo": "Foundation-0/math0",
+   "set": "H"
+  }
+ ]
+}
