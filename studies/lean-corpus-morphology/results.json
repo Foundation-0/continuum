@@ -1,0 +1,757 @@
+{
+ "control": {
+  "init_motifs": 66281,
+  "init_population_n2_forms": 13808,
+  "instrument_sensitive": true,
+  "positive_control_K": "9704/25113",
+  "positive_control_S": "5660/23079",
+  "positive_control_floor": "1/10"
+ },
+ "registration": "PREREGISTRATION.md",
+ "sets": {
+  "D": {
+   "H1": {
+    "R_spec": "25/552",
+    "R_spec_N1": "17/552",
+    "R_spec_S": "87/1055",
+    "hits": 50,
+    "hits_N1": 34,
+    "hits_S": 87,
+    "nulls": {
+     "4A": {
+      "max": "1/276",
+      "mean": "7/12144",
+      "n": 99,
+      "p": "1/100",
+      "pass_ceiling": true,
+      "pass_margin": false,
+      "pass_p": true
+     },
+     "4B": {
+      "max": "25/552",
+      "mean": "3035/109296",
+      "n": 99,
+      "p": "1/50",
+      "pass_ceiling": true,
+      "pass_margin": false,
+      "pass_p": true
+     }
+    },
+    "pass": false,
+    "population": 1104,
+    "population_S": 1055
+   },
+   "H2": {
+    "M_spec": "823176703561/22686714612510",
+    "nulls": {
+     "4A": {
+      "max": "2901472729003/333474118130844",
+      "mean": "4147236143151160908538585774778917767985215784080448014486144374089329096951983867101780099/798342367915565083334022448808138494992296289024782207986178336052900285303903803607338391000",
+      "n": 99,
+      "p": "1/100",
+      "pass_ceiling": true,
+      "pass_margin": false,
+      "pass_p": true
+     },
+     "4B": {
+      "max": "540516035633/55925802473900",
+      "mean": "233929346751365777418936181620023053445798033242655458639840208087611065523316935800481347985004441/50843092773788621059084066241433809039650060687819990893709855163723568283654213104885889711608021600",
+      "n": 99,
+      "p": "1/100",
+      "pass_ceiling": true,
+      "pass_margin": false,
+      "pass_p": true
+     }
+    },
+    "pass": false,
+    "per_unit": {
+     "continuum/packages/kahler-schur-ptkrein": "55/933",
+     "continuum/packages/pi-packing-covering-dichotomy": "2/79",
+     "continuum/packages/schur-steklov-galois": "7/1339",
+     "formal-claims-audit/packages/boltzmann-lumpability-metashield": "49/762",
+     "math0/packages/strassen-spectrum-dsi": "5/181"
+    },
+    "units_counted": 5
+   },
+   "quantified_theorems": 1104,
+   "units": 5
+  },
+  "H": {
+   "H1": {
+    "R_spec": "4/39",
+    "R_spec_N1": "34/351",
+    "R_spec_S": "365/1874",
+    "hits": 108,
+    "hits_N1": 102,
+    "hits_S": 365,
+    "nulls": {
+     "4A": {
+      "max": "2/1053",
+      "mean": "2/34749",
+      "n": 99,
+      "p": "1/100",
+      "pass_ceiling": true,
+      "pass_margin": true,
+      "pass_p": true
+     },
+     "4B": {
+      "max": "1/81",
+      "mean": "50/8019",
+      "n": 99,
+      "p": "1/100",
+      "pass_ceiling": true,
+      "pass_margin": true,
+      "pass_p": true
+     }
+    },
+    "pass": true,
+    "population": 1053,
+    "population_S": 1874
+   },
+   "H2": {
+    "M_spec": "64566544995782435180036212887711748857353/432911501646074629601135863346191578492000",
+    "nulls": {
+     "4A": {
+      "max": "599236138957507967235638578552343/76011192818842007642838894323352000",
+      "mean": "113533090342356217141423527178373887717971553606859255686070505803249449/24910736739352356496564797415705015634563017734825676387796013699007528000",
+      "n": 99,
+      "p": "1/100",
+      "pass_ceiling": true,
+      "pass_margin": true,
+      "pass_p": true
+     },
+     "4B": {
+      "max": "7494694484100437/1996420619586474900",
+      "mean": "39673976308002470243183254531664762832807394293765631001941/17891557645736141033752502411990753359923855895254972119184000",
+      "n": 99,
+      "p": "1/100",
+      "pass_ceiling": true,
+      "pass_margin": true,
+      "pass_p": true
+     }
+    },
+    "pass": true,
+    "per_unit": {
+     "aletheia/evidence/track-s100-tokenpage-abios-scry-and-m1max-handoff": "7/65",
+     "aletheia/evidence/track-s101-bend2-ptx-loom-compiler-tomography": "9/100",
+     "aletheia/evidence/track-s102-drosophila-malecns-connectome": "14/125",
+     "aletheia/evidence/track-s103-exoplanets-frontier-audit": "5/39",
+     "aletheia/evidence/track-s104-kronecker-factored-embeddings": "4/189",
+     "aletheia/evidence/track-s106-sphere-denom-pi-formal": "9/143",
+     "aletheia/evidence/track-s110-geosphere-weft-conservation": "27/230",
+     "aletheia/evidence/track-s112-natural-systems-stage-b-lean": "5/72",
+     "aletheia/evidence/track-s116-holosphere-cellop/lean": "1/70",
+     "aletheia/evidence/track-s119-barrington-su2-dag-compiler/lean": "1/44",
+     "aletheia/evidence/track-s120-cross-spine-bridge11-12/lean": "1/88",
+     "aletheia/evidence/track-s166-aletheia-cs27-cs29-hardening": "2/79",
+     "aletheia/evidence/track-s48-lean4-kernel-certified-bridge": "18/137",
+     "aletheia/evidence/track-s54-silq-cs21-boundary-compiler": "14/41",
+     "aletheia/evidence/track-s55-modular-cert-compressor-lean4": "8/65",
+     "aletheia/evidence/track-s57-lean4-wave2-kernel-certs": "4/131",
+     "aletheia/evidence/track-s62-ceer-lean4-silicon-recursion": "1/23",
+     "aletheia/evidence/track-s62c-lean4-dissipative-epistemic-foundations": "5/182",
+     "aletheia/evidence/track-s65-two-way-barrier-and-jensen-compute-unlock": "2/23",
+     "aletheia/evidence/track-s71-proximity-barrier-silicon-unlock": "9/116",
+     "aletheia/evidence/track-s77-mellin-glu-wsp-quantization-tomography": "0/1",
+     "aletheia/evidence/track-s80-rocket-songe-unsloth-optimizations": "18/103",
+     "aletheia/evidence/track-s83-all-to-all-epistemic-mesh": "55/94",
+     "aletheia/evidence/track-s84-higher-order-k16-mesh": "8/17",
+     "aletheia/evidence/track-s85-mesh-transformations-unlock": "15/118",
+     "aletheia/evidence/track-s86-sovereign-8gb-fourth-order-stack": "2/11",
+     "aletheia/evidence/track-s88-aletheia-mesh-cli": "25/91",
+     "aletheia/evidence/track-s90-heritage-exact-operators-lean4": "28/137",
+     "aletheia/evidence/track-s91-transhistorical-k26-convergence": "23/83",
+     "aletheia/evidence/track-s92-raw-arabic-scientific-mesh": "9/92",
+     "aletheia/evidence/track-s93-openai-omega94-vs-vpvnp-forensics": "10/119",
+     "aletheia/evidence/track-s95-aletheia-specialist-foundry": "22/85",
+     "aletheia/evidence/track-s96-beyond-lora-and-inkling2-loop": "12/113",
+     "aletheia/evidence/track-s97-recursive-weight-space-hill-climb": "14/135",
+     "aletheia/evidence/track-s98-5org-trust-boundary-unification": "13/113",
+     "aletheia/evidence/track-s99-optifab-5org-convergence": "3/43",
+     "aletheia/studies/velocity-engine": "2/85",
+     "cave-expedition/studies/cave-shadow-gauge-obstruction": "61/62",
+     "cave-expedition/studies/formal-open-problem-atlas/lean": "0/1",
+     "continuum/studies/exact-bareiss-diagdom-psd": "33/109",
+     "continuum/studies/galactic-shadow-duality": "5/108",
+     "continuum/studies/schur-omitted-gauge-invariance": "125/224",
+     "continuum/studies/taylor-tower-ad-schur-inertia": "30/227",
+     "math0/studies/affine-zpoly-counterexample": "3/145",
+     "math0/studies/contractive-birkhoff-kashi-crt": "29/284",
+     "math0/studies/petersen-snark-unit-dials-had163": "2/81",
+     "math0/studies/s75-vp-vnp-mechanism-tomography": "3/8",
+     "math0/studies/s76-circular-pc-loop-schur-holonomy": "1/20",
+     "math0/studies/s81-motifbench-esmfold-grafting-duality": "0/1",
+     "math0/studies/s82-vpvnp-cross-field-propagation": "27/71",
+     "math0/studies/sidon-gramian-heritage": "2/155",
+     "math0/studies/turan-circcss-halftie-theorems": "5/67",
+     "math0/studies/ultrametric-tensor-rank-witnesses": "3/71"
+    },
+    "units_counted": 53
+   },
+   "quantified_theorems": 1053,
+   "units": 54
+  }
+ },
+ "units": [
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s100-tokenpage-abios-scry-and-m1max-handoff",
+   "over_budget": 0,
+   "quantified": 18,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s101-bend2-ptx-loom-compiler-tomography",
+   "over_budget": 0,
+   "quantified": 17,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s102-drosophila-malecns-connectome",
+   "over_budget": 0,
+   "quantified": 18,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s103-exoplanets-frontier-audit",
+   "over_budget": 0,
+   "quantified": 19,
+   "set": "H",
+   "theorems": 19
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s104-kronecker-factored-embeddings",
+   "over_budget": 0,
+   "quantified": 36,
+   "set": "H",
+   "theorems": 36
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s106-sphere-denom-pi-formal",
+   "over_budget": 0,
+   "quantified": 45,
+   "set": "H",
+   "theorems": 46
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s110-geosphere-weft-conservation",
+   "over_budget": 0,
+   "quantified": 38,
+   "set": "H",
+   "theorems": 39
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s112-natural-systems-stage-b-lean",
+   "over_budget": 0,
+   "quantified": 34,
+   "set": "H",
+   "theorems": 34
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s116-holosphere-cellop/lean",
+   "over_budget": 0,
+   "quantified": 5,
+   "set": "H",
+   "theorems": 5
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s119-barrington-su2-dag-compiler/lean",
+   "over_budget": 0,
+   "quantified": 3,
+   "set": "H",
+   "theorems": 3
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s120-cross-spine-bridge11-12/lean",
+   "over_budget": 0,
+   "quantified": 2,
+   "set": "H",
+   "theorems": 2
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s166-aletheia-cs27-cs29-hardening",
+   "over_budget": 0,
+   "quantified": 13,
+   "set": "H",
+   "theorems": 13
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s48-lean4-kernel-certified-bridge",
+   "over_budget": 0,
+   "quantified": 27,
+   "set": "H",
+   "theorems": 36
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s54-silq-cs21-boundary-compiler",
+   "over_budget": 0,
+   "quantified": 7,
+   "set": "H",
+   "theorems": 9
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s55-modular-cert-compressor-lean4",
+   "over_budget": 0,
+   "quantified": 9,
+   "set": "H",
+   "theorems": 10
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s57-lean4-wave2-kernel-certs",
+   "over_budget": 0,
+   "quantified": 22,
+   "set": "H",
+   "theorems": 26
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s62-ceer-lean4-silicon-recursion",
+   "over_budget": 0,
+   "quantified": 19,
+   "set": "H",
+   "theorems": 37
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s62b-aletheia-ceer-engine",
+   "over_budget": 0,
+   "quantified": 0,
+   "set": "H",
+   "theorems": 10
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s62c-lean4-dissipative-epistemic-foundations",
+   "over_budget": 0,
+   "quantified": 24,
+   "set": "H",
+   "theorems": 24
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s65-two-way-barrier-and-jensen-compute-unlock",
+   "over_budget": 0,
+   "quantified": 8,
+   "set": "H",
+   "theorems": 10
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s71-proximity-barrier-silicon-unlock",
+   "over_budget": 0,
+   "quantified": 17,
+   "set": "H",
+   "theorems": 19
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s77-mellin-glu-wsp-quantization-tomography",
+   "over_budget": 0,
+   "quantified": 16,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s80-rocket-songe-unsloth-optimizations",
+   "over_budget": 0,
+   "quantified": 15,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s83-all-to-all-epistemic-mesh",
+   "over_budget": 0,
+   "quantified": 17,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s84-higher-order-k16-mesh",
+   "over_budget": 0,
+   "quantified": 16,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s85-mesh-transformations-unlock",
+   "over_budget": 0,
+   "quantified": 18,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s86-sovereign-8gb-fourth-order-stack",
+   "over_budget": 0,
+   "quantified": 16,
+   "set": "H",
+   "theorems": 17
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s88-aletheia-mesh-cli",
+   "over_budget": 0,
+   "quantified": 14,
+   "set": "H",
+   "theorems": 16
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s90-heritage-exact-operators-lean4",
+   "over_budget": 0,
+   "quantified": 19,
+   "set": "H",
+   "theorems": 20
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s91-transhistorical-k26-convergence",
+   "over_budget": 0,
+   "quantified": 16,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s92-raw-arabic-scientific-mesh",
+   "over_budget": 0,
+   "quantified": 17,
+   "set": "H",
+   "theorems": 21
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s93-openai-omega94-vs-vpvnp-forensics",
+   "over_budget": 0,
+   "quantified": 18,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s95-aletheia-specialist-foundry",
+   "over_budget": 0,
+   "quantified": 16,
+   "set": "H",
+   "theorems": 16
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s96-beyond-lora-and-inkling2-loop",
+   "over_budget": 0,
+   "quantified": 19,
+   "set": "H",
+   "theorems": 20
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s97-recursive-weight-space-hill-climb",
+   "over_budget": 0,
+   "quantified": 18,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s98-5org-trust-boundary-unification",
+   "over_budget": 0,
+   "quantified": 18,
+   "set": "H",
+   "theorems": 19
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/evidence/track-s99-optifab-5org-convergence",
+   "over_budget": 0,
+   "quantified": 18,
+   "set": "H",
+   "theorems": 18
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "aletheia/studies/velocity-engine",
+   "over_budget": 0,
+   "quantified": 13,
+   "set": "H",
+   "theorems": 14
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "cave-expedition/studies/cave-shadow-gauge-obstruction",
+   "over_budget": 0,
+   "quantified": 22,
+   "set": "H",
+   "theorems": 24
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "cave-expedition/studies/formal-open-problem-atlas/lean",
+   "over_budget": 0,
+   "quantified": 25,
+   "set": "H",
+   "theorems": 26
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "continuum/packages/kahler-schur-ptkrein",
+   "over_budget": 0,
+   "quantified": 275,
+   "set": "D",
+   "theorems": 288
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "continuum/packages/pi-packing-covering-dichotomy",
+   "over_budget": 0,
+   "quantified": 137,
+   "set": "D",
+   "theorems": 204
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "continuum/packages/schur-steklov-galois",
+   "over_budget": 0,
+   "quantified": 262,
+   "set": "D",
+   "theorems": 268
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "continuum/studies/exact-bareiss-diagdom-psd",
+   "over_budget": 0,
+   "quantified": 21,
+   "set": "H",
+   "theorems": 22
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "continuum/studies/galactic-shadow-duality",
+   "over_budget": 0,
+   "quantified": 13,
+   "set": "H",
+   "theorems": 14
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "continuum/studies/schur-omitted-gauge-invariance",
+   "over_budget": 0,
+   "quantified": 38,
+   "set": "H",
+   "theorems": 40
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "continuum/studies/taylor-tower-ad-schur-inertia",
+   "over_budget": 0,
+   "quantified": 59,
+   "set": "H",
+   "theorems": 63
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "formal-claims-audit/packages/boltzmann-lumpability-metashield",
+   "over_budget": 0,
+   "quantified": 212,
+   "set": "D",
+   "theorems": 227
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/packages/strassen-spectrum-dsi",
+   "over_budget": 0,
+   "quantified": 218,
+   "set": "D",
+   "theorems": 225
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/affine-zpoly-counterexample",
+   "over_budget": 0,
+   "quantified": 52,
+   "set": "H",
+   "theorems": 62
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/contractive-birkhoff-kashi-crt",
+   "over_budget": 0,
+   "quantified": 20,
+   "set": "H",
+   "theorems": 20
+  },
+  {
+   "compiled": false,
+   "exported": false,
+   "id": "math0/studies/integer-mult/carbon-2026-11-13/base-math-convergence/research/conservation-quotient-bounds/formal",
+   "set": "H"
+  },
+  {
+   "compiled": false,
+   "exported": false,
+   "id": "math0/studies/integer-mult/carbon-2026-11-13/frontier7000-spread-scan/research/frontier7000-spread-scan/formal",
+   "set": "H"
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/petersen-snark-unit-dials-had163",
+   "over_budget": 0,
+   "quantified": 32,
+   "set": "H",
+   "theorems": 35
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/s75-vp-vnp-mechanism-tomography",
+   "over_budget": 0,
+   "quantified": 12,
+   "set": "H",
+   "theorems": 15
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/s76-circular-pc-loop-schur-holonomy",
+   "over_budget": 0,
+   "quantified": 19,
+   "set": "H",
+   "theorems": 19
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/s81-motifbench-esmfold-grafting-duality",
+   "over_budget": 0,
+   "quantified": 10,
+   "set": "H",
+   "theorems": 15
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/s82-vpvnp-cross-field-propagation",
+   "over_budget": 0,
+   "quantified": 11,
+   "set": "H",
+   "theorems": 13
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/sidon-gramian-heritage",
+   "over_budget": 0,
+   "quantified": 16,
+   "set": "H",
+   "theorems": 21
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/spectral-combinatorial-exact-witnesses",
+   "over_budget": 0,
+   "quantified": 1,
+   "set": "H",
+   "theorems": 12
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/turan-circcss-halftie-theorems",
+   "over_budget": 0,
+   "quantified": 26,
+   "set": "H",
+   "theorems": 43
+  },
+  {
+   "compiled": true,
+   "exported": true,
+   "id": "math0/studies/ultrametric-tensor-rank-witnesses",
+   "over_budget": 0,
+   "quantified": 11,
+   "set": "H",
+   "theorems": 12
+  }
+ ],
+ "verdict": {
+  "H1": false,
+  "H2": false,
+  "alpha_per_test": "1/40",
+  "fwer_bound": "1/5",
+  "overall": "PHASE1_PARTIAL",
+  "tests": 8
+ }
+}

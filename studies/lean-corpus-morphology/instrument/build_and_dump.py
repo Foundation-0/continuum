@@ -110,6 +110,8 @@ def main(argv):
     units = json.load(open(os.path.join(HERE, "..", "units.json")))["units"]
     roots = {u["repo"]: given[u["repo"].split("/")[1]] for u in units}
     os.makedirs(os.path.join(work, "dump"), exist_ok=True)
+    with open(os.path.join(work, "lean-toolchain"), "w") as fh:  # the exporter runs from WORKDIR
+        fh.write(TOOLCHAIN + "\n")
     log_path = os.path.join(work, "build_log.json")
     if skip_build:
         recs = json.load(open(log_path))

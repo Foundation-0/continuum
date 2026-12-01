@@ -1,0 +1,691 @@
+[
+ {
+  "build_seconds": 1.4,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s100-tokenpage-abios-scry-and-m1max-handoff",
+  "modules": [
+   "TokenpageAbiosHandoff"
+  ]
+ },
+ {
+  "build_seconds": 2.0,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s101-bend2-ptx-loom-compiler-tomography",
+  "modules": [
+   "CompilerAndLoomTomography"
+  ]
+ },
+ {
+  "build_seconds": 1.7,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s102-drosophila-malecns-connectome",
+  "modules": [
+   "DrosophilaConnectomeOperators"
+  ]
+ },
+ {
+  "build_seconds": 2.1,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s103-exoplanets-frontier-audit",
+  "modules": [
+   "ExoplanetsFrontierOperators"
+  ]
+ },
+ {
+  "build_seconds": 0.9,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s104-kronecker-factored-embeddings",
+  "modules": [
+   "KroneckerFactoredEmbeddings"
+  ]
+ },
+ {
+  "build_seconds": 3.6,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s106-sphere-denom-pi-formal",
+  "modules": [
+   "SphereDenomPiOperators"
+  ]
+ },
+ {
+  "build_seconds": 6.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s110-geosphere-weft-conservation",
+  "modules": [
+   "GeosphereWeftConservation"
+  ]
+ },
+ {
+  "build_seconds": 5.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s112-natural-systems-stage-b-lean",
+  "modules": [
+   "NaturalSystemsConservation"
+  ]
+ },
+ {
+  "build_seconds": 3.7,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s116-holosphere-cellop/lean",
+  "modules": [
+   "HoloSphereCellOpInvariants"
+  ]
+ },
+ {
+  "build_seconds": 9.9,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s119-barrington-su2-dag-compiler/lean",
+  "modules": [
+   "HoloSphereSpinorBarrington"
+  ]
+ },
+ {
+  "build_seconds": 81.7,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s120-cross-spine-bridge11-12/lean",
+  "modules": [
+   "HoloSphereCrossSpineBridges"
+  ]
+ },
+ {
+  "build_seconds": 1.6,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s166-aletheia-cs27-cs29-hardening",
+  "modules": [
+   "ThinCoordInterpose"
+  ]
+ },
+ {
+  "build_seconds": 6.7,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s48-lean4-kernel-certified-bridge",
+  "modules": [
+   "AletheiaKernelCerts.Theorem1_HammingF64",
+   "AletheiaKernelCerts.Theorem2_BlockH2Int8",
+   "AletheiaKernelCerts.Theorem3_CS01BlindWindow",
+   "AletheiaKernelCerts.Theorem4_CS21Landauer",
+   "AletheiaKernelCerts.Theorem5_PolyaFermatSextic"
+  ]
+ },
+ {
+  "build_seconds": 1.1,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s54-silq-cs21-boundary-compiler",
+  "modules": [
+   "SilqCS21Boundary"
+  ]
+ },
+ {
+  "build_seconds": 1.0,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s55-modular-cert-compressor-lean4",
+  "modules": [
+   "ModularCertSoundness"
+  ]
+ },
+ {
+  "build_seconds": 5.3,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s57-lean4-wave2-kernel-certs",
+  "modules": [
+   "Wave2KernelCerts.Theorem1_BallF64CauchySchwarz",
+   "Wave2KernelCerts.Theorem2_ZeroDWStateTransport",
+   "Wave2KernelCerts.Theorem3_SchurMetrologyObstruction"
+  ]
+ },
+ {
+  "build_seconds": 3.0,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s62-ceer-lean4-silicon-recursion",
+  "modules": [
+   "CEERSiliconCerts.CEER_Cycle0_Theory",
+   "CEERSiliconCerts.CEER_Cycle0_Verdict",
+   "CEERSiliconCerts.CEER_Cycle1_Theory",
+   "CEERSiliconCerts.CEER_Cycle1_Verdict",
+   "CEERSiliconCerts.CEER_Cycle2_Theory",
+   "CEERSiliconCerts.CEER_Cycle2_Verdict"
+  ]
+ },
+ {
+  "build_seconds": 1.4,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s62b-aletheia-ceer-engine",
+  "modules": [
+   "CEER_Cycle0_Verdict",
+   "CEER_Cycle1_Verdict",
+   "CEER_Cycle2_Verdict"
+  ]
+ },
+ {
+  "build_seconds": 6.7,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s62c-lean4-dissipative-epistemic-foundations",
+  "modules": [
+   "CEERFoundations.Module1_UniversalHysteresisAndConcavity",
+   "CEERFoundations.Module2_UniversalSchurDarkModeDrop",
+   "CEERFoundations.Module3_UniversalLaplacianThermalCoupling"
+  ]
+ },
+ {
+  "build_seconds": 2.9,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s65-two-way-barrier-and-jensen-compute-unlock",
+  "modules": [
+   "TwoWayTransfer"
+  ]
+ },
+ {
+  "build_seconds": 1.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s71-proximity-barrier-silicon-unlock",
+  "modules": [
+   "ProximityBarrierSilicon"
+  ]
+ },
+ {
+  "build_seconds": 0.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s77-mellin-glu-wsp-quantization-tomography",
+  "modules": [
+   "MellinGluQuantMargin"
+  ]
+ },
+ {
+  "build_seconds": 1.1,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s80-rocket-songe-unsloth-optimizations",
+  "modules": [
+   "RocketSongeUnslothLaws"
+  ]
+ },
+ {
+  "build_seconds": 1.9,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s83-all-to-all-epistemic-mesh",
+  "modules": [
+   "AllToAllEpistemicMesh"
+  ]
+ },
+ {
+  "build_seconds": 3.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s84-higher-order-k16-mesh",
+  "modules": [
+   "HigherOrderEpistemicMesh"
+  ]
+ },
+ {
+  "build_seconds": 1.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s85-mesh-transformations-unlock",
+  "modules": [
+   "MeshTransformationsUnlock"
+  ]
+ },
+ {
+  "build_seconds": 0.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s86-sovereign-8gb-fourth-order-stack",
+  "modules": [
+   "SovereignStackFourthOrder"
+  ]
+ },
+ {
+  "build_seconds": 2.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s88-aletheia-mesh-cli",
+  "modules": [
+   "AletheiaMeshEngine"
+  ]
+ },
+ {
+  "build_seconds": 5.5,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s90-heritage-exact-operators-lean4",
+  "modules": [
+   "HeritageExactOperators"
+  ]
+ },
+ {
+  "build_seconds": 2.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s91-transhistorical-k26-convergence",
+  "modules": [
+   "TranshistoricalK26AndTusiCure"
+  ]
+ },
+ {
+  "build_seconds": 0.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s92-raw-arabic-scientific-mesh",
+  "modules": [
+   "RawArabicHigherOrderMesh"
+  ]
+ },
+ {
+  "build_seconds": 1.4,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s93-openai-omega94-vs-vpvnp-forensics",
+  "modules": [
+   "OmegaNineFourthsAndSpectrum"
+  ]
+ },
+ {
+  "build_seconds": 1.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s95-aletheia-specialist-foundry",
+  "modules": [
+   "SpecialistFoundryCerts"
+  ]
+ },
+ {
+  "build_seconds": 1.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s96-beyond-lora-and-inkling2-loop",
+  "modules": [
+   "BeyondLoraAndInklingLoop"
+  ]
+ },
+ {
+  "build_seconds": 2.0,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s97-recursive-weight-space-hill-climb",
+  "modules": [
+   "RecursiveWeightSpaceHillClimb"
+  ]
+ },
+ {
+  "build_seconds": 1.1,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s98-5org-trust-boundary-unification",
+  "modules": [
+   "TrustBoundaryUnification"
+  ]
+ },
+ {
+  "build_seconds": 1.3,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/evidence/track-s99-optifab-5org-convergence",
+  "modules": [
+   "OptiFabFiveOrgConvergence"
+  ]
+ },
+ {
+  "build_seconds": 1.1,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "aletheia/studies/velocity-engine",
+  "modules": [
+   "VelocityBounds"
+  ]
+ },
+ {
+  "build_seconds": 0.9,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "cave-expedition/studies/cave-shadow-gauge-obstruction",
+  "modules": [
+   "GaugeShadow"
+  ]
+ },
+ {
+  "build_seconds": 1.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "cave-expedition/studies/formal-open-problem-atlas/lean",
+  "modules": [
+   "FormalAtlas",
+   "FormalAtlas.AtlasGraph",
+   "FormalAtlas.AtlasTaxonomy",
+   "FormalAtlas.Challenge",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 8.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "continuum/packages/kahler-schur-ptkrein",
+  "modules": [
+   "KahlerSchurPTKrein",
+   "KahlerSchurPTKrein.CholeskyDD",
+   "KahlerSchurPTKrein.GaussInt",
+   "KahlerSchurPTKrein.KahlerSchur",
+   "KahlerSchurPTKrein.PTKrein",
+   "KahlerSchurPTKrein.SingularAssociator",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 18.4,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "continuum/packages/pi-packing-covering-dichotomy",
+  "modules": [
+   "PiDichotomy",
+   "PiDichotomy.ChebyshevObstruction",
+   "PiDichotomy.LeechDecoupling",
+   "PiDichotomy.Polytopes",
+   "PiDichotomy.RootSystems",
+   "PiDichotomy.UniversalTheorem",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 81.3,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "continuum/packages/schur-steklov-galois",
+  "modules": [
+   "SchurSteklov",
+   "SchurSteklov.AquariusA2",
+   "SchurSteklov.ConcreteRings",
+   "SchurSteklov.GaloisDescent",
+   "SchurSteklov.PolyIdentity",
+   "SchurSteklov.SteklovEnvelope",
+   "SchurSteklov.TaylorJet7A12",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 2.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "continuum/studies/exact-bareiss-diagdom-psd",
+  "modules": [
+   "ExactPsd",
+   "ExactPsd.DiagDom",
+   "ExactPsd.SchurBareiss"
+  ]
+ },
+ {
+  "build_seconds": 3.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "continuum/studies/galactic-shadow-duality",
+  "modules": [
+   "GalacticShadow"
+  ]
+ },
+ {
+  "build_seconds": 1.6,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "continuum/studies/schur-omitted-gauge-invariance",
+  "modules": [
+   "GaugeShadow",
+   "SchurOmitted"
+  ]
+ },
+ {
+  "build_seconds": 3.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "continuum/studies/taylor-tower-ad-schur-inertia",
+  "modules": [
+   "TaylorAD",
+   "TaylorAD.Challenge",
+   "TaylorAD.EpochRegion",
+   "TaylorAD.GuwHessian",
+   "TaylorAD.RecipPow",
+   "TaylorAD.SchurInertia",
+   "TaylorAD.TaylorRing",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 7.7,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "formal-claims-audit/packages/boltzmann-lumpability-metashield",
+  "modules": [
+   "BoltzmannLumpability",
+   "HarderNarasimhanPolygon",
+   "MetaObserverShield",
+   "RatQ",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 11.0,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/packages/strassen-spectrum-dsi",
+  "modules": [
+   "StrassenSpectrumDSI",
+   "StrassenSpectrumDSI.Chi2DPIPolymatroid",
+   "StrassenSpectrumDSI.RatBetTreeDSI",
+   "StrassenSpectrumDSI.RatQ",
+   "StrassenSpectrumDSI.StrassenSpectrum",
+   "StrassenSpectrumDSI.ThreeRegimeChannels",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 9.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/affine-zpoly-counterexample",
+  "modules": [
+   "ZPolyCounterexample"
+  ]
+ },
+ {
+  "build_seconds": 3.4,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/contractive-birkhoff-kashi-crt",
+  "modules": [
+   "ContractiveBirkhoffAndCRT",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 0.8,
+  "compiled": false,
+  "export": "none",
+  "failed_steps": [
+   {
+    "cmd": "lean lean BaseMathConvergence.lean",
+    "rc": 1
+   }
+  ],
+  "id": "math0/studies/integer-mult/carbon-2026-11-13/base-math-convergence/research/conservation-quotient-bounds/formal",
+  "modules": []
+ },
+ {
+  "build_seconds": 2.1,
+  "compiled": false,
+  "export": "none",
+  "failed_steps": [
+   {
+    "cmd": "lean lean Frontier7000SpreadBounds.lean",
+    "rc": 1
+   }
+  ],
+  "id": "math0/studies/integer-mult/carbon-2026-11-13/frontier7000-spread-scan/research/frontier7000-spread-scan/formal",
+  "modules": []
+ },
+ {
+  "build_seconds": 38.0,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/petersen-snark-unit-dials-had163",
+  "modules": [
+   "PetersenAndDials",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 2.7,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/s75-vp-vnp-mechanism-tomography",
+  "modules": [
+   "VpVnpMechanismCerts"
+  ]
+ },
+ {
+  "build_seconds": 2.8,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/s76-circular-pc-loop-schur-holonomy",
+  "modules": [
+   "CircularPCLoopSchur"
+  ]
+ },
+ {
+  "build_seconds": 0.9,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/s81-motifbench-esmfold-grafting-duality",
+  "modules": [
+   "MotifScaffoldingDuality"
+  ]
+ },
+ {
+  "build_seconds": 1.1,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/s82-vpvnp-cross-field-propagation",
+  "modules": [
+   "VpVnpPropagationCerts"
+  ]
+ },
+ {
+  "build_seconds": 10.1,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/sidon-gramian-heritage",
+  "modules": [
+   "ConjecturesAndHeritage",
+   "VerifyAxioms"
+  ]
+ },
+ {
+  "build_seconds": 1.4,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/spectral-combinatorial-exact-witnesses",
+  "modules": [
+   "LuminaBenchPureInitCompanion"
+  ]
+ },
+ {
+  "build_seconds": 9.2,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/turan-circcss-halftie-theorems",
+  "modules": [
+   "CircCSS",
+   "HalfTie",
+   "TuranTrace"
+  ]
+ },
+ {
+  "build_seconds": 1.4,
+  "compiled": true,
+  "export": "joint",
+  "failed_steps": [],
+  "id": "math0/studies/ultrametric-tensor-rank-witnesses",
+  "modules": [
+   "UltrametricExactCompanion"
+  ]
+ }
+]
