@@ -1,0 +1,7 @@
+name = "PhysicsPack"
+version = "0.1.0"
+defaultTargets = ["PhysicsPack"]
+
+[[lean_lib]]
+name = "PhysicsPack"
+globs = ["PhysicsPack", "PhysicsPack.*"]
