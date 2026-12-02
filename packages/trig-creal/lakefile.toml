@@ -1,0 +1,7 @@
+name = "TrigCReal"
+version = "0.1.0"
+defaultTargets = ["TrigCReal"]
+
+[[lean_lib]]
+name = "TrigCReal"
+globs = ["TrigCReal", "TrigCReal.*"]
