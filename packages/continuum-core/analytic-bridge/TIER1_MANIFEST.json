@@ -1,0 +1,57 @@
+{
+  "schema": "continuum_core.lean_tier_manifest.v1",
+  "tier": "Tier1_Classical",
+  "lifecycle_stage": "SPEC_ONLY_PENDING_PINNED_MATHLIB_BUILD",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_axioms": [
+    "sorryAx",
+    "Lean.ofReduceBool",
+    "Lean.ofReduceNat",
+    "Lean.trustCompiler"
+  ],
+  "tier0_local_deps": [
+    "../core"
+  ],
+  "one_way_import_policy": {
+    "tier1_imports_tier0": true,
+    "tier0_imports_tier1": false,
+    "tier0_packages_must_be_empty": true
+  },
+  "pinned_revisions": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "external_packages_allowlist": [
+    "mathlib",
+    "batteries",
+    "Qq",
+    "aesop",
+    "proofwidgets",
+    "importGraph",
+    "LeanSearchClient",
+    "plausible"
+  ],
+  "pinning_policy": {
+    "require_40_hex_commit_rev": true,
+    "forbid_floating_branch_rev": true
+  },
+  "clean_room_attestation": {
+    "zero_vendored_third_party_code": true,
+    "zero_noncommercial_inputs": true,
+    "license": "Apache-2.0"
+  },
+  "flagship_bridges": [
+    "AnalyticBridge.SteklovRealBridge.steklov_chebyshev_root_eq_cos",
+    "AnalyticBridge.SteklovRealBridge.steklov_normalized_tendsto_riesz",
+    "AnalyticBridge.SteklovRealBridge.piCReal_toReal_eq_real_pi",
+    "AnalyticBridge.PeriodizedGaussianBridge.gaussian_pi_fourier_self_dual",
+    "AnalyticBridge.PeriodizedGaussianBridge.periodized_gaussian_poisson_self_dual",
+    "AnalyticBridge.KahlerBregmanBridge.cholesky_dd_lifts_to_real_posSemidef",
+    "AnalyticBridge.KahlerBregmanBridge.smooth_kahler_qgt_uncertainty",
+    "AnalyticBridge.KahlerBregmanBridge.bregman_quadratic_lower_of_cholesky_dd"
+  ]
+}

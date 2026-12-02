@@ -1,0 +1,7 @@
+name = "ContinuumCore"
+version = "0.1.0"
+defaultTargets = ["ContinuumCore"]
+
+[[lean_lib]]
+name = "ContinuumCore"
+globs = ["ContinuumCore", "ContinuumCore.*"]
