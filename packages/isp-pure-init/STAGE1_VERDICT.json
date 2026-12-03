@@ -1,0 +1,169 @@
+{
+  "anchor_mode": "standalone",
+  "anchors": {
+    "mode": "standalone",
+    "parent_anchors_sha256": {},
+    "parent_anchors_verified": false
+  },
+  "axiom_verification_mode": "live_lean_isolated_tmp",
+  "exact_q_oracles": {
+    "cyclic_krylov_obstruction": {
+      "ch2_det": "211/60",
+      "ch2_tr": "19/10",
+      "companion3_krylov_det": "1",
+      "diag3_all_ones_krylov_det": "2",
+      "diag3_distinct_invariants": 8,
+      "diag3_henrici_sq": "0",
+      "exact_pass": true,
+      "jordan3_e2_krylov_det": "-1",
+      "jordan3_henrici_sq": "2",
+      "t2_krylov_det": "7/4"
+    },
+    "invariant_subspace_lattice": {
+      "basis_det_p": "3",
+      "exact_pass": true,
+      "rot2_min_krylov_det": "13/36",
+      "rot2_probes_checked": 6,
+      "split_neg_00": "25/4",
+      "split_pos_00": "49/4",
+      "t_lower_left_20": "-67/18"
+    },
+    "shift_sequence_operator": {
+      "adj_dot_rx_y": "117/20",
+      "commutator_coord0": "3/2",
+      "eigen_probe_count": 5,
+      "exact_pass": true,
+      "min_r_eigen_residual_sq": "294185/28224",
+      "min_w_eigen_residual_sq": "15406709/705600",
+      "norm_sq_x": "75973/7056",
+      "weighted_commutator_coord0": "6",
+      "weighted_commutator_coord1": "5/4"
+    }
+  },
+  "execution_mode": "CPU_ONLY",
+  "file_sha256": {
+    "lean_sources": {
+      "ISPPureInit.lean": "f917c7383e1ea84217c709490b005580595c26b9b6dfc28df7e82c0327ba145a",
+      "ISPPureInit/CyclicKrylovObstruction.lean": "b3c03b106749cebe82df10680d3849de201e9549c1fc008e67eb88f278022298",
+      "ISPPureInit/InvariantSubspaceLattice.lean": "9ec85ebff2c5885508cdc5e9ff9c210ee33eb54c366cd992f9cea8d025241f78",
+      "ISPPureInit/RatQ.lean": "d2d6877047779c79530c7403ab5b52ee9b7a40566c646a9e974c1b56fe11822e",
+      "ISPPureInit/ShiftSequenceOperator.lean": "cb14d917248b3a85d19f17771fef6131ffd2cee9676a8ea78c956e39a5becd45",
+      "VerifyAxioms.lean": "c96655f07b75685b215fee1611f2562b7467b8e4caf798c87a93f4674dfa3815"
+    },
+    "package_and_verifier": {
+      "LICENSE": "3f7cd8c160d5302eb976f24e39d558864faeaebda1a788c895e6003d3d58be9c",
+      "README.md": "4db2fe29eae3d91063f03ba85b19fa56ef15db09380d5442a4e39cef95320caf",
+      "lake-manifest.json": "b057ae09e2141c96dfb8db83207961b8881020bc327ea4838b9157f10903c963",
+      "lakefile.toml": "3fd5ab6c1a10047a70bac941438a7b618d0f3fc148e55f47ad18d9dd87c534a2",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "verify_isp_pure_init.py": "aef2bc8069ed61e557e866834a908c4910224ce2e3e34c11f5020491325bbe57"
+    }
+  },
+  "gate_verification_scope": {
+    "external_cli_gates_required": [
+      "3x -I bit-identical parity (-I -B, -I -O -B, -I -B -W error) on --check --test",
+      "audit-check --scripts verify_isp_pure_init.py --lean-audit --allow-project-import ISPPureInit --strict-ancestors --safety-scan --include-host-hygiene"
+    ],
+    "in_script_gates": [
+      "KG_1_live_pure_init_lean_axioms",
+      "KG_2_invariant_subspace_lattice",
+      "KG_3_cyclic_krylov_obstruction",
+      "KG_4_shift_sequence_operator",
+      "KG_5_hygiene_and_controls"
+    ]
+  },
+  "hygiene": {
+    "ast_nodes_audited": 21862,
+    "banned_ext_count": 0,
+    "crlf_count": 0,
+    "elf_count": 0,
+    "pycache_or_lake_count": 0,
+    "source_files_scanned": 12,
+    "symlink_count": 0
+  },
+  "kill_gates": {
+    "KG_1_live_pure_init_lean_axioms": {
+      "requirement": "Isolated /tmp Lean 4.36.0 version probe + lake build (0 warnings, packages=[]) + 1-to-1 VerifyAxioms.lean <= [propext, Quot.sound] + full-env Lean.collectAxioms (0 unaudited, 0 unexpected, 0 forbidden) + 31 live kernel-pinned milestone signatures",
+      "scope": "in_script",
+      "status": "PASS"
+    },
+    "KG_2_invariant_subspace_lattice": {
+      "requirement": "Constructive Subspace n lattice closure (inter, sum, ker/im p(T), U^perp under T^T), Lomonosov/commutant invariance (ker/im of S - lambda I), commuting involution projection splitting (Z^2 +- XZ = 2 X^2 E_+-), exact block-triangular reduction equivalence, and rational 2D rotation irreducibility obstruction",
+      "scope": "in_script",
+      "status": "PASS"
+    },
+    "KG_3_cyclic_krylov_obstruction": {
+      "requirement": "Constructive Krylov K_m(T, v), general 2D Cayley-Hamilton, exact 2D and 3D cyclic-vector determinant dichotomies, constructive cross-product non-cyclic invariant witnesses, 3D companion Cayley-Hamilton, complete J_3 unichain invariant lattice classification (4 nested subspaces, no 5th arbitrary subspace, no complement for span{e_0}), and 2^3 diag3 contrast",
+      "scope": "in_script",
+      "status": "PASS"
+    },
+    "KG_4_shift_sequence_operator": {
+      "requirement": "Constructive c_00(Q) (SeqQ), unilateral right/left/weighted shifts, exact adjoint R^*=L and isometry, left-inverse/non-invertibility (L o R = id, R o L = I - P_0 != id), rank-1 commutator non-normality ([L, R] = P_0 != 0), Beurling-type strictly descending tail chain T_k = im(R^k), and exact zero-eigenvalue obstruction over c_00(Q)",
+      "scope": "in_script",
+      "status": "PASS"
+    },
+    "KG_5_hygiene_and_controls": {
+      "requirement": "Zero-float exact-Q AST audit, O_NOFOLLOW + fstat + strict JSON hygiene, and external 3x -I parity + audit-check --lean-audit --strict-ancestors",
+      "scope": "in_script_plus_external_cli_gates_required",
+      "status": "PASS"
+    }
+  },
+  "law4_scope_disclosure": "ISPPureInit formalizes constructive finite-dimensional rational vector spaces (Vec n, Mat m n over RatQ) and the finitely-supported rational sequence space c_00(Q) (SeqQ := Quot PreSeqQ.eqv) using only {propext, Quot.sound} with zero Classical.choice. It makes zero claim of infinite-dimensional l^2 Hilbert-space completeness, Enflo/Read Banach-space counterexamples, or FTA over C.",
+  "lean_summary": {
+    "live_verification": {
+      "full_env_audit": {
+        "constants_audited": 906,
+        "forbidden_axiom_count": 0,
+        "unaudited_public_decls": 0,
+        "unexpected_const_count": 0
+      },
+      "lake_build_rc": 0,
+      "lake_build_warnings": 0,
+      "lean_version_verified": "leanprover/lean4:v4.36.0",
+      "milestone_type_pins_verified": 31,
+      "verify_axioms": {
+        "declarations_verified": 542,
+        "forbidden_axiom_count": 0,
+        "propext_and_quot_sound_count": 466,
+        "propext_only_count": 11,
+        "quot_sound_only_count": 7,
+        "zero_axiom_count": 58
+      },
+      "verify_axioms_rc": 0
+    },
+    "modules": {
+      "ISPPureInit/CyclicKrylovObstruction.lean": {
+        "public_decls": 82,
+        "sha256": "b3c03b106749cebe82df10680d3849de201e9549c1fc008e67eb88f278022298",
+        "theorems": 61
+      },
+      "ISPPureInit/InvariantSubspaceLattice.lean": {
+        "public_decls": 92,
+        "sha256": "9ec85ebff2c5885508cdc5e9ff9c210ee33eb54c366cd992f9cea8d025241f78",
+        "theorems": 66
+      },
+      "ISPPureInit/RatQ.lean": {
+        "public_decls": 258,
+        "sha256": "d2d6877047779c79530c7403ab5b52ee9b7a40566c646a9e974c1b56fe11822e",
+        "theorems": 178
+      },
+      "ISPPureInit/ShiftSequenceOperator.lean": {
+        "public_decls": 110,
+        "sha256": "cb14d917248b3a85d19f17771fef6131ffd2cee9676a8ea78c956e39a5becd45",
+        "theorems": 71
+      }
+    },
+    "packages_count": 0,
+    "permitted_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "total_public_decls": 542,
+    "total_theorems": 376
+  },
+  "overall_pass": true,
+  "package_name": "ISPPureInit",
+  "payload_sha256": "f903a98a5a16d3b4bb408e18b404e586815ff774074cdc78b4ea326128b00321",
+  "schema": "isp_pure_init_stage1_verdict.v1"
+}
