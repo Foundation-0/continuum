@@ -1,0 +1,197 @@
+{
+  "canonical_json_bytes": 4020,
+  "payload": {
+    "axiom_verification_mode": "LIVE_LEAN_LITERAL_EMPTY",
+    "b2_frontier_llm_status": "DEFERRED_STAGE2_HOST_RAM_LT_12GIB_K06",
+    "cloud_spend_usd": 0,
+    "empirical_summary": {
+      "drift_ratio_t2_vs_b0": 0.003403,
+      "drift_ratio_t2_vs_b1": 0.003972,
+      "margin_t2_vs_b0_ood_acc": 0.541319,
+      "margin_t2_vs_b1_ood_acc": 0.606597,
+      "max_cayley_norm_drift": 1.1920928955078125e-07,
+      "max_sphere_norm_drift": 1.7881393432617188e-07,
+      "param_ratio_max_over_min": 1.160618,
+      "per_task_ood_acc": {
+        "E1": {
+          "B0": 0.251042,
+          "B1": 0.290625,
+          "T1": 0.310417,
+          "T2": 0.610417
+        },
+        "E2": {
+          "B0": 0.23125,
+          "B1": 0.252083,
+          "T1": 0.260417,
+          "T2": 1.0
+        },
+        "E3": {
+          "B0": 0.504167,
+          "B1": 0.247917,
+          "T1": 0.254167,
+          "T2": 1.0
+        }
+      },
+      "per_task_orbit_drift_tv": {
+        "E1": {
+          "B0": 0.321023,
+          "B1": 0.126866,
+          "T1": 0.328967,
+          "T2": 0.003597
+        },
+        "E2": {
+          "B0": 0.665291,
+          "B1": 0.499328,
+          "T1": 0.504409,
+          "T2": 0.0
+        },
+        "E3": {
+          "B0": 0.070652,
+          "B1": 0.279388,
+          "T1": 0.189028,
+          "T2": 0.0
+        }
+      },
+      "per_task_val_id_acc": {
+        "E1": {
+          "B0": 0.208333,
+          "B1": 0.552083,
+          "T1": 0.529167,
+          "T2": 0.870833
+        },
+        "E2": {
+          "B0": 0.8375,
+          "B1": 1.0,
+          "T1": 1.0,
+          "T2": 1.0
+        },
+        "E3": {
+          "B0": 0.79375,
+          "B1": 0.39375,
+          "T1": 0.370833,
+          "T2": 1.0
+        }
+      },
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "summary_by_model": {
+        "B0": {
+          "e4a_null_acc_max_task": 0.26875,
+          "e4b_mean_abs_cos_max_task": 0.880332,
+          "e4b_r_eff_min_task": 1.446168,
+          "max_cayley_norm_drift": 0.0,
+          "max_sphere_norm_drift": 0.0,
+          "ood_acc_mean": 0.32882,
+          "ood_acc_min_task": 0.23125,
+          "orbit_drift_tv_mean": 0.352322,
+          "params_max": 91716,
+          "params_min": 91716,
+          "pred_flip_rate_mean": 0.453819,
+          "val_id_acc_mean": 0.613194
+        },
+        "B1": {
+          "e4a_null_acc_max_task": 0.260417,
+          "e4b_mean_abs_cos_max_task": 0.958569,
+          "e4b_r_eff_min_task": 1.238836,
+          "max_cayley_norm_drift": 0.0,
+          "max_sphere_norm_drift": 0.0,
+          "ood_acc_mean": 0.263542,
+          "ood_acc_min_task": 0.247917,
+          "orbit_drift_tv_mean": 0.301861,
+          "params_max": 89252,
+          "params_min": 88676,
+          "pred_flip_rate_mean": 0.421181,
+          "val_id_acc_mean": 0.648611
+        },
+        "T1": {
+          "e4a_null_acc_max_task": 0.260417,
+          "e4b_mean_abs_cos_max_task": 0.817823,
+          "e4b_r_eff_min_task": 1.938621,
+          "max_cayley_norm_drift": 1.1920928955078125e-07,
+          "max_sphere_norm_drift": 1.1920928955078125e-07,
+          "ood_acc_mean": 0.275,
+          "ood_acc_min_task": 0.254167,
+          "orbit_drift_tv_mean": 0.340801,
+          "params_max": 102919,
+          "params_min": 102343,
+          "pred_flip_rate_mean": 0.392361,
+          "val_id_acc_mean": 0.633333
+        },
+        "T2": {
+          "e4a_null_acc_max_task": 0.277083,
+          "e4b_mean_abs_cos_max_task": 0.43211,
+          "e4b_r_eff_min_task": 4.652912,
+          "max_cayley_norm_drift": 1.1920928955078125e-07,
+          "max_sphere_norm_drift": 1.7881393432617188e-07,
+          "ood_acc_mean": 0.870139,
+          "ood_acc_min_task": 0.610417,
+          "orbit_drift_tv_mean": 0.001199,
+          "params_max": 100631,
+          "params_min": 99951,
+          "pred_flip_rate_mean": 0.001389,
+          "val_id_acc_mean": 0.956944
+        }
+      }
+    },
+    "energy_power_status": "CPU_ONLY_NO_ENERGY_OR_GPU_CLAIMS",
+    "experiment_id": "EXP-CONTSPH-V1",
+    "gate_verification_scope": {
+      "external_cli_gates_required": [
+        "lake_build_zero_warnings",
+        "leanchecker_fresh_rc0",
+        "aletheia_audit_check_pass",
+        "three_x_isolated_python_parity"
+      ],
+      "in_script": [
+        "KG-CS-1",
+        "KG-CS-2",
+        "KG-CS-3",
+        "KG-CS-4",
+        "KG-CS-5"
+      ]
+    },
+    "hygiene": {
+      "files_scanned": 13,
+      "passed": true,
+      "py_root_files": [
+        "continuum_silisphere_poc.py",
+        "extranumeric_oracle.py",
+        "test_continuum_silisphere_r5.py",
+        "verify_continuum_silisphere.py"
+      ]
+    },
+    "kill_gates": {
+      "KG-CS-1": true,
+      "KG-CS-2": false,
+      "KG-CS-3": true,
+      "KG-CS-4": true,
+      "KG-CS-5": true
+    },
+    "lean_verification": {
+      "axiom_profile": "LITERAL_EMPTY_ALL",
+      "lake_build_rc": 0,
+      "lake_build_warnings": 0,
+      "leanchecker_fresh_rc": 0,
+      "live_verified": true,
+      "main_sha256": "b3740b9a470c48d88ac66bdcfe36704428b834894ebaf36b0f5653d710b7efc0",
+      "static_ok": true,
+      "theorem_count": 203,
+      "verify_axioms_rc": 0,
+      "verify_sha256": "65997effdbdf51c86190c48c302a2d91f0a534d7482925c0fe59f3be5bfc834b",
+      "zero_axiom_theorem_count": 203
+    },
+    "legacy_models_used": [],
+    "oracle_payload_sha256": "39ac1fef9d2553f50d7ab11abf1d4e7a1a47ba84e2e07c9fe9677b3f79b043be",
+    "oracle_total_exact_checks": 62,
+    "overall_pass": false,
+    "poc_results_sha256": "9c3c0ee292d96c1045d459ffeee90e9aa6f96afb8707b1da611cc9c03d8c68a7",
+    "preregistration_json_sha256": "125a4095949a761c2f840a90e92b4a30e6b5e9bfd615282634ea67c4cbd79b93",
+    "preregistration_md_sha256": "e4138cce6269342ca8c907dbb03ff7438b2d399215421b2cd65b71143c69c957",
+    "schema": "continuum_silisphere_stage1_verdict.v1",
+    "verdict": "PARTIAL"
+  },
+  "payload_sha256": "3bd0b7e4dee21ed3021fa6078830300129c663be17b8c9b0614ebce5a83c2dd4"
+}

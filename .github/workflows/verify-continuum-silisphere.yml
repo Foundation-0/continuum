@@ -1,0 +1,82 @@
+name: Verify Continuum-SiliSphere Extranumeric POC
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/continuum-silisphere-v1/**"
+      - ".github/workflows/verify-continuum-silisphere.yml"
+  pull_request:
+    paths:
+      - "studies/continuum-silisphere-v1/**"
+      - ".github/workflows/verify-continuum-silisphere.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-continuum-silisphere:
+    name: Pure-Init Lean 4.36.0 + Exact-Q Oracle + R5 Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5             -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0,"
+
+      - name: Run 3-mode exact-Q oracle, R5 suite, live Lean verifier, and SHA256SUMS
+        working-directory: studies/continuum-silisphere-v1
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          trap 'rm -rf "${d:?}"' EXIT
+          python3 -I -B extranumeric_oracle.py > "$d/o1.json"
+          python3 -I -O -B extranumeric_oracle.py > "$d/o2.json"
+          python3 -I -B -W error extranumeric_oracle.py > "$d/o3.json"
+          cmp "$d/o1.json" "$d/o2.json"
+          cmp "$d/o1.json" "$d/o3.json"
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags test_continuum_silisphere_r5.py -v
+          done
+          python3 -I -B verify_continuum_silisphere.py --check
+          sha256sum -c SHA256SUMS
+          test -z "$(find . -type d \( -name .lake -o -name __pycache__ \))"

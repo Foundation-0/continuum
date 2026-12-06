@@ -1,0 +1,9 @@
+name = "continuum-silisphere-v1"
+version = "0.1.0"
+defaultTargets = ["ContinuumExtranumeric", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "ContinuumExtranumeric"
+
+[[lean_lib]]
+name = "VerifyAxioms"
