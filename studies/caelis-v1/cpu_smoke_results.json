@@ -1,0 +1,208 @@
+{
+  "cloud_spend_usd": 0.0,
+  "config": {
+    "_name_or_path": "",
+    "architectures": [
+      "CaelisModel"
+    ],
+    "auto_map": {
+      "AutoConfig": "configuration_caelis.CaelisConfig",
+      "AutoModel": "modeling_caelis.CaelisModel"
+    },
+    "cayley_alpha": 0.5,
+    "cayley_rank": 4,
+    "chunk_size_feed_forward": 0,
+    "cls_scale_init": 6.0,
+    "d_edge": 32,
+    "d_ff": 128,
+    "d_model": 64,
+    "dropout": 0.0,
+    "dtype": null,
+    "edge_input_dim": 9,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1",
+      "2": "LABEL_2",
+      "3": "LABEL_3"
+    },
+    "is_encoder_decoder": false,
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1,
+      "LABEL_2": 2,
+      "LABEL_3": 3
+    },
+    "logit_scale_init": 4.0,
+    "model_type": "caelis",
+    "n_heads": 4,
+    "n_layers": 2,
+    "node_input_dim": 12,
+    "norm_eps": 1e-06,
+    "output_attentions": false,
+    "output_hidden_states": false,
+    "problem_type": null,
+    "return_dict": true,
+    "transformers_version": "5.24.0",
+    "use_bidirectional_triangles": true,
+    "use_existential_2hop_lift": true,
+    "use_geometric_cayley_menger": true,
+    "use_node_readout": true,
+    "use_triangle_lift": true
+  },
+  "cross_domain_ablation": {
+    "caelis_perfect_rotated_separation": true,
+    "caelis_rotated_margin": 0.177432,
+    "cosine_perfect_rotated_separation": false,
+    "cosine_rotated_margin": -0.267171,
+    "max_caelis_so16_drift": 2.2245001396470343e-09,
+    "mean_neg_caelis_rotated": 0.730392,
+    "mean_neg_cosine_rotated": -0.118665,
+    "mean_pos_caelis_rotated": 0.94104,
+    "mean_pos_cosine_rotated": -0.188965,
+    "pairs": [
+      {
+        "caelis_so16_drift": 1.1168155289453807e-10,
+        "caelis_so16_rotated": 0.947176,
+        "caelis_unrotated": 0.947176,
+        "cosine_so16_drift": 1.161552499959992,
+        "cosine_so16_rotated": -0.208733,
+        "cosine_unrotated": 0.952819,
+        "is_positive": true,
+        "pair": "Harrison MTE <-> PC-WSC curvature"
+      },
+      {
+        "caelis_so16_drift": 8.784235561165588e-10,
+        "caelis_so16_rotated": 0.938996,
+        "caelis_unrotated": 0.938996,
+        "cosine_so16_drift": 1.0889252659198527,
+        "cosine_so16_rotated": -0.121961,
+        "cosine_unrotated": 0.966964,
+        "is_positive": true,
+        "pair": "Omni-Roller <-> PC-WSC nullspace"
+      },
+      {
+        "caelis_so16_drift": 2.2245001396470343e-09,
+        "caelis_so16_rotated": 0.936948,
+        "caelis_unrotated": 0.936948,
+        "cosine_so16_drift": 1.1916038520585834,
+        "cosine_so16_rotated": -0.236199,
+        "cosine_unrotated": 0.955405,
+        "is_positive": true,
+        "pair": "Brocot <-> SiliQuant scales"
+      },
+      {
+        "caelis_so16_drift": 6.375538985636808e-10,
+        "caelis_so16_rotated": 0.709934,
+        "caelis_unrotated": 0.709934,
+        "cosine_so16_drift": 0.0627001314346112,
+        "cosine_so16_rotated": 0.030972,
+        "cosine_unrotated": 0.093672,
+        "is_positive": false,
+        "pair": "Harrison MTE <-> Decoy Signed-Cycle"
+      },
+      {
+        "caelis_so16_drift": 1.3455575542664633e-09,
+        "caelis_so16_rotated": 0.759516,
+        "caelis_unrotated": 0.759516,
+        "cosine_so16_drift": 0.4225103628821216,
+        "cosine_so16_rotated": -0.238902,
+        "cosine_unrotated": 0.183608,
+        "is_positive": false,
+        "pair": "Omni-Roller <-> Brocot (Cross-Null)"
+      },
+      {
+        "caelis_so16_drift": 7.295042347976732e-10,
+        "caelis_so16_rotated": 0.721725,
+        "caelis_unrotated": 0.721725,
+        "cosine_so16_drift": 0.23624036168245177,
+        "cosine_so16_rotated": -0.148063,
+        "cosine_unrotated": 0.088177,
+        "is_positive": false,
+        "pair": "Brocot <-> Decoy Signed-Cycle"
+      }
+    ]
+  },
+  "hardware": "CPU_ONLY_ZERO_CLOUD_SPEND",
+  "n_params": 174999,
+  "schema": "caelis.v1.cpu_smoke_results",
+  "so_d_invariance": {
+    "max_emb_drift": 1.4901161193847656e-07,
+    "max_logit_drift": 8.344650268554688e-07,
+    "max_prob_tv": 1.7136335372924805e-07
+  },
+  "summary": {
+    "E1_ood_max_3seed": 0.975,
+    "E1_ood_mean_3seed": 0.95,
+    "E1_ood_min_3seed": 0.925,
+    "E2_ood_acc": 1.0,
+    "E3_ood_acc": 1.0,
+    "E4a_null_acc": 0.1083,
+    "elapsed_s": 419.84,
+    "overall_ood_mean": 0.9833,
+    "so_d_max_logit_drift": 8.344650268554688e-07
+  },
+  "tasks": {
+    "E1": {
+      "ood_acc_max": 0.9750000238418579,
+      "ood_acc_mean": 0.950000007947286,
+      "ood_acc_min": 0.925000011920929,
+      "ood_orbit_drift_tv_mean": 7.213545198207309e-08,
+      "runs": [
+        {
+          "n_params": 174999.0,
+          "ood_acc": 0.949999988079071,
+          "ood_mean_abs_cos": 0.32984042167663574,
+          "ood_orbit_drift_tv": 7.755188846658712e-08,
+          "ood_pred_flip_rate": 0.0,
+          "ood_r_eff": 6.920309684643354,
+          "val_id_acc": 0.981249988079071
+        },
+        {
+          "n_params": 174999.0,
+          "ood_acc": 0.9750000238418579,
+          "ood_mean_abs_cos": 0.3583815395832062,
+          "ood_orbit_drift_tv": 5.6282125626694324e-08,
+          "ood_pred_flip_rate": 0.0,
+          "ood_r_eff": 6.219187936247281,
+          "val_id_acc": 0.96875
+        },
+        {
+          "n_params": 174999.0,
+          "ood_acc": 0.925000011920929,
+          "ood_mean_abs_cos": 0.3294978737831116,
+          "ood_orbit_drift_tv": 8.257234185293783e-08,
+          "ood_pred_flip_rate": 0.0,
+          "ood_r_eff": 6.6926061729103274,
+          "val_id_acc": 0.9750000238418579
+        }
+      ]
+    },
+    "E2": {
+      "n_params": 174999.0,
+      "ood_acc": 1.0,
+      "ood_mean_abs_cos": 0.3034275770187378,
+      "ood_orbit_drift_tv": 0.0,
+      "ood_pred_flip_rate": 0.0,
+      "ood_r_eff": 6.278649221740139,
+      "val_id_acc": 1.0
+    },
+    "E3": {
+      "n_params": 174999.0,
+      "ood_acc": 1.0,
+      "ood_mean_abs_cos": 0.3317948579788208,
+      "ood_orbit_drift_tv": 4.0576804138936495e-09,
+      "ood_pred_flip_rate": 0.0,
+      "ood_r_eff": 6.3647351402811045,
+      "val_id_acc": 1.0
+    },
+    "E4a": {
+      "n_params": 174999.0,
+      "ood_acc": 0.10833333432674408,
+      "ood_mean_abs_cos": 0.42493847012519836,
+      "ood_orbit_drift_tv": 0.0,
+      "ood_pred_flip_rate": 0.0,
+      "ood_r_eff": 6.529893124849595,
+      "val_id_acc": 0.0833333358168602
+    }
+  }
+}
