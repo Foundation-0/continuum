@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caelis-continuum-inversion"
+version = "0.1.0"
+description = "Continuum Faddeev-LeVerrier Simplex Factorization, Thomson-Schur Generating Functions, Linear-N Chirality, and Quotient-Collapse Null Theory for Caelis"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "numpy>=1.26.0",
+    "sympy>=1.12",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["caelis_continuum*"]

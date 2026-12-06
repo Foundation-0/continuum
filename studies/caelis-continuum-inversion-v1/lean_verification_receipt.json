@@ -1,0 +1,10 @@
+{
+  "file_sha256": "95c3013334ba394693863a0776915068fd04994fb98a404cdb94214db073c43f",
+  "leanchecker_fresh_rc": 0,
+  "nonzero_axiom_theorems": 0,
+  "packages": [],
+  "passed": true,
+  "public_theorems": 206,
+  "warnings": 0,
+  "zero_axiom_theorems": 206
+}
