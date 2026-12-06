@@ -396,8 +396,8 @@ def audit_lean_static(lean_dir: str, min_theorems: int = 100) -> Dict[str, Any]:
 
 def verify_lean_live(lean_dir: str, static_info: Dict[str, Any]) -> Dict[str, Any]:
     """Isolated temp lake build + leanchecker --fresh RC=0 + live literal [] axioms audit."""
-    leanchecker = os.path.expanduser("~/.local/bin/leanchecker")
-    _require(os.path.isfile(leanchecker) and os.access(leanchecker, os.X_OK), "LEANCHECKER_MISSING")
+    leanchecker = shutil.which("leanchecker") or os.path.expanduser("~/.local/bin/leanchecker")
+    _require(bool(leanchecker) and os.path.isfile(leanchecker) and os.access(leanchecker, os.X_OK), "LEANCHECKER_MISSING")
 
     with tempfile.TemporaryDirectory(prefix="contsph_lean_") as tmpdir:
         for fn in ("lean-toolchain", "lakefile.toml", "lake-manifest.json", "ContinuumExtranumeric.lean", "VerifyAxioms.lean"):
