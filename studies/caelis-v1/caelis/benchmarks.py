@@ -689,12 +689,12 @@ def measure_so_d_orbit_drift(
     }
 
 
-def _slice_batch(split: dict[str, Any], idx: torch.Tensor, device: torch.device) -> dict[str, torch.Tensor]:
-    out: dict[str, torch.Tensor] = {}
-    for k, v in split.items():
-        if isinstance(v, torch.Tensor):
-            out[k] = v[idx].to(device)
-    return out
+def _stage_split_to_device(split: dict[str, Any], device: torch.device) -> dict[str, torch.Tensor]:
+    return {k: v.to(device) for k, v in split.items() if isinstance(v, torch.Tensor)}
+
+
+def _slice_staged(staged: dict[str, torch.Tensor], idx: torch.Tensor) -> dict[str, torch.Tensor]:
+    return {k: v[idx] for k, v in staged.items()}
 
 
 def train_and_eval_model(
@@ -705,6 +705,7 @@ def train_and_eval_model(
     batch_size: int = 32,
     lr: float = 3e-3,
     use_orbit_reg: bool = False,
+    skip_twin_train: bool = False,
     seed: int = 101,
     device: torch.device | str = "cpu",
     shuffle_train_labels: bool = False,
@@ -716,30 +717,33 @@ def train_and_eval_model(
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(epochs, 1))
 
-    train_split = dataset["train"]
+    train_split = _stage_split_to_device(dataset["train"], dev)
     n_train = int(train_split["y"].shape[0])
     y_train = train_split["y"].clone()
     if shuffle_train_labels:
-        perm_lbl = torch.randperm(n_train)
+        perm_lbl = torch.randperm(n_train, device=dev)
         y_train = y_train[perm_lbl]
 
     model.train()
     for _ in range(epochs):
-        perm = torch.randperm(n_train)
+        perm = torch.randperm(n_train, device=dev)
         for start in range(0, n_train, batch_size):
             idx = perm[start : start + batch_size]
-            batch = _slice_batch(train_split, idx, dev)
-            yb = y_train[idx].to(dev)
+            batch = _slice_staged(train_split, idx)
+            yb = y_train[idx]
             opt.zero_grad(set_to_none=True)
             logits1, z1 = model.forward_features(batch, twin=False)
             loss = F.cross_entropy(logits1, yb)
             if use_orbit_reg:
-                logits2, z2 = model.forward_features(batch, twin=True)
-                p1 = F.softmax(logits1, dim=-1)
-                p2 = F.softmax(logits2, dim=-1)
-                orbit_loss = F.mse_loss(p1, p2) + F.mse_loss(z1, z2)
                 iso_loss = isotropy_regularizer(z1)
-                loss = loss + 0.25 * orbit_loss + 0.08 * iso_loss
+                if skip_twin_train:
+                    loss = loss + 0.08 * iso_loss
+                else:
+                    logits2, z2 = model.forward_features(batch, twin=True)
+                    p1 = F.softmax(logits1, dim=-1)
+                    p2 = F.softmax(logits2, dim=-1)
+                    orbit_loss = F.mse_loss(p1, p2) + F.mse_loss(z1, z2)
+                    loss = loss + 0.25 * orbit_loss + 0.08 * iso_loss
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             opt.step()
@@ -748,12 +752,13 @@ def train_and_eval_model(
     model.eval()
 
     def _eval_split(split: dict[str, Any], with_twin: bool) -> dict[str, float]:
-        n_s = int(split["y"].shape[0])
+        staged = _stage_split_to_device(split, dev)
+        n_s = int(staged["y"].shape[0])
         all_logits1, all_logits2, all_z1, all_y = [], [], [], []
         with torch.no_grad():
             for start in range(0, n_s, batch_size):
-                idx = torch.arange(start, min(start + batch_size, n_s))
-                batch = _slice_batch(split, idx, dev)
+                idx = torch.arange(start, min(start + batch_size, n_s), device=dev)
+                batch = _slice_staged(staged, idx)
                 l1, z1 = model.forward_features(batch, twin=False)
                 all_logits1.append(l1.cpu())
                 all_z1.append(z1.cpu())

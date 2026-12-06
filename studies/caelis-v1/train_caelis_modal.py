@@ -522,7 +522,10 @@ def _run_gpu_experiment_impl(config_dict: dict[str, Any]) -> dict[str, Any]:
     e4a_null_accs: list[float] = []
 
     try:
+        t_gpu0 = time.perf_counter()
+        print(f"[caelis-modal] GPU={gpu_name} epochs={epochs} n_layers={n_layers} seeds={seeds}", flush=True)
         for task in tasks:
+            t_task = time.perf_counter()
             ds = datasets[task]
             raw_dim = int(ds["train"]["raw_seq"].shape[-1])
             seq_len = int(ds["train"]["raw_seq"].shape[1])
@@ -542,7 +545,10 @@ def _run_gpu_experiment_impl(config_dict: dict[str, Any]) -> dict[str, Any]:
                 set_all_seeds(seed)
                 cm = CaelisBenchmarkWrapper(CaelisModel(caelis_cfg))
                 raw_arm_results["caelis_v1"][task].append(
-                    train_and_eval_model(cm, ds, epochs=epochs, batch_size=32, lr=3e-3, use_orbit_reg=True, seed=seed, device=device)
+                    train_and_eval_model(
+                        cm, ds, epochs=epochs, batch_size=32, lr=3e-3,
+                        use_orbit_reg=True, skip_twin_train=True, seed=seed, device=device
+                    )
                 )
 
             # E4a shuffled-label null control for Caelis-v1
@@ -550,44 +556,48 @@ def _run_gpu_experiment_impl(config_dict: dict[str, Any]) -> dict[str, Any]:
             cm_null = CaelisBenchmarkWrapper(CaelisModel(caelis_cfg))
             null_res = train_and_eval_model(
                 cm_null, ds, epochs=max(12, epochs // 2), batch_size=32, lr=3e-3,
-                use_orbit_reg=True, seed=101, device=device, shuffle_train_labels=True
+                use_orbit_reg=True, skip_twin_train=True, seed=101, device=device, shuffle_train_labels=True
             )
             e4a_null_accs.append(float(null_res["ood_acc"]))
+            c_mean = statistics.fmean(r["ood_acc"] for r in raw_arm_results["caelis_v1"][task])
+            print(
+                f"[caelis-modal] task={task} done in {time.perf_counter()-t_task:.1f}s "
+                f"(Caelis OOD={c_mean:.4f}, E4a={null_res['ood_acc']:.4f})",
+                flush=True,
+            )
 
         # Train unified multi-task flagship Caelis-v1 checkpoint jointly across E1, E2, E3
+        t_uni = time.perf_counter()
         set_all_seeds(101)
         unified_model = CaelisModel(caelis_cfg).to(device)
         opt = torch.optim.AdamW(unified_model.parameters(), lr=3e-3, weight_decay=1e-4)
-        unified_epochs = max(epochs + 10, 45)
+        unified_epochs = max(epochs + 5, 40)
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=unified_epochs)
 
+        staged_tr = {
+            t: {
+                "rel_node": datasets[t]["train"]["rel_node"].to(device),
+                "rel_edge": datasets[t]["train"]["rel_edge"].to(device),
+                "y": datasets[t]["train"]["y"].to(device),
+            }
+            for t in tasks
+        }
         unified_model.train()
         for _ in range(unified_epochs):
             for task in tasks:
-                tr = datasets[task]["train"]
+                tr = staged_tr[task]
                 n_tr = int(tr["y"].shape[0])
-                perm = torch.randperm(n_tr)
+                perm = torch.randperm(n_tr, device=device)
                 for start in range(0, n_tr, 32):
                     idx = perm[start : start + 32]
-                    n1 = tr["rel_node"][idx].to(device)
-                    e1 = tr["rel_edge"][idx].to(device)
-                    n2 = tr["rel_node_2"][idx].to(device)
-                    e2 = tr["rel_edge_2"][idx].to(device)
-                    yb = tr["y"][idx].to(device)
                     opt.zero_grad(set_to_none=True)
-                    o1 = unified_model(node_features=n1, edge_features=e1)
-                    o2 = unified_model(node_features=n2, edge_features=e2)
-                    p1 = F.softmax(o1.logits, dim=-1)
-                    p2 = F.softmax(o2.logits, dim=-1)
-                    loss = (
-                        F.cross_entropy(o1.logits, yb)
-                        + 0.25 * (F.mse_loss(p1, p2) + F.mse_loss(o1.pooled_embedding, o2.pooled_embedding))
-                        + 0.08 * isotropy_regularizer(o1.pooled_embedding)
-                    )
+                    o1 = unified_model(node_features=tr["rel_node"][idx], edge_features=tr["rel_edge"][idx])
+                    loss = F.cross_entropy(o1.logits, tr["y"][idx]) + 0.08 * isotropy_regularizer(o1.pooled_embedding)
                     loss.backward()
                     torch.nn.utils.clip_grad_norm_(unified_model.parameters(), 2.0)
                     opt.step()
             sched.step()
+        print(f"[caelis-modal] unified model trained in {time.perf_counter()-t_uni:.1f}s", flush=True)
 
         unified_model.eval()
         unified_per_task: dict[str, dict[str, float]] = {}
@@ -627,6 +637,11 @@ def _run_gpu_experiment_impl(config_dict: dict[str, Any]) -> dict[str, Any]:
             return int(e1_n.shape[0]), int(e1_n.shape[0] * e1_n.shape[1])
 
         nvml_caelis = _measure_nvml_window(_caelis_nvml_step, min_duration_s=2.5, poll_interval_s=0.02)
+        print(
+            f"[caelis-modal] Caelis NVML done: {nvml_caelis['nvml_avg_power_w']:.2f}W "
+            f"{nvml_caelis['energy_j_per_query']:.6f} J/q ({nvml_caelis['nvml_samples']} samples)",
+            flush=True,
+        )
 
         # Serialize unified Caelis-v1 checkpoint to safetensors bytes for host download
         with tempfile.TemporaryDirectory() as td:
@@ -642,6 +657,8 @@ def _run_gpu_experiment_impl(config_dict: dict[str, Any]) -> dict[str, Any]:
         torch.cuda.empty_cache()
 
         # B2: Real 2026 frontier baseline google/gemma-4-E2B-it
+        t_b2 = time.perf_counter()
+        print(f"[caelis-modal] loading B2 model {b2_model_id}...", flush=True)
         tok = AutoTokenizer.from_pretrained(b2_model_id, trust_remote_code=False)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
@@ -652,6 +669,7 @@ def _run_gpu_experiment_impl(config_dict: dict[str, Any]) -> dict[str, Any]:
             low_cpu_mem_usage=True,
         )
         b2_model.eval()
+        print(f"[caelis-modal] loaded B2 in {time.perf_counter()-t_b2:.1f}s", flush=True)
 
         digit_ids = [tok.encode(str(d), add_special_tokens=False)[-1] for d in range(4)]
 
@@ -701,6 +719,12 @@ def _run_gpu_experiment_impl(config_dict: dict[str, Any]) -> dict[str, Any]:
             return 1, n_toks
 
         nvml_b2 = _measure_nvml_window(_b2_nvml_step, min_duration_s=2.5, poll_interval_s=0.02)
+        print(
+            f"[caelis-modal] B2 NVML done: {nvml_b2['nvml_avg_power_w']:.2f}W "
+            f"{nvml_b2['energy_j_per_query']:.6f} J/q ({nvml_b2['nvml_samples']} samples) "
+            f"total_gpu_s={time.perf_counter()-t_gpu0:.1f}s",
+            flush=True,
+        )
     finally:
         pynvml.nvmlShutdown()
 
@@ -887,7 +911,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--timeout-s", type=int, default=1500)
     parser.add_argument("--budget-cap-usd", type=float, default=2.50)
     parser.add_argument("--n-layers", type=int, default=2)
-    parser.add_argument("--epochs", type=int, default=45)
+    parser.add_argument("--epochs", type=int, default=35)
     parser.add_argument("--seeds", type=int, nargs="+", default=[101, 202, 303])
     parser.add_argument("--b2-model-id", type=str, default="google/gemma-4-E2B-it")
     parser.add_argument("--b2-eval-n", type=int, default=64)

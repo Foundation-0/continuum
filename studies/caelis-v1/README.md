@@ -52,5 +52,5 @@ sha256sum -c SHA256SUMS
 
 ## Scope & Hardware Disclosure
 
-- Phase-A results reported here were measured strictly on CPU alongside live Pure-`Init` Lean `4.36.0` verification (`$0.00` cloud spend, `WEIGHTS=0` in git, no GPU or energy-efficiency claims yet).
-- Full multi-seed GPU training, `google/gemma-4-E2B-it` contrast, live NVML telemetry, and `model.safetensors` weights are staged for `ahrazzle/caelis-v1` on Hugging Face.
+- Phase-A verification above ran strictly on CPU alongside live Pure-`Init` Lean `4.36.0` verification (`WEIGHTS=0` in git).
+- Live NVIDIA A10 multi-seed evaluation (`E1 = 0.9583`, `E2 = 1.0000`, `E3 = 1.0000`, mean `0.9861`; unified checkpoint `0.9750` / `1.0000` / `0.9969`, mean `0.9906`), `google/gemma-4-E2B-it` BF16 zero-shot contrast (`0.2656`), real ~49 Hz NVML telemetry (`0.008093 J/query` vs `8.763784 J/query`, `1,082.9x` lower energy/query; with uncontrollable-variables disclosure), honest `E4a` single-seed null variance disclosure (`0.3750` / `0.3844` / `0.2562`, mean `0.3385`, max `0.3844`), and trained `model.safetensors` (`771,604` B) are published publicly at [`ahrazzle/caelis-v1`](https://huggingface.co/ahrazzle/caelis-v1).

@@ -93,8 +93,8 @@ class OperatorTriad:
     custom_vectors: Optional[np.ndarray] = field(default=None, repr=False)
 
 
-def _text_to_primitive_vector(text: str, facet_bias_idx: int = 0) -> np.ndarray:
-    """Map domain-stripped mathematical text to a 16-D primitive activation vector."""
+def _raw_primitive_vector(text: str) -> np.ndarray:
+    """Raw pre-anchor 16-D primitive activation vector (zero when no mathematical primitive hits)."""
     vec = np.zeros(len(COMPILED_AXES), dtype=np.float64)
     if text:
         for idx, (_, rx) in enumerate(COMPILED_AXES):
@@ -102,10 +102,36 @@ def _text_to_primitive_vector(text: str, facet_bias_idx: int = 0) -> np.ndarray:
             if matches:
                 # Log-dampened hit count prevents single-term repetition bias
                 vec[idx] = math.log1p(float(len(matches)))
-    # Small facet-role anchor ensures non-degenerate non-zero norms even on sparse text
+    return vec
+
+
+def _text_to_primitive_vector(text: str, facet_bias_idx: int = 0) -> np.ndarray:
+    """Map domain-stripped mathematical text to a 16-D primitive activation vector."""
+    vec = _raw_primitive_vector(text)
+    # Small facet-role anchor ensures non-degenerate non-zero norms on sparse text
     anchor_idx = facet_bias_idx % len(COMPILED_AXES)
     vec[anchor_idx] += 0.15
     return vec
+
+
+def triad_raw_signal_gate(triad: OperatorTriad) -> float:
+    """Radial pre-norm gate in [0, 1] suppressing zero-hit cards prior to S^{d-1} projection.
+
+    Prevents non-mathematical text with zero primitive hits from collapsing onto the
+    orthonormal facet anchors (det G = 1) while preserving exact SO(d)+scale invariance
+    on populated triads and custom geometric vector clouds.
+    """
+    if triad.custom_vectors is not None:
+        return 1.0
+    tag_str = " ".join(triad.operator_tags)
+    obs_str = " ".join(triad.obstruction_tags)
+    r_lock = float(np.linalg.norm(_raw_primitive_vector(f"{triad.lock_text} {obs_str}")))
+    r_mech = float(np.linalg.norm(_raw_primitive_vector(f"{triad.mechanism_text} {tag_str}")))
+    r_inv = float(np.linalg.norm(_raw_primitive_vector(f"{triad.invariant_text} {tag_str}")))
+    total = r_lock + r_mech + r_inv
+    if total <= 0.0:
+        return 0.0
+    return float(math.tanh(total))
 
 
 def triad_to_vectors(triad: OperatorTriad) -> np.ndarray:
@@ -315,7 +341,7 @@ def euclidean_cosine_baseline(vec_a: np.ndarray, vec_b: np.ndarray) -> float:
 def load_epistemic_rag_triads(
     db_path: str | Path,
     *,
-    limit: int = 1000,
+    limit: int = 2000,
 ) -> list[OperatorTriad]:
     """Load real nodes and typed edges from epistemic_rag.sqlite as OperatorTriads."""
     db = Path(db_path)
@@ -413,9 +439,11 @@ def query_epistemic_rag(
                     cand_sigs[start + offset]["neural_embedding"] = embs[offset]
 
     nw = 0.25 if model is not None else 0.0
+    q_gate = triad_raw_signal_gate(query_triad)
     scored: list[dict[str, Any]] = []
     for item, i_vecs, i_sig in zip(candidates, cand_vecs, cand_sigs):
-        c_score = caelis_isomorphism_score(q_sig, i_sig, neural_weight=nw)
+        c_gate = triad_raw_signal_gate(item)
+        c_score = q_gate * c_gate * caelis_isomorphism_score(q_sig, i_sig, neural_weight=nw)
         e_score = euclidean_cosine_baseline(q_vecs, i_vecs)
         scored.append(
             {

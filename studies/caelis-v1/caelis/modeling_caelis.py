@@ -200,8 +200,9 @@ class CayleyWoodburyR4(nn.Module):
         v_mat = torch.cat((a, b), dim=1)
         eye = torch.eye(2 * self.rank, device=x.device, dtype=x.dtype)
         m_mat = eye - (0.5 * self.alpha) * (v_mat.transpose(0, 1) @ u_mat)
+        m_inv = torch.linalg.solve(m_mat, eye)
         p = x @ v_mat
-        c = self.alpha * torch.linalg.solve(m_mat, p.transpose(-1, -2)).transpose(-1, -2)
+        c = (self.alpha * p) @ m_inv.transpose(-1, -2)
         return x + (c @ u_mat.transpose(0, 1))
 
 
