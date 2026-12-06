@@ -1,0 +1,9 @@
+name = "caelis-v1"
+version = "0.1.0"
+defaultTargets = ["CaelisCayleyTriangle", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "CaelisCayleyTriangle"
+
+[[lean_lib]]
+name = "VerifyAxioms"
