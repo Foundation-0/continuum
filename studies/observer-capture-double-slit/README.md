@@ -86,6 +86,12 @@ At `cos θ = −7/25` the visibility is exactly `3/5`. At `θ = π` the fringes 
 
 This joins the proposal to the gravity notes of this project (`Foundation-0/gravity`, `research/matter-gravity-spacetime-20261208/`, branch `claude/matter-gravity-spacetime-gvvypj` at the time of writing). There, gravity is the slope of clock rate and mass is a rate of ticking. A body with any internal clock, taken by two paths at different heights, is observed by gravity. For a clock at an optical frequency of `5 × 10¹⁴ Hz` near the Earth, the fringes vanish when height difference times duration reaches `9.2 m·s` (computed by that repository's probe). The effect is a published proposal (Zych et al. 2011; Roura 2020).
 
+### The far side of a horizon
+
+The gravity notes take this one step further (`MIRROR_ENTANGLEMENT.md` in the same directory of that repository). A mode on each side of a horizon is in this study's `joint_state(t, 0, 1)`: transmitted amplitude `t`, perfect record. That repository's probe computes the three shares from the far side's state and replays them against `ledger` here. The fractions agree in five cases. On that reading the heat an observer finds beside a horizon is the record share, held by the far side.
+
+### A resemblance that is not a map
+
 The ledger here and the relation `N² + β² = 1` of the gravity map are both sums of two squares to one. That is a resemblance of form. Aletheia's Law 5 gives it no weight until a typed map between them exists.
 
 ## 9. What the proposal does not explain
