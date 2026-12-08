@@ -1,0 +1,172 @@
+{
+  "payload": {
+    "arithmetic": "int and fractions.Fraction only",
+    "results": {
+      "OC-01_ledger": {
+        "cases": 25,
+        "named": {
+          "amplitude only": {
+            "amplitude_share": "9/25",
+            "record_share": "0",
+            "throughput": "5/8",
+            "visibility": "4/5",
+            "wave_share": "16/25"
+          },
+          "both": {
+            "amplitude_share": "9/25",
+            "record_share": "256/625",
+            "throughput": "5/8",
+            "visibility": "12/25",
+            "wave_share": "144/625"
+          },
+          "no observer": {
+            "amplitude_share": "0",
+            "record_share": "0",
+            "throughput": "1",
+            "visibility": "1",
+            "wave_share": "1"
+          },
+          "one slit fully absorbed": {
+            "amplitude_share": "1",
+            "record_share": "0",
+            "throughput": "1/2",
+            "visibility": "0",
+            "wave_share": "0"
+          },
+          "perfect record": {
+            "amplitude_share": "0",
+            "record_share": "1",
+            "throughput": "1",
+            "visibility": "0",
+            "wave_share": "0"
+          },
+          "record only": {
+            "amplitude_share": "0",
+            "record_share": "16/25",
+            "throughput": "1",
+            "visibility": "3/5",
+            "wave_share": "9/25"
+          }
+        },
+        "screen_and_state_agree_on_visibility": true,
+        "shares_always_sum_to_one": true
+      },
+      "OC-02_eraser": {
+        "absorbed_slit_sorted_visibilities": [
+          "0",
+          "0"
+        ],
+        "half_absorbed_perfect_record_sorted_visibilities": [
+          "4/5",
+          "4/5"
+        ],
+        "perfect_record_read_for_the_path_sorted_visibilities": [
+          "0",
+          "0"
+        ],
+        "perfect_record_sorted_fringes_are_complementary": true,
+        "perfect_record_sorted_visibilities": [
+          "1",
+          "1"
+        ],
+        "perfect_record_sorted_weights": [
+          "1/2",
+          "1/2"
+        ],
+        "record_share_returns_to_the_wave_and_amplitude_share_does_not": true,
+        "sorting_never_changes_the_unsorted_pattern": true
+      },
+      "OC-03_capture_that_did_not_happen": {
+        "dark_port_by_transmission": {
+          "0": "1/4",
+          "1": "0",
+          "1/2": "1/16",
+          "1/4": "9/64",
+          "3/4": "1/64"
+        },
+        "dark_port_is_quarter_of_one_minus_t_squared": true,
+        "full_absorber": {
+          "absorbed": "1/2",
+          "bright_port": "1/4",
+          "dark_port": "1/4"
+        },
+        "no_absorber": {
+          "absorbed": "0",
+          "bright_port": "1",
+          "dark_port": "0"
+        },
+        "probabilities_sum_to_one": true
+      },
+      "OC-04_unread_record": {
+        "missing_share_is_what_the_coin_holds": true,
+        "rows": {
+          "0": {
+            "equal": true,
+            "missing_share": "0",
+            "share_held_by_the_coin": "0",
+            "wave_share": "1"
+          },
+          "1/10": {
+            "equal": true,
+            "missing_share": "9/25",
+            "share_held_by_the_coin": "9/25",
+            "wave_share": "16/25"
+          },
+          "1/2": {
+            "equal": true,
+            "missing_share": "1",
+            "share_held_by_the_coin": "1",
+            "wave_share": "0"
+          },
+          "1/4": {
+            "equal": true,
+            "missing_share": "3/4",
+            "share_held_by_the_coin": "3/4",
+            "wave_share": "1/4"
+          }
+        }
+      },
+      "OC-05_clock_as_observer": {
+        "rows": {
+          "-1": {
+            "matches_half_angle": true,
+            "record_share": "1",
+            "wave_share": "0"
+          },
+          "-7/25": {
+            "matches_half_angle": true,
+            "record_share": "16/25",
+            "wave_share": "9/25"
+          },
+          "0": {
+            "matches_half_angle": true,
+            "record_share": "1/2",
+            "wave_share": "1/2"
+          },
+          "1": {
+            "matches_half_angle": true,
+            "record_share": "0",
+            "wave_share": "1"
+          },
+          "3/5": {
+            "matches_half_angle": true,
+            "record_share": "1/5",
+            "wave_share": "4/5"
+          }
+        },
+        "visibility_three_fifths_at_cos_minus_7_over_25": true,
+        "wave_share_is_cos_squared_of_half_the_phase": true
+      }
+    },
+    "schema": "FOUNDATION-0/CONTINUUM/OBSERVER-CAPTURE-DOUBLE-SLIT/1.0",
+    "scope": "Exact algebraic models of a two-path interferometer. Not a laboratory result.",
+    "verdicts": {
+      "OC-01_wave_amplitude_and_record_shares_sum_to_one": "PASS",
+      "OC-02_a_record_can_be_given_back_and_absorbed_amplitude_cannot": "PASS",
+      "OC-03_possible_capture_changes_the_pattern_of_what_was_not_captured": "PASS",
+      "OC-04_lost_fringes_are_always_held_by_something": "PASS",
+      "OC-05_a_clock_carried_on_both_paths_is_an_observer": "PASS"
+    }
+  },
+  "payload_sha256": "6b390843e2b2a58ec4c7631a69030e17b9eadc71bd44eb48d0cf69acf6cf2fda"
+}
