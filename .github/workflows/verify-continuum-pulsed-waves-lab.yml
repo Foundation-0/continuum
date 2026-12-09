@@ -1,0 +1,66 @@
+name: Verify Continuum Pulsed-Wave Laboratory (Exact-Q & 3x CPU Suite)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/continuum-pulsed-waves-lab/**"
+      - ".github/workflows/verify-continuum-pulsed-waves-lab.yml"
+  pull_request:
+    paths:
+      - "studies/continuum-pulsed-waves-lab/**"
+      - ".github/workflows/verify-continuum-pulsed-waves-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-continuum-pulsed-waves-lab:
+    name: Exact-Q Oracle, 3x Python Matrix, and Determinism Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight CPU Python dependencies
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "numpy>=1.26.0" "scipy>=1.12.0"
+
+      - name: Run 3-mode Exact-Q oracle, unit/R5 suite, verifier, and SHA256SUMS
+        working-directory: studies/continuum-pulsed-waves-lab
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          HF_HUB_OFFLINE: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          trap 'rm -rf "${d:?}"' EXIT
+
+          python3 -I -B scripts/exact_q_wave_oracle.py > "$d/q1.json"
+          python3 -I -O -B scripts/exact_q_wave_oracle.py > "$d/q2.json"
+          python3 -I -B -W error scripts/exact_q_wave_oracle.py > "$d/q3.json"
+          cmp "$d/q1.json" "$d/q2.json"
+          cmp "$d/q1.json" "$d/q3.json"
+
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags tests/test_pulsed_wave_lab.py -v
+          done
+
+          python3 -I -B verify_pulsed_wave_lab.py > "$d/v1.json"
+          python3 -I -O -B verify_pulsed_wave_lab.py > "$d/v2.json"
+          python3 -I -B -W error verify_pulsed_wave_lab.py > "$d/v3.json"
+          cmp "$d/v1.json" "$d/v2.json"
+          cmp "$d/v1.json" "$d/v3.json"
+
+          sha256sum -c SHA256SUMS
+          test -z "$(find . -type d -name __pycache__)"
