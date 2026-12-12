@@ -1,0 +1,84 @@
+name: verify-kinetic-phase-continuum-lean
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/kinetic-phase-continuum-lean/**"
+      - ".github/workflows/verify-kinetic-phase-continuum-lean.yml"
+  pull_request:
+    paths:
+      - "packages/kinetic-phase-continuum-lean/**"
+      - ".github/workflows/verify-kinetic-phase-continuum-lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Lean 4.36.0 (SHA-256 verified)
+        env:
+          LEAN_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/lean-4.36.0"
+          curl -fSL "$LEAN_URL" -o /tmp/lean-4.36.0.tar.zst
+          echo "${LEAN_SHA256}  /tmp/lean-4.36.0.tar.zst" | sha256sum -c -
+          tar --use-compress-program=unzstd -xf /tmp/lean-4.36.0.tar.zst -C "$HOME/.local/lean-4.36.0" --strip-components=1
+          echo "$HOME/.local/lean-4.36.0/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/lean-4.36.0/bin/lean" --version
+
+      - name: Build Pure-Init Lean 4.36.0 package, audit [] axioms, and run leanchecker --fresh
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+          cp -R packages/kinetic-phase-continuum-lean/. "$tmp_dir/"
+          cd "$tmp_dir"
+          lake build
+          lake env lean VerifyAxioms.lean > live_axioms.txt
+          diff -u axioms_manifest.txt live_axioms.txt
+          NON_EMPTY=$(grep -v "does not depend on any axioms" live_axioms.txt || true)
+          if [ -n "$NON_EMPTY" ]; then
+            echo "ERROR: non-empty axioms detected:"
+            echo "$NON_EMPTY"
+            exit 1
+          fi
+          COUNT=$(grep -c "does not depend on any axioms" live_axioms.txt)
+          echo "Verified literal [] axioms: ${COUNT}"
+          test "$COUNT" -ge 100
+          lake env leanchecker --fresh KineticPhaseContinuum
+          lake env leanchecker --fresh VerifyAxioms
+
+      - name: Run 3x bit-exact certificate verifier and 24-mutant independent R5 suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd packages/kinetic-phase-continuum-lean
+          python3 -I -B verify_kinetic_phase_continuum.py --check > /tmp/kpc_1.json
+          python3 -I -O -B verify_kinetic_phase_continuum.py --check > /tmp/kpc_2.json
+          python3 -I -B -W error verify_kinetic_phase_continuum.py --check > /tmp/kpc_3.json
+          cmp /tmp/kpc_1.json /tmp/kpc_2.json
+          cmp /tmp/kpc_1.json /tmp/kpc_3.json
+          python3 -I -B test_kinetic_phase_continuum_r5.py > /tmp/kpc_r5_1.json
+          python3 -I -O -B test_kinetic_phase_continuum_r5.py > /tmp/kpc_r5_2.json
+          python3 -I -B -W error test_kinetic_phase_continuum_r5.py > /tmp/kpc_r5_3.json
+          cmp /tmp/kpc_r5_1.json /tmp/kpc_r5_2.json
+          cmp /tmp/kpc_r5_1.json /tmp/kpc_r5_3.json
+          cat /tmp/kpc_r5_1.json
