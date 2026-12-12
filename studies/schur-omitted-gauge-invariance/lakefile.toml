@@ -1,0 +1,9 @@
+name = "SchurOmittedGauge"
+version = "0.1.0"
+defaultTargets = ["SchurOmitted", "GaugeShadow"]
+
+[[lean_lib]]
+name = "SchurOmitted"
+
+[[lean_lib]]
+name = "GaugeShadow"

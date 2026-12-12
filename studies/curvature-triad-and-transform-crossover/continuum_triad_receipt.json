@@ -1,0 +1,239 @@
+{
+  "arithmetic_scope_note": "exact_q_witnesses uses int/Fraction only (0 floats, 0 ast.Div); live_stdlib_crossover_checks uses deterministic IEEE-754 float64 with no RNG.",
+  "certificate_sha256": "641814e26fa4289c80ee3fc672d2eedb53bc84d178af641b741518b08019b94d",
+  "checks": {
+    "exact_c4_gromov_delta_1": true,
+    "exact_had16_3_minimax_t6": true,
+    "exact_kirchhoff_tree_vs_loop": true,
+    "exact_kozyrev_78_eigenfunctions": true,
+    "exact_padic_z8_gromov_delta_0": true,
+    "exact_pure_q_zero_float": true,
+    "exact_r5_tamper_kills_6": true,
+    "exact_s3_anti_excess_4": true,
+    "exact_s3_orth_excess_quarter": true,
+    "exact_tripod_det_g_minus4": true,
+    "live_burst_haar_lift_gt_4db": true,
+    "live_dense_slab_lift_gt_8db": true,
+    "live_extra_keys_absent": true,
+    "live_figure_dense_slab_contig_db_matches_pin": true,
+    "live_figure_dense_slab_had163_actgram_ef_db_matches_pin": true,
+    "live_figure_dense_slab_lift_db_matches_pin": true,
+    "live_figure_localized_burst_h16_db_matches_pin": true,
+    "live_figure_localized_burst_haar16_db_matches_pin": true,
+    "live_figure_localized_burst_haar16_lift_db_matches_pin": true,
+    "live_figure_turing_wave_dct2_db_matches_pin": true,
+    "live_figure_turing_wave_dct2_lift_db_matches_pin": true,
+    "live_figure_turing_wave_h16_db_matches_pin": true,
+    "live_turing_dct2_lift_gt_4db": true
+  },
+  "exact_q_witnesses": {
+    "cat_0_euclidean_and_tensor": {
+      "cat0_tripod": {
+        "cn_slack": "2",
+        "det_G": -4,
+        "perimeter": "6",
+        "ratio_over_8_3": "9/4",
+        "v_G_v": -3
+      },
+      "cauchy_width_triangles": [
+        {
+          "mean_width": "6",
+          "perimeter": "12",
+          "ratio": "2",
+          "sides": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "mean_width": "15",
+          "perimeter": "30",
+          "ratio": "2",
+          "sides": [
+            5,
+            12,
+            13
+          ]
+        },
+        {
+          "mean_width": "28",
+          "perimeter": "56",
+          "ratio": "2",
+          "sides": [
+            7,
+            24,
+            25
+          ]
+        }
+      ],
+      "tamper_kills": [
+        "cat0_non_closed_triangle_rejected"
+      ],
+      "tensor_rank_floors_r4_ge_n9": [
+        {
+          "min_border_rank": 5,
+          "min_nonscalar_gates": 3,
+          "n": 2
+        },
+        {
+          "min_border_rank": 12,
+          "min_nonscalar_gates": 6,
+          "n": 3
+        },
+        {
+          "min_border_rank": 23,
+          "min_nonscalar_gates": 12,
+          "n": 4
+        },
+        {
+          "min_border_rank": 38,
+          "min_nonscalar_gates": 19,
+          "n": 5
+        },
+        {
+          "min_border_rank": 108,
+          "min_nonscalar_gates": 54,
+          "n": 8
+        },
+        {
+          "min_border_rank": 141,
+          "min_nonscalar_gates": 71,
+          "n": 9
+        },
+        {
+          "min_border_rank": 512,
+          "min_nonscalar_gates": 256,
+          "n": 16
+        },
+        {
+          "min_border_rank": 19683,
+          "min_nonscalar_gates": 9842,
+          "n": 81
+        },
+        {
+          "min_border_rank": 262144,
+          "min_nonscalar_gates": 131072,
+          "n": 256
+        }
+      ]
+    },
+    "cat_minus1_ultrametric": {
+      "c4_cycle_gromov_delta_q": "1",
+      "curvature_trichotomy_q": [
+        "5/16",
+        "0",
+        "-3/13"
+      ],
+      "kozyrev_vladimirov_eigenfunctions_verified": 78,
+      "padic_z8_gromov_delta_q": "0",
+      "tamper_kills": [
+        "metric_triangle_violation_rejected"
+      ]
+    },
+    "cat_plus1_s3_and_kirchhoff": {
+      "cat1_s3_anti_excess_pi2_sq": "4",
+      "cat1_s3_orth_excess_pi2_sq": "1/4",
+      "euler_polyhedra_verified_count": 5,
+      "galilean_laplace_residual_q": "0",
+      "galilean_phase_lock_turns_q": "1/2",
+      "kirchhoff_tree_vs_loop_cut_survival": [
+        "0",
+        "1/2"
+      ],
+      "lindblad_witnesses": [
+        {
+          "bracket_1e6": "[629960/1000000, 629961/1000000]",
+          "cube_ratio_q": "1/4",
+          "label": "Mimas_2_1_Cassini_Division",
+          "resonance_q": "2"
+        },
+        {
+          "bracket_1e6": "[763142/1000000, 763143/1000000]",
+          "cube_ratio_q": "4/9",
+          "label": "3_2_Inner_Resonance",
+          "resonance_q": "3/2"
+        },
+        {
+          "bracket_1e6": "[825481/1000000, 825482/1000000]",
+          "cube_ratio_q": "9/16",
+          "label": "4_3_Inner_Resonance",
+          "resonance_q": "4/3"
+        },
+        {
+          "bracket_1e6": "[861773/1000000, 861774/1000000]",
+          "cube_ratio_q": "16/25",
+          "label": "5_4_Inner_Resonance",
+          "resonance_q": "5/4"
+        },
+        {
+          "bracket_1e6": "[902337/1000000, 902338/1000000]",
+          "cube_ratio_q": "36/49",
+          "label": "Janus_7_6_A_Ring_Edge",
+          "resonance_q": "7/6"
+        },
+        {
+          "bracket_1e6": "[914826/1000000, 914827/1000000]",
+          "cube_ratio_q": "49/64",
+          "label": "8_7_Inner_Resonance",
+          "resonance_q": "8/7"
+        }
+      ],
+      "tamper_kills": [
+        "s3_zero_quaternion_rejected",
+        "kirchhoff_tree_cut_disconnected",
+        "laplace_123_nonzero_rejected"
+      ]
+    },
+    "pure_q_zero_float": true,
+    "r5_tamper_kills": [
+      "metric_triangle_violation_rejected",
+      "cat0_non_closed_triangle_rejected",
+      "s3_zero_quaternion_rejected",
+      "kirchhoff_tree_cut_disconnected",
+      "laplace_123_nonzero_rejected",
+      "had163_corrupt_entry_ORTH_FAIL"
+    ],
+    "r5_tamper_kills_count": 6,
+    "transform_basis_separations": {
+      "bases_verified": [
+        "Had.16.3",
+        "H_16",
+        "H_64",
+        "Haar_16",
+        "Haar_64",
+        "Kozyrev_Haar_16",
+        "Kozyrev_Haar_64"
+      ],
+      "c16_codewords": 2048,
+      "c16_dmin": 4,
+      "dyadic_step2_haar_vs_had_nnz": [
+        1,
+        8
+      ],
+      "had16_3_minimax_t6_q": "-3/7",
+      "sylvester_h16_t6_q": "-1/3",
+      "tamper_kills": [
+        "had163_corrupt_entry_ORTH_FAIL"
+      ]
+    }
+  },
+  "execution_profile": "cpu_only_stdlib_offline",
+  "live_figure_tolerance_db": 0.005,
+  "live_stdlib_crossover_checks": {
+    "dense_slab_contig_db": 25.7749,
+    "dense_slab_had163_actgram_ef_db": 40.1212,
+    "dense_slab_lift_db": 14.3463,
+    "localized_burst_h16_db": 25.599,
+    "localized_burst_haar16_db": 33.5406,
+    "localized_burst_haar16_lift_db": 7.9416,
+    "turing_wave_dct2_db": 34.181,
+    "turing_wave_dct2_lift_db": 16.2196,
+    "turing_wave_h16_db": 17.9614
+  },
+  "not_reproduced_note": "Figures from external datasets or models are not computed here and are not in this receipt; see STUDY_REPORT.md section 4.",
+  "overall_passed": true,
+  "payload_sha256": "7163bc0e8d1341571446506e9dcd2ec7de78f78fb608235b9d7d5a1ce1b18a1a",
+  "schema_version": "continuum.curvature-triad-and-transform-crossover.v1",
+  "study_slug": "curvature-triad-and-transform-crossover"
+}

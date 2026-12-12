@@ -1,0 +1,7 @@
+name = "ExactPsd"
+version = "0.1.0"
+defaultTargets = ["ExactPsd"]
+
+[[lean_lib]]
+name = "ExactPsd"
+globs = ["ExactPsd.*"]

@@ -1,0 +1,7 @@
+name = "TaylorAD"
+version = "0.1.0"
+defaultTargets = ["TaylorAD"]
+
+[[lean_lib]]
+name = "TaylorAD"
+globs = ["TaylorAD", "TaylorAD.*"]

@@ -1,0 +1,272 @@
+{
+  "arithmetic_scope_note": "All mathematical witnesses, checks, and tamper-refusal controls use pure int and fractions.Fraction arithmetic only (0 floats, 0 ast.Div, 0 ast.Pow, 0 bare asserts). Epistemic scope: VERIFIED (exact Z/Q arithmetic) for all witnesses; no Lean kernel execution or empirical dataset claim is bundled here.",
+  "ast_hygiene": {
+    "test_py": {
+      "ann_assigns": 0,
+      "asserts": 0,
+      "banned_calls": [],
+      "banned_imports": [],
+      "complex_consts": 0,
+      "divs": 0,
+      "float_consts": 0,
+      "named_exprs": 0,
+      "pows": 0
+    },
+    "verifier_py": {
+      "ann_assigns": 0,
+      "asserts": 0,
+      "banned_calls": [],
+      "banned_imports": [],
+      "complex_consts": 0,
+      "divs": 0,
+      "float_consts": 0,
+      "named_exprs": 0,
+      "pows": 0
+    }
+  },
+  "certificate_sha256": "df3b1962f72fae426f865946987017d739ed500fef2a3c7302f10576e2f045aa",
+  "checks": {
+    "app_g_row8_lower_bound_enclosed": true,
+    "ast_test_suite_pure_zq_clean": true,
+    "ast_verifier_pure_zq_clean": true,
+    "cutoff_counterterm_minus_4_3_and_res_minus_4_51": true,
+    "eighth_turn_r4_neg_id_and_r8_id": true,
+    "hex_a2_lattice_shells_complete": true,
+    "pt13_schur_scheme_invariance_317": true,
+    "r5_all_negative_controls_killed": true,
+    "repo_hygiene_zero_findings": true,
+    "scope_guard_clean": true,
+    "zsqrt3_hagedorn_z_eq_1_and_q4a": true
+  },
+  "epistemic_labels": {
+    "app_g_row8": "VERIFIED (exact Z/Q arithmetic)",
+    "cutoff_counterterm": "VERIFIED (exact Z/Q arithmetic)",
+    "eighth_turn": "VERIFIED (exact Z/Q arithmetic)",
+    "hawking_page_zsqrt3": "VERIFIED (exact Z/Q arithmetic)",
+    "hex_a2_lattice": "VERIFIED (exact Z/Q arithmetic)",
+    "pt13_schur": "VERIFIED (exact Z/Q arithmetic)",
+    "r5_negative_controls": "VERIFIED (exact Z/Q tamper-refusal controls)",
+    "scope_guard": "VERIFIED (exact policy predicate)"
+  },
+  "execution_profile": "cpu_only_pure_z_q_stdlib",
+  "overall_passed": true,
+  "payload_sha256": "7ea11fe92290942e865b5395e513d9be4ba166a72e75a1aca37864f5a8adf1cd",
+  "r5_negative_controls": {
+    "controls": {
+      "r5_app_g_row8_overclaimed_bound": {
+        "code": "APP_G_ROW8_BOUND_FAIL",
+        "killed": true,
+        "reason": "APP_G_ROW8_BOUND_FAIL: certified lower bound does not exceed target"
+      },
+      "r5_cutoff_omit_four_thirds_counterterm": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: cutoff_counterterm failed checks: ['additive_cancel', 'mult_kernel_cancel', 'uv_residual_o1j']"
+      },
+      "r5_cutoff_wrong_counterterm_coeff": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: cutoff_counterterm failed checks: ['additive_cancel', 'mult_kernel_cancel', 'uv_residual_o1j']"
+      },
+      "r5_eighth_turn_diag_reflection_fails_r4": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: eighth_turn failed checks: ['minimal_order_8', 'r4_neg_id']"
+      },
+      "r5_eighth_turn_non_orthogonal_shear_conjugate": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: eighth_turn failed checks: ['gram_orthogonal', 'inner_products_preserved', 'minimal_order_8', 'r4_neg_id', 'r8_id']"
+      },
+      "r5_eighth_turn_wrong_r4_sign": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: eighth_turn failed checks: ['r4_neg_id']"
+      },
+      "r5_hex_lattice_wrong_norm_sign": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: hex_lattice failed checks: ['eisenstein_mult', 'norm_identity']"
+      },
+      "r5_pt13_uncompensated_scheme_shift": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: pt13_schur failed checks: ['scheme_invariance']"
+      },
+      "r5_scope_guard_al_farisi_smuggle": {
+        "code": "SCOPE_FORBIDDEN_TRANSFER",
+        "killed": true,
+        "reason": "SCOPE_FORBIDDEN_TRANSFER: forbidden cross-domain transfer: al_farisi_rainbow_4_3_isomorphic_to_coulomb"
+      },
+      "r5_scope_guard_unknown_tag": {
+        "code": "SCOPE_UNRECOGNIZED_TAG",
+        "killed": true,
+        "reason": "SCOPE_UNRECOGNIZED_TAG: unrecognized scope tag: unverified_cross_domain_claim"
+      },
+      "r5_scope_guard_virasoro_transfer": {
+        "code": "SCOPE_FORBIDDEN_TRANSFER",
+        "killed": true,
+        "reason": "SCOPE_FORBIDDEN_TRANSFER: forbidden cross-domain transfer: virasoro_strip_direct_transfer_d8"
+      },
+      "r5_zsqrt3_inverse_root_y_2_plus_sqrt3": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: zsqrt3_hawking_page failed checks: ['physical_root_in_unit_interval', 'q4a_bracket_enclosed', 'x_h_match']"
+      },
+      "r5_zsqrt3_non_unit_element": {
+        "code": "WITNESS_CHECK_FAILED",
+        "killed": true,
+        "reason": "WITNESS_CHECK_FAILED: zsqrt3_hawking_page failed checks: ['conjugate_inverses_exact', 'norm_x_unit', 'norm_y_unit', 'physical_root_in_unit_interval', 'q4a_bracket_enclosed', 'single_letter_y_cubic_exact', 'zb_plus_zf_equals_denom']"
+      }
+    },
+    "epistemic_label": "VERIFIED (exact Z/Q tamper-refusal controls)",
+    "killed": 13,
+    "survived": 0,
+    "total": 13
+  },
+  "repo_hygiene": {
+    "bad_ext_count": 0,
+    "crlf_count": 0,
+    "elf_count": 0,
+    "internal_id_count": 0,
+    "leak_count": 0,
+    "non_regular_count": 0,
+    "pycache_count": 0,
+    "scanned_files": [
+      "README.md",
+      "REPORT.md",
+      "test_schur_hagedorn.py",
+      "verify_schur_hagedorn.py"
+    ],
+    "symlink_count": 0
+  },
+  "schema_version": "continuum.schur-hagedorn-cutoff-counterterm.v1",
+  "study_slug": "schur-hagedorn-cutoff-counterterm",
+  "witnesses": {
+    "app_g_row8": {
+      "checks": {
+        "i0_lb_exceeds_target": true,
+        "l2_positive_and_lt_1": true,
+        "u3_gt_1_and_lt_2": true
+      },
+      "epistemic_label": "VERIFIED (exact Z/Q arithmetic)",
+      "i0_lb_q": "19484529637/5604318720",
+      "l2_q": "53056/76545",
+      "l2_terms": 4,
+      "target_q": "869/250",
+      "u3_q": "25337363/23063040",
+      "u3_terms": 6
+    },
+    "cutoff_counterterm": {
+      "bare_o4_q": "293/10",
+      "checks": {
+        "additive_cancel": true,
+        "mult_kernel_cancel": true,
+        "omission_floor": true,
+        "partial_fraction_step": true,
+        "telescoping": true,
+        "uv_residual_o1j": true
+      },
+      "counterterm_q": "-4/3",
+      "epistemic_label": "VERIFIED (exact Z/Q arithmetic)",
+      "final_residual_q": "-4/51",
+      "final_sum_q": "64/51",
+      "g2_q": "1/5",
+      "h2_q": "30",
+      "h4_q": "-107/10",
+      "max_j": 16,
+      "omission_floor_q": "2/3",
+      "renorm_o4_q": "-107/10"
+    },
+    "eighth_turn": {
+      "checks": {
+        "gram_orthogonal": true,
+        "inner_products_preserved": true,
+        "minimal_order_8": true,
+        "r4_neg_id": true,
+        "r8_id": true,
+        "zsqrt2_norm_scaling_grid": true,
+        "zsqrt2_r4_neg16": true,
+        "zsqrt2_r8_256": true
+      },
+      "epistemic_label": "VERIFIED (exact Z/Q arithmetic)",
+      "minimal_order": 8,
+      "r4_neg_id": true,
+      "r8_id": true,
+      "z2_r4_scale": -16,
+      "z2_r8_scale": 256
+    },
+    "hawking_page_zsqrt3": {
+      "checks": {
+        "conjugate_inverses_exact": true,
+        "denom_nonzero_in_qsqrt3": true,
+        "norm_multiplicative_grid": true,
+        "norm_x_unit": true,
+        "norm_y_unit": true,
+        "physical_root_in_unit_interval": true,
+        "q4a_bracket_enclosed": true,
+        "single_letter_y_cubic_exact": true,
+        "sqrt3_bracket_valid": true,
+        "x_h_match": true,
+        "zb_plus_zf_equals_denom": true
+      },
+      "epistemic_label": "VERIFIED (exact Z/Q arithmetic)",
+      "norm_x": 1,
+      "norm_y": 1,
+      "q4a_hi_q": "-3492683854139216585791455368863873490760208785417942097348789841682832403/4800000000000000000000000000000000000000000000000000000000000000000000000",
+      "q4a_lo_q": "-4768814011125800403409106793420971759185866759292481/6553600000000000000000000000000000000000000000000000",
+      "sqrt3_scaled_1e6": 1732050,
+      "x_h": [
+        7,
+        -4
+      ],
+      "y_h": [
+        2,
+        -1
+      ],
+      "y_hi_q": "5359/20000",
+      "y_lo_q": "267949/1000000",
+      "z_single_letter_exact": true
+    },
+    "hex_a2_lattice": {
+      "checks": {
+        "bounding_box_complete": true,
+        "eisenstein_mult": true,
+        "norm_identity": true,
+        "shell_counts": true
+      },
+      "epistemic_label": "VERIFIED (exact Z/Q arithmetic)",
+      "scan_bound": 5,
+      "shells": {
+        "1": 6,
+        "3": 6,
+        "4": 6,
+        "7": 12
+      }
+    },
+    "pt13_schur": {
+      "checks": {
+        "discriminant_sign_separation": true,
+        "scheme_invariance": true,
+        "scheme_invariance_grid": true,
+        "schur_identity_grid": true,
+        "schur_identity_witness": true
+      },
+      "epistemic_label": "VERIFIED (exact Z/Q arithmetic)",
+      "scheme_invariant_q": "317/22",
+      "scheme_invariant_scaled": 317,
+      "schur_discriminant_witness": -44,
+      "schur_lhs": -655
+    },
+    "scope_guard": {
+      "claim_tag": "truncated_basis_symmetry_defect_abstract_analogy",
+      "epistemic_label": "VERIFIED (exact policy predicate)",
+      "rejected_transfers": [
+        "al_farisi_rainbow_4_3_isomorphic_to_coulomb",
+        "thermal_hawking_page_truss_transfer",
+        "virasoro_strip_direct_transfer_d8"
+      ],
+      "scope_clean": true
+    }
+  }
+}

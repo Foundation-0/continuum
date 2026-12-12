@@ -1,0 +1,7 @@
+name = "PiDichotomy"
+version = "0.1.0"
+defaultTargets = ["PiDichotomy"]
+
+[[lean_lib]]
+name = "PiDichotomy"
+globs = ["PiDichotomy", "PiDichotomy.*"]

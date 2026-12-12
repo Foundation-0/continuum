@@ -1,0 +1,84 @@
+name: Verify Schur-Hagedorn Cutoff Counterterm
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-study:
+    name: Pure-Z/Q 3-Mode Isolated Verification (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify live study verifier parity across 3 isolated modes
+        working-directory: studies/schur-hagedorn-cutoff-counterterm
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -I -B verify_schur_hagedorn.py --check > "${RUNNER_TEMP}/out1.bin"
+          python3 -I -O -B verify_schur_hagedorn.py --check > "${RUNNER_TEMP}/out2.bin"
+          python3 -I -B -W error verify_schur_hagedorn.py --check > "${RUNNER_TEMP}/out3.bin"
+          test -s "${RUNNER_TEMP}/out1.bin"
+          cmp -s "${RUNNER_TEMP}/out1.bin" "${RUNNER_TEMP}/out2.bin"
+          cmp -s "${RUNNER_TEMP}/out1.bin" "${RUNNER_TEMP}/out3.bin"
+          cat "${RUNNER_TEMP}/out1.bin"
+
+      - name: Run assertion-free R5, AST-hygiene & tamper-refusal suite across 3 isolated modes
+        working-directory: studies/schur-hagedorn-cutoff-counterterm
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            set +e
+            python3 $flags test_schur_hagedorn.py > "${RUNNER_TEMP}/suite.out"
+            RC=$?
+            set -e
+            BYTES=$(wc -c < "${RUNNER_TEMP}/suite.out" | tr -d ' ')
+            echo "test_schur_hagedorn.py [$flags]: rc=$RC stdout_bytes=$BYTES"
+            test "$RC" -eq 0
+            test "$BYTES" -eq 0
+          done
+
+      - name: Verify zero CRLF, zero symlinks, zero non-regular files, and zero bytecode artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B -c '
+          import os, stat
+          from pathlib import Path
+          for p in sorted(Path("studies/schur-hagedorn-cutoff-counterterm").rglob("*")):
+              if p.is_symlink():
+                  raise SystemExit(f"Symlink forbidden: {p}")
+              if p.name == "__pycache__" or p.suffix in (".pyc", ".pyo"):
+                  raise SystemExit(f"Bytecode artifact forbidden: {p}")
+              st = os.lstat(p)
+              if stat.S_ISDIR(st.st_mode):
+                  continue
+              if not stat.S_ISREG(st.st_mode):
+                  raise SystemExit(f"Non-regular file forbidden: {p}")
+              if b"\r" in p.read_bytes():
+                  raise SystemExit(f"CRLF detected in {p}")
+          '
