@@ -450,7 +450,7 @@ int cw_cat(int d, const double *a, const double *c, const double *z,
            double *metrics)
 {
     if (!metrics || !symmetric(d, a) || !symmetric(d, c) || !symmetric(d, z)) return -1;
-    double l[AREA], mid[AREA], chord[AREA], xi[DIM];
+    double l[AREA], mid[AREA], chord[AREA] = {0}, xi[DIM];
     if (factor(d, a, 0, l) || relative(d, l, c, xi, mid)) return -1;
     double va = log_volume(d, l), ac2 = mean_square(d, xi);
     double gain = 0, loss = 0;
