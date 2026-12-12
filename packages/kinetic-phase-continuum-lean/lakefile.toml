@@ -1,0 +1,11 @@
+name = "KineticPhaseContinuum"
+version = "0.1.0"
+defaultTargets = ["KineticPhaseContinuum", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "KineticPhaseContinuum"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "VerifyAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]
