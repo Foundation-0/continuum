@@ -4,12 +4,14 @@ Exact Rational & Integer Certificate Verifier for `KineticPhaseContinuum`.
 
 Verifies across exact `int` and `fractions.Fraction` arithmetic (zero floats,
 zero bare asserts, zero true-division operators):
-  1. Discrete-Velocity Boltzmann Isotropy & Chapman-Enskog Prandtl/Viscosity Laws:
+  1. Lattice stencil moment identities and stated BGK / Prandtl constants:
      D1Q3 and D2Q9 weight normalization, 2nd and 4th isotropic moment identities
-     with `c_s^2 = 1/3`, quadratic equilibrium Euler mass/momentum/flux closure,
-     BGK viscosity positivity `nu = (1/3)(tau - 1/2) > 0 <-> tau > 1/2`, D2Q5
-     fourth-order mixed-moment isotropy failure (`0 != 1/9 = c_s^4`), and
-     monatomic Chapman-Enskog `Pr = 2/3 != 1 = Pr_BGK` obstruction.
+     with `c_s^2 = 1/3`, quadratic-equilibrium mass/momentum/flux moment identities,
+     sign of the stated BGK formula `nu = (1/3)(tau - 1/2) > 0 <-> tau > 1/2`, D2Q5
+     fourth-order mixed-moment isotropy failure (`0 != 1/9 = c_s^4`), and the
+     defined constants `Pr_CE := 2/3 != 1 =: Pr_BGK`.
+     These are finite moment sums and algebra on stated formulas; no Chapman-Enskog /
+     Navier-Stokes limit, H-theorem or transport-coefficient derivation is checked.
   2. van der Waals Universal Criticality & Spinodal Dome Algebra:
      parameter-free critical compressibility `Z_c = P_c V_c / (R T_c) = 3/8`
      independent of `(a, b, R)`, reduced Law of Corresponding States
@@ -17,7 +19,7 @@ zero bare asserts, zero true-division operators):
      factorization `p_r(v_r, 1) - 1 = -3(v_r - 1)^3 / (v_r^2 (3 v_r - 1))`,
      spinodal curve `t_spin(v_r) = (3 v_r - 1)^2 / (4 v_r^3)` with ceiling
      `4 v_r^3 - (3 v_r - 1)^2 = (v_r - 1)^2 (4 v_r - 1)` and zero-pressure limit
-     `t_spin(2/3) = 27/32`, plus spinodal mechanical instability `(dp_r / dv_r)_{t_r} > 0`.
+     `t_spin(2/3) = 27/32`, plus the sign `(dp_r / dv_r)_{t_r} > 0` inside the dome.
   3. Carnahan-Starling & Percus-Yevick Virial Convex Braiding:
      `(2/3) Z_PY^(c) + (1/3) Z_PY^(v) = Z_CS`, strict fluid route sandwich
      `Z_PY^(v) < Z_CS < Z_PY^(c)`, virial sequence `c_n = n^2 + n - 2 = (n - 1)(n + 2)`,

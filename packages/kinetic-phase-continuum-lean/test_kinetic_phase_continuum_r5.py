@@ -4,9 +4,9 @@ Zero-Shared-Code Independent Verifier & 24-Mutant R5 Adversarial Suite for
 `packages/kinetic-phase-continuum-lean`.
 
 Imports NOTHING from `verify_kinetic_phase_continuum.py`. Recomputes discrete
-Boltzmann moments, BGK/Chapman-Enskog transport thresholds, van der Waals
-criticality & spinodal stability polynomials, and Carnahan-Starling /
-Percus-Yevick virial braids from scratch using independent reduced integer
+lattice stencil moments, the stated BGK formula sign and defined Prandtl constants,
+van der Waals criticality & spinodal sign polynomials, and Carnahan-Starling /
+Percus-Yevick virial identities from scratch using independent reduced integer
 pairs `(p, q)`, executes a 24-mutant adversarial R5 mutation suite (requiring
 24/24 kills), and enforces static AST & Pure-Init Lean package hygiene.
 """

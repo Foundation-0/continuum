@@ -1,25 +1,30 @@
 /-
   KineticPhaseContinuum.lean
-  Pure-Init Lean 4.36.0 Continuum Kinetic Theory & Thermodynamic Phase-Stability Braid (`[]` Axioms)
+  Pure-Init Lean 4.36.0 exact moment identities for lattice stencils and algebra of
+  stated equations of state (`[]` Axioms)
 
   Zero Mathlib, zero sorry, zero axiom, zero propext, zero Quot.sound,
   zero Classical.choice, zero native_decide, zero unused Prop hypotheses.
 
-  Braids three continuum kinetic and thermodynamic equation-of-state pillars over
-  constructive signed integers `Z` and exact rationals `RatQ`:
-    1. Discrete-Velocity Boltzmann Isotropy (D1Q3 / D2Q9 weight normalization,
+  Scope: this file proves exact moment identities for particular discrete-velocity
+  stencils and algebraic consequences of stated EOS / transport formulas. It does NOT
+  derive a Chapman-Enskog / Navier-Stokes limit, an H-theorem, any transport coefficient
+  or any equation of state; those formulas enter as definitions.
+
+  Three groups of results over constructive signed integers `Z` and exact rationals `RatQ`:
+    1. Lattice stencil moments (D1Q3 / D2Q9 weight normalization,
        2nd & 4th isotropic moment closures with c_s^2 = 1/3, quadratic equilibrium
-       Euler conservation), BGK viscosity positivity nu = (1/3)(tau - 1/2) > 0 <-> tau > 1/2,
-       D2Q5 fourth-order mixed-moment isotropy failure obstruction (0 != c_s^4),
-       and monatomic Chapman-Enskog Pr = 2/3 != 1 = Pr_BGK obstruction.
-    2. van der Waals Universal Criticality & Spinodal Dome Algebra: critical
+       moment identities), sign of the stated BGK formula nu = (1/3)(tau - 1/2) > 0 <-> tau > 1/2,
+       D2Q5 fourth-order mixed-moment isotropy failure (0 != c_s^4), and comparison of the
+       defined constants Pr_CE := 2/3 and Pr_BGK := 1.
+    2. Algebra of the stated van der Waals EOS: critical
        compressibility universality Z_c = P_c V_c / (R T_c) = 3/8 independent of
        (a, b, R), reduced Law of Corresponding States (p_r v_r^2 + 3)(3 v_r - 1) = 8 t_r v_r^2,
        critical-isotherm cubic sign factorization p_r(v_r, 1) - 1 = -3(v_r - 1)^3 / (v_r^2 (3 v_r - 1)),
        spinodal curve t_spin(v_r) = (3 v_r - 1)^2 / (4 v_r^3) with ceiling
        4 v_r^3 - (3 v_r - 1)^2 = (v_r - 1)^2 (4 v_r - 1), zero-pressure tensile limit
-       t_spin(2/3) = 27/32, and spinodal mechanical-instability obstruction (dp_r / dv_r)_{t_r} > 0.
-    3. Carnahan-Starling & Percus-Yevick Hard-Sphere Virial Convex Braiding:
+       t_spin(2/3) = 27/32, and positivity of the cleared (dp_r / dv_r)_{t_r} numerator inside the dome.
+    3. Algebra of the stated Carnahan-Starling & Percus-Yevick compressibility factors:
        (2/3) Z_PY^(c) + (1/3) Z_PY^(v) = Z_CS in cleared-denominator polynomial and
        rational forms, strict fluid-regime sandwich Z_PY^(v) < Z_CS < Z_PY^(c),
        virial sequence c_n = n^2 + n - 2 = (n - 1)(n + 2), and per-order virial
@@ -730,7 +735,11 @@ theorem eq_trans {a b c : RatQ} (h1 : eq a b) (h2 : eq b c) : eq a c := by
 
 end RatQ
 
-/-! ## Section 2: Pillar 1 — Discrete-Velocity Boltzmann Isotropy, BGK Viscosity & Chapman-Enskog Prandtl -/
+/-! ## Section 2: Pillar 1 — Lattice stencil moment identities, stated BGK viscosity formula & defined Prandtl constants
+
+These are finite sums over fixed weight/velocity tables and rational arithmetic on stated
+formulas. Matching Gaussian moments is a necessary design condition for lattice Boltzmann
+stencils; nothing here derives a Chapman-Enskog / Navier-Stokes limit. -/
 
 /-- D1Q3 weights `(1/6, 2/3, 1/6)` and lattice velocities `(-1, 0, +1)`. -/
 def d1q3W0 : RatQ := ⟨Z.one, 5⟩
@@ -764,7 +773,7 @@ theorem d1q3_second_moment_cs2 :
                       (RatQ.mul d1q3W2 (RatQ.ofZ (Z.sq d1q3C2))))
             RatQ.oneThird := ⟨rfl⟩
 
-/-- Exact D1Q3 fourth moment `\sum w_i c_i^4 = 1/3 = 3 c_s^4` (Gaussian 1D 4th-order closure). -/
+/-- Exact D1Q3 fourth moment `\sum w_i c_i^4 = 1/3 = 3 c_s^4` (equals the 1D Gaussian fourth moment). -/
 theorem d1q3_fourth_moment_gaussian :
     let m4 := RatQ.add (RatQ.add (RatQ.mul d1q3W0 (RatQ.ofZ (Z.sq (Z.sq d1q3C0))))
                                  (RatQ.mul d1q3W1 (RatQ.ofZ (Z.sq (Z.sq d1q3C1)))))
@@ -862,7 +871,7 @@ theorem d1q3_feq_momentum_conservation (rho u : Z) :
     (Z.eq_trans (Z.eq_mul_left rho hdiff_inner)
       (Z.mul_left_comm rho Z.six u))
 
-/-- Exact D1Q3 quadratic-equilibrium inviscid Euler momentum-flux closure:
+/-- Exact D1Q3 second moment of the stated quadratic equilibrium (the Euler momentum-flux form):
     `\sum_{i=0}^2 c_i^2 (6 f_i^eq) = 2 rho + 6 rho u^2 = 6 (c_s^2 rho + rho u^2)`. -/
 theorem d1q3_feq_euler_flux_closure (rho u : Z) :
     Z.eq (Z.add (d1q3Feq6_0 rho u) (d1q3Feq6_2 rho u))
@@ -960,7 +969,8 @@ theorem d2q5_mixed_fourth_moment_zero (w0 w1 w2 w3 w4 : Z) :
               (Z.eq_trans (Z.eq_add t3 t4) zadd))
     (Z.eq_trans (Z.eq_add zadd (Z.eq_refl Z.zero)) zadd)
 
-/-- Universal D2Q5 fourth-order Navier-Stokes isotropy failure obstruction:
+/-- Universal D2Q5 fourth-order mixed-moment isotropy failure (a moment identity, not a statement
+    about any hydrodynamic limit):
     no 5-velocity axial stencil can satisfy `\sum w_i c_{ix}^2 c_{iy}^2 = c_s^4` for any `c_s^2 != 0`
     (in particular at `c_s^2 = 1/3`, `0 != 1/9`). -/
 theorem d2q5_fourth_order_isotropy_obstruction (w0 w1 w2 w3 w4 cs2Num : Z)
@@ -984,11 +994,12 @@ theorem d2q5_standard_isotropy_vs_fourth_failure :
   intro h
   exact Nat.noConfusion h.out
 
-/-- Discrete-time BGK kinematic viscosity `nu(tau) = c_s^2 (tau - 1/2) = (1/3)(tau - 1/2)`. -/
+/-- Stated discrete-time BGK kinematic viscosity formula `nu(tau) = c_s^2 (tau - 1/2) = (1/3)(tau - 1/2)`.
+    Taken as a definition; it is not derived from a kinetic equation here. -/
 def bgkViscosity (tau : RatQ) : RatQ :=
   RatQ.mul RatQ.oneThird (RatQ.sub tau RatQ.half)
 
-/-- Exact BGK viscosity positivity theorem `nu(tau) > 0 <-> tau > 1/2`. -/
+/-- Sign of the stated BGK viscosity formula: `nu(tau) > 0 <-> tau > 1/2`. -/
 theorem bgk_viscosity_pos_iff (tau : RatQ) :
     RatQ.lt RatQ.zero (bgkViscosity tau) ↔ RatQ.lt RatQ.half tau := by
   -- bgkViscosity tau = ⟨1 * (tau.num * 2 - 1 * tau.denZ), 2*(2*tau.denPred + 1) + 2 + (2*tau.denPred + 1)⟩
@@ -1012,7 +1023,8 @@ theorem bgk_viscosity_pos_iff (tau : RatQ) :
       Z.lt_of_eq_right h2 (Z.eq_symm (Z.eq_trans (Z.mul_one q.num) hnum_eq))
     exact Z.lt_of_eq_left (Z.zero_mul q.denZ) h3
 
-/-- Over-relaxation BGK H-instability: `tau < 1/2 -> nu(tau) < 0`. -/
+/-- Rational sign check on the stated formula: `tau < 1/2 -> nu(tau) < 0`.
+    This is not a kinetic H-instability or a stability result for any BGK scheme. -/
 theorem bgk_overrelaxation_negative_viscosity {tau : RatQ} (hlt : RatQ.lt tau RatQ.half) :
     RatQ.lt (bgkViscosity tau) RatQ.zero := by
   let q := bgkViscosity tau
@@ -1028,9 +1040,10 @@ theorem bgk_overrelaxation_negative_viscosity {tau : RatQ} (hlt : RatQ.lt tau Ra
     Z.neg_pos_iff_neg.mp (Z.lt_of_eq_right h2 h3)
   exact Z.lt_of_eq_right hneg (Z.eq_symm (Z.zero_mul q.denZ))
 
-/-- Monatomic 3D Chapman-Enskog vs single-time BGK Prandtl-number obstruction:
-    `Pr_CE = 2/3 != 1 = Pr_BGK`, exact Prandtl defect `Pr_BGK - Pr_CE = 1/3 > 0`,
-    and Ellipsoidal-Statistical ES-BGK parameter `nu_ES = -1/2` restoring `1 / (1 - nu_ES) = 2/3`. -/
+/-- Comparison of defined constants: `Pr_CE := 2/3` (the textbook monatomic Chapman-Enskog value)
+    and `Pr_BGK := 1` (the textbook single-relaxation-time BGK value) differ, `Pr_BGK - Pr_CE = 1/3`,
+    and the ES-BGK arithmetic `nu_ES = -1/2` gives `1 / (1 - nu_ES) = 2/3`. Neither Prandtl number is
+    computed from a collision operator here. -/
 def prandtlChapmanEnskog : RatQ := RatQ.twoThirds
 def prandtlBGK : RatQ := RatQ.one
 def esBgkAnisotropyParam : RatQ := ⟨Z.negOne, 1⟩
@@ -1042,7 +1055,7 @@ theorem chapman_enskog_prandtl_obstruction :
     RatQ.eq (RatQ.mul prandtlChapmanEnskog (RatQ.sub RatQ.one esBgkAnisotropyParam)) RatQ.one :=
   ⟨Z.ne_of_eqBool_false rfl, ⟨rfl⟩, Z.lt_of_ltBool rfl, ⟨rfl⟩⟩
 
-/-! ## Section 3: Pillar 2 — van der Waals Universal Criticality & Spinodal Dome Algebra -/
+/-! ## Section 3: Pillar 2 — Algebra of the stated van der Waals EOS (criticality & spinodal dome) -/
 
 /-- Exact van der Waals critical compressibility universality:
     whenever `V_c = 3 b`, `27 b^2 P_c = a`, and `27 R b T_c = 8 a` with `b != 0`,
@@ -1541,14 +1554,15 @@ theorem vdw_spinodal_zero_pressure_limit :
 /-- Spinodal mechanical-instability obstruction:
     inside the spinodal dome (`4 * tNum * p^3 < tDen * q * (3 p - q)^2`),
     the cleared isothermal derivative numerator `vdwDpDvNumerator p q tNum tDen > 0`
-    (`(dp_r / dv_r)_{t_r} > 0`), violating thermodynamic mechanical stability `(dp_r / dv_r)_{t_r} <= 0`! -/
+    (`(dp_r / dv_r)_{t_r} > 0`). Reading this sign as a violation of mechanical stability
+    `(dp_r / dv_r)_{t_r} <= 0` is standard thermodynamic background, not a theorem here. -/
 theorem vdw_spinodal_mechanical_instability_obstruction {p q tNum tDen : Z}
     (hinside : Z.lt (Z.mul Z.four (Z.mul tNum (Z.cube p)))
                     (Z.mul tDen (Z.mul q (Z.sq (Z.sub (Z.mul Z.three p) q))))) :
     Z.lt Z.zero (vdwDpDvNumerator p q tNum tDen) :=
   Z.mul_pos ⟨Nat.zero_lt_succ 5⟩ (Z.sub_pos_iff_lt.mpr hinside)
 
-/-! ## Section 4: Pillar 3 — Carnahan-Starling & Percus-Yevick Virial Convex Braiding -/
+/-! ## Section 4: Pillar 3 — Algebra of the stated Carnahan-Starling & Percus-Yevick compressibility factors -/
 
 /-- Cleared-`(1 - eta)^3` compressibility numerators for hard-sphere fluid packing fraction `eta`:
     - `pyCompNum(eta) = 1 + eta + eta^2`  (`Z_PY^(c) = (1 + eta + eta^2) / (1 - eta)^3`)
@@ -1836,13 +1850,13 @@ theorem virial_route_strict_divergence_ge_4 {n : Z} (hn : Z.lt Z.three n) :
   exact Z.sub_pos_iff_lt.mp
     (Z.lt_of_eq_right hpos (Z.eq_symm (virial_route_divergence_factorization n)))
 
-/-! ## Section 5: Master Continuum Kinetic-Phase Braiding Theorem -/
+/-! ## Section 5: Conjunction of the three pillars -/
 
-/-- Master Continuum Kinetic-Phase Braiding Theorem uniting:
-    (1) D1Q3/D2Q9 isotropic Boltzmann moments, BGK `nu > 0 <-> tau > 1/2`, D2Q5 4th-order failure,
-        and Chapman-Enskog `Pr = 2/3 != 1`;
+/-- Conjunction of the three pillars (no further content beyond its parts):
+    (1) D1Q3/D2Q9 lattice moment identities, sign of the stated BGK formula `nu > 0 <-> tau > 1/2`,
+        D2Q5 4th-order failure, and the defined constants `Pr_CE = 2/3 != 1 = Pr_BGK`;
     (2) van der Waals `Z_c = 3/8` universality, critical isotherm `-3(v_r - 1)^3`, spinodal
-        `t_spin(2/3) = 27/32`, and spinodal mechanical instability `(dp_r / dv_r)_{t_r} > 0`;
+        `t_spin(2/3) = 27/32`, and the sign `(dp_r / dv_r)_{t_r} > 0` inside the dome;
     (3) Carnahan-Starling `(2/3, 1/3)` Percus-Yevick convex braid and `(n - 1)(n + 2)` virial laws. -/
 theorem continuum_kinetic_phase_master_braid
     (tau : RatQ) (w0 w1 w2 w3 w4 : Z)
@@ -1850,7 +1864,7 @@ theorem continuum_kinetic_phase_master_braid
     (hinside : Z.lt (Z.mul Z.four (Z.mul tNum (Z.cube p)))
                     (Z.mul tDen (Z.mul q (Z.sq (Z.sub (Z.mul Z.three p) q)))))
     (eta n : Z) (heta : Z.lt Z.zero eta) (hn : Z.lt Z.three n) :
-    -- Pillar 1: Boltzmann isotropy, BGK threshold, D2Q5 obstruction, Chapman-Enskog Prandtl gap
+    -- Pillar 1: lattice moments, stated BGK formula sign, D2Q5 obstruction, defined Prandtl constants
     RatQ.eq ⟨d2q9Moment36 0 0, 35⟩ RatQ.one ∧
     RatQ.eq ⟨d2q9Moment36 2 2, 35⟩ RatQ.oneNinth ∧
     (RatQ.lt RatQ.zero (bgkViscosity tau) ↔ RatQ.lt RatQ.half tau) ∧
