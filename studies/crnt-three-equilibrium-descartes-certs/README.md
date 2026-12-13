@@ -11,13 +11,16 @@ rational arithmetic certifies three. The trap is not a curiosity; it is the reas
 every certificate here is issued over exact integers or exact `Fraction`s, with
 floats confined to the deliberately fragile baseline that demonstrates the failure.
 
-The scholarly framing is the three-equilibrium upper bound for mass-action
-networks and Feinberg's deficiency-zero uniqueness theorem, in the line of
-`arXiv:2611.three-equilibrium-bound-375-reaction-networks`. Deficiency-1
+The framing is the three-equilibrium bound for mass-action reaction networks —
+Tang and Zhang's classification of 375 minimal quadratic zero-one networks
+([arXiv:2608.01116](https://arxiv.org/abs/2608.01116)) and Tatsuhiko
+Takimoto's computer-assisted certification of that bound (alphaXiv preprint
+[`2611.three-equilibrium-bound-375-reaction-networks`](https://www.alphaxiv.org/abs/2611.three-equilibrium-bound-375-reaction-networks))
+— alongside Feinberg's deficiency-zero uniqueness theorem. Deficiency-1
 autocatalytic switches (Schlogl-type) can carry three positive steady states per
 stoichiometric compatibility class; matched deficiency-0 weakly-reversible
-networks carry exactly one. We certify both sides of that divide, and we audit the
-certifier itself against adversarial forgeries.
+networks carry exactly one. We certify both sides of that divide, and we audit
+the certifier itself against adversarial forgeries.
 
 ## What is certified
 
