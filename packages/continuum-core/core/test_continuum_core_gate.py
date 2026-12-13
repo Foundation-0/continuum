@@ -396,6 +396,28 @@ def test_tiers_manifests_and_lean() -> None:
         "ERR_IMPORT_MODEL_SHAPE",
         "shape",
     )
+    expect_err(
+        lambda: gate.parse_core_import_model(
+            'def coreModuleNames : List String := {}\ndef coreImportTable : List (List Nat) := []\n'
+        ),
+        "ERR_IMPORT_MODEL_SHAPE",
+        "names non-list",
+    )
+    expect_err(
+        lambda: gate.parse_core_import_model(
+            'def coreModuleNames : List String := []\ndef coreImportTable : List (List Nat) := {}\n'
+        ),
+        "ERR_IMPORT_MODEL_SHAPE",
+        "table non-list",
+    )
+    expect_err(
+        lambda: gate.parse_core_import_model(
+            'def coreModuleNames : List String := ["A"]\n'
+            "def coreImportTable : List (List Nat) :=[[]" + " []" * 5000
+        ),
+        "ERR_IMPORT_MODEL_MISSING",
+        "linear malformed table",
+    )
     expect_err(lambda: gate.check_import_graph({"ContinuumCore": []}, model), "ERR_IMPORT_MODEL_MODULES", "mods")
     expect_err(
         lambda: gate.check_import_graph({"ContinuumCore": [], "ContinuumCore.A": []}, model),

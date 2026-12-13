@@ -83,9 +83,9 @@ Every result below strictly separates machine-checked pure-`Init` Lean `4.36.0` 
 | `core/ContinuumCore/RatQ.lean` | 1618 | `3f7b726235a34085acf7916bb00b2715b8a331c918228500d9eee1a4238b2143` |
 | `core/ContinuumCore/SinEnclosure.lean` | 487 | `a7b939b460aae9b0e70f2da211857143a2411c4caa3dea3c94258053648a078e` |
 | `core/VerifyAxioms.lean` | 464 | `2c647b35894df3292b5a2532742fc0f409a96e17bb3a1ef6d2f6ca11c2998195` |
-| `core/continuum_core_gate.py` | 677 | `e241c451723a374d7f31a6bbdb663ef2dcb8ea440948d6dec086e635325e1d22` |
+| `core/continuum_core_gate.py` | 685 | `f44cb0673bdaf66248774487a94541cad9f85e183dd3dc063d28a04f5579811d` |
 | `core/lake-manifest.json` | 6 | `5411bb03a60e43a287235d2c81cfa4b176900478ddfd0d7a69f4af16141ebe97` |
 | `core/lakefile.toml` | 7 | `06cdcdf94378cc74ca6fc1fcf55e37602e0d029b52d6d56de3ab4e79d9ca592f` |
 | `core/lean-toolchain` | 1 | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
-| `core/test_continuum_core_gate.py` | 512 | `7bb3e8eff772b2182085cbf91dc761c06068ec46748c1f9123a66018872de3d3` |
+| `core/test_continuum_core_gate.py` | 534 | `ca22ad5bbeba505c9806897652c67fcd59df475f5bc3efd3e746ea5bdebc64ea` |
 | `core/verify_continuum_core.py` | 670 | `a75c0e6e7b3e18efd9e7f2c9e8ce335ab3725a146f468bfd97f8b33d86b56daa` |

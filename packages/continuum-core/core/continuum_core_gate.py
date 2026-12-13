@@ -559,8 +559,8 @@ def lean_module_name(rel_path: str) -> str:
     return rel_path[: -len(".lean")].replace("/", ".")
 
 
-_MODEL_NAMES_RE = re.compile(r"def coreModuleNames : List String :=\s*(\[[^\]]*\])")
-_MODEL_TABLE_RE = re.compile(r"def coreImportTable : List \(List Nat\) :=\s*(\[(?:\s*\[[0-9,\s]*\]\s*,?)*\s*\])")
+_MODEL_NAMES_RE = re.compile(r"def coreModuleNames : List String :=\s*")
+_MODEL_TABLE_RE = re.compile(r"def coreImportTable : List \(List Nat\) :=\s*")
 
 
 def parse_core_import_model(bridge_text: str) -> Dict[str, List[str]]:
@@ -569,9 +569,17 @@ def parse_core_import_model(bridge_text: str) -> Dict[str, List[str]]:
     m_table = _MODEL_TABLE_RE.search(bridge_text)
     require(m_names is not None, "ERR_IMPORT_MODEL_MISSING", "coreModuleNames not found")
     require(m_table is not None, "ERR_IMPORT_MODEL_MISSING", "coreImportTable not found")
-    names = json.loads(m_names.group(1))
-    table = json.loads(m_table.group(1))
-    require(len(names) == len(table), "ERR_IMPORT_MODEL_SHAPE", f"{len(names)} names, {len(table)} rows")
+    decoder = json.JSONDecoder()
+    try:
+        names, _ = decoder.raw_decode(bridge_text, m_names.end())
+        table, _ = decoder.raw_decode(bridge_text, m_table.end())
+    except json.JSONDecodeError as exc:
+        raise VerificationError("ERR_IMPORT_MODEL_MISSING", f"malformed import model: {exc.msg}") from None
+    require(
+        isinstance(names, list) and isinstance(table, list) and len(names) == len(table),
+        "ERR_IMPORT_MODEL_SHAPE",
+        f"{type(names).__name__}/{type(table).__name__}",
+    )
     return {names[i]: sorted(names[j] for j in table[i]) for i in range(len(names))}
 
 
