@@ -41,11 +41,35 @@ make -j2 check
 printf '4 2\n1 1\n1 -1\n-1 1\n-1 -1\n' | build/wave
 ```
 
-The CLI reads N, d and N × d numbers and emits the radial diagnostics, volumes and row-major Z10 matrix as JSON. The shared library exposes the complete bank. Tests compile strictly with C11, run ASan and UBSan, compare three isolated rational runs byte for byte and replay [12 × 4 extracted summaries](fixtures/sections.json) with only the standard library. Each summary stores means of twelve consecutive sections and four interleaved column groups, rounded in units of 1/256. CI checks the recorded full-cloud decisions and recomputes small-cloud invariants. A full extraction requires the local inputs below.
+The CLI reads N, d and N × d numbers and emits the radial diagnostics, volumes and row-major Z10 matrix as JSON. The shared library exposes the complete bank. Tests compile strictly with C11, run ASan and UBSan, compare three isolated rational runs byte for byte and replay [12 × 4 extracted summaries](fixtures/sections.json) with only the standard library. Each summary stores means of twelve consecutive sections and four interleaved column groups, rounded in units of 1/256. CI checks the recorded full-cloud decisions and recomputes small-cloud invariants. It also checks that `inputs.lock.json` agrees with every hash in the recorded results. A full extraction requires the local inputs described next.
 
-For the full run, set `CONTINUUM_DATA_ROOT` to a directory containing `hf-datasets`, `Projects` and `.cache/huggingface/hub`, or pass `--root`. The reader imports the local verge and math0 definitions, so use trusted checkouts. The measured replay used Python 3.12, NumPy 2.5.5, PyArrow 26.0.1 and tokenizers 0.23.3. Set `CONTINUUM_MODEL_DIR` to the directory with the 135M config, tokenizer and safetensors from revision `93efa2f097d58c2a74874c7e644dbc9b0cee75a2`. Without that setting the reader uses two layers of the cached 360M model for a distinct comparison. No script downloads weights.
+### Full replay: inputs are pinned, and some are not public
+
+**The full nine-stream replay cannot be run from this repository alone.** It reads local inputs that are not committed here. Several are restricted, and six are not yet pinned (see below). [`inputs.lock.json`](inputs.lock.json) lists every file the replay reads. For each it gives the path relative to its base directory, the expected SHA-256, whether it is public or restricted, and where to get it. It also lists the expected SHA-256 of each extracted table. Only relative paths and hashes are committed, never data.
+
+`make replay` enforces the lock twice:
+
+1. **Before reading anything,** [`scripts/inputs_lock.py`](scripts/inputs_lock.py) hashes every listed input. The run stops with `FAIL` if an input is missing, does not match its pin, or has no pin yet. Imported code (verge, math0) is checked before it is imported.
+2. **After each stream is extracted,** its table hash, and its passage, token and weight hashes where present, must equal the measured run's values in [`fixtures/results.json`](fixtures/results.json). Any difference stops the run.
+
+`make inputs` prints the same report without running anything.
+
+| Status | Inputs | How to obtain |
+|---|---|---|
+| Public, pinned and checked upstream | D3 e5-small tokenizer and weights, D4a SmolLM2-135M config, tokenizer and weights, D5 verge (9 modules), D6 math0 `mzv.py`, D7 Jing Fang table | URL and revision in the lock. D5, D6 and D7 were re-extracted from these sources and match the recorded tables bit for bit. |
+| Restricted, pinned from the measured run | D2 catalog, D3 lexicon panel, D4b two result files, D5b `path.npz` | Held by the Foundation-0 maintainers. Hashes are those the measured run recorded. |
+| **Not yet pinned** | D1 three MaleCNS feather tables, D3 QDL catalog and discipline-text tree, D4a Bayt README | The measured run recorded only derived hashes for these (row counts, passage and token hashes, tables). Until a maintainer pins them, `make replay` stops. |
+
+To pin the remaining inputs, a maintainer with the reference data runs the command below. It fills only null pins. It refuses to write if any existing pin is missing or differs. It never changes an existing pin. Then run `make replay`. Step 2 shows whether the newly pinned files reproduce the measured tables before the lock is committed.
 
 ```sh
+python3 -I -B scripts/inputs_lock.py --root "$CONTINUUM_DATA_ROOT" --model-dir "$CONTINUUM_MODEL_DIR" --record
+```
+
+To replay, set `CONTINUUM_DATA_ROOT` to a directory containing `hf-datasets`, `Projects` and `.cache/huggingface/hub`, or pass `--root`. Set `CONTINUUM_MODEL_DIR` to the SmolLM2-135M files from revision `93efa2f097d58c2a74874c7e644dbc9b0cee75a2`. The lock requires them. The reader imports the pinned verge and math0 code, so use the pinned revisions in the lock. The measured replay used Python 3.12, NumPy 2.5.5, PyArrow 26.0.1 and tokenizers 0.23.3. No script downloads weights. Without `CONTINUUM_MODEL_DIR` the reader would use two layers of the cached 360M model instead. That is a distinct comparison, not a replay of these results. It runs only with `--unlocked`, which skips both checks, prints a warning and marks the output `"input_lock": "bypassed"`.
+
+```sh
+make inputs
 make replay
 python3 -I -B scripts/tables.py build/replay/results.json > build/replay/RESULTS.md
 python3 -I -B scripts/pareto.py build/replay/results.json > build/replay/pareto.svg

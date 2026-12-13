@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import numpy as np
 from analysis_rules import best, classify, compare, frontier
+from inputs_lock import LockError, require_inputs, verify_stream
 
 LIB = ct.CDLL(str(ROOT / "build/libwave.so"))
 LIB.cw_rank_bound.restype = ct.c_double
@@ -367,18 +368,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=os.environ.get("CONTINUUM_DATA_ROOT"))
     parser.add_argument("--output", type=Path, default=ROOT / "build/replay")
+    parser.add_argument("--unlocked", action="store_true",
+                        help="skip inputs.lock.json; the output is then NOT a replay of RESULTS.md")
     args = parser.parse_args()
     if not args.root:
         parser.error("supply --root or CONTINUUM_DATA_ROOT")
+    if args.unlocked:
+        lock = None
+        print("WARNING: --unlocked: inputs are not checked against inputs.lock.json, "
+              "so these results do not reproduce RESULTS.md", file=sys.stderr, flush=True)
+    else:
+        # Check every input before any of them is read or imported.
+        lock = require_inputs(args.root, os.environ.get("CONTINUUM_MODEL_DIR"))
     from clouds import load
     start = time.perf_counter()
     rows, fixtures = [], {}
     for index, (key, x, meta) in enumerate(load(args.root)):
+        if lock is not None:
+            verify_stream(lock, key, meta)
         row, fixtures[key] = analyze(key, x, meta, 17417+17*index)
         rows.append(row)
         print(key, row["peak_kb"], "kB", row["nulls"], flush=True)
     counts = classify(rows)
     result = {"draws": DRAWS, "t": T, "wins": counts, "rows": rows,
+              "input_lock": "bypassed" if lock is None else "verified",
               "elapsed_seconds": time.perf_counter()-start, "peak_kb": peak()}
     args.output.mkdir(parents=True, exist_ok=True)
     for key, value in (("results", result), ("sections", fixtures)):
@@ -389,4 +402,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except LockError as error:
+        sys.exit(f"FAIL {error}")

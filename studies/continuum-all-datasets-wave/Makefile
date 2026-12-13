@@ -9,7 +9,7 @@ HEADERS = $(wildcard csrc/*.h)
 TESTS = $(wildcard tests/*.c)
 PYTHON ?= python3
 
-.PHONY: all check sanitize clean replay
+.PHONY: all check sanitize clean replay inputs
 all: build/libwave.so build/wave
 
 build:
@@ -45,6 +45,12 @@ check: all build/test sanitize
 	$(PYTHON) -I -B scripts/pareto.py | cmp fixtures/pareto.svg -
 	test -z "$$(find . -name __pycache__ -print -quit)"
 
+# Reports every local replay input that is missing, unpinned or changed.
+inputs:
+	$(PYTHON) -I -B scripts/inputs_lock.py
+
+# Refuses to start unless every input matches inputs.lock.json, then checks
+# each extracted table against the measured run before analysing it.
 replay: all
 	$(PYTHON) -I -B -W error scripts/run_all_datasets_continuum_wave.py
 
