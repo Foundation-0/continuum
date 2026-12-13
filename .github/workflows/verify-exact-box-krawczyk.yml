@@ -1,0 +1,28 @@
+name: Exact boxes and Krawczyk certificates
+
+on:
+  pull_request:
+    paths:
+      - "studies/exact-box-krawczyk-compiler/**"
+      - "periodic-table-invariants/periodic_table_certificate.json"
+      - ".github/workflows/verify-exact-box-krawczyk.yml"
+  push:
+    branches: [main]
+    paths:
+      - "studies/exact-box-krawczyk-compiler/**"
+      - "periodic-table-invariants/periodic_table_certificate.json"
+      - ".github/workflows/verify-exact-box-krawczyk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Compare exact certificates in three Python modes and two C11 builds
+        run: bash studies/exact-box-krawczyk-compiler/check.sh
