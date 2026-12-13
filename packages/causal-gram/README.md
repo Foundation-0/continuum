@@ -145,20 +145,30 @@ See [LICENSE](LICENSE) for Apache 2.0. There are no external Lake packages.
 
 ## Verification
 
-Run from this directory with Lean 4.36.0 and Python 3.11+. Set `LOCK` to
-the shared Lean pool lock file. The external meta-audit imports Lean, while
-the library itself imports only Init and local modules.
+Run from this directory with Lean 4.36.0 and Python 3.11+. The external
+meta-audit imports Lean, while the library itself imports only Init and
+local modules. No lock or shared state is needed:
 
 ```sh
 export CUDA_VISIBLE_DEVICES="" LEAN_NUM_THREADS=2
-flock -w 900 "$LOCK" lake build
-flock -w 900 "$LOCK" lake env lean -j2 -DwarningAsError=true VerifyAxioms.lean
-flock -w 900 "$LOCK" lake env lean -j2 -DwarningAsError=true Audit.lean
-LEAN_PATH="$PWD/.lake/build/lib/lean" flock -w 900 "$LOCK" leanchecker --fresh CausalGram
+lake build
+lake env lean -j2 -DwarningAsError=true VerifyAxioms.lean
+lake env lean -j2 -DwarningAsError=true Audit.lean
+LEAN_PATH="$PWD/.lake/build/lib/lean" leanchecker --fresh CausalGram
 python3 -I -B verify_causal_gram.py
 python3 -I -O -B verify_causal_gram.py
 python3 -I -B -W error verify_causal_gram.py
 ```
+
+On a machine that shares a Lean worker pool, prefix each Lean command with
+`flock -w 900 "$LOCK"`, where `LOCK` names the pool's lock file. The lock
+only limits how many builds run at once; it does not change any result.
+
+[verify-causal-gram.yml](../../.github/workflows/verify-causal-gram.yml) runs
+these same steps on every pull request and push to `main` that touches this
+package. It installs the SHA-256-pinned Lean 4.36.0 release, fails if
+`VerifyAxioms.lean` reports any axiom, and checks that the three Python
+modes print byte-identical output on Python 3.11, 3.12 and 3.13.
 
 [VerifyAxioms.lean](VerifyAxioms.lean) lists each theorem explicitly.
 [Audit.lean](Audit.lean) independently visits the imported declarations,
