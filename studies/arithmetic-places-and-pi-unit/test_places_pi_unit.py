@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from itertools import product
 from pathlib import Path
 import sys
 
@@ -108,6 +109,60 @@ def test_zeta_ratio_detects_wrong_value() -> None:
     expect(not inside, "a ratio off by 1/1000 must fall outside the sandwich")
 
 
+def test_mzv_counts_by_enumeration() -> None:
+    dims = v.series_inverse_coeffs(18)
+    for w in range(19):
+        words = sum(1 for n in range(w // 2 + 1) for word in product((2, 3), repeat=n) if sum(word) == w)
+        expect(words == dims[w] == v.words_23(w), f"words in 2 and 3 of weight {w}")
+    # index lists of weight w: positive integers that sum to w, the first at least 2
+    for w in range(2, 9):
+        lists = sum(
+            1
+            for n in range(1, w + 1)
+            for parts in product(range(1, w + 1), repeat=n)
+            if sum(parts) == w and parts[0] >= 2
+        )
+        expect(lists == 2 ** (w - 2), f"index lists of weight {w}")
+    for w in range(3, 19):
+        expect(dims[w] < 2 ** (w - 2), f"dimension below the number of index lists at weight {w}")
+    # a different denominator gives different numbers: 1 / (1 - t - t^2) is the Fibonacci series
+    fib = [1, 1]
+    while len(fib) < 13:
+        fib.append(fib[-1] + fib[-2])
+    expect(fib != v.EXPECTED_MZV_DIMS, "the Fibonacci series must not match")
+
+
+def test_long_continued_fraction() -> None:
+    machin = v.continued_fraction(*v.pi_bounds_machin(180), 150)
+    stormer = v.continued_fraction(*v.pi_bounds_stormer(180), 150)
+    expect(machin == stormer, "150 partial quotients under both formulas")
+    expect(max(machin) == 292 and machin.index(292) == 4, "largest partial quotient among the first 150")
+    expect_refused(lambda: v.continued_fraction(*v.pi_bounds_machin(90), 150), "150 partial quotients from 90 digits")
+    # the exponent bound reported for 22/7: 17^100 lies between 7^145 and 7^146
+    expect(7 ** 145 <= 17 ** 100 < 7 ** 146, "exponent bound for 22/7")
+
+
+def test_fitted_table_controls() -> None:
+    lo, hi = v.pi_bounds_machin()
+    # the search finds an input at least as good as the table's own electron row
+    e_lo, _ = v.table_energy(-1 - Fraction(4, 675) / (lo * lo), -1 - Fraction(4, 675) / (hi * hi), lo, hi)
+    row_miss = (v.ELECTRON_MEV - e_lo) / v.ELECTRON_MEV
+    expect(v.best_fit_miss(v.ELECTRON_MEV, lo, hi) <= row_miss, "search against the electron row")
+    p_lo, _ = v.table_energy(lo * lo, hi * hi, lo, hi)
+    proton_row_miss = (v.PROTON_MEV - p_lo) / v.PROTON_MEV
+    expect(100 * v.best_fit_miss(v.PROTON_MEV, lo, hi) <= proton_row_miss, "search is 100 times closer than the proton row")
+    # with no free integers (x = pi^k or -1 - pi^k) the matches disappear
+    targets = [Fraction(t * t * t + 7, 40) for t in range(1, 191)]
+    saved = v.MAX_INTEGER
+    v.MAX_INTEGER = 1
+    try:
+        matched = sum(v.best_fit_miss(t, lo, hi) <= row_miss for t in targets)
+    finally:
+        v.MAX_INTEGER = saved
+    expect(matched == 0, f"targets matched with no free integers: {matched}")
+    expect_refused(lambda: v.table_energy(Fraction(-1), Fraction(1), lo, hi), "an input interval that crosses zero")
+
+
 def main() -> int:
     test_all_checks_pass()
     test_base_pi_with_second_pi_formula()
@@ -118,6 +173,9 @@ def main() -> int:
     test_polynomial_radical()
     test_log_ratio_comparison()
     test_zeta_ratio_detects_wrong_value()
+    test_mzv_counts_by_enumeration()
+    test_long_continued_fraction()
+    test_fitted_table_controls()
     return 0
 
 

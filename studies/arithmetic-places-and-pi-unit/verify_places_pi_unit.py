@@ -603,6 +603,195 @@ def check_continued_fraction() -> dict:
     return {"partial_quotients": cf, "convergent": "355/113", "error_between": ["1/(294*113^2)", "1/(292*113^2)"]}
 
 
+# ------------------------------------------------ G. the weight grading of multiple zeta values
+
+def binomial(n: int, k: int) -> int:
+    out = 1
+    for i in range(k):
+        out = out * (n - i) // (i + 1)
+    return out
+
+
+def words_23(weight: int) -> int:
+    """Number of words in the letters 2 and 3 whose letters sum to the weight.
+
+    A word with j threes and i twos has weight 2i + 3j, and there are C(i + j, j) of them.
+    """
+    total = 0
+    for j in range(weight // 3 + 1):
+        rest = weight - 3 * j
+        if rest % 2 == 0:
+            total += binomial(rest // 2 + j, j)
+    return total
+
+
+def series_inverse_coeffs(n_max: int) -> list[int]:
+    """Coefficients of 1 / (1 - t^2 - t^3) by solving (1 - t^2 - t^3) * d = 1 term by term."""
+    d = [0] * (n_max + 1)
+    for w in range(n_max + 1):
+        rhs = 1 if w == 0 else 0
+        d[w] = rhs + (d[w - 2] if w >= 2 else 0) + (d[w - 3] if w >= 3 else 0)
+    return d
+
+
+EXPECTED_MZV_DIMS = [1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12]
+
+
+def check_mzv_weights() -> dict:
+    n_max = 30
+    dims = series_inverse_coeffs(n_max)
+    require(dims[: len(EXPECTED_MZV_DIMS)] == EXPECTED_MZV_DIMS, f"dimension series: {dims[:13]}")
+    # multiply back: (1 - t^2 - t^3) * d must be 1 up to the last order kept
+    product = [0] * (n_max + 1)
+    for shift, coeff in ((0, 1), (2, -1), (3, -1)):
+        for w in range(n_max + 1 - shift):
+            product[w + shift] += coeff * dims[w]
+    require(product == [1] + [0] * n_max, "series inverse does not multiply back to 1")
+    for w in range(n_max + 1):
+        require(dims[w] == words_23(w), f"word count differs at weight {w}")
+    # every even weight holds the power of pi^2: the word 2,2,...,2
+    for w in range(0, n_max + 1, 2):
+        require(dims[w] >= 1, f"no room for pi^{w} in weight {w}")
+    # all convergent index lists of weight w: compositions of w with first part >= 2
+    all_indices = {w: 2 ** (w - 2) for w in range(2, n_max + 1)}
+    require(all_indices[12] == 1024 and dims[12] == 12, "weight 12 comparison")
+    return {
+        "dimensions_weight_0_to_12": dims[:13],
+        "weights_checked": n_max,
+        "weight_12": {"index_lists": all_indices[12], "claimed_dimension": dims[12]},
+        "weight_30": {"index_lists": all_indices[30], "claimed_dimension": dims[30]},
+    }
+
+
+# ------------------------------------------------ H. how well rationals approximate pi
+
+def check_pi_approximation() -> dict:
+    lo, hi = pi_bounds_machin(180)
+    require(hi - lo < Fraction(1, 10 ** 170), "wide enclosure needed for many convergents")
+    terms = 150
+    cf = continued_fraction(lo, hi, terms)
+    require(cf[: len(EXPECTED_CF)] == EXPECTED_CF, "prefix of the continued fraction")
+    p_prev, p_cur = 1, cf[0]
+    q_prev, q_cur = 0, 1
+    worst_small = None  # the largest excess exponent among small denominators
+    worst_large = Fraction(0)
+    large_count = 0
+    tested = 0
+    biggest = (0, 0)
+    for n in range(1, terms):
+        a_next = cf[n]
+        # error of p_cur/q_cur lies strictly between 1/((a_next+2) q^2) and 1/(a_next q^2)
+        err_lo = min(abs(lo - Fraction(p_cur, q_cur)), abs(hi - Fraction(p_cur, q_cur)))
+        err_hi = max(abs(lo - Fraction(p_cur, q_cur)), abs(hi - Fraction(p_cur, q_cur)))
+        require(err_hi < Fraction(1, a_next * q_cur * q_cur), f"upper error bound at convergent {n}")
+        require(err_lo > Fraction(1, (a_next + 2) * q_cur * q_cur), f"lower error bound at convergent {n}")
+        if a_next > biggest[0]:
+            biggest = (a_next, n)
+        if q_cur > 1:
+            # smallest m with (a_next + 2)^100 < q^m: the exponent is below 2 + m/100
+            m = 1
+            while (a_next + 2) ** 100 >= q_cur ** m:
+                m += 1
+            excess = Fraction(m, 100)
+            tested += 1
+            if q_cur >= 10 ** 20:
+                large_count += 1
+                worst_large = max(worst_large, excess)
+            elif worst_small is None or excess > worst_small[0]:
+                worst_small = (excess, f"{p_cur}/{q_cur}")
+        p_prev, p_cur = p_cur, a_next * p_cur + p_prev
+        q_prev, q_cur = q_cur, a_next * q_cur + q_prev
+    require(worst_small is not None and worst_small[1] == "22/7", f"worst small convergent: {worst_small}")
+    require(worst_large < Fraction(15, 100), f"excess exponent for large denominators: {worst_large}")
+    return {
+        "partial_quotients_certified": terms,
+        "convergents_tested": tested,
+        "largest_partial_quotient": {"value": biggest[0], "index": biggest[1]},
+        "worst_convergent": {"fraction": worst_small[1], "exponent_below": str(2 + worst_small[0])},
+        "denominators_above_1e20": {"count": large_count, "exponent_below": str(2 + worst_large)},
+    }
+
+
+# ------------------------------------------------ I. a fitted mass table (Zenodo 24616012)
+
+ELECTRON_MEV = Fraction(51099895069, 10 ** 11)          # CODATA 2022
+ELECTRON_SIGMA = Fraction(16, 10 ** 11)
+PROTON_MEV = Fraction(93827208943, 10 ** 8)             # CODATA 2022
+PROTON_SIGMA = Fraction(29, 10 ** 8)
+ALPHA_INVERSE = Fraction(137035999177, 10 ** 9)         # CODATA 2022
+MAX_INTEGER = 1000                                      # the table's own integers reach 2000
+
+
+def table_energy(x_lo: Fraction, x_hi: Fraction, pi_lo: Fraction, pi_hi: Fraction) -> tuple[Fraction, Fraction]:
+    """E(x) = E_star (1 + 1/x) with E_star = 120 m_e c^2 / (alpha pi^2), as an interval in MeV."""
+    star_lo = 120 * ELECTRON_MEV * ALPHA_INVERSE / (pi_hi * pi_hi)
+    star_hi = 120 * ELECTRON_MEV * ALPHA_INVERSE / (pi_lo * pi_lo)
+    require((x_lo > 0) == (x_hi > 0), "x interval crosses zero")
+    f_lo, f_hi = 1 + 1 / x_hi, 1 + 1 / x_lo
+    require(f_lo > 0, "negative energy")
+    return star_lo * f_lo, star_hi * f_hi
+
+
+def best_fit_miss(target: Fraction, pi_lo: Fraction, pi_hi: Fraction) -> Fraction:
+    """Smallest certified relative miss over x = -1 - (p/q) pi^k or x = (p/q) pi^k, p, q <= MAX_INTEGER."""
+    pi_mid = (pi_lo + pi_hi) / 2
+    star_mid = 120 * ELECTRON_MEV * ALPHA_INVERSE / (pi_mid * pi_mid)
+    ratio = target / star_mid
+    below = ratio < 1
+    y = ratio / (1 - ratio) if below else 1 / (ratio - 1)
+    best = None
+    for k in range(-2, 3):
+        scale = pi_mid ** k if k >= 0 else 1 / pi_mid ** (-k)
+        r = (y / scale).limit_denominator(MAX_INTEGER)
+        if r <= 0 or r.numerator > MAX_INTEGER:
+            continue
+        if k >= 0:
+            y_lo, y_hi = r * pi_lo ** k, r * pi_hi ** k
+        else:
+            y_lo, y_hi = r / pi_hi ** (-k), r / pi_lo ** (-k)
+        x_lo, x_hi = (-1 - y_hi, -1 - y_lo) if below else (y_lo, y_hi)
+        e_lo, e_hi = table_energy(x_lo, x_hi, pi_lo, pi_hi)
+        miss = max(abs(e_lo - target), abs(e_hi - target)) / target
+        if best is None or miss < best:
+            best = miss
+    return best if best is not None else Fraction(1)
+
+
+def check_fitted_table() -> dict:
+    lo, hi = pi_bounds_machin()
+    star_lo, star_hi = table_energy(Fraction(10 ** 30), Fraction(10 ** 30), lo, hi)
+    require(Fraction(8514049, 10 ** 4) < star_lo and star_hi < Fraction(8514050, 10 ** 4), "E_star in MeV")
+
+    # two rows of the table, recomputed: x = -1 - 4/(675 pi^2) and x = pi^2
+    e_lo, e_hi = table_energy(-1 - Fraction(4, 675) / (lo * lo), -1 - Fraction(4, 675) / (hi * hi), lo, hi)
+    require(Fraction(510894, 10 ** 6) < e_lo and e_hi < Fraction(510896, 10 ** 6), "electron row")
+    electron_sigmas = ((ELECTRON_MEV - e_hi) / ELECTRON_SIGMA).__floor__()
+    # the electron mass is an input to E_star, so this row returns its own input times a fixed factor
+    require(Fraction(99979, 10 ** 5) < e_lo / ELECTRON_MEV and e_hi / ELECTRON_MEV < Fraction(99980, 10 ** 5),
+            "electron row as a multiple of its input")
+    p_lo, p_hi = table_energy(lo * lo, hi * hi, lo, hi)
+    require(Fraction(937670, 10 ** 3) < p_lo and p_hi < Fraction(937671, 10 ** 3), "proton row")
+    proton_sigmas = ((PROTON_MEV - p_hi) / PROTON_SIGMA).__floor__()
+    require(electron_sigmas > 600000 and proton_sigmas > 2000000, "the rows miss by many standard errors")
+
+    # null test: arbitrary target energies, same family of inputs
+    electron_row_miss = (ELECTRON_MEV - e_lo) / ELECTRON_MEV       # about 0.0203 percent
+    targets = [Fraction(t * t * t + 7, 40) for t in range(1, 191)]  # 0.2 MeV to 171 GeV
+    misses = [best_fit_miss(t, lo, hi) for t in targets]
+    as_good = sum(m <= electron_row_miss for m in misses)
+    ten_times_better = sum(10 * m <= electron_row_miss for m in misses)
+    require(2 * as_good > len(targets), "expected most arbitrary targets to be matched")
+    return {
+        "E_star_MeV_between": ["851.4049", "851.4050"],
+        "electron_row_miss_in_standard_errors_above": electron_sigmas,
+        "electron_row_over_input_electron_mass_between": ["0.99979", "0.99980"],
+        "proton_row_miss_in_standard_errors_above": proton_sigmas,
+        "null_targets": len(targets),
+        "null_targets_matched_as_well_as_the_electron_row": as_good,
+        "null_targets_matched_ten_times_better": ten_times_better,
+    }
+
+
 CHECKS = [
     ("pi_enclosure", check_pi_enclosure),
     ("A_places_product_formula", check_places),
@@ -611,6 +800,9 @@ CHECKS = [
     ("D_curve_zeros", check_curve_zeros),
     ("E_pi_denominator", check_pi_denominator),
     ("F_continued_fraction", check_continued_fraction),
+    ("G_mzv_weights", check_mzv_weights),
+    ("H_pi_approximation", check_pi_approximation),
+    ("I_fitted_table", check_fitted_table),
 ]
 
 

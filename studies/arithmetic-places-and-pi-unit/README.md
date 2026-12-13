@@ -1,13 +1,13 @@
 # Arithmetic places and the unit $\pi$
 
-A study note with exact checks. It reads Levent Alpöge's post of 7 December 2026 and its Lean statements archive against the thesis in [`thesis/continuum.md`](../../thesis/continuum.md), and it tests three number systems built on $\pi$: $\pi$ as the unit, base $\pi$, and $\pi$ fixed in the denominator.
+A study note with exact checks. It reads Levent Alpöge's post of 7 December 2026 and its Lean statements archive against the thesis in [`thesis/continuum.md`](../../thesis/continuum.md), and it tests three number systems built on $\pi$: $\pi$ as the unit, base $\pi$, and $\pi$ fixed in the denominator. A later section reads three more sources: OpenAI's manuscripts of 12 December on the same problems, a preprint on quantum gravity, and a Zenodo preprint on electromagnetism.
 
 ## Labels
 
 | Label | Meaning |
 |---|---|
 | `known` | A published theorem, cited. Not proved here. |
-| `claimed` | Stated in the post or its archive. No public proof on 13 December 2026. |
+| `claimed` | Stated by a source read here. Not reviewed, and not verified here. Where the source ships a Lean proof, the row says so. |
 | `checked` | Recomputed by [`verify_places_pi_unit.py`](verify_places_pi_unit.py) in exact integer and fraction arithmetic. |
 | `reading` | An interpretation offered here. It could be wrong without any theorem failing. |
 | `not supported` | Tested here and found to give nothing new. |
@@ -33,6 +33,63 @@ I read the short files in full and the long ones at the level of their final `St
 | 5. Zilber–Pink | `ZilberPinkConjecture`, `ZilberPinkHeights` | Finiteness of optimal subvarieties, with height bounds. |
 | 7. ERH, Artin, Dedekind | `ExtendedRiemannHypothesis`, `ArtinHolomorphy`, `DedekindConjecture` | For every number field, each zero of its zeta function with positive real part has real part $1/2$. |
 | 8. Corollaries | `SkolemProblem`, `SkolemPositivity`, `ErdosSzemeredi`, `FueterPolyaConjecture`, `FueterPolyaExplicit`, `PolynomialValues`, `FourTermEquation`, `ClassGroupsAndFields`, `TorsionConjecture`, `SerreUniformityQuestion` | A computable bound on the first zero of an integer linear recurrence. |
+
+## Later sources
+
+| Source | What it is | State of verification |
+|---|---|---|
+| [openai/math](https://github.com/openai/math/blob/main/history.md#december-12-2026), commit `0a7d702b`, entry of 12 December 2026 | Twelve manuscripts by an unnamed internal OpenAI model. They cover abc with an explicit bound, Vojta's inequality, Zilber–Pink, the extended Riemann hypothesis, Schanuel's conjecture, and the independence of $\pi$ and the odd zeta values. | The repository calls its contents "raw research data" at "different stages of verification". Its Lean library has 210,925 files and 37.7 million lines, and its catalogue lists these results as formalized. A text search finds no `sorry` term and no `axiom` declaration in the library. I did not build it. |
+| [arXiv:2611.34924v4](https://arxiv.org/abs/2611.34924), V. Chandrasekaran, "An algebraic quantization of gravity from the null cone" | A 115-page proposal to quantize general relativity on intersecting light cones. | A physics preprint, not peer reviewed. Its acknowledgements say several calculations and proofs were developed with GPT-6 Astra. |
+| [Zenodo 24616012](https://doi.org/10.5281/zenodo.24616012), anonymous, "The Intrinsic Geometry of Electromagnetism is the Poincaré Homology Sphere" | A Maxwell field on a quotient of the 3-sphere, and a table that matches particle masses. | Not reviewed. The Maxwell field reads as correct. The mass table is `not supported` (check I). |
+
+### Two routes to the same theorems
+
+| | Alpöge archive | OpenAI repository |
+|---|---|---|
+| abc over the rationals, $\varepsilon = 1/(n+1)$ | $c \le 2^{2^{2^{12n+90}}} \operatorname{rad}(abc)^{1+\varepsilon}$ | $c \le \max\{\mathrm{tow}_6(10^{15}(n+2)),\ \operatorname{rad}(abc)^{1+\varepsilon}\}$, where $\mathrm{tow}_6(t)$ is $t$ with the map $t \mapsto 2^t$ applied six times |
+| Proofs | not public | manuscripts public, Lean library in the repository |
+| The new object | not public | invariants of tensors, compared across places |
+| A bound on the number of rational points of a curve from its genus and field alone | claimed (`UniformMordellCount`) | the Lean notes say this is not obtained |
+| Schanuel's conjecture, odd zeta values | not in the archive | claimed |
+
+Both bounds for abc are `claimed`. They do not conflict. Each constant is at least $2^{2^{2^{90}}}$, far above every triple that has been computed, so known triples cannot test either one.
+
+The OpenAI manuscripts make their new object public. A *tensor* is an array of numbers with several indices, and each index sits at a site. A *spectral point* is a number assigned to every tensor that cannot increase when a linear map is applied at one site, that adds under direct sums and that multiplies under tensor products. Strassen (1988) proved that these numbers together decide when many copies of one tensor can be turned into many copies of another (`known`).
+
+- `claimed` (OpenAI, 24 November): the sites can be placed in Euclidean space so that the price of sharing one bit between two sites, the logarithm of a spectral point, equals their distance. For several sites the price is the mean width of their convex hull.
+- `claimed` (OpenAI, 12 December, "Adelic comparison for tensors and Hodge filtrations"): over a number field these prices can be measured at every place. Each local value is at most one global value plus $\lambda$ times the logarithm of the local size, and the total slack is at most $\lambda$ times the height. The manuscript presents this as an extension of the product formula, and asks what can play the part of the determinant when a tensor has more than two indices.
+
+`reading`:
+
+- The first version of this note asked two questions of any new definition: does it treat all places alike, and does it give the integers a derivative. For the OpenAI route the first answer is yes. The second is no. The new object generalizes the determinant and the rank, and my guess about a derivative does not describe it. Alpöge's definition is still unpublished.
+- Section I.3 of the thesis treats changes of observation as a monoid, because some of them lose information. Spectral points are the invariants of exactly such a monoid: local linear maps, invertible or not. Strassen's theorem is a worked case in which the invariants over every allowed probe determine the object.
+- Section II.4 holds as a conjecture that space is the shape of correlation. In the November manuscript distance is defined as the price of a shared bit. That is a claimed theorem of algebra with no physics in it.
+
+### Gravity from the null cone
+
+`claimed` by the preprint: general relativity in four dimensions can be quantized on the boundary of a *causal diamond*, the region between a future light cone and a past light cone. With Newton's constant and Planck's constant both finite, a diamond of bounded size has a finite-dimensional space of states, and the area of the surface where the cones meet takes discrete values. The argument for finiteness uses invariance under changes of coordinates, together with the focusing of light rays by gravity.
+
+`reading`, by thesis section:
+
+- I.1: the theory is built from regions and their overlaps. Amplitudes for a large region come from gluing smaller ones and summing over the states on the shared boundary.
+- I.2: the clock is part of the system. The paper defines a "gravitational clock" read where two light cones meet, and says that clocks and reference frames "belong to the same quantum system as spacetime itself".
+- I.3: the observer's frame is kept as a degree of freedom, and invariance is required of the system and frame together. The thesis says to discard what covaries with the probe. This is a second option: include the probe and describe the pair. Earlier work in this line showed that adding an observer's clock gives a well-defined entropy (`known`: Witten 2022; Chandrasekaran, Longo, Penington and Witten 2023).
+- II.4: a connected slice of space is represented as an entangled state on two disconnected pieces (Section 5.7 of the preprint).
+- The discreteness here is an output. The starting point is a continuum theory, and the finite count of states follows from an invariance. That agrees with the second point of evidence against the hypothesis below.
+
+### The Zenodo table
+
+The preprint gives a field on the 3-sphere divided by the binary icosahedral group, a group of 120 unit quaternions, and sets an energy scale $E_* = 120\, m_e c^2/(\alpha\pi^2) \approx 851.405$ MeV. The $\pi^2$ comes from the volume of the 3-sphere, $2\pi^2 R^3$.
+
+- `reading`: the field solves Maxwell's equations. The proof uses only that the frame is invariant under left multiplication, so it works for the quotient by any finite group of unit quaternions, with 120 replaced by the size of that group. Maxwell's equations do not select the icosahedral group or the number 120.
+- The table reads $E(x) = E_*(1 + 1/x)$ and lists, for chosen inputs $x$, the nearest measured particle mass. Any energy can be reached by some $x$. The inputs are picked after the fact: $x = -1 - 4/(675\pi^2)$ for the electron, $x = \pi^2$ for the proton.
+- `checked` (check I): the electron mass is an input to $E_*$. The electron row returns that input times a fixed factor between 0.99979 and 0.99980.
+- `checked` (check I): the electron row misses the measured electron mass by more than 647,000 standard errors and the proton row by more than 2,075,000.
+- `checked` (check I): of 190 arbitrary target energies between 0.2 MeV and 171 GeV, 188 are matched at least as well as the electron row by an input of the same form with integers up to 1,000. 178 are matched ten times better. With no free integers, none of the 190 is matched.
+
+`not supported`. A match of this quality carries no information.
+
+The space itself does belong to Section II.2 of the thesis. The 3-sphere divided by this group equals $SO(3)/I$, the space of all orientations of an icosahedron (`known`). In the thesis's notation it is $G/H$ for rotational symmetry broken to icosahedral symmetry, and its fundamental group, with 120 elements, classifies the line defects of such a medium (`known`; Mermin 1979).
 
 ## Ties to the thesis
 
@@ -109,6 +166,8 @@ In $\mathbb{Z}[x]$ the abc statement is a theorem with a short proof. For coprim
 
 The identity $x + 1 = (x+1)$ meets the polynomial bound with equality. At $x = 8$ it reads $1 + 8 = 9$, with radical 6, below 9. The polynomial $x$ has one simple root. The integer $8 = 2^3$ is a cube. Substituting a number for $x$ destroys the derivative, and with it the proof.
 
+`claimed` (OpenAI, Lean statements `AlgebraicIndependenceEPi` and `PiPolynomialApproximation`): $e$ and $\pi$ satisfy no polynomial relation together, so the system generated by both is a copy of the polynomials in two free variables. For integer polynomials $P$ of degree at most $d$ with coefficients up to $H$, the smallest nonzero $\lvert P(\pi)\rvert$ is $H^{-d+o(1)}$. In words, the copy of $\mathbb{Z}[x]$ made from $\pi$ is spread through the real line as evenly as a generic number would spread it.
+
 `reading`: making $\pi$ the unit turns integers into polynomials, and polynomials are the easy case. The hard direction is the reverse one: an operation on the integers themselves that does the work of $d/dx$. A definition that unlocks abc has to supply something of that kind.
 
 The unit $\pi$ also has a physical meaning (`known`). The numbers $n\pi$ are the zeros of the sine function and the vibration frequencies of a string of length 1. In that unit the integers are the spectrum of the simplest vibrating continuum.
@@ -133,6 +192,8 @@ Writing numbers in a non-integer base is `known` (Rényi 1957, Parry 1960). In b
 
 It does work as an instrument for Section I.3. Digit strings are artifacts of the probe. Even whether a number's digits look random depends on the base (`known`, Schmidt 1960). The expansion that needs no base is the continued fraction: $\pi = [3; 7, 15, 1, 292, 1, 1, 1, 2, 1, 3, 1, 14, \dots]$, and the error of $355/113$ lies between $1/(294\cdot 113^2)$ and $1/(292\cdot 113^2)$ (`checked`, check F). `EffectiveRoth.lean` is a statement about this base-free kind of approximation. It applies to algebraic numbers, and $\pi$ is not one.
 
+`claimed` (OpenAI, family 017 of September 2026, Lean statement `PiExponent`): $\pi$ obeys the same bound. For every $\nu > 2$, $\lvert \pi - p/q \rvert \ge q^{-\nu}$ for all large $q$. The best published result before this was an exponent of about 7.1 (Zeilberger and Zudilin, 2020). `checked` (check H): 150 terms of the continued fraction of $\pi$ give 148 rational approximations with denominator above 1. The worst is $22/7$, with exponent below 3.46. For the 114 convergents with denominator above $10^{20}$ the exponent stays below 2.06. The data agree with the claim and cannot prove it.
+
 ### 3. $\pi$ fixed in the denominator
 
 As a bare system, the numbers $a/\pi$ are again a relabelled copy of the integers under addition. Closing under multiplication gives polynomials in $1/\pi$. Allowing both $\pi$ and $1/\pi$ gives a system graded by the power of $\pi$.
@@ -144,6 +205,8 @@ The idea has content when the power of $\pi$ is matched to the object (`known` u
 - The number of zeta zeros up to height $T$ is about $\frac{T}{2\pi}\log\frac{T}{2\pi e}$. The natural unit of height is $2\pi$.
 - A string of length 1 has about $\omega/\pi$ modes below frequency $\omega$ (Weyl's law in one dimension).
 - Deligne's conjecture (1979) says that special values of L-functions, divided by the right period, are rational. The power of $\pi$ in the period is the weight.
+
+The odd values $\zeta(3), \zeta(5), \dots$ are the test of the idea. `claimed` (OpenAI, Lean statements `HoffmanBasis` and `ZagierMZV`): $\pi, \zeta(3), \zeta(5), \dots$ satisfy no polynomial relation at all. No power of $\pi$ in the denominator makes an odd zeta value rational, and each odd value is a new independent unit. The same manuscript claims Zagier's formula for the *multiple zeta values*, the numbers obtained from nested sums of the same kind. Graded by weight, where $\pi^2$ has weight 2, the space of weight $w$ has dimension equal to the coefficient of $t^w$ in $1/(1 - t^2 - t^3)$. That the dimension is at most this is `known` (Terasoma 2002; Brown 2012). `checked` (check G): the series gives $1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12$ for weights 0 to 12 and matches the count of words in the letters 2 and 3 up to weight 30. In weight 12 there are 1,024 nested sums and the dimension is 12.
 
 `reading`: dividing by the right power of $\pi$ puts the real place on the same footing as the primes. Of the three systems this is the one mathematics already uses, and the one worth building on.
 
@@ -162,7 +225,8 @@ Evidence against:
 1. The integers are forced. Any system with addition, multiplication, 0 and 1 receives exactly one structure-preserving map from $\mathbb{Z}$ (`known`). No sense organ is involved in that.
 2. Invariants of continuous things are integers: the genus, the winding numbers $\pi_k$ of Section II.2, the Betti numbers behind Section I.4. A quantity that cannot change under continuous deformation can only jump. In the thesis's own terms the integers are the invariant, and the net is something else. Faltings's theorem (1983) is the sharpest case: an integer read off the continuous shape of a curve, its genus, decides whether the rational points are finite. The archive claims effective bounds for that theorem.
 3. The $p$-adic integers are uncountable and complete, like the real line, and totally disconnected, like a set of digits (`known`). The count of names against the count of points, used in the thesis's second paragraph, does not separate the discrete from the continuous.
-4. If the post's claims hold, the limit that moved was the search for a definition and the length of the proofs. That limit is human bandwidth. The work was done in finite strings checked by a kernel, about the integers.
+4. If the post's claims hold, the limit that moved was the search for a definition and the length of the proofs. That limit is human bandwidth. The work was done in finite strings checked by a kernel, about the integers. The later sources point the same way. The OpenAI repository holds 37.7 million lines of Lean, and the gravity preprint reports about 400 million tokens of model use.
+5. In the gravity preprint the finite number of states is derived from a continuum theory by an invariance (`claimed`). Discreteness appears there as a result.
 
 `reading`: "discrete" covers three different things. Notation (digits, base, grids) is a human choice, and the thesis is right to quotient it out. Integer invariants of continuous objects are forced. The ring $\mathbb{Z}$ is forced, and the post's line about "finally being able to meet the integers" treats it as the deep object. The hypothesis holds for the first and fails for the other two.
 
@@ -172,16 +236,20 @@ Evidence against:
 2. Section I.3: add the height as a worked example of $F^{\mathrm{inv}}$.
 3. Section III: add zeta functions of curves over finite fields as an exact case of $s_n$, with the integers as the open case.
 4. Section I.4 or III: state that integer invariants are what invariance under deformation produces.
+5. Section I.3: name the second way to handle the probe, which is to keep it as part of the system. Cite the observer's clock (Witten 2022) as `known` and the null cone preprint as `claimed`.
+6. Section II.4: add Strassen's spectrum as a `known` case in which invariants under lossy local maps determine the object, and the Euclidean pricing of shared bits as a `claimed` case of distance defined from correlation.
 
 ## What would change this note
 
-The proofs and the definition, once public. Two questions to ask of the definition: does it treat all places alike, and does it give the integers an operation that plays the part of a derivative or a Frobenius map. The `claimed` rows should then be regraded.
+The proofs and the definition behind the Alpöge archive, once public. Two questions to ask of the definition: does it treat all places alike, and does it give the integers an operation that plays the part of a derivative or a Frobenius map. The OpenAI route answers yes to the first and no to the second (see "Two routes to the same theorems").
+
+A build of the OpenAI Lean library for families 382 to 384 and 017, and review by number theorists of both sets of statements. The `claimed` rows should then be regraded.
 
 ## Reproduce
 
 ```bash
 cd studies/arithmetic-places-and-pi-unit
-python3 -I -B verify_places_pi_unit.py          # 7 PASS lines, exit code 0, about 5 seconds
+python3 -I -B verify_places_pi_unit.py          # 10 PASS lines, exit code 0, about 5 seconds
 python3 -I -B verify_places_pi_unit.py --json   # the computed figures
 python3 -I -B test_places_pi_unit.py            # prints nothing on success, exit code 0
 ```
@@ -192,12 +260,16 @@ python3 -I -B test_places_pi_unit.py            # prints nothing on success, exi
 - The checks cover finite boxes. They illustrate the cited theorems and do not prove them.
 - This study has no sealed certificate, no AST hygiene scan and no CI workflow, unlike the other studies here.
 - The post is quoted as it was given to this session. I did not read it on X.
+- The OpenAI manuscripts were read at the level of abstracts, introductions and Lean statements. The gravity preprint was read in its abstract, introduction, Sections 2, 5.4 and 7, and acknowledgements. Their arguments were not checked.
+- Check I uses the electron and proton masses and the fine-structure constant from CODATA 2022.
 
 ## References
 
 - Bertrand-Mathis, A. (1986). Développement en base $\theta$. Bull. Soc. Math. France 114, 271–323.
+- Brown, F. (2012). Mixed Tate motives over $\mathbb{Z}$. Ann. of Math. 175, 949–976.
 - Bombieri, E. (1974). Counting points on curves over finite fields (d'après S. A. Stepanov). Séminaire Bourbaki 430.
 - Bost, J.-B., Connes, A. (1995). Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory. Selecta Math. 1, 411–457.
+- Chandrasekaran, V., Longo, R., Penington, G., Witten, E. (2023). An algebra of observables for de Sitter space. JHEP 02, 082.
 - Dedekind, R., Weber, H. (1882). Theorie der algebraischen Functionen einer Veränderlichen. J. reine angew. Math. 92, 181–290.
 - Deligne, P. (1979). Valeurs de fonctions L et périodes d'intégrales. Proc. Symp. Pure Math. 33, part 2, 313–346.
 - Deuring, M. (1941). Die Typen der Multiplikatorenringe elliptischer Funktionenkörper. Abh. Math. Sem. Hamburg 14, 197–272.
@@ -206,10 +278,15 @@ python3 -I -B test_places_pi_unit.py            # prints nothing on success, exi
 - Kronecker, L. (1857). Zwei Sätze über Gleichungen mit ganzzahligen Coefficienten. J. reine angew. Math. 53, 173–175.
 - Lindemann, F. (1882). Über die Zahl $\pi$. Math. Ann. 20, 213–225.
 - Mason, R. C. (1984). Diophantine Equations over Function Fields. LMS Lecture Note Series 96.
+- Mermin, N. D. (1979). The topological theory of defects in ordered media. Rev. Mod. Phys. 51, 591–648.
 - Ostrowski, A. (1916). Über einige Lösungen der Funktionalgleichung $\varphi(x)\varphi(y) = \varphi(xy)$. Acta Math. 41, 271–284.
 - Parry, W. (1960). On the $\beta$-expansions of real numbers. Acta Math. Acad. Sci. Hungar. 11, 401–416.
 - Rényi, A. (1957). Representations for real numbers and their ergodic properties. Acta Math. Acad. Sci. Hungar. 8, 477–493.
 - Schmidt, W. M. (1960). On normal numbers. Pacific J. Math. 10, 661–672.
 - Stepanov, S. A. (1969). On the number of points of a hyperelliptic curve over a finite prime field. Izv. Akad. Nauk SSSR Ser. Mat. 33, 1171–1181.
 - Stothers, W. W. (1981). Polynomial identities and Hauptmoduln. Quart. J. Math. Oxford 32, 349–370.
+- Strassen, V. (1988). The asymptotic spectrum of tensors. J. reine angew. Math. 384, 102–152.
 - Tate, J. (1950). Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton.
+- Terasoma, T. (2002). Mixed Tate motives and multiple zeta values. Invent. Math. 149, 339–369.
+- Witten, E. (2022). Gravity and the crossed product. JHEP 10, 008.
+- Zeilberger, D., Zudilin, W. (2020). The irrationality measure of $\pi$ is at most 7.103205334137…. Moscow J. Comb. Number Theory 9, 407–419.
