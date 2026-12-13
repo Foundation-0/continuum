@@ -1,0 +1,7 @@
+name = "WallBreakerA"
+version = "0.1.0"
+defaultTargets = ["WallBreakerA"]
+
+[[lean_lib]]
+name = "WallBreakerA"
+globs = ["WallBreakerA", "WallBreakerA.*"]
