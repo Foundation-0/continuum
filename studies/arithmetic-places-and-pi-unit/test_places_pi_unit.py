@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Controls for verify_places_pi_unit.py. Prints nothing and exits 0 on success."""
+"""Controls for verify_places_pi_unit.py and oracle_independent.py. Prints nothing and exits 0 on success."""
 from __future__ import annotations
 
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
+import json
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import oracle_independent as o  # noqa: E402
 import verify_places_pi_unit as v  # noqa: E402
 
 
@@ -163,6 +165,43 @@ def test_fitted_table_controls() -> None:
     expect_refused(lambda: v.table_energy(Fraction(-1), Fraction(1), lo, hi), "an input interval that crosses zero")
 
 
+def expect_oracle_refused(fn, msg: str) -> None:
+    try:
+        fn()
+    except o.OracleError:
+        return
+    raise SystemExit(f"FAIL not refused by the oracle: {msg}")
+
+
+def test_three_formulas_for_pi_agree() -> None:
+    enclosures = [v.pi_bounds_machin(), v.pi_bounds_stormer(), o.pi_bounds_bbp()]
+    expect(max(lo for lo, _ in enclosures) <= min(hi for _, hi in enclosures), "Machin, Stormer and BBP enclosures overlap")
+    expect_oracle_refused(lambda: o.pi_bounds_bbp(terms=20), "a BBP enclosure from 20 terms")
+
+
+def test_oracle_rejects_tampered_figures() -> None:
+    figures = json.loads((Path(__file__).resolve().parent / "figures.json").read_text(encoding="utf-8"))
+    for name, fn in o.ORACLES:
+        fn(figures[name])
+    places = dict(figures["A_places_product_formula"], all_places_but_2_changes=15)
+    expect_oracle_refused(lambda: o.oracle_places(places), "a wrong count for the heights without the place 2")
+    curves = dict(figures["D_curve_zeros"], curves_checked=19967)
+    expect_oracle_refused(lambda: o.oracle_curves(curves), "a wrong curve count")
+    table = dict(figures["I_fitted_table"], electron_row_miss_in_standard_errors_above=647346)
+    expect_oracle_refused(lambda: o.oracle_table(table), "a wrong electron row miss")
+    table = dict(figures["I_fitted_table"], null_targets_matched_as_well_as_the_electron_row=189)
+    expect_oracle_refused(lambda: o.oracle_table(table), "more null matches than a full search finds")
+
+
+def test_oracle_search_against_a_double_loop() -> None:
+    for y in (Fraction(7, 13), Fraction(355, 113), Fraction(1, 97), Fraction(41, 3), Fraction(5, 1000)):
+        best = min(abs(Fraction(p, q) - y) for p in range(1, 31) for q in range(1, 31))
+        expect(abs(o.nearest_in_box(y, 30) - y) == best, f"nearest fraction to {y} in a 30 by 30 box")
+    expect(o.primitive_height([Fraction(3, 4), Fraction(-5, 6), Fraction(7, 10)]) == 50, "height of (45 : -50 : 42)")
+    expect(o.height_without_two([Fraction(1), Fraction(8), Fraction(9)]) == 9, "sizes of (1 : 8 : 9) away from 2")
+    expect(o.height_without_two([Fraction(2), Fraction(16), Fraction(18)]) == 18, "sizes of (2 : 16 : 18) away from 2")
+
+
 def main() -> int:
     test_all_checks_pass()
     test_base_pi_with_second_pi_formula()
@@ -176,6 +215,9 @@ def main() -> int:
     test_mzv_counts_by_enumeration()
     test_long_continued_fraction()
     test_fitted_table_controls()
+    test_three_formulas_for_pi_agree()
+    test_oracle_rejects_tampered_figures()
+    test_oracle_search_against_a_double_loop()
     return 0
 
 

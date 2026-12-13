@@ -50,6 +50,30 @@ jobs:
           cmp -s "${RUNNER_TEMP}/fig1.json" "${RUNNER_TEMP}/fig3.json"
           cmp -s "${RUNNER_TEMP}/fig1.json" figures.json
 
+      - name: Recompute checks A, D and I by a second route across 3 isolated modes
+        working-directory: studies/arithmetic-places-and-pi-unit
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -I -B oracle_independent.py > "${RUNNER_TEMP}/ora1.bin"
+          python3 -I -O -B oracle_independent.py > "${RUNNER_TEMP}/ora2.bin"
+          python3 -I -B -W error oracle_independent.py > "${RUNNER_TEMP}/ora3.bin"
+          test "$(grep -c '^PASS ' "${RUNNER_TEMP}/ora1.bin")" -eq 3
+          cmp -s "${RUNNER_TEMP}/ora1.bin" "${RUNNER_TEMP}/ora2.bin"
+          cmp -s "${RUNNER_TEMP}/ora1.bin" "${RUNNER_TEMP}/ora3.bin"
+          cat "${RUNNER_TEMP}/ora1.bin"
+          python3 -I -B oracle_independent.py --json > "${RUNNER_TEMP}/orafig1.json"
+          python3 -I -O -B oracle_independent.py --json > "${RUNNER_TEMP}/orafig2.json"
+          python3 -I -B -W error oracle_independent.py --json > "${RUNNER_TEMP}/orafig3.json"
+          cmp -s "${RUNNER_TEMP}/orafig1.json" "${RUNNER_TEMP}/orafig2.json"
+          cmp -s "${RUNNER_TEMP}/orafig1.json" "${RUNNER_TEMP}/orafig3.json"
+          cmp -s "${RUNNER_TEMP}/orafig1.json" oracle_figures.json
+          if grep -n "verify_places_pi_unit" oracle_independent.py; then
+            echo "The second route must not name the verifier module"
+            exit 1
+          fi
+
       - name: Run the control suite across 3 isolated modes
         working-directory: studies/arithmetic-places-and-pi-unit
         shell: bash
@@ -67,7 +91,7 @@ jobs:
             test "$BYTES" -eq 0
           done
 
-      - name: Verify zero floats, zero bare asserts, and standard library imports only
+      - name: Verify zero floats, zero bare asserts, standard library imports only, and no verifier import in the second route
         working-directory: studies/arithmetic-places-and-pi-unit
         shell: bash
         run: |
@@ -75,8 +99,9 @@ jobs:
           python3 -I -B -c '
           import ast
           from pathlib import Path
-          allowed = {"__future__", "fractions", "itertools", "json", "pathlib", "sys", "verify_places_pi_unit"}
-          for name in ("verify_places_pi_unit.py", "test_places_pi_unit.py"):
+          allowed = {"__future__", "fractions", "itertools", "json", "pathlib", "sys"}
+          own = {"test_places_pi_unit.py": {"verify_places_pi_unit", "oracle_independent"}}
+          for name in ("verify_places_pi_unit.py", "oracle_independent.py", "test_places_pi_unit.py"):
               tree = ast.parse(Path(name).read_text(encoding="utf-8"))
               for node in ast.walk(tree):
                   if isinstance(node, ast.Constant) and isinstance(node.value, (float, complex)):
@@ -92,7 +117,7 @@ jobs:
                   else:
                       continue
                   for module in modules:
-                      if module not in allowed:
+                      if module not in allowed | own.get(name, set()):
                           raise SystemExit(f"Import of {module} in {name} line {node.lineno}")
           '
 

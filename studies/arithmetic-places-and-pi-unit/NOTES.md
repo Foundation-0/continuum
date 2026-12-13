@@ -97,7 +97,8 @@ These are reusable in other exact studies.
 6. **Polynomial gcd over the integers.** `pseudo_rem` and `primitive` keep coefficients in $\mathbb{Z}$, so the search over 178,872 polynomial triples uses no fractions.
 7. **A null test for a fitted formula.** To test a table that matches data to formula inputs, give the same formula arbitrary targets and the same freedom in its inputs, and count the matches. Then remove the freedom and count again. For the Zenodo table the counts were 188 of 190 and 0 of 190.
 8. **Count the same thing two ways.** An early version of check G compared a series with a word count that used the same recurrence, so it could not fail. The count is now a sum of binomial coefficients in the verifier and a direct enumeration in the tests.
-9. **Grade every claim.** The labels `known`, `claimed`, `checked`, `reading` and `not supported` kept announcements, theorems, computations and interpretation apart.
+9. **A second route in separate code.** `oracle_independent.py` imports nothing from the verifier and reaches the same figures by other methods. For point counts it sweeps $(x, y, a)$ and solves $y^2 = x^3 + ax + b$ for $b$, which fills the counts for all curves over one prime in $p^3$ steps. For heights it clears denominators. For the mass table it uses a third formula for $\pi$ and tries every denominator. It runs in under one second.
+10. **Grade every claim.** The labels `known`, `claimed`, `checked`, `reading` and `not supported` kept announcements, theorems, computations and interpretation apart.
 
 ## Mistakes, kept as warnings
 
@@ -113,6 +114,10 @@ These are reusable in other exact studies.
 - The Zenodo mass table carries no information (check I).
 - Check H cannot support or weaken the claim that the irrationality exponent of $\pi$ is 2. Any finite list of convergents is consistent with every exponent.
 
+## Review
+
+Pull request 53 was approved and merged on 13 December 2026. The reviewer asked, as a follow-up, for a second route in separate code for checks A, D and I. `oracle_independent.py` is that follow-up.
+
 ## Open tasks
 
 1. **Build the OpenAI proofs for the statements this study cites.** Use the toolchain and Mathlib revision above. Start from one small target, such as the file behind `PiExponent`, to learn the build time. Until this is done every OpenAI row stays `claimed`.
@@ -120,4 +125,5 @@ These are reusable in other exact studies.
 3. **Compare the two sets of statements.** Both sources state abc, the extended Riemann hypothesis, Vojta's inequality and Zilber–Pink in Lean. Check whether each pair is the same proposition. If a pair matches, a proof from one source settles the other's statement. `AbcInequalityRationals` against `EffectiveABC` is the shortest pair.
 4. **Decide the six proposed thesis changes** listed in the README. None is applied.
 5. **Reread when the Alpöge definition is published.** Ask the two questions in "What would change this note".
-6. **Optional Lean package.** Checks A, E and G are finite identities and could be proved in Lean with no dependencies, in the style of the other packages here. Mason–Stothers is already in Mathlib.
+6. **Second routes for the remaining checks.** B, E, G and H have controls and no second route in separate code.
+7. **Optional Lean package.** Checks A, E and G are finite identities and could be proved in Lean with no dependencies, in the style of the other packages here. Mason–Stothers is already in Mathlib.
