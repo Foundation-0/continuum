@@ -1,0 +1,17 @@
+name = "CoxeterPiDichotomy"
+version = "0.1.0"
+defaultTargets = ["CoxeterPiDichotomy"]
+
+[[lean_lib]]
+name = "TrigCReal"
+srcDir = "../trig-creal"
+globs = ["TrigCReal", "TrigCReal.*"]
+
+[[lean_lib]]
+name = "PiDichotomy"
+srcDir = "../pi-packing-covering-dichotomy"
+globs = ["PiDichotomy", "PiDichotomy.*"]
+
+[[lean_lib]]
+name = "CoxeterPiDichotomy"
+globs = ["CoxeterPiDichotomy", "CoxeterPiDichotomy.*"]
