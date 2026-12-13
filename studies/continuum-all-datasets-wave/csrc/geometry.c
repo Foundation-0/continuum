@@ -25,7 +25,7 @@ static int symmetric(int d, const double *a)
 
 static void product(int d, const double *a, const double *b, double *out)
 {
-    memset(out, 0, d*d*sizeof(*out));
+    memset(out, 0, (size_t)d*(size_t)d*sizeof(*out));
     for (int i = 0; i < d; i++)
         for (int k = 0; k < d; k++)
             for (int j = 0; j < d; j++)
@@ -64,7 +64,7 @@ static void triangular_solve(int d, const double *l, double *u)
 static void tridiagonal(int d, double *a, double *ev, double *off, double *q)
 {
     if (q) {
-        memset(q, 0, d*d*sizeof(*q));
+        memset(q, 0, (size_t)d*(size_t)d*sizeof(*q));
         for (int i = 0; i < d; i++) q[i*d+i] = 1;
     }
     for (int start = 1; start < d; start++) {
@@ -105,7 +105,7 @@ static void tridiagonal(int d, double *a, double *ev, double *off, double *q)
 static int principal_axes(int d, const double *input, double *ev, double *q)
 {
     double a[AREA], off[DIM];
-    memcpy(a, input, d*d*sizeof(*a));
+    memcpy(a, input, (size_t)d*(size_t)d*sizeof(*a));
     tridiagonal(d, a, ev, off, q);
     double scale = 0;
     for (int i = 0; i < d; i++) scale = fmax(scale, fabs(ev[i]));
@@ -161,7 +161,7 @@ int cw_tower(int d, const double *s, double *e, double *q, double *b)
        Evaluate this difference by omitting factor i in the generating
        polynomial. This avoids catastrophic subtraction in the tail of a
        skew spectrum, and the entire tower still costs O(d^3). */
-    memset(b, 0, d*d*sizeof(*b));
+    memset(b, 0, (size_t)d*(size_t)d*sizeof(*b));
     for (int i = 0; i < d; i++) {
         b[i] = 1;
         int order = 0;
@@ -196,7 +196,7 @@ int cw_caelis(size_t n, int d, const double *x, double eps, double lambda,
         !isfinite(lambda) || lambda < 0) return -1;
     double mean[DIM] = {0}, cov[AREA] = {0}, u[DIM];
     double compensation[AREA] = {0};
-    memset(s, 0, d*d*sizeof(*s));
+    memset(s, 0, (size_t)d*(size_t)d*sizeof(*s));
     for (size_t k = 0; k < n; k++) {
         const double *row = x + k*d;
         if (!finite_array(row, d)) return -1;
@@ -323,7 +323,7 @@ static int zolotarev(double lo, double hi, SignMap *map)
 static int rational(int d, const double *h, const SignMap *map, double *out)
 {
     double l[AREA], u[AREA];
-    memset(out, 0, d*d*sizeof(*out));
+    memset(out, 0, (size_t)d*(size_t)d*sizeof(*out));
     for (int p = 0; p < 5; p++) {
         if (factor(d, h, map->p[p], l)) return -1;
         triangular_solve(d, l, u);
