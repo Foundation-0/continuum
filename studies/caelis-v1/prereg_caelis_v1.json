@@ -1,0 +1,77 @@
+{
+  "experiment_id": "EXP-CONTSPH-V2",
+  "architecture_name": "Caelis",
+  "version": "v1",
+  "target_hf_repo": "ahrazzle/caelis-v1",
+  "license": "apache-2.0",
+  "timestamp_utc": "2026-12-06T16:13:16Z",
+  "prior_stage1_anchor": {
+    "experiment_id": "EXP-CONTSPH-V1",
+    "prereg_md_sha256": "e0d9b2573104edc5f87886ef16501979a097f1b03b05d4b7cdb38a5d094963b7",
+    "stage1_e1_ood_acc": 0.610417,
+    "stage1_e2_ood_acc": 1.0,
+    "stage1_e3_ood_acc": 1.0,
+    "stage1_ood_mean_acc": 0.870139
+  },
+  "phase_a_budget_usd": 0.0,
+  "phase_b_modal_policy": {
+    "required_profile": "ahraz-arifuddin",
+    "forbidden_profiles": [
+      "mlabs"
+    ],
+    "hard_budget_cap_usd": 2.5,
+    "projected_spend_usd_range": [
+      0.3,
+      0.8
+    ],
+    "allowed_gpus": [
+      "L4",
+      "A10G",
+      "H200"
+    ],
+    "frontier_b2_model_id": "google/gemma-4-E2B-it",
+    "forbidden_legacy_models": [
+      "Qwen2.5",
+      "SmolLM2"
+    ],
+    "nvml_sample_interval_s_max": 0.1
+  },
+  "kill_gates": {
+    "K1_associativity_breakthrough": {
+      "e1_ood_acc_min": 0.92,
+      "e1_ood_acc_target": 0.95,
+      "e2_ood_acc_min": 0.99,
+      "e3_ood_acc_min": 0.99,
+      "overall_ood_acc_min": 0.95,
+      "e4a_null_acc_max": 0.35
+    },
+    "K2_exact_so_d_invariance": {
+      "fp32_max_orbit_drift": 1e-05,
+      "lean_version": "4.36.0",
+      "lean_pure_init_only": true,
+      "lean_allowed_axioms": [],
+      "lean_warnings_max": 0,
+      "leanchecker_fresh_rc": 0
+    },
+    "K3_out_of_family_baseline_contrast": {
+      "baselines": [
+        "B0_discrete_transformer",
+        "B1_euclidean_transformer",
+        "B2_gemma_4_E2B_it"
+      ],
+      "must_beat_all_on_ood_acc": true,
+      "must_beat_b2_on_j_per_query": true,
+      "require_real_nvml": true
+    },
+    "K4_workflow_utility": {
+      "interpose_tool": "tools/caelis_interpose.py",
+      "package_target": "Foundation-0/continuum",
+      "cross_domain_benchmark_pairs": [
+        "Harrison MTE <-> PC-WSC curvature",
+        "Omni-Roller <-> PC-WSC nullspace",
+        "Brocot <-> SiliQuant scales"
+      ],
+      "require_rotation_invariance_over_cosine": true
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "continuum_silisphere_prereg.v1",
+  "experiment_id": "EXP-CONTSPH-V1",
+  "timestamp_utc": "2026-12-06T11:18:00Z",
+  "axiom_verification_mode": "LIVE_LEAN_LITERAL_EMPTY",
+  "gate_verification_scope": {
+    "in_script": [
+      "KG-CS-1",
+      "KG-CS-2",
+      "KG-CS-3",
+      "KG-CS-4",
+      "KG-CS-5"
+    ],
+    "external_cli_gates_required": [
+      "lake_build_zero_warnings",
+      "leanchecker_fresh_rc0",
+      "aletheia_audit_check_pass",
+      "three_x_isolated_python_parity"
+    ]
+  },
+  "budget_spec": {
+    "cloud_spend_usd": 0,
+    "compute_mode": "CPU_ONLY",
+    "legacy_models_banned": [
+      "Qwen2.5",
+      "SmolLM2"
+    ],
+    "b2_frontier_llm_policy": "DEFERRED_STAGE2_IF_AVAIL_RAM_LT_12GIB",
+    "b2_candidate_model": "google/gemma-4-E2B-it",
+    "param_budget_min": 64000,
+    "param_budget_max": 300000,
+    "param_ratio_max": 1.25,
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  },
+  "energy_power_status": "CPU_ONLY_NO_ENERGY_OR_GPU_CLAIMS",
+  "kill_gates": {
+    "KG-CS-1": {
+      "description": "Pure-Init Lean 4.36.0 theory: >=100 public theorems, 0 external packages, lake build 0 warnings, leanchecker --fresh RC=0, 100% literal [] axioms",
+      "min_theorems": 100,
+      "allowed_axioms": [],
+      "max_packages": 0
+    },
+    "KG-CS-2": {
+      "description": "Extranumeric OOD accuracy superiority: T2 beats B0 and B1 by >= +0.15 mean OOD acc, per-task T2 >= 0.80, matched param ratio <= 1.25",
+      "min_margin_vs_b0": 0.15,
+      "min_margin_vs_b1": 0.15,
+      "min_per_task_t2_ood_acc": 0.8,
+      "max_param_ratio": 1.25
+    },
+    "KG-CS-3": {
+      "description": "Held-out gauge-orbit invariance: T2 mean orbit drift <= 50% of B0 and <= 50% of B1, and absolute T2 drift <= 0.02",
+      "max_drift_ratio_vs_b0": 0.5,
+      "max_drift_ratio_vs_b1": 0.5,
+      "max_abs_t2_orbit_drift": 0.02
+    },
+    "KG-CS-4": {
+      "description": "R5 matched-null & non-collapse isotropy: E4a null acc <= 0.35, E4b r_eff >= 4.0 and mean_abs_cos <= 0.85, adversarial collapse caught, sphere norm drift <= 1e-4, Cayley drift <= 1e-5",
+      "max_null_acc": 0.35,
+      "min_r_eff": 4.0,
+      "max_mean_abs_cos": 0.85,
+      "max_collapse_ctrl_r_eff": 1.01,
+      "max_sphere_norm_drift": 0.0001,
+      "max_cayley_norm_drift": 0.00001
+    },
+    "KG-CS-5": {
+      "description": "Exact-Q oracle 3x -I bit-exact PASS (0 floats AST, 0 bare asserts), >=10 R5 negative-control unittests 3x -I PASS, SHA256SUMS 100% OK, 0 leaks/.lake/pycache/binaries, audit-check PASS",
+      "min_r5_controls": 10,
+      "require_zero_floats_oracle_ast": true,
+      "require_3x_isolated_parity": true
+    }
+  },
+  "required_r5_controls": [
+    "R5-01_e4a_matched_label_null_e1",
+    "R5-02_e4a_matched_label_null_e2",
+    "R5-03_e4a_matched_label_null_e3",
+    "R5-04_e4b_constant_collapse_detector",
+    "R5-05_oracle_float_ast_injection_rejected",
+    "R5-06_oracle_duplicate_json_key_rejected",
+    "R5-07_oracle_symlink_refusal",
+    "R5-08_oracle_radix_aliasing_witness_sensitivity",
+    "R5-09_oracle_non_orthogonal_cayley_perturbation_caught",
+    "R5-10_lean_sorry_or_axiom_injection_rejected",
+    "R5-11_lean_propext_or_classical_axiom_rejected",
+    "R5-12_prereg_gate_tamper_rejected"
+  ],
+  "tasks": [
+    "E1_radix_symbol_algebraic_law",
+    "E2_scale_rot_crossratio_law",
+    "E3_topological_signed_cycle_order",
+    "E4_r5_matched_null_and_collapse"
+  ]
+}
