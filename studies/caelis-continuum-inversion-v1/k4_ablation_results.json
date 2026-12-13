@@ -1,0 +1,86 @@
+{
+  "ablation_1_core_tasks": {
+    "E1_caelis_v1_3seed": [
+      0.975,
+      0.725,
+      0.95
+    ],
+    "E1_caelis_v1_mean": 0.883333,
+    "E1_continuum_3seed": [
+      0.916667,
+      0.666667,
+      0.975
+    ],
+    "E1_continuum_mean": 0.852778,
+    "E1_delta": -0.030555,
+    "E2_continuum_ood": 1.0,
+    "E3_continuum_ood": 1.0
+  },
+  "ablation_2_chiral_so4_wall": {
+    "caelis_v1_mirror_logit_diff": 0.0,
+    "caelis_v1_ood_3seed": [
+      0.46875,
+      0.46875,
+      0.45
+    ],
+    "caelis_v1_ood_mean": 0.4625,
+    "chiral_gain": 0.5375,
+    "continuum_mirror_logit_diff": 0.101205,
+    "continuum_ood_3seed": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "continuum_ood_mean": 1.0,
+    "continuum_so4_warp_s6_max_drift": 4.76837158203125e-07
+  },
+  "ablation_3_e4a_null_inversion": {
+    "false_alarms_gt_035_of_12": 5,
+    "quotient_safe_multi_perm_max": 0.254333,
+    "quotient_safe_multi_perm_mean": 0.249674,
+    "quotient_safe_scrambled_input_4seeds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "quotient_safe_scrambled_input_mean": 1.0,
+    "single_seed_max_false_alarm": 0.566667,
+    "single_seed_mean": 0.296528,
+    "single_seed_min_derangement": 0.033333,
+    "single_seed_shuffled_12seeds": [
+      0.241667,
+      0.091667,
+      0.366667,
+      0.308333,
+      0.483333,
+      0.566667,
+      0.258333,
+      0.441667,
+      0.283333,
+      0.1,
+      0.383333,
+      0.033333
+    ],
+    "single_seed_std": 0.157066,
+    "sub_chance_lt_015_of_12": 3
+  },
+  "ablation_4_rag_vacuum_gate": {
+    "gated_active_triad_vol": 0.809877,
+    "gated_so16_drift": 0.0,
+    "gated_vacuum_det": 0.0,
+    "ungated_vacuum_015_det": 1.0
+  },
+  "elapsed_s": 575.46,
+  "gate": "K4_CONTINUUM_EMPIRICAL_ABLATION",
+  "params": {
+    "caelis_v1": 174999,
+    "continuum_caelis": 188313,
+    "ratio": 1.0761
+  },
+  "passed": true,
+  "payload_sha256": "08cb65cef641b4183ce941b89652ee9ed97d7264afebc6db087bede1f49bdeb0",
+  "peak_vmhwm_mib": 1198.71,
+  "torch_import_baseline_vmhwm_mib": 743.01,
+  "workload_delta_ram_mib": 455.7
+}
