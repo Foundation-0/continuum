@@ -1,0 +1,190 @@
+{
+  "adversaries": {
+    "non_ultrametric": 32,
+    "overlap": 32,
+    "rejected": 96,
+    "valid": 32,
+    "wrong_cells": 32
+  },
+  "bank": {
+    "active": 10240,
+    "cells": 80,
+    "gamma": "1/128"
+  },
+  "comparison": {
+    "cells": 16,
+    "clustered_control": {
+      "gamma": {
+        "circle": {
+          "lloyd": "28542/1676285",
+          "prefix": "7229068/37174085",
+          "sphere": "28542/1676285"
+        },
+        "mixed": {
+          "lloyd": "1896669/26820560",
+          "prefix": "2550007253/20222702240",
+          "sphere": "1896669/26820560"
+        }
+      },
+      "verdict": "kill"
+    },
+    "holm": {
+      "circle.gamma.lloyd": "3/8192",
+      "circle.gamma.sphere": "3/8192",
+      "circle.mse.lloyd": "3/8192",
+      "circle.mse.sphere": "3/8192",
+      "mixed.gamma.lloyd": "3/8192",
+      "mixed.gamma.sphere": "3/8192",
+      "mixed.mse.lloyd": "3/8192",
+      "mixed.mse.sphere": "3/8192",
+      "pure_tree.gamma.lloyd": "3/8192",
+      "pure_tree.gamma.sphere": "3/8192",
+      "pure_tree.mse.lloyd": "3/8192",
+      "pure_tree.mse.sphere": "3/8192"
+    },
+    "leaves": 256,
+    "means": {
+      "circle.gamma.lloyd": "25788124353/131447564560",
+      "circle.gamma.prefix": "37020169987/131447564560",
+      "circle.gamma.sphere": "11407519/59830480",
+      "circle.mse.lloyd": "4522648233992536535954540813/3109566465057368840576532480000",
+      "circle.mse.prefix": "1107436693324001571/619486198741132902400",
+      "circle.mse.sphere": "111283073697865388734013/72484066784554052227891200",
+      "mixed.gamma.lloyd": "20194115931/40445404480",
+      "mixed.gamma.prefix": "5025750208853/33650576527360",
+      "mixed.gamma.sphere": "20194115931/40445404480",
+      "mixed.mse.lloyd": "1199700781381004132041092863877949/662312780525499104092076805980160000",
+      "mixed.mse.prefix": "502760792533695195661/1030825034705245149593600",
+      "mixed.mse.sphere": "90270149039756857649747440391/50175210645871144249399758028800",
+      "pure_tree.gamma.lloyd": "1",
+      "pure_tree.gamma.prefix": "1/16",
+      "pure_tree.gamma.sphere": "1",
+      "pure_tree.mse.lloyd": "32317481791486049/5389743265991884800",
+      "pure_tree.mse.prefix": "85/524288",
+      "pure_tree.mse.sphere": "26232391880473/4491452721659904"
+    },
+    "p": {
+      "circle.gamma.lloyd": "1/32768",
+      "circle.gamma.sphere": "1/32768",
+      "circle.mse.lloyd": "1/32768",
+      "circle.mse.sphere": "1/32768",
+      "mixed.gamma.lloyd": "1/32768",
+      "mixed.gamma.sphere": "1/32768",
+      "mixed.mse.lloyd": "1/32768",
+      "mixed.mse.sphere": "1/32768",
+      "pure_tree.gamma.lloyd": "1/32768",
+      "pure_tree.gamma.sphere": "1/32768",
+      "pure_tree.mse.lloyd": "1/32768",
+      "pure_tree.mse.sphere": "1/32768"
+    },
+    "phase_gamma": {
+      "lloyd.circle": [
+        "1984456311/10111351120",
+        "908288263/4532674640"
+      ],
+      "lloyd.mixed": [
+        "10096737371/20222702240",
+        "595175621/1189570720"
+      ],
+      "lloyd.pure_tree": [
+        "1",
+        "1"
+      ],
+      "lloyd.wrap_rate": [
+        "5/8",
+        "1"
+      ],
+      "sphere.circle": [
+        "4904879943/26289512912",
+        "482458867/2527837780"
+      ],
+      "sphere.mixed": [
+        "20188175031/40445404480",
+        "697484847/1394669120"
+      ],
+      "sphere.pure_tree": [
+        "1",
+        "1"
+      ],
+      "sphere.wrap_rate": [
+        "0",
+        "1"
+      ]
+    },
+    "ties": [
+      "rank_grid",
+      "nested_discs",
+      "tree_lloyd"
+    ],
+    "trials": 16,
+    "verdict": "crossover"
+  },
+  "engine": {
+    "malformed": 13,
+    "queries": 212,
+    "sha256": "dbbef80c521733b8f7c5718eb512a9dae105f9c99ff807c6f5ee296d869ea90f"
+  },
+  "obstruction": {
+    "at": [
+      "1/2",
+      "1/2"
+    ],
+    "min_max_gain": "1/2",
+    "profiles_checked": 1225
+  },
+  "restricted": [
+    {
+      "gain": "1/3",
+      "gamma": "1/3",
+      "omega": "17/6"
+    },
+    {
+      "gain": "1/5",
+      "gamma": "1/5",
+      "omega": "49/20"
+    }
+  ],
+  "rigidity": {
+    "dirac_tuples": 27,
+    "value": "-2197/8820"
+  },
+  "rounding": {
+    "exact_cells": 2,
+    "exact_hat": "1",
+    "masses": [
+      "18014398509481983/36028797018963968",
+      "18014398509481985/36028797018963968"
+    ],
+    "missed_gain": "1/18014398509481984",
+    "radius": "18014398509481985/36028797018963968",
+    "radius_missed_gain": 1,
+    "rounded_cells": 4,
+    "rounded_hat": "1/16",
+    "rounded_radius": "1/2"
+  },
+  "separated": {
+    "final_wasserstein": "1/18446744073709551616",
+    "separation": 1,
+    "size": 64
+  },
+  "trees": {
+    "2": {
+      "depth": 4,
+      "pairs": 81,
+      "radii": 9,
+      "triples": 4096
+    },
+    "3": {
+      "depth": 3,
+      "pairs": 64,
+      "radii": 7,
+      "triples": 19683
+    },
+    "5": {
+      "depth": 2,
+      "pairs": 49,
+      "radii": 5,
+      "triples": 15625
+    }
+  }
+}
