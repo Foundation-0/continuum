@@ -1,0 +1,9 @@
+name = "caelis_sleep_resolvent"
+version = "1.0.0"
+defaultTargets = ["CaelisSleepResolvent", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "CaelisSleepResolvent"
+
+[[lean_lib]]
+name = "VerifyAxioms"
