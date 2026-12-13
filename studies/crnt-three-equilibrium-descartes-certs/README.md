@@ -102,4 +102,4 @@ the C11 bridge carrying the integer battery.
 
 ## Licence
 
-Apache-2.0; see `LICENSE`.
+Code, Lean proofs, tests, Makefile, and fixtures are licensed under the [MIT License](LICENSE). Prose and documentation in this study are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
