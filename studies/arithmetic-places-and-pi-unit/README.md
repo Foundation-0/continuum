@@ -130,6 +130,8 @@ Take an elliptic curve over the field with $p$ elements and let $t = p + 1 - \#\
 
 The scale step exists because the map $x \mapsto x^p$, called Frobenius, acts on the curve. Stepanov (1969) proved bounds of this kind by elementary means for hyperelliptic curves, and Bombieri (1974) extended the method to all curves. The post says its second proof of the Riemann hypothesis is "also via stepanov". The integers have no Frobenius in the classical theory, and the zeros of their zeta function do not repeat. Geometry over a hypothetical "field with one element" is the standing attempt to supply the missing structure. Item 6 of the post, absolute shtukas, belongs to that line of work. What the post's definition is, I do not know.
 
+`claimed` (OpenAI, Lean statement `ComplexLogarithms`): $\pi$ and the logarithms $\ln 2, \ln 3, \ln 5, \dots$ of all primes satisfy no polynomial relation. The zeros at the prime $p$ are spaced $2\pi/\ln p$ apart. That two primes never share a spacing is `known` and elementary. The claim says more: no algebraic identity of any kind links the spacings at different primes.
+
 `reading`: in the thesis's terms, the search is for the scale symmetry of the integers.
 
 ### Section II.4, duality
@@ -254,11 +256,15 @@ python3 -I -B verify_places_pi_unit.py --json   # the computed figures
 python3 -I -B test_places_pi_unit.py            # prints nothing on success, exit code 0
 ```
 
+[`figures.json`](figures.json) is the output of the `--json` run. The workflow [`verify-arithmetic-places-and-pi-unit.yml`](../../.github/workflows/verify-arithmetic-places-and-pi-unit.yml) runs all of this on Python 3.11, 3.12 and 3.13 and fails if a figure changes.
+
+[`NOTES.md`](NOTES.md) records how the sources were fetched and read, the methods, the mistakes, and the open tasks.
+
 ## Scope
 
 - Standard library only. Integers and `fractions.Fraction` throughout, no floats. $\pi$ is enclosed to within $10^{-80}$ by Machin's formula, and the test suite repeats the digit checks with Størmer's formula.
 - The checks cover finite boxes. They illustrate the cited theorems and do not prove them.
-- This study has no sealed certificate, no AST hygiene scan and no CI workflow, unlike the other studies here.
+- The CI workflow scans the two Python files for floats and bare asserts and compares the computed figures with `figures.json`. The study has no tamper-refusal suite, unlike some other studies here.
 - The post is quoted as it was given to this session. I did not read it on X.
 - The OpenAI manuscripts were read at the level of abstracts, introductions and Lean statements. The gravity preprint was read in its abstract, introduction, Sections 2, 5.4 and 7, and acknowledgements. Their arguments were not checked.
 - Check I uses the electron and proton masses and the fine-structure constant from CODATA 2022.
