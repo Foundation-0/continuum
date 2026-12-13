@@ -125,9 +125,9 @@ theorem coprime_pow_left (a q : Nat) (h : Nat.Coprime a q) (n : Nat) :
     exact Nat.Coprime.mul_left ih h
 
 /-- Monic Chebyshev Rational-Root Integrality:
-    If gcd(|p|, q) = 1, q > 0, M >= 1, and C_M^hom(p, q) = 2 * q^M, then q = 1! -/
+    If gcd(|p|, q) = 1, M >= 1, and C_M^hom(p, q) = 2 * q^M, then q = 1. -/
 theorem cheb_root_is_integer (M : Nat) (hM : 1 ≤ M) (p : Int) (q : Nat)
-    (_hq : 0 < q) (hcop : Nat.Coprime p.natAbs q)
+    (hcop : Nat.Coprime p.natAbs q)
     (heq : chebHom M p (q : Int) = 2 * ipow (q : Int) M) :
     q = 1 := by
   obtain ⟨k, hk⟩ := chebHom_sub_pow_dvd M hM p (q : Int)
@@ -243,15 +243,15 @@ theorem cheb_small_values :
   ⟨rfl, ⟨rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
 
 /-- Theorem B1.1 (Niven-Chebyshev Finiteness Classification):
-    Any rational p/q (in lowest terms, q > 0) of exact Chebyshev order M satisfies:
+    Any rational p/q (in lowest terms) of exact Chebyshev order M satisfies:
       q = 1,  -2 <= p <= 2,  and  M in {1, 2, 3, 4, 6} (i.e. N = 2M in {2, 4, 6, 8, 12}),
     with exact correspondence p = 2 -> M = 1, p = -2 -> M = 2, p = -1 -> M = 3,
     p = 0 -> M = 4, p = 1 -> M = 6. -/
 theorem niven_chebyshev_finiteness (M : Nat) (p : Int) (q : Nat)
-    (hq : 0 < q) (hcop : Nat.Coprime p.natAbs q) (hord : ExactChebOrder M p q) :
+    (hcop : Nat.Coprime p.natAbs q) (hord : ExactChebOrder M p q) :
     q = 1 ∧ (-2 ≤ p ∧ p ≤ 2) ∧ (M = 1 ∨ M = 2 ∨ M = 3 ∨ M = 4 ∨ M = 6) := by
   obtain ⟨hM1, hroot, hmin⟩ := hord
-  have hq1 : q = 1 := cheb_root_is_integer M hM1 p q hq hcop hroot
+  have hq1 : q = 1 := cheb_root_is_integer M hM1 p q hcop hroot
   subst hq1
   have hcm : cheb M p = 2 := by
     have h : chebHom M p 1 = 2 * ipow 1 M := hroot
@@ -346,8 +346,8 @@ theorem niven_chebyshev_finiteness (M : Nat) (p : Int) (q : Nat)
 theorem galois_descent_iff_1_2_3_4_6 (M : Nat) :
     HasRationalChebOrder M ↔ (M = 1 ∨ M = 2 ∨ M = 3 ∨ M = 4 ∨ M = 6) := by
   constructor
-  · intro ⟨p, q, hq, hcop, hord⟩
-    exact (niven_chebyshev_finiteness M p q hq hcop hord).2.2
+  · intro ⟨p, q, _hq, hcop, hord⟩
+    exact (niven_chebyshev_finiteness M p q hcop hord).2.2
   · intro hM
     rcases hM with rfl | rfl | rfl | rfl | rfl
     · refine ⟨2, 1, by omega, by decide, by omega, rfl, ?_⟩
@@ -427,10 +427,10 @@ theorem strict_galois_descent_iff_8_or_12 (M : Nat) :
       rcases h12 with h | h | h | h | h <;> exact absurd h (by decide)
 
 /-- Theorem B1.5 (Lowest-Terms Rational Reduction Bridge):
-    For M >= 2, if a != 0, b > 0, and the reduced fraction of (2*(M+1)*a + 8*b)/((M+1)*a)
+    For M >= 2, if a != 0 and the reduced fraction of (2*(M+1)*a + 8*b)/((M+1)*a)
     has exact Chebyshev order M, then M in {2, 3, 4, 6}. -/
 theorem schur_entry_s1_rational_forces_2_3_4_6 (M : Nat) (hM2 : 2 ≤ M)
-    (a : Int) (b : Nat) (ha : a ≠ 0) (_hb : 0 < b)
+    (a : Int) (b : Nat) (ha : a ≠ 0)
     (hord_raw :
       let num : Int := 2 * ((M : Int) + 1) * a + 8 * (b : Int)
       let den : Int := ((M : Int) + 1) * a
@@ -450,15 +450,6 @@ theorem schur_entry_s1_rational_forces_2_3_4_6 (M : Nat) (hM2 : 2 ≤ M)
   have hden_pos : 0 < den.natAbs := Int.natAbs_pos.mpr hden_ne
   have hg_pos : 0 < g := Nat.gcd_pos_of_pos_right num.natAbs hden_pos
   have hg_dvd_num : g ∣ num.natAbs := Nat.gcd_dvd_left num.natAbs den.natAbs
-  have hg_dvd_den : g ∣ den.natAbs := Nat.gcd_dvd_right num.natAbs den.natAbs
-  have hq_pos : 0 < den.natAbs / g := by
-    obtain ⟨k, hk⟩ := hg_dvd_den
-    have hk_pos : 0 < k := by
-      cases k with
-      | zero => omega
-      | succ k' => exact Nat.zero_lt_succ k'
-    rw [hk, Nat.mul_div_cancel_left k hg_pos]
-    exact hk_pos
   have hsign_abs : (denSign * num).natAbs = num.natAbs := by
     cases Int.decLt 0 den with
     | isTrue hs =>
@@ -501,7 +492,7 @@ theorem schur_entry_s1_rational_forces_2_3_4_6 (M : Nat) (hM2 : 2 ≤ M)
     rw [hdiv_abs]
     exact hcop_nat
   have hfin := (niven_chebyshev_finiteness M ((denSign * num) / (g : Int)) (den.natAbs / g)
-    hq_pos hcop hord_raw).2.2
+    hcop hord_raw).2.2
   rcases hfin with rfl | rfl | rfl | rfl | rfl
   · exact absurd hM2 (by decide)
   · exact Or.inl rfl

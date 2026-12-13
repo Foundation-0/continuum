@@ -1,0 +1,9 @@
+name = "caelis-continuum-inversion-v1"
+version = "0.1.0"
+defaultTargets = ["CaelisContinuumInversion", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "CaelisContinuumInversion"
+
+[[lean_lib]]
+name = "VerifyAxioms"
