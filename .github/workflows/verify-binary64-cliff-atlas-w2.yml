@@ -1,0 +1,84 @@
+name: Verify Binary64 Cliff Atlas Wave 2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/binary64-cliff-atlas-w2/**"
+      - ".github/workflows/verify-binary64-cliff-atlas-w2.yml"
+  pull_request:
+    paths:
+      - "studies/binary64-cliff-atlas-w2/**"
+      - ".github/workflows/verify-binary64-cliff-atlas-w2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-c11-and-python:
+    name: 5-Way C11/Python Parity & 36-Mutant Suite (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full stdlib + C11 O3 + ASan/UBSan + mutation + shard check
+        working-directory: studies/binary64-cliff-atlas-w2
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x check.sh
+          ./check.sh
+
+  verify-live-scipy:
+    name: Live NumPy/SciPy 10,600-Case Observable Audit (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy and SciPy
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install numpy scipy
+
+      - name: Run live 10,600-case LAPACK / Newton-Raphson / orbital / latency audit
+        working-directory: studies/binary64-cliff-atlas-w2
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -I -B compare_scipy_w2.py "${RUNNER_TEMP}/ci_w2_report.json" 60
+          python3 -I -B - "${RUNNER_TEMP}/ci_w2_report.json" w2_10600_benchmark_report.json << 'PY'
+          import json, sys
+          from pathlib import Path
+          live = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          ref = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          if not live["all_kill_gates_pass"]:
+              raise SystemExit(f"CI SciPy kill gates failed: {live['kill_gates']}")
+          if live["verification_digest"]["verdict_sha256"] != ref["verification_digest"]["verdict_sha256"]:
+              raise SystemExit("CI SciPy verdict_sha256 mismatch!")
+          print("CI_LIVE_SCIPY_OK:", json.dumps(live["kill_gates"], sort_keys=True))
+          PY

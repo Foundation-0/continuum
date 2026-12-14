@@ -1,0 +1,43 @@
+{
+  "schema_version": "w2_offhost_shard_manifest_v1",
+  "study": "binary64-cliff-atlas-w2",
+  "total_cases": 10600,
+  "deterministic_seed": "0xA1E7E1A20261214",
+  "expected_full_verdict_sha256": "05d3f33656a4d2f735b5b3263004b0bd6cfa7e1b2abddc894596abde3a3f6d37",
+  "expected_golden_verdict_sha256": "3b7d04a892767204705703d78e55b9d0040118f2b363e397d094a4b9c8999a0e",
+  "daytona_pool": {
+    "role": "parallel_10600_case_shard_sweep",
+    "num_shards": 16,
+    "cases_per_shard_approx": 663,
+    "sandbox_image": "python:3.12-slim",
+    "packages_required": ["gcc", "libc6-dev", "numpy", "scipy"],
+    "cpu_per_sandbox": 2,
+    "memory_gib_per_sandbox": 2,
+    "timeout_seconds_per_shard": 300,
+    "max_spend_usd": 25.0,
+    "estimated_spend_usd": 0.45,
+    "env_token_var": "DAYTONA_API_KEY",
+    "teardown_policy": "strict_try_finally_delete_all_sandboxes",
+    "verify_command_template": [
+      "gcc -std=c11 -O3 -pedantic-errors -Wall -Wextra -Werror exact_cliff_guard.c exact_tier2_core.c -lm -o /tmp/guard_o3",
+      "python3 -I -B exact_cliff_guard.py --generate-shard {shard_idx} {num_shards} /tmp/shard_{shard_idx}.txt",
+      "/tmp/guard_o3 --verify /tmp/shard_{shard_idx}.txt > /tmp/c_out_{shard_idx}.json",
+      "python3 -I -B exact_cliff_guard.py --verify /tmp/shard_{shard_idx}.txt > /tmp/py_out_{shard_idx}.json",
+      "cmp -s /tmp/c_out_{shard_idx}.json /tmp/py_out_{shard_idx}.json",
+      "/tmp/guard_o3 --guard-report /tmp/shard_{shard_idx}.txt > /tmp/guard_{shard_idx}.json"
+    ]
+  },
+  "baseten_replay_pool": {
+    "role": "independent_stateless_microvm_stratified_replay",
+    "stratified_sample_size": 600,
+    "composition": {
+      "discovered_cliffs": 500,
+      "matched_null_controls": 100
+    },
+    "max_spend_usd": 15.0,
+    "estimated_spend_usd": 0.20,
+    "env_token_var": "BASETEN_API_KEY",
+    "endpoint_url_var": "BASETEN_ENDPOINT_URL",
+    "acceptance_rule": "byte_identical_verdict_sha256_and_zero_silent_flips"
+  }
+}
