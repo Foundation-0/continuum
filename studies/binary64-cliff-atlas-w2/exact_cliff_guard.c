@@ -129,6 +129,14 @@ static int find_grid(const char *gid) {
     return -1;
 }
 
+static void copy_token_strict(char *dst, size_t cap, const char *src, const char *what) {
+    size_t len = strlen(src);
+    if (len == 0 || len >= cap) {
+        t2_fail(what);
+    }
+    memcpy(dst, src, len + 1);
+}
+
 static SuiteStat *get_or_add_suite(RunStats *st, const char *sname) {
     for (int i = 0; i < st->n_suites; ++i) {
         if (strcmp(st->suites[i].name, sname) == 0) {
@@ -140,7 +148,7 @@ static SuiteStat *get_or_add_suite(RunStats *st, const char *sname) {
     }
     SuiteStat *s = &st->suites[st->n_suites++];
     memset(s, 0, sizeof(*s));
-    snprintf(s->name, sizeof(s->name), "%s", sname);
+    copy_token_strict(s->name, sizeof(s->name), sname, "Suite name length out of bounds");
     return s;
 }
 
@@ -661,7 +669,7 @@ static void parse_griddef(FILE *fp, char *hdr_rest) {
     if (!gid || !t_nb || !t_ne || !t_tu || !t_tv) {
         t2_fail("Malformed GRIDDEF header");
     }
-    snprintf(gd->id, sizeof(gd->id), "%s", gid);
+    copy_token_strict(gd->id, sizeof(gd->id), gid, "GRIDDEF id length out of bounds");
     if (!parse_int_strict(t_nb, &gd->n_bus) ||
         !parse_int_strict(t_ne, &gd->n_base_edges) ||
         !parse_int_strict(t_tu, &gd->target_u) ||
@@ -803,9 +811,9 @@ static void process_manifest(const char *path, int collect_s5, RunStats *st) {
             t2_fail("Malformed CASE header");
         }
         char cid[64], suite[64], kind[32];
-        snprintf(cid, sizeof(cid), "%s", cid_tok);
-        snprintf(suite, sizeof(suite), "%s", suite_tok);
-        snprintf(kind, sizeof(kind), "%s", kind_tok);
+        copy_token_strict(cid, sizeof(cid), cid_tok, "CASE id length out of bounds");
+        copy_token_strict(suite, sizeof(suite), suite_tok, "CASE suite length out of bounds");
+        copy_token_strict(kind, sizeof(kind), kind_tok, "CASE kind length out of bounds");
 
         int exact_verdict = 0;
         int guard_verdict = 0;
