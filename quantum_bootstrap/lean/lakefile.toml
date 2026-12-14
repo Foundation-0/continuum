@@ -1,0 +1,6 @@
+name = "quantum_bootstrap_certs"
+version = "0.1.0"
+defaultTargets = ["QuantumBootstrapCerts"]
+
+[[lean_lib]]
+name = "QuantumBootstrapCerts"
