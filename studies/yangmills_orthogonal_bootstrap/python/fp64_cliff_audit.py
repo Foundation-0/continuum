@@ -110,11 +110,11 @@ def pack_sym_upper(Y_q):
 
 
 # ============================================================================
-# Part 1: 1D Orthogonal-Polynomial Cliff Audit (K = 6..20, Both Systems)
+# Part 1: 1D Orthogonal-Polynomial Cliff Audit (K = 6..22, Both Systems)
 # ============================================================================
 
 def run_1d_ortho_cliff_audit():
-    """Head-to-head 1D monomial vs orthogonal bases across K in {6,8,10,12,14,16,18,20}
+    """Head-to-head 1D monomial vs orthogonal bases across K in {6,8,10,12,14,16,18,20,22}
     on quartic_g1 and double_well_mu-5, plus matched well-conditioned controls.
     """
     systems = [
@@ -1041,9 +1041,9 @@ def generate_2d_ym_certs_and_audit():
         }
 
     # Part 5B: 2D D4-Symmetric Position Moment Matrix binary64 Flip Audit
-    # Across D in {4, 5, 6, 7} (dim = 9, 12, 16, 20), 60 exact rational near-boundary
-    # moment matrices per (system, D) => 480 total 2D moment matrices!
-    # Plus matched well-conditioned controls (H + I at D=4).
+    # Across D in {4, 5, 6, 7, 8} (dim = 9, 12, 16, 20, 25), 60 exact rational
+    # near-boundary moment matrices per (system, D) => 600 total 2D matrices,
+    # plus matched well-conditioned controls (H + I at D=4).
     pos_rows = []
     pos_verify_samples = []
     p_entries_2d = []
@@ -1054,9 +1054,8 @@ def generate_2d_ym_certs_and_audit():
         ("pure_YM_m0_g1", Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(7, 2)),
     ]:
         ref = refs[label]
-        # Precompute true ground-state rationalized position moments <x^{2a} y^{2b}> up to a+b <= 14
-        # Wait: N_even=30 gives N=60, X^14 is well converged! Let's compute <x^{2a} y^{2b}> for a+b <= 14.
-        # Keep denominator 2^18 for fast exact Q LDL^T (exact rational moments!).
+        # Precompute ground-state rationalised position moments <x^{2a} y^{2b}> up to a+b <= 16
+        # using fixed denominator 2^18 for fast exact rational LDL^T certification.
         base_moms = {}
         for a in range(17):
             for b in range(a, 17 - a):
@@ -1090,17 +1089,9 @@ def generate_2d_ym_certs_and_audit():
             H0_he = yme.mat_congruence_q(C_he, H0)
             H0_he_f = np.array([[float(x) for x in r] for r in H0_he], dtype=np.float64)
             w_he, U_he = eigh(H0_he_f)
-            # Construct a clean rational direction Delta_M = C_he^{-1} (u u^T) C_he^{-T} or simply perturb
-            # the highest-degree pure-axis / diagonal moment OR small rational rank-1 shift on H0!
-            # Wait: perturbing the underlying 2D moment table directly preserves exact 2D Hankel/moment structure!
-            # Specifically, scale the top pure-axis moment (0, 2D) and/or add exact delta * I in Hermite basis
-            # -> wait: shifting the true physical moment distribution by mixing a small deterministic
-            # rational weight eps * (delta_x(r) delta_y(0) + delta_x(0) delta_y(r)) / 2 (with eps positive OR negative)
-            # produces EXACT 2D D4 moment matrices crossing the PSD boundary cleanly!
-            # Check: moment of 0.5*(delta_{(r,0)} + delta_{(0,r)}) for x^{2u} y^{2v}:
-            #   if u==0 and v==0: 1; if u==0 and v>0: 0.5 * r^{2v}; if u>0 and v==0: 0.5 * r^{2u}; else 0!
-            # Even better: also mix eps2 * delta_{(s,s)} (moment s^{2u+2v})!
-            # Let's build 60 deterministic rational perturbations (eps_axis, eps_diag) spanning both PD and non-PD!
+            # Perturb the underlying 2D moment table directly to preserve exact 2D D4 moment structure:
+            # mixing small deterministic rational weights on axial and diagonal point-mass moments
+            # produces exact 2D D4 moment matrices crossing the PSD boundary cleanly across 60 pts.
             flips = {b: 0 for b in bases_2d}
             false_pos = {b: 0 for b in bases_2d}
             false_neg = {b: 0 for b in bases_2d}
@@ -1322,7 +1313,7 @@ def generate_all(results_dir):
     results_dir.mkdir(parents=True, exist_ok=True)
     t_all = time.perf_counter()
 
-    print("[1/4] Running 1D orthogonal-polynomial cliff audit (K=6..20, 3200 frontier pts)...")
+    print("[1/4] Running 1D orthogonal-polynomial cliff audit (K=6..22, 3600 frontier pts)...")
     t0 = time.perf_counter()
     audit_1d = run_1d_ortho_cliff_audit()
     (results_dir / "ortho_1d_cliff_audit.json").write_text(json.dumps(audit_1d, indent=2) + "\n", encoding="utf-8")
