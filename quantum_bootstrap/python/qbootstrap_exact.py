@@ -24,7 +24,9 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction
+import json
 import math
+import os
 import re
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -1134,6 +1136,22 @@ def verify_region_certificate(cert_bundle: Dict[str, object]) -> Dict[str, objec
     excluded_certs = cert_bundle["excluded_certs"]
     surviving_boxes = cert_bundle["surviving_boxes"]
     require(isinstance(excluded_certs, list) and isinstance(surviving_boxes, list), "BAD_LISTS", "Expected lists")
+    if "excluded_count" in cert_bundle:
+        require(
+            isinstance(cert_bundle["excluded_count"], int)
+            and not isinstance(cert_bundle["excluded_count"], bool)
+            and cert_bundle["excluded_count"] == len(excluded_certs),
+            "EXCL_COUNT_MISMATCH",
+            "excluded_count does not match len(excluded_certs)",
+        )
+    if "surviving_count" in cert_bundle:
+        require(
+            isinstance(cert_bundle["surviving_count"], int)
+            and not isinstance(cert_bundle["surviving_count"], bool)
+            and cert_bundle["surviving_count"] == len(surviving_boxes),
+            "SURV_COUNT_MISMATCH",
+            "surviving_count does not match len(surviving_boxes)",
+        )
 
     for idx, rec in enumerate(excluded_certs):
         require(isinstance(rec, dict), "BAD_REC", f"Record {idx} not dict")
@@ -1166,10 +1184,10 @@ def verify_region_certificate(cert_bundle: Dict[str, object]) -> Dict[str, objec
             K_rec,
         )
         require(q_up < 0, "NOT_EXCLUDED", f"Box {idx} upper bound {q_up} is NOT < 0")
-        if "q_upper" in rec:
-            require(q_up == str_to_frac(str(rec["q_upper"])), "Q_UP_MISMATCH", f"q_upper mismatch at {idx}")
-        if "q_center" in rec:
-            require(q_cen == str_to_frac(str(rec["q_center"])), "Q_CEN_MISMATCH", f"q_center mismatch at {idx}")
+        require("q_upper" in rec, "MISSING_Q_UP", f"Missing q_upper at {idx}")
+        require("q_center" in rec, "MISSING_Q_CEN", f"Missing q_center at {idx}")
+        require(q_up == str_to_frac(str(rec["q_upper"])), "Q_UP_MISMATCH", f"q_upper mismatch at {idx}")
+        require(q_cen == str_to_frac(str(rec["q_center"])), "Q_CEN_MISMATCH", f"q_center mismatch at {idx}")
         all_boxes.append(box)
 
     surv_objs: List[Box2D] = []
@@ -1215,6 +1233,252 @@ def verify_region_certificate(cert_bundle: Dict[str, object]) -> Dict[str, objec
         "surviving_verified": len(surv_objs),
         "island_count": len(re_islands),
     }
+
+
+# =============================================================================
+# 4b. Strict JSON & Sharded Continuum Box-Certificate I/O (Zero-Float)
+# =============================================================================
+
+MAX_SHARD_BYTES = 700_000
+
+
+def _reject_duplicate_json_keys(pairs: List[Tuple[str, object]]) -> Dict[str, object]:
+    """Fail-closed object_pairs_hook rejecting duplicate JSON object keys."""
+    out: Dict[str, object] = {}
+    for k, v in pairs:
+        require(k not in out, "DUP_JSON_KEY", f"Duplicate JSON object key: {k!r}")
+        out[k] = v
+    return out
+
+
+def read_json_strict(path: str) -> Dict[str, object]:
+    """Read a JSON object from disk while rejecting duplicate keys."""
+    with open(path, "r", encoding="utf-8") as fh:
+        data = json.load(fh, object_pairs_hook=_reject_duplicate_json_keys)
+    require(isinstance(data, dict), "JSON_ROOT", f"Expected JSON object in {path}")
+    return data
+
+
+def _json_compact_bytes(obj: object) -> bytes:
+    return (json.dumps(obj, separators=(",", ":"), sort_keys=False) + "\n").encode("utf-8")
+
+
+def write_sharded_box_bundle(
+    results_dir: str,
+    bundle_id: str,
+    payload: Dict[str, object],
+    max_shard_bytes: int = MAX_SHARD_BYTES,
+) -> List[str]:
+    """Serialize a box-certificate bundle into compact minified JSON shards < max_shard_bytes."""
+    require(isinstance(max_shard_bytes, int) and max_shard_bytes >= 65536, "BAD_SHARD_CAP", "Invalid max_shard_bytes")
+    require(payload.get("oracle_class") == "exact", "BAD_ORACLE", "Expected oracle_class='exact'")
+    orig_cases = payload.get("cases")
+    require(isinstance(orig_cases, list) and len(orig_cases) > 0, "EMPTY_CASES", "Expected non-empty cases list")
+
+    header_cases: List[Dict[str, object]] = []
+    case_excluded_lists: List[Tuple[str, List[Dict[str, object]]]] = []
+    seen_ids: Dict[str, bool] = {}
+    for case in orig_cases:
+        require(isinstance(case, dict), "BAD_CASE", "Case must be dict")
+        cid = str(case["case_id"])
+        require(cid not in seen_ids, "DUP_CASE_ID", f"Duplicate case_id {cid!r}")
+        seen_ids[cid] = True
+        cert = case["certificate"]
+        require(isinstance(cert, dict), "BAD_CERT", f"Case {cid} missing certificate")
+        excl_list = cert["excluded_certs"]
+        require(isinstance(excl_list, list), "BAD_EXCL", f"Case {cid} excluded_certs must be list")
+        cert_hdr = dict(cert)
+        cert_hdr["excluded_certs"] = []
+        cert_hdr["excluded_count"] = len(excl_list)
+        case_hdr = dict(case)
+        case_hdr["certificate"] = cert_hdr
+        header_cases.append(case_hdr)
+        case_excluded_lists.append((cid, excl_list))
+
+    # Reserve headroom for 2-digit shard_index/shard_count and newline.
+    safety_margin = 64
+
+    def _new_shard(idx: int, include_cases: bool) -> Dict[str, object]:
+        obj: Dict[str, object] = {
+            "oracle_class": "exact",
+            "bundle_id": bundle_id,
+            "shard_index": idx,
+            "shard_count": 99,
+        }
+        if include_cases:
+            obj["cases"] = header_cases
+        obj["excluded_chunks"] = []
+        return obj
+
+    shards: List[Dict[str, object]] = [_new_shard(0, include_cases=True)]
+    cur_shard = shards[0]
+    cur_size = len(_json_compact_bytes(cur_shard))
+    require(
+        cur_size + safety_margin <= max_shard_bytes,
+        "HEADER_OVERSIZE",
+        f"{bundle_id} part00 header ({cur_size} B) exceeds max_shard_bytes ({max_shard_bytes} B)",
+    )
+
+    for cid, excl_list in case_excluded_lists:
+        cur_chunk: Optional[Dict[str, object]] = None
+        for idx, item in enumerate(excl_list):
+            item_bytes = len(json.dumps(item, separators=(",", ":"), sort_keys=False).encode("utf-8"))
+            if cur_chunk is None:
+                chunk_stub = {"case_id": cid, "start_index": idx, "excluded_certs": []}
+                stub_bytes = len(json.dumps(chunk_stub, separators=(",", ":"), sort_keys=False).encode("utf-8"))
+                chunks_list = cur_shard["excluded_chunks"]
+                sep_bytes = 1 if len(chunks_list) > 0 else 0
+                if cur_size + sep_bytes + stub_bytes + item_bytes + safety_margin > max_shard_bytes:
+                    cur_shard = _new_shard(len(shards), include_cases=False)
+                    shards.append(cur_shard)
+                    cur_size = len(_json_compact_bytes(cur_shard))
+                    chunks_list = cur_shard["excluded_chunks"]
+                    sep_bytes = 0
+                cur_chunk = {"case_id": cid, "start_index": idx, "excluded_certs": [item]}
+                chunks_list.append(cur_chunk)
+                cur_size += sep_bytes + stub_bytes + item_bytes
+            else:
+                if cur_size + 1 + item_bytes + safety_margin > max_shard_bytes:
+                    cur_shard = _new_shard(len(shards), include_cases=False)
+                    shards.append(cur_shard)
+                    cur_size = len(_json_compact_bytes(cur_shard))
+                    chunk_stub = {"case_id": cid, "start_index": idx, "excluded_certs": []}
+                    stub_bytes = len(json.dumps(chunk_stub, separators=(",", ":"), sort_keys=False).encode("utf-8"))
+                    cur_chunk = {"case_id": cid, "start_index": idx, "excluded_certs": [item]}
+                    cur_shard["excluded_chunks"].append(cur_chunk)
+                    cur_size += stub_bytes + item_bytes
+                else:
+                    cur_chunk["excluded_certs"].append(item)
+                    cur_size += 1 + item_bytes
+
+    shard_count = len(shards)
+    require(1 <= shard_count <= 64, "SHARD_COUNT_RANGE", f"Unexpected shard_count={shard_count}")
+
+    os.makedirs(results_dir, exist_ok=True)
+    # Remove any legacy monolithic file or stale shards for this bundle_id
+    legacy_path = os.path.join(results_dir, f"{bundle_id}.json")
+    if os.path.exists(legacy_path):
+        os.remove(legacy_path)
+    part_re = re.compile(rf"^{re.escape(bundle_id)}_part\d+\.json$")
+    for existing in os.listdir(results_dir):
+        if part_re.match(existing):
+            os.remove(os.path.join(results_dir, existing))
+
+    written: List[str] = []
+    for s_idx, shard in enumerate(shards):
+        shard["shard_index"] = s_idx
+        shard["shard_count"] = shard_count
+        raw = _json_compact_bytes(shard)
+        require(
+            len(raw) <= max_shard_bytes,
+            "SHARD_OVERSIZE",
+            f"{bundle_id}_part{s_idx:02d}.json size {len(raw)} > {max_shard_bytes}",
+        )
+        out_path = os.path.join(results_dir, f"{bundle_id}_part{s_idx:02d}.json")
+        with open(out_path, "wb") as fh:
+            fh.write(raw)
+        written.append(out_path)
+    return written
+
+
+def load_sharded_box_bundle(results_dir: str, bundle_id: str) -> Dict[str, object]:
+    """Fail-closed loader reassembling all exact shards of a continuum box bundle."""
+    require(os.path.isdir(results_dir), "NO_RESULTS_DIR", f"Missing directory: {results_dir}")
+    legacy_path = os.path.join(results_dir, f"{bundle_id}.json")
+    require(
+        not os.path.exists(legacy_path),
+        "LEGACY_MONOLITH_PRESENT",
+        f"Unexpected monolithic file present alongside sharded bundle: {legacy_path}",
+    )
+
+    part0_path = os.path.join(results_dir, f"{bundle_id}_part00.json")
+    require(os.path.isfile(part0_path), "MISSING_PART00", f"Missing shard {part0_path}")
+    part0 = read_json_strict(part0_path)
+    require(part0.get("oracle_class") == "exact", "BAD_SHARD_ORACLE", f"{part0_path}: oracle_class != 'exact'")
+    require(part0.get("bundle_id") == bundle_id, "BAD_BUNDLE_ID", f"{part0_path}: bundle_id mismatch")
+    require(part0.get("shard_index") == 0, "BAD_SHARD_IDX", f"{part0_path}: shard_index != 0")
+    shard_count = part0.get("shard_count")
+    require(
+        isinstance(shard_count, int) and not isinstance(shard_count, bool) and 1 <= shard_count <= 64,
+        "BAD_SHARD_COUNT",
+        f"{part0_path}: invalid shard_count={shard_count!r}",
+    )
+
+    # Verify exact shard filename set on disk (rejects missing or extra trailing shards)
+    part_re = re.compile(rf"^{re.escape(bundle_id)}_part\d+\.json$")
+    on_disk = sorted(fn for fn in os.listdir(results_dir) if part_re.match(fn))
+    expected_files = [f"{bundle_id}_part{s:02d}.json" for s in range(shard_count)]
+    require(
+        on_disk == expected_files,
+        "SHARD_SET_MISMATCH",
+        f"{bundle_id}: disk shards {on_disk} != expected {expected_files}",
+    )
+
+    cases = part0.get("cases")
+    require(isinstance(cases, list) and len(cases) > 0, "EMPTY_CASES", f"{part0_path}: missing cases")
+    case_map: Dict[str, Dict[str, object]] = {}
+    seen_excl: Dict[str, int] = {}
+    expected_excl: Dict[str, int] = {}
+    for case in cases:
+        require(isinstance(case, dict), "BAD_CASE", f"{part0_path}: case must be dict")
+        cid = case.get("case_id")
+        require(isinstance(cid, str) and cid and cid not in case_map, "BAD_CASE_ID", f"Bad/dup case_id {cid!r}")
+        cert = case.get("certificate")
+        require(isinstance(cert, dict), "BAD_CERT", f"Case {cid} missing certificate")
+        hdr_excl = cert.get("excluded_certs")
+        require(
+            isinstance(hdr_excl, list) and len(hdr_excl) == 0,
+            "NONEMPTY_HEADER_EXCL",
+            f"Case {cid} part00 certificate.excluded_certs must be empty []",
+        )
+        ecount = cert.get("excluded_count")
+        require(
+            isinstance(ecount, int) and not isinstance(ecount, bool) and ecount >= 0,
+            "BAD_EXCL_COUNT",
+            f"Case {cid} invalid excluded_count",
+        )
+        cert["excluded_certs"] = []
+        case_map[cid] = case
+        seen_excl[cid] = 0
+        expected_excl[cid] = ecount
+
+    for s_idx in range(shard_count):
+        if s_idx == 0:
+            shard = part0
+            s_path = part0_path
+        else:
+            s_path = os.path.join(results_dir, f"{bundle_id}_part{s_idx:02d}.json")
+            shard = read_json_strict(s_path)
+            require(shard.get("oracle_class") == "exact", "BAD_SHARD_ORACLE", f"{s_path}: oracle_class != 'exact'")
+            require(shard.get("bundle_id") == bundle_id, "BAD_BUNDLE_ID", f"{s_path}: bundle_id mismatch")
+            require(shard.get("shard_index") == s_idx, "BAD_SHARD_IDX", f"{s_path}: shard_index mismatch")
+            require(shard.get("shard_count") == shard_count, "BAD_SHARD_COUNT", f"{s_path}: shard_count mismatch")
+            require("cases" not in shard, "UNEXPECTED_CASES", f"{s_path}: only part00 may carry cases")
+        chunks = shard.get("excluded_chunks")
+        require(isinstance(chunks, list), "BAD_CHUNKS", f"{s_path}: excluded_chunks must be list")
+        for chunk in chunks:
+            require(isinstance(chunk, dict), "BAD_CHUNK", f"{s_path}: chunk must be dict")
+            cid = chunk.get("case_id")
+            require(isinstance(cid, str) and cid in case_map, "UNKNOWN_CHUNK_CASE", f"{s_path}: unknown case_id {cid!r}")
+            start_idx = chunk.get("start_index")
+            require(
+                isinstance(start_idx, int) and not isinstance(start_idx, bool) and start_idx == seen_excl[cid],
+                "CHUNK_INDEX_GAP",
+                f"{s_path}: case {cid} start_index {start_idx!r} != expected {seen_excl[cid]}",
+            )
+            items = chunk.get("excluded_certs")
+            require(isinstance(items, list) and len(items) > 0, "EMPTY_CHUNK", f"{s_path}: empty excluded_certs chunk")
+            case_map[cid]["certificate"]["excluded_certs"].extend(items)
+            seen_excl[cid] += len(items)
+
+    for cid, exp in expected_excl.items():
+        require(
+            seen_excl[cid] == exp,
+            "EXCL_TOTAL_MISMATCH",
+            f"{bundle_id}: case {cid} reassembled {seen_excl[cid]} excluded boxes != declared {exp}",
+        )
+
+    return {"oracle_class": "exact", "cases": cases}
 
 
 # =============================================================================

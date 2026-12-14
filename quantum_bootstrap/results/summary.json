@@ -1,6 +1,12 @@
 {
   "oracle_class_certificates": "exact",
   "oracle_class_wilkinson_and_reference": "reference_numeric_only",
+  "lean_status": {
+    "file": "lean/QuantumBootstrapCerts.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "theorem_count": 14,
+    "status": "uncompiled_source"
+  },
   "total_elapsed_seconds_rounded": 123.33,
   "total_excluded_continuum_boxes": 7984,
   "total_surviving_boxes": 2247,

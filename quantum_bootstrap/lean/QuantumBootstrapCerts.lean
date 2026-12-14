@@ -31,6 +31,8 @@ theorem virial_quartic_from_kinetic (E K_kin mu g m2 m4 : Int)
     (h_vir : 2 * K_kin = 2 * mu * m2 + 4 * g * m4)
     (h_tot : E = K_kin + mu * m2 + g * m4) :
     E = 2 * mu * m2 + 3 * g * m4 := by
+  rw [Int.mul_assoc 2 mu m2, Int.mul_assoc 4 g m4] at h_vir
+  rw [Int.mul_assoc 2 mu m2, Int.mul_assoc 3 g m4]
   omega
 
 /-- Cleared-denominator `K = 2` Hankel Cauchy-Schwarz + virial global `m2` bound:
@@ -81,13 +83,13 @@ theorem rescaling_half_hamiltonian_identity
         - 4 * (t + 1) * mu * m_s1 := by
   have h1 : 4 * (t + 2) * (2 * g_half) * m_s = 8 * (t + 2) * g_half * m_s := by
     calc 4 * (t + 2) * (2 * g_half) * m_s
-        = (4 * (t + 2) * 2) * g_half * m_s := by rw [Int.mul_assoc (4 * (t + 2)) 2 g_half]
+        = (4 * (t + 2) * 2) * g_half * m_s := by rw [← Int.mul_assoc (4 * (t + 2)) 2 g_half]
       _ = (8 * (t + 2)) * g_half * m_s := by
           have : 4 * (t + 2) * 2 = 8 * (t + 2) := by omega
           rw [this]
   have h2 : 4 * t * (2 * E_half) * m_s2 = 8 * t * E_half * m_s2 := by
     calc 4 * t * (2 * E_half) * m_s2
-        = (4 * t * 2) * E_half * m_s2 := by rw [Int.mul_assoc (4 * t) 2 E_half]
+        = (4 * t * 2) * E_half * m_s2 := by rw [← Int.mul_assoc (4 * t) 2 E_half]
       _ = (8 * t) * E_half * m_s2 := by
           have : 4 * t * 2 = 8 * t := by omega
           rw [this]
@@ -165,28 +167,28 @@ theorem hankel_3x3_adjugate_rows (m0 m2 m4 m6 m8 : Int) :
   dsimp only [hankelDet3]
   refine ⟨?_, ?_, ?_⟩
   · have e1 : m0 * (m2 * m6 - m4 * m4) = m0 * m2 * m6 - m0 * m4 * m4 := by
-      rw [Int.mul_sub, Int.mul_assoc, Int.mul_assoc]
+      rw [Int.mul_sub, ← Int.mul_assoc m0 m2 m6, ← Int.mul_assoc m0 m4 m4]
     have e2 : m2 * (m2 * m4 - m0 * m6) = m2 * m2 * m4 - m0 * m2 * m6 := by
-      rw [Int.mul_sub, Int.mul_assoc]
+      rw [Int.mul_sub, ← Int.mul_assoc m2 m2 m4]
       have : m2 * (m0 * m6) = m0 * m2 * m6 := by
-        rw [← Int.mul_assoc, Int.mul_comm m2 m0]
+        rw [← Int.mul_assoc m2 m0 m6, Int.mul_comm m2 m0]
       rw [this]
     have e3 : m4 * (m0 * m4 - m2 * m2) = m0 * m4 * m4 - m2 * m2 * m4 := by
       rw [Int.mul_sub]
       have a : m4 * (m0 * m4) = m0 * m4 * m4 := by
-        rw [← Int.mul_assoc, Int.mul_comm m4 m0]
+        rw [← Int.mul_assoc m4 m0 m4, Int.mul_comm m4 m0]
       have b : m4 * (m2 * m2) = m2 * m2 * m4 := Int.mul_comm m4 (m2 * m2)
       rw [a, b]
     rw [e1, e2, e3]
     omega
   · have e1 : m2 * (m2 * m6 - m4 * m4) = m2 * m2 * m6 - m2 * m4 * m4 := by
-      rw [Int.mul_sub, Int.mul_assoc, Int.mul_assoc]
+      rw [Int.mul_sub, ← Int.mul_assoc m2 m2 m6, ← Int.mul_assoc m2 m4 m4]
     have e2 : m4 * (m2 * m4 - m0 * m6) = m2 * m4 * m4 - m0 * m4 * m6 := by
       rw [Int.mul_sub]
       have a : m4 * (m2 * m4) = m2 * m4 * m4 := by
-        rw [← Int.mul_assoc, Int.mul_comm m4 m2]
+        rw [← Int.mul_assoc m4 m2 m4, Int.mul_comm m4 m2]
       have b : m4 * (m0 * m6) = m0 * m4 * m6 := by
-        rw [← Int.mul_assoc, Int.mul_comm m4 m0]
+        rw [← Int.mul_assoc m4 m0 m6, Int.mul_comm m4 m0]
       rw [a, b]
     have e3 : m6 * (m0 * m4 - m2 * m2) = m0 * m4 * m6 - m2 * m2 * m6 := by
       rw [Int.mul_sub]
@@ -195,13 +197,12 @@ theorem hankel_3x3_adjugate_rows (m0 m2 m4 m6 m8 : Int) :
       rw [a, b]
     rw [e1, e2, e3]
     omega
-  · have e1 : m4 * (m2 * m6 - m4 * m4) = m4 * (m2 * m6 - m4 * m4) := rfl
-    have e2 : m6 * (m2 * m4 - m0 * m6) = m2 * (m4 * m6) - m0 * (m6 * m6) := by
+  · have e2 : m6 * (m2 * m4 - m0 * m6) = m2 * (m4 * m6) - m0 * (m6 * m6) := by
       rw [Int.mul_sub]
       have a : m6 * (m2 * m4) = m2 * (m4 * m6) := by
         rw [Int.mul_comm m6 (m2 * m4), Int.mul_assoc]
       have b : m6 * (m0 * m6) = m0 * (m6 * m6) := by
-        rw [← Int.mul_assoc, Int.mul_comm m6 m0, Int.mul_assoc]
+        rw [← Int.mul_assoc m6 m0 m6, Int.mul_comm m6 m0, Int.mul_assoc]
       rw [a, b]
     have e3 : m8 * (m0 * m4 - m2 * m2) = m0 * (m4 * m8) - m2 * (m2 * m8) := by
       rw [Int.mul_sub]
@@ -210,9 +211,11 @@ theorem hankel_3x3_adjugate_rows (m0 m2 m4 m6 m8 : Int) :
       have b : m8 * (m2 * m2) = m2 * (m2 * m8) := by
         rw [Int.mul_comm m8 (m2 * m2), Int.mul_assoc]
       rw [a, b]
-    have e4 : m0 * (m4 * m8 - m6 * m6) = m0 * (m4 * m8) - m0 * (m6 * m6) := Int.mul_sub ..
-    have e5 : m2 * (m2 * m8 - m4 * m6) = m2 * (m2 * m8) - m2 * (m4 * m6) := Int.mul_sub ..
-    rw [e1, e2, e3, e4, e5]
+    have e4 : m0 * (m4 * m8 - m6 * m6) = m0 * (m4 * m8) - m0 * (m6 * m6) :=
+      Int.mul_sub m0 (m4 * m8) (m6 * m6)
+    have e5 : m2 * (m2 * m8 - m4 * m6) = m2 * (m2 * m8) - m2 * (m4 * m6) :=
+      Int.mul_sub m2 (m2 * m8) (m4 * m6)
+    rw [e2, e3, e4, e5]
     omega
 
 theorem hankel_3x3_sylvester_obstruction (m0 m2 m4 m6 m8 : Int)
@@ -233,8 +236,10 @@ structure Q where
   den : Int
   deriving DecidableEq, Repr
 
+instance : Inhabited Q := ⟨⟨0, 1⟩⟩
+
 def qNorm (n d : Int) : Q :=
-  if d == 0 then ⟨0, 1⟩
+  if d == 0 || n == 0 then ⟨0, 1⟩
   else
     let (n1, d1) := if d < 0 then (-n, -d) else (n, d)
     let g : Int := Int.ofNat (Int.gcd n1 d1)
@@ -245,60 +250,85 @@ def qAdd (a b : Q) : Q := qNorm (a.num * b.den + b.num * a.den) (a.den * b.den)
 def qSub (a b : Q) : Q := qNorm (a.num * b.den - b.num * a.den) (a.den * b.den)
 def qMul (a b : Q) : Q := qNorm (a.num * b.num) (a.den * b.den)
 def qDiv (a b : Q) : Q := qNorm (a.num * b.den) (a.den * b.num)
-def qIsNeg (a : Q) : Bool := (0 < a.den) && (a.num < 0)
-def qIsPos (a : Q) : Bool := (0 < a.den) && (0 < a.num)
+def qIsNeg (a : Q) : Bool := if 0 < a.den then (if a.num < 0 then true else false) else false
+def qIsPos (a : Q) : Bool := if 0 < a.den then (if 0 < a.num then true else false) else false
+
+/-- Pure structurally recursive ascending fold over `0, 1, ..., n - 1`. -/
+def natFold {α : Type} (n : Nat) (init : α) (f : Nat → α → α) : α :=
+  match n with
+  | 0 => init
+  | k + 1 => f k (natFold k init f)
 
 /-- Exact harmonic oscillator even-moment recursion for `H = p^2 + x^2` (`mu = 1, g = 0`):
     `4 * (t + 1) * m_s = 4 * t * E * m_{s-1} + t * (t - 1) * (t - 2) * m_{s-2}` with `t = 2s - 1`. -/
-def momentsHarmonic (E : Q) (K : Nat) : Array Q := Id.run do
-  let mut m : Array Q := Array.mkEmpty (K + 1)
-  m := m.push (qOfInt 1)
-  for s in [1 : K + 1] do
+def momentsHarmonic (E : Q) (K : Nat) : Array Q :=
+  natFold K #[qOfInt 1] fun idx m =>
+    let s := idx + 1
     let t : Int := 2 * Int.ofNat s - 1
-    let prev1 := m[s - 1]!
-    let mut rhs := qMul (qMul (qOfInt (4 * t)) E) prev1
-    if s ≥ 2 then
-      let prev2 := m[s - 2]!
-      let c2 := t * (t - 1) * (t - 2)
-      rhs := qAdd rhs (qMul (qOfInt c2) prev2)
+    let prev1 := m.getD (s - 1) (qOfInt 0)
+    let rhs0 := qMul (qMul (qOfInt (4 * t)) E) prev1
+    let rhs :=
+      if s ≥ 2 then
+        let prev2 := m.getD (s - 2) (qOfInt 0)
+        let c2 := t * (t - 1) * (t - 2)
+        qAdd rhs0 (qMul (qOfInt c2) prev2)
+      else
+        rhs0
     let denom := qOfInt (4 * (t + 1))
-    m := m.push (qDiv rhs denom)
-  return m
+    m.push (qDiv rhs denom)
 
 /-- Exact quartic anharmonic / double-well even-moment recursion for `H = p^2 + mu*x^2 + g*x^4`:
     `4*(t+2)*g*m_s = 4*t*E*m_{s-2} + t*(t-1)*(t-2)*m_{s-3} - 4*(t+1)*mu*m_{s-1}`, `t = 2s - 3`. -/
-def momentsAnharmonic (E m2 mu g : Q) (K : Nat) : Array Q := Id.run do
-  let mut m : Array Q := Array.mkEmpty (K + 1)
-  m := m.push (qOfInt 1)
-  if K ≥ 1 then
-    m := m.push m2
-  for s in [2 : K + 1] do
-    let t : Int := 2 * Int.ofNat s - 3
-    let prev1 := m[s - 1]!
-    let prev2 := m[s - 2]!
-    let mut rhs := qMul (qMul (qOfInt (4 * t)) E) prev2
-    if s ≥ 3 then
-      let prev3 := m[s - 3]!
-      let c2 := t * (t - 1) * (t - 2)
-      rhs := qAdd rhs (qMul (qOfInt c2) prev3)
-    rhs := qSub rhs (qMul (qMul (qOfInt (4 * (t + 1))) mu) prev1)
-    let denom := qMul (qOfInt (4 * (t + 2))) g
-    m := m.push (qDiv rhs denom)
-  return m
+def momentsAnharmonic (E m2 mu g : Q) (K : Nat) : Array Q :=
+  if K == 0 then
+    #[qOfInt 1]
+  else
+    natFold (K - 1) #[qOfInt 1, m2] fun idx m =>
+      let s := idx + 2
+      let t : Int := 2 * Int.ofNat s - 3
+      let prev1 := m.getD (s - 1) (qOfInt 0)
+      let prev2 := m.getD (s - 2) (qOfInt 0)
+      let rhs0 := qMul (qMul (qOfInt (4 * t)) E) prev2
+      let rhs1 :=
+        if s ≥ 3 then
+          let prev3 := m.getD (s - 3) (qOfInt 0)
+          let c2 := t * (t - 1) * (t - 2)
+          qAdd rhs0 (qMul (qOfInt c2) prev3)
+        else
+          rhs0
+      let rhs := qSub rhs1 (qMul (qMul (qOfInt (4 * (t + 1))) mu) prev1)
+      let denom := qMul (qOfInt (4 * (t + 2))) g
+      m.push (qDiv rhs denom)
 
 /-- Exact Hankel quadratic form `v^T M^(K) v` where `M^(K)_{i,j} = m_{(i+j)/2}` for even `i+j`. -/
-def hankelQuadForm (m : Array Q) (v : Array Int) : Q := Id.run do
+def hankelQuadForm (m : Array Q) (v : Array Int) : Q :=
   let n := v.size
-  let mut acc : Q := qOfInt 0
-  for i in [0 : n] do
-    let vi := v[i]!
-    if vi != 0 then
-      for j in [0 : n] do
-        let vj := v[j]!
+  natFold n (qOfInt 0) fun i accI =>
+    let vi := v.getD i 0
+    if vi == 0 then accI
+    else
+      natFold n accI fun j accJ =>
+        let vj := v.getD j 0
         if vj != 0 && (i + j) % 2 == 0 then
           let s := (i + j) / 2
-          acc := qAdd acc (qMul (qOfInt (vi * vj)) m[s]!)
-  return acc
+          qAdd accJ (qMul (qOfInt (vi * vj)) (m.getD s (qOfInt 0)))
+        else
+          accJ
+
+/-- Exact `LDL^T` positive-pivot and matrix reconstruction checker for a Hankel block. -/
+def checkLdltRecon (m : Array Q) (L : Array (Array Q)) (D : Array Q) (shift : Nat) : Bool :=
+  let n := D.size
+  let posOk := natFold n true fun k ok => ok && qIsPos (D.getD k (qOfInt 0))
+  natFold n posOk fun i okI =>
+    natFold n okI fun j okJ =>
+      if !okJ then false
+      else
+        let s := natFold n (qOfInt 0) fun k acc =>
+          let lik := (L.getD i #[]).getD k (qOfInt 0)
+          let ljk := (L.getD j #[]).getD k (qOfInt 0)
+          let dk := D.getD k (qOfInt 0)
+          qAdd acc (qMul (qMul lik dk) ljk)
+        s == m.getD (i + j + shift) (qOfInt 0)
 
 /-! ## Section 5: Certified Harmonic Oscillator Positivity & Exclusions -/
 
@@ -326,18 +356,7 @@ theorem harmonic_E0_k6_ldlt_strict_pd :
       #[⟨15, 4⟩, ⟨5, 1⟩, ⟨1, 1⟩]
     ]
     let Do : Array Q := #[⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 4⟩]
-    let checkRecon (L : Array (Array Q)) (D : Array Q) (shift : Nat) : Bool := Id.run do
-      let n := D.size
-      for k in [0 : n] do
-        if !qIsPos D[k]! then return false
-      for i in [0 : n] do
-        for j in [0 : n] do
-          let mut s := qOfInt 0
-          for k in [0 : n] do
-            s := qAdd s (qMul (qMul L[i]![k]! D[k]!) L[j]![k]!)
-          if s != m[i + j + shift]! then return false
-      return true
-    checkRecon Le De 0 = true ∧ checkRecon Lo Do 1 = true := by
+    checkLdltRecon m Le De 0 = true ∧ checkLdltRecon m Lo Do 1 = true := by
   decide
 
 /-- Exact integer-witness exclusions for off-eigenstate energies of `H = p^2 + x^2`. -/

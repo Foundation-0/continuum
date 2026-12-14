@@ -162,15 +162,11 @@ def _scan_public_hygiene(text: str, rel_path: str) -> List[str]:
 
 def _copy_results_to(dst_dir: str) -> None:
     os.makedirs(dst_dir, exist_ok=True)
-    for fname in (
-        "harmonic_null_certs.json",
-        "anharmonic_box_certs.json",
-        "double_well_box_certs.json",
-        "wilkinson_tube_audit.json",
-        "summary.json",
-    ):
+    for fname in sorted(os.listdir(_RESULTS_DIR)):
+        if not fname.endswith(".json"):
+            continue
         src = os.path.join(_RESULTS_DIR, fname)
-        if os.path.exists(src):
+        if os.path.isfile(src):
             with open(src, "r", encoding="utf-8") as fin:
                 content = fin.read()
             with open(os.path.join(dst_dir, fname), "w", encoding="utf-8") as fout:
@@ -318,18 +314,48 @@ def run_all_mutations(c_bin: Optional[str] = None) -> Dict[str, object]:
         _expect_c_dir_reject(c_bin, td, "M13_corrupted_harmonic_null_witness")
     passed.append("M13_corrupted_harmonic_null_witness")
 
-    # M14: Corrupted global variational upper bound in anharmonic_box_certs.json
+    # M14: Sharded bundle mutations (global cap, inner shard witness, missing shard, duplicate JSON key)
     with tempfile.TemporaryDirectory() as td:
         _copy_results_to(td)
-        ap_path = os.path.join(td, "anharmonic_box_certs.json")
-        with open(ap_path, "r", encoding="utf-8") as fh:
-            ap = json.load(fh)
-        ap["cases"][0]["global_bounds_proof"]["E_upper_variational"] = "1/2"
-        with open(ap_path, "w", encoding="utf-8") as fh:
-            json.dump(ap, fh)
-        _expect_py_reject(lambda: rs.verify_all_results(td), "M14_corrupted_global_variational_cap")
-        _expect_c_dir_reject(c_bin, td, "M14_corrupted_global_variational_cap")
-    passed.append("M14_corrupted_global_variational_cap")
+        ap0_path = os.path.join(td, "anharmonic_box_certs_part00.json")
+        with open(ap0_path, "r", encoding="utf-8") as fh:
+            ap0 = json.load(fh)
+        ap0["cases"][0]["global_bounds_proof"]["E_upper_variational"] = "1/2"
+        with open(ap0_path, "w", encoding="utf-8") as fh:
+            json.dump(ap0, fh)
+        _expect_py_reject(lambda: rs.verify_all_results(td), "M14a_corrupted_global_variational_cap")
+        _expect_c_dir_reject(c_bin, td, "M14a_corrupted_global_variational_cap")
+
+    with tempfile.TemporaryDirectory() as td:
+        _copy_results_to(td)
+        ap1_path = os.path.join(td, "anharmonic_box_certs_part01.json")
+        with open(ap1_path, "r", encoding="utf-8") as fh:
+            ap1 = json.load(fh)
+        e0 = ap1["excluded_chunks"][0]["excluded_certs"][0]
+        e0["witness"] = [1] + [0] * (len(e0["witness"]) - 1)
+        with open(ap1_path, "w", encoding="utf-8") as fh:
+            json.dump(ap1, fh)
+        _expect_py_reject(lambda: rs.verify_all_results(td), "M14b_corrupted_inner_shard_witness")
+        _expect_c_dir_reject(c_bin, td, "M14b_corrupted_inner_shard_witness")
+
+    with tempfile.TemporaryDirectory() as td:
+        _copy_results_to(td)
+        os.remove(os.path.join(td, "anharmonic_box_certs_part01.json"))
+        _expect_py_reject(lambda: rs.verify_all_results(td), "M14c_missing_shard_file")
+        _expect_c_dir_reject(c_bin, td, "M14c_missing_shard_file")
+
+    with tempfile.TemporaryDirectory() as td:
+        _copy_results_to(td)
+        nh_path = os.path.join(td, "harmonic_null_certs.json")
+        with open(nh_path, "r", encoding="utf-8") as fh:
+            raw = fh.read().lstrip()
+        _check(raw.startswith("{"), "Expected JSON object in harmonic_null_certs.json")
+        dup_raw = '{"dup_key": 1, "dup_key": 2, ' + raw[1:]
+        with open(nh_path, "w", encoding="utf-8") as fh:
+            fh.write(dup_raw)
+        _expect_py_reject(lambda: rs.verify_all_results(td), "M14d_duplicate_json_key")
+        _expect_c_dir_reject(c_bin, td, "M14d_duplicate_json_key")
+    passed.append("M14_sharded_bundle_and_dup_key_mutations")
 
     # M15: Corrupted Wilkinson smoking-gun witness
     with tempfile.TemporaryDirectory() as td:
@@ -379,15 +405,18 @@ def run_all_mutations(c_bin: Optional[str] = None) -> Dict[str, object]:
     _check(len(_scan_c_zero_float("double x = 0.0;\n", "trap.c")) >= 1, "M17 trap: C float scanner vacuous")
     passed.append("M17_ast_zero_float_and_nonvacuity_traps")
 
-    # M18: Public repo hygiene + Lean axiom/sorry check + synthetic self-trap
+    # M18: Public repo hygiene + file-size cap (<800 KB) + Lean axiom/sorry check + synthetic self-trap
     hyg_errs: List[str] = []
     for root_d, dirs, files in os.walk(_ROOT_DIR):
         _check("__pycache__" not in dirs, f"M18 forbidden __pycache__ dir in {root_d}")
+        _check(".lake" not in dirs, f"M18 forbidden .lake build dir in {root_d}")
         for fn in files:
             _check(not fn.endswith(".pyc"), f"M18 forbidden .pyc file {fn}")
+            full = os.path.join(root_d, fn)
+            rel = os.path.relpath(full, _ROOT_DIR)
+            fsize = os.path.getsize(full)
+            _check(fsize < 800_000, f"M18 file {rel} exceeds 800,000 B cap ({fsize} B)")
             if fn.endswith((".py", ".c", ".h", ".lean", ".toml", ".sh", ".md", ".json")):
-                full = os.path.join(root_d, fn)
-                rel = os.path.relpath(full, _ROOT_DIR)
                 with open(full, "r", encoding="utf-8") as fh:
                     content = fh.read()
                 hyg_errs.extend(_scan_public_hygiene(content, rel))

@@ -42,10 +42,7 @@ def _write_json(path: str, payload: Dict[str, object]) -> None:
 
 
 def _read_json(path: str) -> Dict[str, object]:
-    with open(path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
-    _require(isinstance(data, dict), "JSON_ROOT", f"Expected dict in {path}")
-    return data
+    return qb.read_json_strict(path)
 
 
 def _surviving_hull(cert: Dict[str, object]) -> Dict[str, str]:
@@ -262,7 +259,7 @@ def generate_study(results_dir: str = RESULTS_DIR) -> Dict[str, object]:
         "oracle_class": "exact",
         "cases": anharm_cases,
     }
-    _write_json(os.path.join(results_dir, "anharmonic_box_certs.json"), anharm_payload)
+    qb.write_sharded_box_bundle(results_dir, "anharmonic_box_certs", anharm_payload)
 
     print("[3/4] Certifying non-perturbative double-well potentials (mu=-2 and mu=-4)...")
     dw_cases: List[Dict[str, object]] = [
@@ -297,7 +294,7 @@ def generate_study(results_dir: str = RESULTS_DIR) -> Dict[str, object]:
         "oracle_class": "exact",
         "cases": dw_cases,
     }
-    _write_json(os.path.join(results_dir, "double_well_box_certs.json"), dw_payload)
+    qb.write_sharded_box_bundle(results_dir, "double_well_box_certs", dw_payload)
 
     print("[4/4] Running Hermite reference cross-check & Hankel Wilkinson-tube FP64 audit...")
     wilkinson = wa.run_full_wilkinson_audit()
@@ -350,6 +347,12 @@ def generate_study(results_dir: str = RESULTS_DIR) -> Dict[str, object]:
     summary: Dict[str, object] = {
         "oracle_class_certificates": "exact",
         "oracle_class_wilkinson_and_reference": "reference_numeric_only",
+        "lean_status": {
+            "file": "lean/QuantumBootstrapCerts.lean",
+            "toolchain": "leanprover/lean4:v4.36.0",
+            "theorem_count": 14,
+            "status": "uncompiled_source",
+        },
         "total_elapsed_seconds_rounded": round(time.monotonic() - t_start, 3),
         "total_excluded_continuum_boxes": total_excluded,
         "total_surviving_boxes": total_surviving,
@@ -452,13 +455,13 @@ def verify_all_results(results_dir: str = RESULTS_DIR) -> Dict[str, object]:
         q_val = qb.exact_quad_form_moments(m, v, K_w)
         _require(q_val < 0 and qb.frac_to_str(q_val) == rec["witness_value"], "NEGE_FAIL", "Negative-E witness mismatch")
 
-    # 2. Re-verify EVERY anharmonic and double-well continuum box certificate
+    # 2. Re-verify EVERY anharmonic and double-well continuum box certificate across all shards
     verified_cases = 0
     total_boxes_verified = 0
-    for fname in ("anharmonic_box_certs.json", "double_well_box_certs.json"):
-        payload = _read_json(os.path.join(results_dir, fname))
+    for bundle_id in ("anharmonic_box_certs", "double_well_box_certs"):
+        payload = qb.load_sharded_box_bundle(results_dir, bundle_id)
         cases = payload["cases"]
-        _require(isinstance(cases, list) and len(cases) > 0, "EMPTY_CASES", f"No cases in {fname}")
+        _require(isinstance(cases, list) and len(cases) > 0, "EMPTY_CASES", f"No cases in {bundle_id}")
         for case in cases:
             cert = case["certificate"]
             ver = qb.verify_region_certificate(cert)
@@ -468,6 +471,13 @@ def verify_all_results(results_dir: str = RESULTS_DIR) -> Dict[str, object]:
                 gbp = case["global_bounds_proof"]
                 mu = qb.str_to_frac(cert["mu"])
                 g = qb.str_to_frac(cert["g"])
+                _require(mu >= 0 and g > 0, "GLOBAL_PARAM_SIGN", "Global ground proof requires mu >= 0 and g > 0")
+                _require(
+                    qb.str_to_frac(cert["root_box"]["E_lo"]) <= 0
+                    and qb.str_to_frac(cert["root_box"]["m2_lo"]) <= 0,
+                    "GLOBAL_ROOT_LO",
+                    "Global ground proof requires root E_lo <= 0 and m2_lo <= 0",
+                )
                 alpha = qb.str_to_frac(gbp["variational_alpha"])
                 E_var = qb.variational_gaussian_upper_bound(mu, g, alpha)
                 _require(E_var == qb.str_to_frac(gbp["E_upper_variational"]), "VAR_MISMATCH", "Variational bound mismatch")
@@ -481,28 +491,28 @@ def verify_all_results(results_dir: str = RESULTS_DIR) -> Dict[str, object]:
 
     # 3. Zero-float exact verification of Wilkinson smoking-gun witnesses
     wilk_path = os.path.join(results_dir, "wilkinson_tube_audit.json")
+    _require(os.path.isfile(wilk_path), "MISSING_WILK", f"Missing required Wilkinson audit file: {wilk_path}")
     smoking_verified = 0
-    if os.path.exists(wilk_path):
-        wilk = _read_json(wilk_path)
-        for sec_key in ("anharmonic_g1_frontier", "double_well_mu-5_frontier"):
-            guns = wilk[sec_key]["smoking_guns"]
-            for gname, rec in guns.items():
-                if rec is None:
-                    continue
-                mu = qb.str_to_frac(rec["mu"])
-                g = qb.str_to_frac(rec["g"])
-                K_g = int(rec["K"])
-                E_q = qb.str_to_frac(rec["E"])
-                m2_q = qb.str_to_frac(rec["m2"])
-                m_q = qb.moments_anharmonic(E_q, m2_q, mu, g, K_g)
-                if rec["exact_is_psd"]:
-                    ex = qb.exact_hankel_psd_certify(m_q, K_g, compress=False)
-                    _require(bool(ex["is_psd"]), "SG_PSD_FAIL", f"Smoking gun {gname} not exact PSD")
-                else:
-                    v = [int(x) for x in rec["exact_witness"]]
-                    qv = qb.exact_quad_form_moments(m_q, v, K_g)
-                    _require(qv < 0 and qb.frac_to_str(qv) == rec["exact_witness_value"], "SG_WIT_FAIL", f"Smoking gun {gname} witness invalid")
-                smoking_verified += 1
+    wilk = _read_json(wilk_path)
+    for sec_key in ("anharmonic_g1_frontier", "double_well_mu-5_frontier"):
+        guns = wilk[sec_key]["smoking_guns"]
+        for gname, rec in guns.items():
+            if rec is None:
+                continue
+            mu = qb.str_to_frac(rec["mu"])
+            g = qb.str_to_frac(rec["g"])
+            K_g = int(rec["K"])
+            E_q = qb.str_to_frac(rec["E"])
+            m2_q = qb.str_to_frac(rec["m2"])
+            m_q = qb.moments_anharmonic(E_q, m2_q, mu, g, K_g)
+            if rec["exact_is_psd"]:
+                ex = qb.exact_hankel_psd_certify(m_q, K_g, compress=False)
+                _require(bool(ex["is_psd"]), "SG_PSD_FAIL", f"Smoking gun {gname} not exact PSD")
+            else:
+                v = [int(x) for x in rec["exact_witness"]]
+                qv = qb.exact_quad_form_moments(m_q, v, K_g)
+                _require(qv < 0 and qb.frac_to_str(qv) == rec["exact_witness_value"], "SG_WIT_FAIL", f"Smoking gun {gname} witness invalid")
+            smoking_verified += 1
 
     return {
         "verified": True,

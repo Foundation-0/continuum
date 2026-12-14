@@ -1287,6 +1287,12 @@ static char *jp_parse_raw_str(JParser *p) {
                 case 't': c = '\t'; break;
                 case 'u':
                     if (p->pos + 4u > p->len) { free(buf); return NULL; }
+                    for (size_t h = 0; h < 4u; h++) {
+                        if (!isxdigit((unsigned char)p->src[p->pos + h])) {
+                            free(buf);
+                            return NULL;
+                        }
+                    }
                     p->pos += 4u;
                     c = '?';
                     break;
@@ -1356,6 +1362,13 @@ static JVal *jp_parse_obj(JParser *p, int depth) {
         jp_skip_ws(p);
         char *key = jp_parse_raw_str(p);
         if (!key) { jval_free(v); return NULL; }
+        for (size_t k = 0; k < v->len; k++) {
+            if (strcmp(v->members[k].key, key) == 0) {
+                free(key);
+                jval_free(v);
+                return NULL;
+            }
+        }
         jp_skip_ws(p);
         if (p->pos >= p->len || p->src[p->pos] != ':') {
             free(key);
@@ -1433,11 +1446,13 @@ static JVal *jp_parse_val(JParser *p, int depth) {
         while (p->pos < p->len && isdigit((unsigned char)p->src[p->pos])) p->pos++;
         if (p->pos < p->len && p->src[p->pos] == '.') {
             p->pos++;
+            if (p->pos >= p->len || !isdigit((unsigned char)p->src[p->pos])) return NULL;
             while (p->pos < p->len && isdigit((unsigned char)p->src[p->pos])) p->pos++;
         }
         if (p->pos < p->len && (p->src[p->pos] == 'e' || p->src[p->pos] == 'E')) {
             p->pos++;
             if (p->pos < p->len && (p->src[p->pos] == '+' || p->src[p->pos] == '-')) p->pos++;
+            if (p->pos >= p->len || !isdigit((unsigned char)p->src[p->pos])) return NULL;
             while (p->pos < p->len && isdigit((unsigned char)p->src[p->pos])) p->pos++;
         }
         size_t nlen = p->pos - start;
@@ -1591,6 +1606,79 @@ static bool cbox_interior_overlap(const CBox *a, const CBox *b) {
            br_cmp(&b->m2_lo, &a->m2_hi) < 0;
 }
 
+static bool verify_excluded_item(
+    const JVal *item,
+    size_t item_idx,
+    int K_max,
+    const CBox *root,
+    const Poly *A,
+    const Poly *B,
+    CBox *box_out,
+    BigRat *area_out
+) {
+    int K_c = 0;
+    BigRat q_up, q_cen, decl_up, decl_cen;
+    br_init(&q_up);
+    br_init(&q_cen);
+    br_init(&decl_up);
+    br_init(&decl_cen);
+
+    bool ok = true;
+    if (!item || item->type != J_OBJ ||
+        !parse_cbox(jobj_get(item, "box"), box_out) ||
+        !jval_to_int(jobj_get(item, "K"), &K_c) || K_c < 1 || K_c > K_max ||
+        !jval_to_rat(jobj_get(item, "q_upper"), &decl_up) ||
+        !jval_to_rat(jobj_get(item, "q_center"), &decl_cen)) {
+        fprintf(stderr, "FAIL: malformed excluded box entry %zu\n", item_idx);
+        ok = false;
+    }
+    if (ok && !cbox_inside(box_out, root)) {
+        fprintf(stderr, "FAIL: excluded box %zu escapes root_box\n", item_idx);
+        ok = false;
+    }
+    BigInt *v = NULL;
+    if (ok) {
+        v = jval_to_bi_vec(jobj_get(item, "witness"), K_c + 1);
+        if (!v) {
+            fprintf(stderr, "FAIL: invalid witness vector at excluded box %zu\n", item_idx);
+            ok = false;
+        }
+    }
+    if (ok) {
+        bool nonzero = false;
+        for (int t = 0; t <= K_c; t++) {
+            if (v[t].sign != 0) { nonzero = true; break; }
+        }
+        if (!nonzero) {
+            fprintf(stderr, "FAIL: zero witness at excluded box %zu\n", item_idx);
+            ok = false;
+        }
+    }
+    if (ok) {
+        box_upper_bound_anharmonic(
+            v, K_c,
+            &box_out->E_lo, &box_out->E_hi,
+            &box_out->m2_lo, &box_out->m2_hi,
+            A, B, &q_up, &q_cen
+        );
+        if (q_up.num.sign >= 0) {
+            fprintf(stderr, "FAIL: continuum upper bound Q_upper >= 0 at excluded box %zu\n", item_idx);
+            ok = false;
+        } else if (!br_eq(&q_up, &decl_up) || !br_eq(&q_cen, &decl_cen)) {
+            fprintf(stderr, "FAIL: declared q_upper/q_center mismatch at excluded box %zu\n", item_idx);
+            ok = false;
+        } else {
+            cbox_area(box_out, area_out);
+        }
+    }
+    if (v) free_bi_vec(v, K_c + 1);
+    br_free(&q_up);
+    br_free(&q_cen);
+    br_free(&decl_up);
+    br_free(&decl_cen);
+    return ok;
+}
+
 static bool verify_single_region_cert(const JVal *cert, size_t *excluded_out) {
     if (!cert || cert->type != J_OBJ) return false;
     BigRat mu, g;
@@ -1616,6 +1704,24 @@ static bool verify_single_region_cert(const JVal *cert, size_t *excluded_out) {
         fprintf(stderr, "FAIL: missing excluded_certs or surviving_boxes\n");
         ok = false;
     }
+    if (ok) {
+        const JVal *ec_v = jobj_get(cert, "excluded_count");
+        if (ec_v) {
+            int ec = 0;
+            if (!jval_to_int(ec_v, &ec) || ec < 0 || (size_t)ec != excl_arr->len) {
+                fprintf(stderr, "FAIL: excluded_count mismatch\n");
+                ok = false;
+            }
+        }
+        const JVal *sc_v = jobj_get(cert, "surviving_count");
+        if (sc_v) {
+            int sc = 0;
+            if (!jval_to_int(sc_v, &sc) || sc < 0 || (size_t)sc != surv_arr->len) {
+                fprintf(stderr, "FAIL: surviving_count mismatch\n");
+                ok = false;
+            }
+        }
+    }
 
     if (!ok) {
         br_free(&mu);
@@ -1632,72 +1738,19 @@ static bool verify_single_region_cert(const JVal *cert, size_t *excluded_out) {
     CBox *all_boxes = (CBox *)xmalloc((total_n ? total_n : 1u) * sizeof(CBox));
     for (size_t i = 0; i < total_n; i++) cbox_init(&all_boxes[i]);
 
-    BigRat sum_area, root_area, b_area, q_up, q_cen, decl_up, decl_cen;
+    BigRat sum_area, root_area, b_area;
     br_init(&sum_area);
     br_init(&root_area);
     br_init(&b_area);
-    br_init(&q_up);
-    br_init(&q_cen);
-    br_init(&decl_up);
-    br_init(&decl_cen);
     br_set_i64(&sum_area, 0, 1);
     cbox_area(&root, &root_area);
 
     size_t idx = 0;
     for (size_t i = 0; i < excl_arr->len && ok; i++) {
-        const JVal *item = excl_arr->items[i];
-        int K_c = 0;
-        if (!item || item->type != J_OBJ ||
-            !parse_cbox(jobj_get(item, "box"), &all_boxes[idx]) ||
-            !jval_to_int(jobj_get(item, "K"), &K_c) || K_c < 0 || K_c > K_max ||
-            !jval_to_rat(jobj_get(item, "q_upper"), &decl_up) ||
-            !jval_to_rat(jobj_get(item, "q_center"), &decl_cen)) {
-            fprintf(stderr, "FAIL: malformed excluded box entry %zu\n", i);
+        if (!verify_excluded_item(excl_arr->items[i], i, K_max, &root, A, B, &all_boxes[idx], &b_area)) {
             ok = false;
             break;
         }
-        if (!cbox_inside(&all_boxes[idx], &root)) {
-            fprintf(stderr, "FAIL: excluded box %zu escapes root_box\n", i);
-            ok = false;
-            break;
-        }
-        BigInt *v = jval_to_bi_vec(jobj_get(item, "witness"), K_c + 1);
-        if (!v) {
-            fprintf(stderr, "FAIL: invalid witness vector at excluded box %zu\n", i);
-            ok = false;
-            break;
-        }
-        bool nonzero = false;
-        for (int t = 0; t <= K_c; t++) {
-            if (v[t].sign != 0) { nonzero = true; break; }
-        }
-        if (!nonzero) {
-            fprintf(stderr, "FAIL: zero witness at excluded box %zu\n", i);
-            free_bi_vec(v, K_c + 1);
-            ok = false;
-            break;
-        }
-
-        box_upper_bound_anharmonic(
-            v, K_c,
-            &all_boxes[idx].E_lo, &all_boxes[idx].E_hi,
-            &all_boxes[idx].m2_lo, &all_boxes[idx].m2_hi,
-            A, B, &q_up, &q_cen
-        );
-        free_bi_vec(v, K_c + 1);
-
-        if (q_up.num.sign >= 0) {
-            fprintf(stderr, "FAIL: continuum upper bound Q_upper >= 0 at excluded box %zu\n", i);
-            ok = false;
-            break;
-        }
-        if (!br_eq(&q_up, &decl_up) || !br_eq(&q_cen, &decl_cen)) {
-            fprintf(stderr, "FAIL: declared q_upper/q_center mismatch at excluded box %zu\n", i);
-            ok = false;
-            break;
-        }
-
-        cbox_area(&all_boxes[idx], &b_area);
         br_add(&sum_area, &sum_area, &b_area);
         idx++;
     }
@@ -1747,10 +1800,6 @@ static bool verify_single_region_cert(const JVal *cert, size_t *excluded_out) {
     br_free(&sum_area);
     br_free(&root_area);
     br_free(&b_area);
-    br_free(&q_up);
-    br_free(&q_cen);
-    br_free(&decl_up);
-    br_free(&decl_cen);
     br_free(&mu);
     br_free(&g);
     cbox_free(&root);
@@ -1760,22 +1809,31 @@ static bool verify_single_region_cert(const JVal *cert, size_t *excluded_out) {
 static bool verify_global_bounds_block(const JVal *case_obj, const JVal *cert) {
     const JVal *gbp = jobj_get(case_obj, "global_bounds_proof");
     if (!gbp) return true; /* window case */
-    BigRat mu, g, alpha, decl_ev, m2_cap, root_e_hi, root_m2_hi;
+    BigRat mu, g, alpha, decl_ev, m2_cap, root_e_lo, root_e_hi, root_m2_lo, root_m2_hi;
     br_init(&mu);
     br_init(&g);
     br_init(&alpha);
     br_init(&decl_ev);
     br_init(&m2_cap);
+    br_init(&root_e_lo);
     br_init(&root_e_hi);
+    br_init(&root_m2_lo);
     br_init(&root_m2_hi);
+    const JVal *rb = jobj_get(cert, "root_box");
     bool ok = jval_to_rat(jobj_get(cert, "mu"), &mu) &&
+              mu.num.sign >= 0 &&
               jval_to_rat(jobj_get(cert, "g"), &g) &&
+              g.num.sign > 0 &&
               jval_to_rat(jobj_get(gbp, "variational_alpha"), &alpha) &&
               alpha.num.sign > 0 &&
               jval_to_rat(jobj_get(gbp, "E_upper_variational"), &decl_ev) &&
               jval_to_rat(jobj_get(gbp, "m2_upper_virial_cap"), &m2_cap) &&
-              jval_to_rat(jobj_get(jobj_get(cert, "root_box"), "E_hi"), &root_e_hi) &&
-              jval_to_rat(jobj_get(jobj_get(cert, "root_box"), "m2_hi"), &root_m2_hi);
+              jval_to_rat(jobj_get(rb, "E_lo"), &root_e_lo) &&
+              root_e_lo.num.sign <= 0 &&
+              jval_to_rat(jobj_get(rb, "E_hi"), &root_e_hi) &&
+              jval_to_rat(jobj_get(rb, "m2_lo"), &root_m2_lo) &&
+              root_m2_lo.num.sign <= 0 &&
+              jval_to_rat(jobj_get(rb, "m2_hi"), &root_m2_hi);
     if (ok) {
         /* E_var(alpha) = alpha/2 + mu/(2*alpha) + 3*g/(4*alpha^2) */
         BigRat t1, t2, t3, two, three, four, a2, ev, vir, lhs;
@@ -1821,7 +1879,9 @@ static bool verify_global_bounds_block(const JVal *case_obj, const JVal *cert) {
     br_free(&alpha);
     br_free(&decl_ev);
     br_free(&m2_cap);
+    br_free(&root_e_lo);
     br_free(&root_e_hi);
+    br_free(&root_m2_lo);
     br_free(&root_m2_hi);
     return ok;
 }
@@ -1911,9 +1971,10 @@ static bool verify_harmonic_null_file(const char *path, size_t *ho_pd_out, size_
         for (size_t i = 0; i < negs->len && ok; i++) {
             const JVal *rec = negs->items[i];
             const JVal *w_arr = jobj_get(rec, "witness");
-            if (!w_arr || w_arr->type != J_ARR || w_arr->len == 0 ||
+            if (!w_arr || w_arr->type != J_ARR || w_arr->len == 0 || w_arr->len > 33u ||
                 !jval_to_rat(jobj_get(rec, "mu"), &mu) ||
                 !jval_to_rat(jobj_get(rec, "g"), &g) ||
+                g.num.sign == 0 ||
                 !jval_to_rat(jobj_get(rec, "E"), &E_q) ||
                 !jval_to_rat(jobj_get(rec, "m2"), &m2_q) ||
                 !jval_to_rat(jobj_get(rec, "witness_value"), &decl_qv)) {
@@ -1946,27 +2007,325 @@ static bool verify_harmonic_null_file(const char *path, size_t *ho_pd_out, size_
     return ok;
 }
 
-static bool verify_box_bundle_file(const char *path, size_t *cases_out, size_t *excl_out) {
-    JVal *root = json_load_file(path);
-    if (!root) return false;
-    const JVal *cases = jobj_get(root, "cases");
-    if (!cases || cases->type != J_ARR || cases->len == 0) {
-        jval_free(root);
+typedef struct {
+    char *case_id;
+    int K_max;
+    CBox root;
+    Poly *A;
+    Poly *B;
+    size_t expected_excl;
+    size_t expected_surv;
+    size_t seen_excl;
+    size_t total_n;
+    size_t box_idx;
+    CBox *all_boxes;
+    BigRat sum_area;
+    BigRat root_area;
+    bool initialized;
+} ShardCaseState;
+
+static void shard_case_free(ShardCaseState *st) {
+    if (!st->initialized) return;
+    free(st->case_id);
+    if (st->all_boxes) {
+        for (size_t i = 0; i < st->total_n; i++) cbox_free(&st->all_boxes[i]);
+        free(st->all_boxes);
+    }
+    if (st->A) {
+        for (int s = 0; s <= st->K_max; s++) poly_free(&st->A[s]);
+        free(st->A);
+    }
+    if (st->B) {
+        for (int s = 0; s <= st->K_max; s++) poly_free(&st->B[s]);
+        free(st->B);
+    }
+    cbox_free(&st->root);
+    br_free(&st->sum_area);
+    br_free(&st->root_area);
+    st->initialized = false;
+}
+
+static bool file_exists_iso(const char *path) {
+    FILE *fp = fopen(path, "rb");
+    if (fp) {
+        fclose(fp);
+        return true;
+    }
+    return false;
+}
+
+static bool process_excluded_chunks(
+    const JVal *shard_obj,
+    ShardCaseState *states,
+    size_t n_cases,
+    const char *shard_path
+) {
+    const JVal *chunks = jobj_get(shard_obj, "excluded_chunks");
+    if (!chunks || chunks->type != J_ARR) {
+        fprintf(stderr, "FAIL: missing excluded_chunks array in %s\n", shard_path);
         return false;
     }
+    BigRat b_area;
+    br_init(&b_area);
     bool ok = true;
-    for (size_t i = 0; i < cases->len && ok; i++) {
-        const JVal *cobj = cases->items[i];
-        const JVal *cert = jobj_get(cobj, "certificate");
-        if (!verify_single_region_cert(cert, excl_out) || !verify_global_bounds_block(cobj, cert)) {
-            const JVal *cid = jobj_get(cobj, "case_id");
-            fprintf(stderr, "FAIL: case %s failed in %s\n", (cid && cid->sval) ? cid->sval : "?", path);
+    for (size_t c_i = 0; c_i < chunks->len && ok; c_i++) {
+        const JVal *chunk = chunks->items[c_i];
+        if (!chunk || chunk->type != J_OBJ) {
+            fprintf(stderr, "FAIL: malformed chunk %zu in %s\n", c_i, shard_path);
             ok = false;
             break;
         }
-        (*cases_out)++;
+        const JVal *cid_v = jobj_get(chunk, "case_id");
+        int start_idx = -1;
+        const JVal *items = jobj_get(chunk, "excluded_certs");
+        if (!cid_v || cid_v->type != J_STR || !cid_v->sval ||
+            !jval_to_int(jobj_get(chunk, "start_index"), &start_idx) || start_idx < 0 ||
+            !items || items->type != J_ARR || items->len == 0) {
+            fprintf(stderr, "FAIL: invalid chunk header %zu in %s\n", c_i, shard_path);
+            ok = false;
+            break;
+        }
+        ShardCaseState *st = NULL;
+        for (size_t k = 0; k < n_cases; k++) {
+            if (strcmp(states[k].case_id, cid_v->sval) == 0) {
+                st = &states[k];
+                break;
+            }
+        }
+        if (!st) {
+            fprintf(stderr, "FAIL: unknown case_id %s in %s\n", cid_v->sval, shard_path);
+            ok = false;
+            break;
+        }
+        if ((size_t)start_idx != st->seen_excl) {
+            fprintf(stderr, "FAIL: non-contiguous chunk start_index=%d != seen=%zu for %s\n",
+                    start_idx, st->seen_excl, st->case_id);
+            ok = false;
+            break;
+        }
+        if (st->seen_excl + items->len > st->expected_excl) {
+            fprintf(stderr, "FAIL: chunk overflows excluded_count for %s\n", st->case_id);
+            ok = false;
+            break;
+        }
+        for (size_t j = 0; j < items->len && ok; j++) {
+            if (!verify_excluded_item(
+                    items->items[j],
+                    st->seen_excl,
+                    st->K_max,
+                    &st->root,
+                    st->A,
+                    st->B,
+                    &st->all_boxes[st->box_idx],
+                    &b_area)) {
+                ok = false;
+                break;
+            }
+            br_add(&st->sum_area, &st->sum_area, &b_area);
+            st->box_idx++;
+            st->seen_excl++;
+        }
     }
-    jval_free(root);
+    br_free(&b_area);
+    return ok;
+}
+
+static bool verify_sharded_box_bundle(
+    const char *dir,
+    const char *bundle_id,
+    size_t *cases_out,
+    size_t *excl_out
+) {
+    size_t path_cap = strlen(dir) + strlen(bundle_id) + 32u;
+    char *path = (char *)xmalloc(path_cap);
+
+    /* Reject legacy monolithic file alongside sharded bundle */
+    snprintf(path, path_cap, "%s/%s.json", dir, bundle_id);
+    if (file_exists_iso(path)) {
+        fprintf(stderr, "FAIL: unexpected monolithic file present: %s\n", path);
+        free(path);
+        return false;
+    }
+
+    snprintf(path, path_cap, "%s/%s_part00.json", dir, bundle_id);
+    JVal *part0 = json_load_file(path);
+    if (!part0) {
+        free(path);
+        return false;
+    }
+
+    const JVal *ora0 = jobj_get(part0, "oracle_class");
+    const JVal *bid0 = jobj_get(part0, "bundle_id");
+    int sidx0 = -1, shard_count = 0;
+    const JVal *cases = jobj_get(part0, "cases");
+    if (!ora0 || ora0->type != J_STR || strcmp(ora0->sval, "exact") != 0 ||
+        !bid0 || bid0->type != J_STR || strcmp(bid0->sval, bundle_id) != 0 ||
+        !jval_to_int(jobj_get(part0, "shard_index"), &sidx0) || sidx0 != 0 ||
+        !jval_to_int(jobj_get(part0, "shard_count"), &shard_count) || shard_count < 1 || shard_count > 64 ||
+        !cases || cases->type != J_ARR || cases->len == 0) {
+        fprintf(stderr, "FAIL: invalid sharded bundle header in %s\n", path);
+        jval_free(part0);
+        free(path);
+        return false;
+    }
+
+    size_t n_cases = cases->len;
+    ShardCaseState *states = (ShardCaseState *)xcalloc(n_cases, sizeof(ShardCaseState));
+    BigRat mu, g, b_area;
+    br_init(&mu);
+    br_init(&g);
+    br_init(&b_area);
+    bool ok = true;
+
+    for (size_t i = 0; i < n_cases && ok; i++) {
+        const JVal *cobj = cases->items[i];
+        const JVal *cid_v = jobj_get(cobj, "case_id");
+        const JVal *cert = jobj_get(cobj, "certificate");
+        if (!cobj || cobj->type != J_OBJ ||
+            !cid_v || cid_v->type != J_STR || !cid_v->sval || cid_v->sval[0] == '\0' ||
+            !cert || cert->type != J_OBJ) {
+            fprintf(stderr, "FAIL: malformed case %zu in %s\n", i, path);
+            ok = false;
+            break;
+        }
+        for (size_t prev = 0; prev < i; prev++) {
+            if (strcmp(states[prev].case_id, cid_v->sval) == 0) {
+                fprintf(stderr, "FAIL: duplicate case_id %s in %s\n", cid_v->sval, path);
+                ok = false;
+                break;
+            }
+        }
+        if (!ok) break;
+
+        int K_max = 0, ec = -1, sc = -1;
+        const JVal *hdr_excl = jobj_get(cert, "excluded_certs");
+        const JVal *surv_arr = jobj_get(cert, "surviving_boxes");
+        ShardCaseState *st = &states[i];
+        cbox_init(&st->root);
+        br_init(&st->sum_area);
+        br_init(&st->root_area);
+        br_set_i64(&st->sum_area, 0, 1);
+        size_t clen = strlen(cid_v->sval);
+        st->case_id = (char *)xmalloc(clen + 1u);
+        memcpy(st->case_id, cid_v->sval, clen + 1u);
+        st->initialized = true;
+
+        if (!jval_to_rat(jobj_get(cert, "mu"), &mu) ||
+            !jval_to_rat(jobj_get(cert, "g"), &g) ||
+            g.num.sign == 0 ||
+            !jval_to_int(jobj_get(cert, "K_max"), &K_max) || K_max < 2 || K_max > 32 ||
+            !parse_cbox(jobj_get(cert, "root_box"), &st->root) ||
+            !hdr_excl || hdr_excl->type != J_ARR || hdr_excl->len != 0 ||
+            !surv_arr || surv_arr->type != J_ARR ||
+            !jval_to_int(jobj_get(cert, "excluded_count"), &ec) || ec < 0 ||
+            !jval_to_int(jobj_get(cert, "surviving_count"), &sc) || sc < 0 || (size_t)sc != surv_arr->len ||
+            !verify_global_bounds_block(cobj, cert)) {
+            fprintf(stderr, "FAIL: invalid case header %s in %s\n", st->case_id, path);
+            ok = false;
+            break;
+        }
+        st->K_max = K_max;
+        st->expected_excl = (size_t)ec;
+        st->expected_surv = surv_arr->len;
+        st->total_n = st->expected_excl + st->expected_surv;
+        st->A = (Poly *)xmalloc((size_t)(K_max + 1) * sizeof(Poly));
+        st->B = (Poly *)xmalloc((size_t)(K_max + 1) * sizeof(Poly));
+        compile_moment_polys_anharmonic(&mu, &g, K_max, st->A, st->B);
+        cbox_area(&st->root, &st->root_area);
+
+        st->all_boxes = (CBox *)xmalloc((st->total_n ? st->total_n : 1u) * sizeof(CBox));
+        for (size_t b = 0; b < st->total_n; b++) cbox_init(&st->all_boxes[b]);
+
+        for (size_t j = 0; j < surv_arr->len && ok; j++) {
+            if (!parse_cbox(surv_arr->items[j], &st->all_boxes[st->box_idx])) {
+                fprintf(stderr, "FAIL: malformed surviving box %zu in %s\n", j, st->case_id);
+                ok = false;
+                break;
+            }
+            if (!cbox_inside(&st->all_boxes[st->box_idx], &st->root)) {
+                fprintf(stderr, "FAIL: surviving box %zu escapes root_box in %s\n", j, st->case_id);
+                ok = false;
+                break;
+            }
+            cbox_area(&st->all_boxes[st->box_idx], &b_area);
+            br_add(&st->sum_area, &st->sum_area, &b_area);
+            st->box_idx++;
+        }
+    }
+
+    if (ok) {
+        ok = process_excluded_chunks(part0, states, n_cases, path);
+    }
+    jval_free(part0);
+
+    for (int s = 1; s < shard_count && ok; s++) {
+        snprintf(path, path_cap, "%s/%s_part%02d.json", dir, bundle_id, s);
+        JVal *shard = json_load_file(path);
+        if (!shard) {
+            ok = false;
+            break;
+        }
+        const JVal *ora = jobj_get(shard, "oracle_class");
+        const JVal *bid = jobj_get(shard, "bundle_id");
+        int sidx = -1, scnt = 0;
+        if (!ora || ora->type != J_STR || strcmp(ora->sval, "exact") != 0 ||
+            !bid || bid->type != J_STR || strcmp(bid->sval, bundle_id) != 0 ||
+            !jval_to_int(jobj_get(shard, "shard_index"), &sidx) || sidx != s ||
+            !jval_to_int(jobj_get(shard, "shard_count"), &scnt) || scnt != shard_count ||
+            jobj_get(shard, "cases") != NULL) {
+            fprintf(stderr, "FAIL: invalid shard metadata in %s\n", path);
+            jval_free(shard);
+            ok = false;
+            break;
+        }
+        ok = process_excluded_chunks(shard, states, n_cases, path);
+        jval_free(shard);
+    }
+
+    /* Fail closed if an extra trailing shard exists beyond shard_count */
+    if (ok) {
+        snprintf(path, path_cap, "%s/%s_part%02d.json", dir, bundle_id, shard_count);
+        if (file_exists_iso(path)) {
+            fprintf(stderr, "FAIL: unexpected trailing shard %s\n", path);
+            ok = false;
+        }
+    }
+
+    /* Verify exact count, exact area conservation, and pairwise non-overlap per case */
+    for (size_t i = 0; i < n_cases && ok; i++) {
+        ShardCaseState *st = &states[i];
+        if (st->seen_excl != st->expected_excl || st->box_idx != st->total_n) {
+            fprintf(stderr, "FAIL: excluded count mismatch for %s (seen=%zu, expected=%zu)\n",
+                    st->case_id, st->seen_excl, st->expected_excl);
+            ok = false;
+            break;
+        }
+        if (!br_eq(&st->sum_area, &st->root_area)) {
+            fprintf(stderr, "FAIL: exact partition area conservation violated for %s\n", st->case_id);
+            ok = false;
+            break;
+        }
+        for (size_t a = 0; a < st->total_n && ok; a++) {
+            for (size_t b = a + 1u; b < st->total_n; b++) {
+                if (cbox_interior_overlap(&st->all_boxes[a], &st->all_boxes[b])) {
+                    fprintf(stderr, "FAIL: overlapping partition boxes (%zu, %zu) in %s\n", a, b, st->case_id);
+                    ok = false;
+                    break;
+                }
+            }
+        }
+        if (ok) {
+            (*cases_out)++;
+            (*excl_out) += st->expected_excl;
+        }
+    }
+
+    for (size_t i = 0; i < n_cases; i++) shard_case_free(&states[i]);
+    free(states);
+    br_free(&mu);
+    br_free(&g);
+    br_free(&b_area);
+    free(path);
     return ok;
 }
 
@@ -2037,62 +2396,74 @@ static bool verify_wilkinson_smoking_guns(const char *path, size_t *sg_out) {
 }
 
 static bool run_selftest(void) {
-    /* 1. BigInt/BigRat arithmetic + GCD */
-    BigRat a, b, c, expect;
+    bool ok = true;
+    BigRat a, b, c, expect, one, E;
     br_init(&a); br_init(&b); br_init(&c); br_init(&expect);
+    br_init(&one); br_init(&E);
+    BigRat m[13];
+    for (int i = 0; i <= 12; i++) br_init(&m[i]);
+    Poly A[3], B[3];
+    bool polys_init = false;
+    BigInt v[3];
+    for (int i = 0; i < 3; i++) bi_init(&v[i]);
+    BigRat e_lo, e_hi, m_lo, m_hi, q_up, q_cen;
+    br_init(&e_lo); br_init(&e_hi); br_init(&m_lo); br_init(&m_hi); br_init(&q_up); br_init(&q_cen);
+
+    /* 1. BigInt/BigRat arithmetic + GCD */
     if (!br_parse_str(&a, "123456789012345678901234567890/3") ||
         !br_parse_str(&b, "41152263004115226300411522630") ||
         !br_eq(&a, &b)) {
         fprintf(stderr, "SELFTEST FAIL: BigRat GCD reduction\n");
-        return false;
+        ok = false;
+        goto cleanup;
     }
 
     /* 2. Exact harmonic oscillator E_0=1, E_1=3, E_2=5 PD at K=12, E=2 excluded at K=6 */
-    BigRat one, E;
-    br_init(&one); br_init(&E);
     br_set_i64(&one, 1, 1);
-    BigRat m[13];
-    for (int i = 0; i <= 12; i++) br_init(&m[i]);
     for (int n = 0; n <= 4; n++) {
         br_set_i64(&E, 2 * n + 1, 1);
         moments_harmonic(&E, &one, 12, m);
         if (!exact_hankel_is_psd(m, 12, true)) {
             fprintf(stderr, "SELFTEST FAIL: harmonic eigenstate n=%d\n", n);
-            return false;
+            ok = false;
+            goto cleanup;
         }
     }
     br_set_i64(&E, 2, 1);
     moments_harmonic(&E, &one, 6, m);
     if (exact_hankel_is_psd(m, 6, false)) {
         fprintf(stderr, "SELFTEST FAIL: E=2 should be infeasible at K=6\n");
-        return false;
+        ok = false;
+        goto cleanup;
     }
 
     /* 3. Exact box upper bound soundness on negative-E region [-2, -1/2] x [0, 1] at K=2 */
-    Poly A[3], B[3];
     compile_moment_polys_anharmonic(&one, &one, 2, A, B);
-    BigInt v[3];
-    for (int i = 0; i < 3; i++) bi_init(&v[i]);
+    polys_init = true;
     bi_set_i64(&v[0], 0); bi_set_i64(&v[1], 0); bi_set_i64(&v[2], 1); /* m_4 = (E - 2*m2)/3 < 0 for E<0, m2>=0 */
-    BigRat e_lo, e_hi, m_lo, m_hi, q_up, q_cen;
-    br_init(&e_lo); br_init(&e_hi); br_init(&m_lo); br_init(&m_hi); br_init(&q_up); br_init(&q_cen);
     br_set_i64(&e_lo, -2, 1); br_set_i64(&e_hi, -1, 2);
     br_set_i64(&m_lo, 0, 1);  br_set_i64(&m_hi, 1, 1);
     box_upper_bound_anharmonic(v, 2, &e_lo, &e_hi, &m_lo, &m_hi, A, B, &q_up, &q_cen);
     br_set_i64(&expect, -1, 6);
     if (q_up.num.sign >= 0 || !br_eq(&q_up, &expect)) {
         fprintf(stderr, "SELFTEST FAIL: box_upper_bound negative-E mismatch\n");
-        return false;
+        ok = false;
+        goto cleanup;
     }
 
-    for (int i = 0; i < 3; i++) { bi_free(&v[i]); poly_free(&A[i]); poly_free(&B[i]); }
+    printf("QBOOTSTRAP_C11_SELFTEST_OK\n");
+
+cleanup:
+    if (polys_init) {
+        for (int i = 0; i < 3; i++) { poly_free(&A[i]); poly_free(&B[i]); }
+    }
+    for (int i = 0; i < 3; i++) bi_free(&v[i]);
     for (int i = 0; i <= 12; i++) br_free(&m[i]);
     br_free(&a); br_free(&b); br_free(&c); br_free(&expect);
     br_free(&one); br_free(&E);
     br_free(&e_lo); br_free(&e_hi); br_free(&m_lo); br_free(&m_hi);
     br_free(&q_up); br_free(&q_cen);
-    printf("QBOOTSTRAP_C11_SELFTEST_OK\n");
-    return true;
+    return ok;
 }
 
 int main(int argc, char **argv) {
@@ -2120,11 +2491,9 @@ int main(int argc, char **argv) {
         snprintf(p, dlen + 64u, "%s/harmonic_null_certs.json", dir);
         if (!verify_harmonic_null_file(p, &ho_pd, &ho_excl, &nege)) { free(p); return 1; }
 
-        snprintf(p, dlen + 64u, "%s/anharmonic_box_certs.json", dir);
-        if (!verify_box_bundle_file(p, &cases, &excl)) { free(p); return 1; }
+        if (!verify_sharded_box_bundle(dir, "anharmonic_box_certs", &cases, &excl)) { free(p); return 1; }
 
-        snprintf(p, dlen + 64u, "%s/double_well_box_certs.json", dir);
-        if (!verify_box_bundle_file(p, &cases, &excl)) { free(p); return 1; }
+        if (!verify_sharded_box_bundle(dir, "double_well_box_certs", &cases, &excl)) { free(p); return 1; }
 
         snprintf(p, dlen + 64u, "%s/wilkinson_tube_audit.json", dir);
         if (!verify_wilkinson_smoking_guns(p, &sg)) { free(p); return 1; }

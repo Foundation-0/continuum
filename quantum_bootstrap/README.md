@@ -33,7 +33,7 @@ Adaptive breadth-first branch-and-prune with staged depth escalation, sequential
 | `double_well_mu-2_g1_E0E1` | `global_E_below_2_disjoint_E0_E1` | 12 | 1,187 | $E_0$ cluster $[0.11694,\; 0.14294]$; $E_1$ cluster $[1.66821,\; 1.74219]$ (full hull $[-0.43832,\; 1.74219]^*$) | $[0.377143860,\; 1.249511719]$ | $E_0 = 0.13778585$, $E_1 = 1.71302790$ (both enclosed) |
 | `double_well_mu-4_g1_subbarrier_E0E1` | `global_E_below_-1_subbarrier_tunneling_doublet` | 14 | 1,904 | $[-1.755859375,\; -1.191894531]$ (strictly below barrier $V(0)=0$) | $[1.353515625,\; 1.880859375]$ | $E_0 = -1.71035045$, $E_1 = -1.24792249$ (both enclosed) |
 
-$^*$On `double_well_mu-2_g1_E0E1` at $K = 12$, the ground and first-excited islands are separated by a wide certified gap; one isolated residual box at $E \approx -0.43832$ remains unsplit at the $K = 4/5$ codimension-2 zero-contour crossing within the $K=12$ box budget and is kept explicitly in the full hull without pruning. Exact rational endpoints for every hull appear in `results/summary.json`, `results/anharmonic_box_certs.json`, and `results/double_well_box_certs.json`.
+$^*$On `double_well_mu-2_g1_E0E1` at $K = 12$, the ground and first-excited islands are separated by a wide certified gap; two isolated residual boxes at $E \approx -0.43832$ (along with five residual cells across three single/triple cells at $E \approx 0.150, 0.224, 1.318$) remain unsplit within the $K=12$ box budget and are retained explicitly in the full hull without pruning. Exact rational endpoints for every hull appear in `results/summary.json`, the sharded bundles `results/anharmonic_box_certs_part*.json` (`part00`–`part04`), and `results/double_well_box_certs_part*.json` (`part00`–`part03`), with every file kept strictly below $700\text{ KB}$.
 
 ## Two-Regime Hankel Wilkinson-Tube Audit (`reference_numeric_only`)
 
@@ -53,9 +53,9 @@ Three exact rational smoking-gun points from the $\mu = -5$ frontier (`false_exc
 
 ## Pure-`Init` Lean 4.36.0 Witness File (`uncompiled_source`)
 
-`lean/QuantumBootstrapCerts.lean` (with `lean/lean-toolchain` pinned to `leanprover/lean4:v4.36.0` and `lean/lakefile.toml`) encodes the algebraic virial identity, global $K=2$ Cauchy–Schwarz $m_2$ bound, universal negative-energy impossibility for $\mu \ge 0, g \ge 0$, half-Hamiltonian rescaling equivalence, cleared-denominator Gaussian variational caps, universal $2\times 2$ and $3\times 3$ Hankel Sylvester adjugate obstructions, harmonic $E_0 = 1$ exact $LDL^\top$ strict positive-definiteness through $K=6$, and explicit anharmonic $g=1$ boundary witness exclusions in pure `Init` (zero external dependencies, zero `sorry`, zero `native_decide`, zero custom axioms).
+`lean/QuantumBootstrapCerts.lean` (with `lean/lean-toolchain` pinned to `leanprover/lean4:v4.36.0`, `lean/lakefile.toml`, and `lean/VerifyAxioms.lean`) encodes 14 theorems covering the algebraic virial identity, global $K=2$ Cauchy–Schwarz $m_2$ bound, universal negative-energy impossibility for $\mu \ge 0, g \ge 0$, half-Hamiltonian rescaling equivalence, cleared-denominator Gaussian variational caps, universal $2\times 2$ and $3\times 3$ Hankel Sylvester adjugate obstructions, harmonic $E_0 = 1$ exact $LDL^\top$ strict positive-definiteness through $K=6$, and explicit anharmonic $g=1$ boundary witness exclusions in pure `Init` (zero external dependencies, zero `sorry`, zero `native_decide`, zero custom axioms).
 
-**Honest build status:** `lean/QuantumBootstrapCerts.lean` is explicitly tagged `uncompiled_source`. Available memory on the authoring host stayed below the 1500 MiB guard during this run, so `lake build` and `leanchecker` were not executed locally; the file can be built on any machine with Lean 4.36.0 via `cd quantum_bootstrap/lean && lake build`.
+**Honest build status:** `lean/QuantumBootstrapCerts.lean` is tagged `uncompiled_source` prior to CI execution because available memory on the authoring host stayed below the local Lean build threshold; `.github/workflows/verify-quantum-bootstrap.yml` compiles it with Lean 4.36.0, runs `leanchecker --fresh`, and checks `#print axioms` (`⊆ {propext}`) across all 14 theorems on every pull request, and it can be built locally via `cd quantum_bootstrap/lean && lake build`.
 
 ## Verification and Reproducibility
 
@@ -77,7 +77,7 @@ python3 -I -B quantum_bootstrap/python/run_study.py
 - `c/qbootstrap_cert.c` — zero-shared-code zero-float ISO C11 arbitrary-precision `BigInt`/`BigRat` verifier (`-std=c11 -O2 -Wall -Wextra -Werror`, zero `-lm`, ASan/UBSan clean; `exact`).
 - `python/wilkinson_audit.py` — two-regime binary64 Wilkinson-tube audit and Hermite-basis reference diagonaliser (`reference_numeric_only`).
 - `python/run_study.py` — end-to-end study generator and zero-float `--verify-only` verifier.
-- `lean/QuantumBootstrapCerts.lean`, `lean/lean-toolchain`, `lean/lakefile.toml` — pure-`Init` Lean 4.36.0 algebraic identities and exact exclusion certificates (`uncompiled_source`).
-- `tests/test_qbootstrap_mutations.py` — 18 strict non-vacuous negative, mutation, dual-oracle, AST zero-float, and hygiene tests (zero bare `assert`s).
-- `results/` — verified JSON certificates, Wilkinson-tube audit, and `summary.json`.
+- `lean/QuantumBootstrapCerts.lean`, `lean/VerifyAxioms.lean`, `lean/lean-toolchain`, `lean/lakefile.toml` — pure-`Init` Lean 4.36.0 algebraic identities and exact exclusion certificates (14 theorems; `uncompiled_source` pending CI verification).
+- `tests/test_qbootstrap_mutations.py` — 18 strict non-vacuous negative, mutation, dual-oracle, AST zero-float, file-size, and hygiene tests (zero bare `assert`s).
+- `results/` — verified sharded JSON certificates (`<700 KB` per file), Wilkinson-tube audit, and `summary.json`.
 - `check.sh` and `SHA256SUMS` — one-command deterministic verification and cryptographic manifest.

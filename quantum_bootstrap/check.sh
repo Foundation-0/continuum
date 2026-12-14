@@ -37,9 +37,14 @@ python3 -I -B "$SCRIPT_DIR/tests/test_qbootstrap_mutations.py" --c-bin "$TMP_BUI
 python3 -I -O -B "$SCRIPT_DIR/tests/test_qbootstrap_mutations.py" --c-bin "$TMP_BUILD/qbootstrap_cert_opt"
 python3 -I -B -W error "$SCRIPT_DIR/tests/test_qbootstrap_mutations.py" --c-bin "$TMP_BUILD/qbootstrap_cert_asan"
 
-echo "=== [6/6] Bytecode hygiene check (0 __pycache__ / .pyc) ==="
-if find "$SCRIPT_DIR" -name "__pycache__" -o -name "*.pyc" | grep -q .; then
-  echo "FAIL: bytecode artifacts detected under $SCRIPT_DIR" >&2
+echo "=== [6/6] Bytecode & file-size hygiene check (0 __pycache__/.pyc/.lake, all files <800 KB) ==="
+if find "$SCRIPT_DIR" \( -name "__pycache__" -o -name "*.pyc" -o -name ".lake" \) | grep -q .; then
+  echo "FAIL: bytecode or .lake artifacts detected under $SCRIPT_DIR" >&2
+  exit 1
+fi
+if find "$SCRIPT_DIR" -type f -size +800000c | grep -q .; then
+  echo "FAIL: file exceeding 800,000 bytes detected under $SCRIPT_DIR" >&2
+  find "$SCRIPT_DIR" -type f -size +800000c -ls >&2
   exit 1
 fi
 echo "QBOOTSTRAP_CHECK_SH_ALL_PASS=1"
