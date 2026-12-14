@@ -18,8 +18,8 @@ namespace QuantumBootstrapCerts
 
 theorem int_sq_nonneg (a : Int) : 0 ≤ a * a :=
   match a with
-  | .ofNat n => Int.ofNat_nonneg (n * n)
-  | .negSucc n => Int.ofNat_nonneg (Nat.succ n * Nat.succ n)
+  | .ofNat n => Int.natCast_nonneg (n * n)
+  | .negSucc n => Int.natCast_nonneg (Nat.succ n * Nat.succ n)
 
 private theorem int_x_sub_two_x_add_y (x y : Int) : x + -(2 * x) + y = y - x := by
   rw [Int.two_mul x, Int.neg_add, ← Int.add_assoc x (-x) (-x),
@@ -97,7 +97,8 @@ theorem virial_quartic_from_kinetic (E K_kin mu g m2 m4 : Int)
       _ = 2 * (2 * (mu * m2) + 3 * (g * m4)) := by rw [← Int.mul_add]
       _ = 2 * (2 * mu * m2 + 3 * g * m4) := by
             rw [← Int.mul_assoc 2 mu m2, ← Int.mul_assoc 3 g m4]
-  exact Int.eq_of_mul_eq_mul_left (fun h => Int.noConfusion h (fun h' => Nat.noConfusion h')) h2
+  have h2ne : (2 : Int) ≠ 0 := nofun
+  exact Int.eq_of_mul_eq_mul_left h2ne h2
 
 /-- Cleared-denominator `K = 2` Hankel Cauchy-Schwarz + virial global `m2` bound:
     if `g >= 0`, `m4 >= m2 * m2` (from `m0 * m4 - m2^2 >= 0` with `m0 = 1`), and
@@ -107,7 +108,7 @@ theorem hankel_k2_virial_m2_bound (E mu g m2 m4 : Int)
     (hcs : m2 * m2 ≤ m4)
     (hvir : 3 * g * m4 = E - 2 * mu * m2) :
     3 * g * (m2 * m2) + 2 * mu * m2 ≤ E := by
-  have h3g : 0 ≤ 3 * g := Int.mul_nonneg (Int.ofNat_nonneg 3) hg
+  have h3g : 0 ≤ 3 * g := Int.mul_nonneg (Int.natCast_nonneg 3) hg
   have hmul : 3 * g * (m2 * m2) ≤ 3 * g * m4 :=
     Int.mul_le_mul_of_nonneg_left hcs h3g
   rw [hvir] at hmul
@@ -127,9 +128,9 @@ theorem negative_energy_impossible_nonneg_potential (E mu g m2 m4 : Int)
     0 ≤ E := by
   have hbound := hankel_k2_virial_m2_bound E mu g m2 m4 hg hcs hvir
   have hsq : 0 ≤ m2 * m2 := int_sq_nonneg m2
-  have h3g : 0 ≤ 3 * g := Int.mul_nonneg (Int.ofNat_nonneg 3) hg
+  have h3g : 0 ≤ 3 * g := Int.mul_nonneg (Int.natCast_nonneg 3) hg
   have ht1 : 0 ≤ 3 * g * (m2 * m2) := Int.mul_nonneg h3g hsq
-  have h2mu : 0 ≤ 2 * mu := Int.mul_nonneg (Int.ofNat_nonneg 2) hmu
+  have h2mu : 0 ≤ 2 * mu := Int.mul_nonneg (Int.natCast_nonneg 2) hmu
   have ht2 : 0 ≤ 2 * mu * m2 := Int.mul_nonneg h2mu hm2
   exact Int.le_trans (Int.add_nonneg ht1 ht2) hbound
 
