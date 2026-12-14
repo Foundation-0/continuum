@@ -126,8 +126,14 @@ jobs:
           cp -R quantum_bootstrap/lean "$BUILD_DIR"
           cd "$BUILD_DIR"
 
-          lake build > "${RUNNER_TEMP}/lean_build.log" 2>&1
-          cat "${RUNNER_TEMP}/lean_build.log"
+          set +e
+          lake build 2>&1 | tee "${RUNNER_TEMP}/lean_build.log"
+          LAKE_RC=${PIPESTATUS[0]}
+          set -e
+          if [ "$LAKE_RC" -ne 0 ]; then
+            echo "lake build failed with rc=$LAKE_RC" >&2
+            exit "$LAKE_RC"
+          fi
 
           LEAN_PATH="$BUILD_DIR/.lake/build/lib/lean" leanchecker --fresh QuantumBootstrapCerts
           LEAN_PATH="$BUILD_DIR/.lake/build/lib/lean" leanchecker --fresh VerifyAxioms
