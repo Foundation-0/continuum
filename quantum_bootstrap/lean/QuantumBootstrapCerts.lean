@@ -225,7 +225,6 @@ theorem hankel_3x3_sylvester_obstruction (m0 m2 m4 m6 m8 : Int)
       (m2 * m6 - m4 * m4) (m2 * m4 - m0 * m6) (m0 * m4 - m2 * m2) < 0 := by
   unfold hankelQuad3
   have ⟨hr0, hr1, hr2⟩ := hankel_3x3_adjugate_rows m0 m2 m4 m6 m8
-  dsimp only at hr0 hr1 hr2
   rw [hr0, hr1, hr2, Int.mul_zero, Int.mul_zero, Int.zero_add, Int.zero_add]
   exact Int.mul_neg_of_pos_of_neg hd2 hd3
 
@@ -238,97 +237,153 @@ structure Q where
 
 instance : Inhabited Q := ⟨⟨0, 1⟩⟩
 
+def qNormPos (n : Int) (dn : Nat) : Q :=
+  match n with
+  | .ofNat 0 => ⟨0, 1⟩
+  | .ofNat k =>
+    let g := Nat.gcd k dn
+    ⟨.ofNat (k / g), .ofNat (dn / g)⟩
+  | .negSucc k =>
+    let g := Nat.gcd (k + 1) dn
+    ⟨Int.negOfNat ((k + 1) / g), .ofNat (dn / g)⟩
+
 def qNorm (n d : Int) : Q :=
-  if d == 0 || n == 0 then ⟨0, 1⟩
-  else
-    let (n1, d1) := if d < 0 then (-n, -d) else (n, d)
-    let g : Int := Int.ofNat (Int.gcd n1 d1)
-    if g ≤ 1 then ⟨n1, d1⟩ else ⟨n1 / g, d1 / g⟩
+  match d with
+  | .ofNat 0 => ⟨0, 1⟩
+  | .ofNat (d' + 1) => qNormPos n (d' + 1)
+  | .negSucc d' => qNormPos (Int.neg n) (d' + 1)
 
 def qOfInt (n : Int) : Q := ⟨n, 1⟩
-def qAdd (a b : Q) : Q := qNorm (a.num * b.den + b.num * a.den) (a.den * b.den)
-def qSub (a b : Q) : Q := qNorm (a.num * b.den - b.num * a.den) (a.den * b.den)
-def qMul (a b : Q) : Q := qNorm (a.num * b.num) (a.den * b.den)
-def qDiv (a b : Q) : Q := qNorm (a.num * b.den) (a.den * b.num)
-def qIsNeg (a : Q) : Bool := if 0 < a.den then (if a.num < 0 then true else false) else false
-def qIsPos (a : Q) : Bool := if 0 < a.den then (if 0 < a.num then true else false) else false
+def qAddRaw (a b : Q) : Q := ⟨Int.add (Int.mul a.num b.den) (Int.mul b.num a.den), Int.mul a.den b.den⟩
+def qSubRaw (a b : Q) : Q := ⟨Int.sub (Int.mul a.num b.den) (Int.mul b.num a.den), Int.mul a.den b.den⟩
+def qMulRaw (a b : Q) : Q := ⟨Int.mul a.num b.num, Int.mul a.den b.den⟩
+def qDivRaw (a b : Q) : Q := ⟨Int.mul a.num b.den, Int.mul a.den b.num⟩
+def qReduce (a : Q) : Q := qNorm a.num a.den
+def qAdd (a b : Q) : Q := qReduce (qAddRaw a b)
+def qSub (a b : Q) : Q := qReduce (qSubRaw a b)
+def qMul (a b : Q) : Q := qReduce (qMulRaw a b)
+def qDiv (a b : Q) : Q := qReduce (qDivRaw a b)
+def qIsNeg (a : Q) : Bool :=
+  match a.num, a.den with
+  | .negSucc _, .ofNat (_ + 1) => true
+  | _, _ => false
+def qIsPos (a : Q) : Bool :=
+  match a.num, a.den with
+  | .ofNat (_ + 1), .ofNat (_ + 1) => true
+  | _, _ => false
 
-/-- Pure structurally recursive ascending fold over `0, 1, ..., n - 1`. -/
-def natFold {α : Type} (n : Nat) (init : α) (f : Nat → α → α) : α :=
-  match n with
-  | 0 => init
-  | k + 1 => f k (natFold k init f)
+/-- Exact pairwise balanced sum of rationals to keep kernel reduction depth logarithmic. -/
+def qSumPairs : List Q → List Q
+  | [] => []
+  | [x] => [x]
+  | x :: y :: rest => qAdd x y :: qSumPairs rest
+
+def qSumTreeAux : Nat → List Q → Q
+  | 0, xs => xs.foldl qAdd (qOfInt 0)
+  | _ + 1, [] => qOfInt 0
+  | _ + 1, [x] => x
+  | fuel + 1, xs => qSumTreeAux fuel (qSumPairs xs)
+
+def qSumTree (xs : List Q) : Q :=
+  qSumTreeAux 16 xs
 
 /-- Exact harmonic oscillator even-moment recursion for `H = p^2 + x^2` (`mu = 1, g = 0`):
     `4 * (t + 1) * m_s = 4 * t * E * m_{s-1} + t * (t - 1) * (t - 2) * m_{s-2}` with `t = 2s - 1`. -/
-def momentsHarmonic (E : Q) (K : Nat) : Array Q :=
-  natFold K #[qOfInt 1] fun idx m =>
-    let s := idx + 1
-    let t : Int := 2 * Int.ofNat s - 1
-    let prev1 := m.getD (s - 1) (qOfInt 0)
-    let rhs0 := qMul (qMul (qOfInt (4 * t)) E) prev1
+def momentsHarmonicAux (E : Q) (s rem : Nat) (mPrev1 mPrev2 : Q) (accRev : List Q) : List Q :=
+  match rem with
+  | 0 => accRev.reverse
+  | r + 1 =>
+    let t : Int := Int.sub (Int.mul 2 (Int.ofNat s)) 1
+    let rhs0 := qMulRaw (qMulRaw (qOfInt (Int.mul 4 t)) E) mPrev1
     let rhs :=
       if s ≥ 2 then
-        let prev2 := m.getD (s - 2) (qOfInt 0)
-        let c2 := t * (t - 1) * (t - 2)
-        qAdd rhs0 (qMul (qOfInt c2) prev2)
+        let c2 := Int.mul (Int.mul t (Int.sub t 1)) (Int.sub t 2)
+        qAddRaw rhs0 (qMulRaw (qOfInt c2) mPrev2)
       else
         rhs0
-    let denom := qOfInt (4 * (t + 1))
-    m.push (qDiv rhs denom)
+    let ms := qDiv rhs (qOfInt (Int.mul 4 (Int.add t 1)))
+    momentsHarmonicAux E (s + 1) r ms mPrev1 (ms :: accRev)
+
+def momentsHarmonic (E : Q) (K : Nat) : List Q :=
+  momentsHarmonicAux E 1 K (qOfInt 1) (qOfInt 0) [qOfInt 1]
 
 /-- Exact quartic anharmonic / double-well even-moment recursion for `H = p^2 + mu*x^2 + g*x^4`:
     `4*(t+2)*g*m_s = 4*t*E*m_{s-2} + t*(t-1)*(t-2)*m_{s-3} - 4*(t+1)*mu*m_{s-1}`, `t = 2s - 3`. -/
-def momentsAnharmonic (E m2 mu g : Q) (K : Nat) : Array Q :=
+def momentsAnharmonicAux (E mu g : Q) (s rem : Nat) (mPrev1 mPrev2 mPrev3 : Q)
+    (accRev : List Q) : List Q :=
+  match rem with
+  | 0 => accRev.reverse
+  | r + 1 =>
+    let t : Int := Int.sub (Int.mul 2 (Int.ofNat s)) 3
+    let rhs0 := qMulRaw (qMulRaw (qOfInt (Int.mul 4 t)) E) mPrev2
+    let rhs1 :=
+      if s ≥ 3 then
+        let c2 := Int.mul (Int.mul t (Int.sub t 1)) (Int.sub t 2)
+        qAddRaw rhs0 (qMulRaw (qOfInt c2) mPrev3)
+      else
+        rhs0
+    let rhs := qSubRaw rhs1 (qMulRaw (qMulRaw (qOfInt (Int.mul 4 (Int.add t 1))) mu) mPrev1)
+    let ms := qDiv rhs (qMulRaw (qOfInt (Int.mul 4 (Int.add t 2))) g)
+    momentsAnharmonicAux E mu g (s + 1) r ms mPrev1 mPrev2 (ms :: accRev)
+
+def momentsAnharmonic (E m2 mu g : Q) (K : Nat) : List Q :=
   if K == 0 then
-    #[qOfInt 1]
+    [qOfInt 1]
   else
-    natFold (K - 1) #[qOfInt 1, m2] fun idx m =>
-      let s := idx + 2
-      let t : Int := 2 * Int.ofNat s - 3
-      let prev1 := m.getD (s - 1) (qOfInt 0)
-      let prev2 := m.getD (s - 2) (qOfInt 0)
-      let rhs0 := qMul (qMul (qOfInt (4 * t)) E) prev2
-      let rhs1 :=
-        if s ≥ 3 then
-          let prev3 := m.getD (s - 3) (qOfInt 0)
-          let c2 := t * (t - 1) * (t - 2)
-          qAdd rhs0 (qMul (qOfInt c2) prev3)
-        else
-          rhs0
-      let rhs := qSub rhs1 (qMul (qMul (qOfInt (4 * (t + 1))) mu) prev1)
-      let denom := qMul (qOfInt (4 * (t + 2))) g
-      m.push (qDiv rhs denom)
+    momentsAnharmonicAux E mu g 2 (K - 1) m2 (qOfInt 1) (qOfInt 0) [m2, qOfInt 1]
+
+/-- Integer coefficient `c_s = sum_{i+j = 2*s} v_i * v_j` of moment `m_s` in `v^T M^(K) v`. -/
+def hankelCoeff (v : List Int) (s : Nat) : Int :=
+  let twoS := 2 * s
+  let rec go (i : Nat) (xs : List Int) (acc : Int) : Int :=
+    match xs with
+    | [] => acc
+    | vi :: rest =>
+      if i > twoS then acc
+      else
+        let acc' :=
+          if vi == 0 then acc
+          else
+            let vj := v.getD (twoS - i) 0
+            if vj == 0 then acc else acc + vi * vj
+        go (i + 1) rest acc'
+  go 0 v 0
 
 /-- Exact Hankel quadratic form `v^T M^(K) v` where `M^(K)_{i,j} = m_{(i+j)/2}` for even `i+j`. -/
-def hankelQuadForm (m : Array Q) (v : Array Int) : Q :=
-  let n := v.size
-  natFold n (qOfInt 0) fun i accI =>
-    let vi := v.getD i 0
-    if vi == 0 then accI
-    else
-      natFold n accI fun j accJ =>
-        let vj := v.getD j 0
-        if vj != 0 && (i + j) % 2 == 0 then
-          let s := (i + j) / 2
-          qAdd accJ (qMul (qOfInt (vi * vj)) (m.getD s (qOfInt 0)))
-        else
-          accJ
+def hankelQuadForm (m : List Q) (v : List Int) : Q :=
+  let rec collect (s : Nat) (ms : List Q) (acc : List Q) : List Q :=
+    match ms with
+    | [] => acc
+    | msHead :: rest =>
+      let c := hankelCoeff v s
+      let acc' := if c == 0 then acc else qMul (qOfInt c) msHead :: acc
+      collect (s + 1) rest acc'
+  qSumTree (collect 0 m [])
 
 /-- Exact `LDL^T` positive-pivot and matrix reconstruction checker for a Hankel block. -/
-def checkLdltRecon (m : Array Q) (L : Array (Array Q)) (D : Array Q) (shift : Nat) : Bool :=
-  let n := D.size
-  let posOk := natFold n true fun k ok => ok && qIsPos (D.getD k (qOfInt 0))
-  natFold n posOk fun i okI =>
-    natFold n okI fun j okJ =>
-      if !okJ then false
-      else
-        let s := natFold n (qOfInt 0) fun k acc =>
-          let lik := (L.getD i #[]).getD k (qOfInt 0)
-          let ljk := (L.getD j #[]).getD k (qOfInt 0)
-          let dk := D.getD k (qOfInt 0)
-          qAdd acc (qMul (qMul lik dk) ljk)
-        s == m.getD (i + j + shift) (qOfInt 0)
+def checkLdltEntry (L : List (List Q)) (D : List Q) (i j : Nat) : Q :=
+  let rowI := L.getD i []
+  let rowJ := L.getD j []
+  let rec collect (xs ys ds : List Q) (acc : List Q) : List Q :=
+    match xs, ys, ds with
+    | lik :: rI, ljk :: rJ, dk :: rD =>
+      collect rI rJ rD (qMul (qMul lik dk) ljk :: acc)
+    | _, _, _ => acc
+  qSumTree (collect rowI rowJ D [])
+
+def checkLdltRecon (m : List Q) (L : List (List Q)) (D : List Q) (shift : Nat) : Bool :=
+  let posOk := D.all qIsPos
+  let n := D.length
+  let rec checkCols (i j : Nat) : Bool :=
+    match j with
+    | 0 => true
+    | j' + 1 =>
+      (checkLdltEntry L D i j' == m.getD (i + j' + shift) (qOfInt 0)) && checkCols i j'
+  let rec checkRows (i : Nat) : Bool :=
+    match i with
+    | 0 => true
+    | i' + 1 => checkCols i' n && checkRows i'
+  posOk && checkRows n
 
 /-! ## Section 5: Certified Harmonic Oscillator Positivity & Exclusions -/
 
@@ -338,39 +393,39 @@ def checkLdltRecon (m : Array Q) (L : Array (Array Q)) (D : Array Q) (shift : Na
     with strictly positive pivots `D_e = [1, 1/2, 3/2, 45/4]`, `D_o = [1/2, 3/4, 15/4]`. -/
 theorem harmonic_E0_k6_moments_exact :
     momentsHarmonic (qOfInt 1) 6 =
-      #[⟨1, 1⟩, ⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 8⟩, ⟨105, 16⟩, ⟨945, 32⟩, ⟨10395, 64⟩] := by
+      [⟨1, 1⟩, ⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 8⟩, ⟨105, 16⟩, ⟨945, 32⟩, ⟨10395, 64⟩] := by
   decide
 
 theorem harmonic_E0_k6_ldlt_strict_pd :
     let m := momentsHarmonic (qOfInt 1) 6
-    let Le : Array (Array Q) := #[
-      #[⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
-      #[⟨1, 2⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
-      #[⟨3, 4⟩, ⟨3, 1⟩, ⟨1, 1⟩, ⟨0, 1⟩],
-      #[⟨15, 8⟩, ⟨45, 4⟩, ⟨15, 2⟩, ⟨1, 1⟩]
+    let Le : List (List Q) := [
+      [⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
+      [⟨1, 2⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
+      [⟨3, 4⟩, ⟨3, 1⟩, ⟨1, 1⟩, ⟨0, 1⟩],
+      [⟨15, 8⟩, ⟨45, 4⟩, ⟨15, 2⟩, ⟨1, 1⟩]
     ]
-    let De : Array Q := #[⟨1, 1⟩, ⟨1, 2⟩, ⟨3, 2⟩, ⟨45, 4⟩]
-    let Lo : Array (Array Q) := #[
-      #[⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
-      #[⟨3, 2⟩, ⟨1, 1⟩, ⟨0, 1⟩],
-      #[⟨15, 4⟩, ⟨5, 1⟩, ⟨1, 1⟩]
+    let De : List Q := [⟨1, 1⟩, ⟨1, 2⟩, ⟨3, 2⟩, ⟨45, 4⟩]
+    let Lo : List (List Q) := [
+      [⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
+      [⟨3, 2⟩, ⟨1, 1⟩, ⟨0, 1⟩],
+      [⟨15, 4⟩, ⟨5, 1⟩, ⟨1, 1⟩]
     ]
-    let Do : Array Q := #[⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 4⟩]
+    let Do : List Q := [⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 4⟩]
     checkLdltRecon m Le De 0 = true ∧ checkLdltRecon m Lo Do 1 = true := by
   decide
 
 /-- Exact integer-witness exclusions for off-eigenstate energies of `H = p^2 + x^2`. -/
 theorem harmonic_off_eigenstate_exclusions_verified :
-    (hankelQuadForm (momentsHarmonic (qOfInt (-1)) 1) #[0, 1] = ⟨-1, 2⟩ ∧
-     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt (-1)) 1) #[0, 1]) = true) ∧
-    (hankelQuadForm (momentsHarmonic (qOfInt 0) 3) #[0, 4, 0, -3] = ⟨-9, 1⟩ ∧
-     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt 0) 3) #[0, 4, 0, -3]) = true) ∧
-    (hankelQuadForm (momentsHarmonic ⟨1, 2⟩ 3) #[0, 2, 0, -1] = ⟨-7, 128⟩ ∧
-     qIsNeg (hankelQuadForm (momentsHarmonic ⟨1, 2⟩ 3) #[0, 2, 0, -1]) = true) ∧
-    (hankelQuadForm (momentsHarmonic ⟨3, 2⟩ 6) #[12, 0, -32, 0, 13, 0, -1] = ⟨-1418445, 65536⟩ ∧
-     qIsNeg (hankelQuadForm (momentsHarmonic ⟨3, 2⟩ 6) #[12, 0, -32, 0, 13, 0, -1]) = true) ∧
-    (hankelQuadForm (momentsHarmonic (qOfInt 2) 6) #[15, 0, -32, 0, 12, 0, -1] = ⟨-20325, 1024⟩ ∧
-     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt 2) 6) #[15, 0, -32, 0, 12, 0, -1]) = true) := by
+    (hankelQuadForm (momentsHarmonic (qOfInt (-1)) 1) [0, 1] = ⟨-1, 2⟩ ∧
+     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt (-1)) 1) [0, 1]) = true) ∧
+    (hankelQuadForm (momentsHarmonic (qOfInt 0) 3) [0, 4, 0, -3] = ⟨-9, 1⟩ ∧
+     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt 0) 3) [0, 4, 0, -3]) = true) ∧
+    (hankelQuadForm (momentsHarmonic ⟨1, 2⟩ 3) [0, 2, 0, -1] = ⟨-7, 128⟩ ∧
+     qIsNeg (hankelQuadForm (momentsHarmonic ⟨1, 2⟩ 3) [0, 2, 0, -1]) = true) ∧
+    (hankelQuadForm (momentsHarmonic ⟨3, 2⟩ 6) [12, 0, -32, 0, 13, 0, -1] = ⟨-1418445, 65536⟩ ∧
+     qIsNeg (hankelQuadForm (momentsHarmonic ⟨3, 2⟩ 6) [12, 0, -32, 0, 13, 0, -1]) = true) ∧
+    (hankelQuadForm (momentsHarmonic (qOfInt 2) 6) [15, 0, -32, 0, 12, 0, -1] = ⟨-20325, 1024⟩ ∧
+     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt 2) 6) [15, 0, -32, 0, 12, 0, -1]) = true) := by
   decide
 
 /-! ## Section 6: Certified Quartic Anharmonic (`mu = 1, g = 1`) Exclusion Witnesses -/
@@ -381,21 +436,21 @@ theorem anharmonic_g1_boundary_witnesses_verified :
     let mu := qOfInt 1
     let g := qOfInt 1
     (hankelQuadForm (momentsAnharmonic (qOfInt 1) ⟨3, 10⟩ mu g 4)
-      #[2, 0, -8, 0, 1] = ⟨-731, 350⟩ ∧
+      [2, 0, -8, 0, 1] = ⟨-731, 350⟩ ∧
      qIsNeg (hankelQuadForm (momentsAnharmonic (qOfInt 1) ⟨3, 10⟩ mu g 4)
-      #[2, 0, -8, 0, 1]) = true) ∧
+      [2, 0, -8, 0, 1]) = true) ∧
     (hankelQuadForm (momentsAnharmonic ⟨3, 2⟩ ⟨1, 3⟩ mu g 7)
-      #[0, 12, 0, -32, 0, 16, 0, -1] = ⟨-159917, 60060⟩ ∧
+      [0, 12, 0, -32, 0, 16, 0, -1] = ⟨-159917, 60060⟩ ∧
      qIsNeg (hankelQuadForm (momentsAnharmonic ⟨3, 2⟩ ⟨1, 3⟩ mu g 7)
-      #[0, 12, 0, -32, 0, 16, 0, -1]) = true) ∧
+      [0, 12, 0, -32, 0, 16, 0, -1]) = true) ∧
     (hankelQuadForm (momentsAnharmonic ⟨7, 5⟩ ⟨1529, 5000⟩ mu g 8)
-      #[1, 0, -17, 0, 32, 0, -15, 0, 2] = ⟨-481448519, 48125000⟩ ∧
+      [1, 0, -17, 0, 32, 0, -15, 0, 2] = ⟨-481448519, 48125000⟩ ∧
      qIsNeg (hankelQuadForm (momentsAnharmonic ⟨7, 5⟩ ⟨1529, 5000⟩ mu g 8)
-      #[1, 0, -17, 0, 32, 0, -15, 0, 2]) = true) ∧
+      [1, 0, -17, 0, 32, 0, -15, 0, 2]) = true) ∧
     (hankelQuadForm (momentsAnharmonic ⟨139, 100⟩ ⟨1529, 5000⟩ mu g 9)
-      #[0, 29, 0, -128, 0, 123, 0, -36, 0, 3] = ⟨-11753490152563811, 178500000000000⟩ ∧
+      [0, 29, 0, -128, 0, 123, 0, -36, 0, 3] = ⟨-11753490152563811, 178500000000000⟩ ∧
      qIsNeg (hankelQuadForm (momentsAnharmonic ⟨139, 100⟩ ⟨1529, 5000⟩ mu g 9)
-      #[0, 29, 0, -128, 0, 123, 0, -36, 0, 3]) = true) := by
+      [0, 29, 0, -128, 0, 123, 0, -36, 0, 3]) = true) := by
   decide
 
 end QuantumBootstrapCerts
