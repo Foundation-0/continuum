@@ -1,0 +1,61 @@
+name: Verify Yang-Mills Mass Gap and Instanton Tunneling Bootstrap
+
+on:
+  pull_request:
+    paths:
+      - 'studies/yangmills_massgap_tunneling_bootstrap/**'
+      - '.github/workflows/verify-yangmills-massgap-tunneling-bootstrap.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'studies/yangmills_massgap_tunneling_bootstrap/**'
+      - '.github/workflows/verify-yangmills-massgap-tunneling-bootstrap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-python-c11-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.local/lean-4.36.0
+          key: lean-4.36.0-linux-2b7ab1ed8b92
+
+      - name: Install and verify pinned Lean 4.36.0 toolchain
+        if: steps.cache-lean.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local"
+          TARBALL="$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" -o "$TARBALL"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $TARBALL" | sha256sum -c -
+          tar --use-compress-program=zstd -xf "$TARBALL" -C "$HOME/.local"
+          mv "$HOME/.local/lean-4.36.0-linux" "$HOME/.local/lean-4.36.0"
+          echo "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  $HOME/.local/lean-4.36.0/bin/lean" | sha256sum -c -
+          rm -f "$TARBALL"
+
+      - name: Verify cached Lean binary integrity and expose PATH
+        run: |
+          set -euo pipefail
+          echo "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  $HOME/.local/lean-4.36.0/bin/lean" | sha256sum -c -
+          echo "$HOME/.local/lean-4.36.0/bin" >> "$GITHUB_PATH"
+
+      - name: Run full verification suite (hygiene, 5-way parity, C11 graded Bareiss, 22 mutations, Wilkinson audit, Lean 4.36.0)
+        run: |
+          set -euo pipefail
+          bash studies/yangmills_massgap_tunneling_bootstrap/check.sh

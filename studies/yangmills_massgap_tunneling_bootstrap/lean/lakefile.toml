@@ -1,0 +1,9 @@
+name = "massgap_tunneling_certs"
+version = "0.1.0"
+defaultTargets = ["MassGapTunnelingCerts", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "MassGapTunnelingCerts"
+
+[[lean_lib]]
+name = "VerifyAxioms"
