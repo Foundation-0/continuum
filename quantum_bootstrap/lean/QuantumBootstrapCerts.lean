@@ -17,11 +17,56 @@ namespace QuantumBootstrapCerts
 /-! ## Section 1: Pure-Init Exact Integer Helpers -/
 
 theorem int_sq_nonneg (a : Int) : 0 ≤ a * a :=
-  if h : 0 ≤ a then
-    Int.mul_nonneg h h
-  else
-    have hle : a ≤ 0 := by omega
-    Int.mul_nonneg_of_nonpos_of_nonpos hle hle
+  match a with
+  | .ofNat n => Int.ofNat_nonneg (n * n)
+  | .negSucc n => Int.ofNat_nonneg (Nat.succ n * Nat.succ n)
+
+private theorem int_x_sub_two_x_add_y (x y : Int) : x + -(2 * x) + y = y - x := by
+  rw [Int.two_mul x, Int.neg_add, ← Int.add_assoc x (-x) (-x),
+      Int.add_right_neg, Int.zero_add, Int.add_comm, Int.sub_eq_add_neg]
+
+private theorem int_cycle_sub_zero (a b c : Int) : (a - b) + (c - a) + (b - c) = 0 := by
+  rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.sub_eq_add_neg]
+  calc (a + -b) + (c + -a) + (b + -c)
+      = ((a + -b) + (-a + c)) + (b + -c) := by rw [Int.add_comm c (-a)]
+    _ = (((a + -b) + -a) + c) + (b + -c) := by rw [← Int.add_assoc (a + -b) (-a) c]
+    _ = (((-b + a) + -a) + c) + (b + -c) := by rw [Int.add_comm a (-b)]
+    _ = ((-b + (a + -a)) + c) + (b + -c) := by rw [Int.add_assoc (-b) a (-a)]
+    _ = (-b + c) + (b + -c) := by rw [Int.add_right_neg, Int.add_zero]
+    _ = ((-b + c) + b) + -c := by rw [← Int.add_assoc (-b + c) b (-c)]
+    _ = ((c + -b) + b) + -c := by rw [Int.add_comm (-b) c]
+    _ = (c + (-b + b)) + -c := by rw [Int.add_assoc c (-b) b]
+    _ = (c + (b + -b)) + -c := by rw [Int.add_comm (-b) b]
+    _ = 0 := by rw [Int.add_right_neg, Int.add_zero, Int.add_right_neg]
+
+private theorem int_telescope_sub_zero (a b c : Int) : (a - b) + (b - c) + (c - a) = 0 := by
+  rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.sub_eq_add_neg]
+  calc (a + -b) + (b + -c) + (c + -a)
+      = (((a + -b) + b) + -c) + (c + -a) := by rw [← Int.add_assoc (a + -b) b (-c)]
+    _ = (a + -c) + (c + -a) := by rw [Int.neg_add_cancel_right]
+    _ = ((a + -c) + c) + -a := by rw [← Int.add_assoc (a + -c) c (-a)]
+    _ = 0 := by rw [Int.neg_add_cancel_right, Int.add_right_neg]
+
+private theorem int_sub_rearrange (p a b c d : Int) :
+    p + (a - b) + (c - d) = (c - b) - (d - a) + p := by
+  rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.sub_eq_add_neg,
+      Int.sub_eq_add_neg, Int.sub_eq_add_neg]
+  calc p + (a + -b) + (c + -d)
+      = p + ((a + -b) + (c + -d)) := by rw [Int.add_assoc]
+    _ = ((a + -b) + (c + -d)) + p := by rw [Int.add_comm]
+    _ = ((c + -b) + (-d + a)) + p := by
+          congr 1
+          calc (a + -b) + (c + -d)
+              = (-b + a) + (c + -d) := by rw [Int.add_comm a (-b)]
+            _ = ((-b + a) + c) + -d := by rw [← Int.add_assoc (-b + a) c (-d)]
+            _ = (-b + (a + c)) + -d := by rw [Int.add_assoc (-b) a c]
+            _ = (-b + (c + a)) + -d := by rw [Int.add_comm a c]
+            _ = ((-b + c) + a) + -d := by rw [← Int.add_assoc (-b) c a]
+            _ = ((c + -b) + a) + -d := by rw [Int.add_comm (-b) c]
+            _ = (c + -b) + (a + -d) := by rw [Int.add_assoc (c + -b) a (-d)]
+            _ = (c + -b) + (-d + a) := by rw [Int.add_comm a (-d)]
+    _ = ((c + -b) + -(d + -a)) + p := by
+          rw [Int.neg_add, Int.neg_neg]
 
 /-! ## Section 2: Algebraic Virial, Cauchy-Schwarz & Global Bounds -/
 
@@ -31,9 +76,28 @@ theorem virial_quartic_from_kinetic (E K_kin mu g m2 m4 : Int)
     (h_vir : 2 * K_kin = 2 * mu * m2 + 4 * g * m4)
     (h_tot : E = K_kin + mu * m2 + g * m4) :
     E = 2 * mu * m2 + 3 * g * m4 := by
-  rw [Int.mul_assoc 2 mu m2, Int.mul_assoc 4 g m4] at h_vir
-  rw [Int.mul_assoc 2 mu m2, Int.mul_assoc 3 g m4]
-  omega
+  have h2 : 2 * E = 2 * (2 * mu * m2 + 3 * g * m4) := by
+    calc 2 * E
+        = 2 * (K_kin + mu * m2 + g * m4) := by rw [h_tot]
+      _ = 2 * (K_kin + mu * m2) + 2 * (g * m4) := by rw [Int.mul_add]
+      _ = 2 * K_kin + 2 * (mu * m2) + 2 * (g * m4) := by rw [Int.mul_add]
+      _ = (2 * mu * m2 + 4 * g * m4) + 2 * (mu * m2) + 2 * (g * m4) := by rw [h_vir]
+      _ = (2 * (mu * m2) + 4 * (g * m4)) + 2 * (mu * m2) + 2 * (g * m4) := by
+            rw [Int.mul_assoc 2 mu m2, Int.mul_assoc 4 g m4]
+      _ = (2 * (mu * m2) + 2 * (mu * m2)) + (4 * (g * m4) + 2 * (g * m4)) := by
+            rw [Int.add_assoc (2 * (mu * m2)),
+                Int.add_comm (4 * (g * m4)) (2 * (mu * m2)),
+                ← Int.add_assoc (2 * (mu * m2)),
+                Int.add_assoc (2 * (mu * m2) + 2 * (mu * m2))]
+      _ = (2 + 2) * (mu * m2) + (4 + 2) * (g * m4) := by
+            rw [← Int.add_mul 2 2 (mu * m2), ← Int.add_mul 4 2 (g * m4)]
+      _ = (2 * 2) * (mu * m2) + (2 * 3) * (g * m4) := rfl
+      _ = 2 * (2 * (mu * m2)) + 2 * (3 * (g * m4)) := by
+            rw [Int.mul_assoc 2 2 (mu * m2), Int.mul_assoc 2 3 (g * m4)]
+      _ = 2 * (2 * (mu * m2) + 3 * (g * m4)) := by rw [← Int.mul_add]
+      _ = 2 * (2 * mu * m2 + 3 * g * m4) := by
+            rw [← Int.mul_assoc 2 mu m2, ← Int.mul_assoc 3 g m4]
+  exact Int.eq_of_mul_eq_mul_left (fun h => Int.noConfusion h (fun h' => Nat.noConfusion h')) h2
 
 /-- Cleared-denominator `K = 2` Hankel Cauchy-Schwarz + virial global `m2` bound:
     if `g >= 0`, `m4 >= m2 * m2` (from `m0 * m4 - m2^2 >= 0` with `m0 = 1`), and
@@ -43,10 +107,13 @@ theorem hankel_k2_virial_m2_bound (E mu g m2 m4 : Int)
     (hcs : m2 * m2 ≤ m4)
     (hvir : 3 * g * m4 = E - 2 * mu * m2) :
     3 * g * (m2 * m2) + 2 * mu * m2 ≤ E := by
-  have h3g : 0 ≤ 3 * g := by omega
+  have h3g : 0 ≤ 3 * g := Int.mul_nonneg (Int.ofNat_nonneg 3) hg
   have hmul : 3 * g * (m2 * m2) ≤ 3 * g * m4 :=
     Int.mul_le_mul_of_nonneg_left hcs h3g
-  omega
+  rw [hvir] at hmul
+  have hadd := Int.add_le_add_right hmul (2 * mu * m2)
+  rw [Int.sub_add_cancel] at hadd
+  exact hadd
 
 /-- Universal negative-energy impossibility for `mu >= 0, g >= 0`:
     any state satisfying `M^(1) >= 0` (`m2 >= 0`), `M^(2) >= 0` (`m4 >= m2^2`),
@@ -60,11 +127,11 @@ theorem negative_energy_impossible_nonneg_potential (E mu g m2 m4 : Int)
     0 ≤ E := by
   have hbound := hankel_k2_virial_m2_bound E mu g m2 m4 hg hcs hvir
   have hsq : 0 ≤ m2 * m2 := int_sq_nonneg m2
-  have h3g : 0 ≤ 3 * g := by omega
+  have h3g : 0 ≤ 3 * g := Int.mul_nonneg (Int.ofNat_nonneg 3) hg
   have ht1 : 0 ≤ 3 * g * (m2 * m2) := Int.mul_nonneg h3g hsq
-  have h2mu : 0 ≤ 2 * mu := by omega
+  have h2mu : 0 ≤ 2 * mu := Int.mul_nonneg (Int.ofNat_nonneg 2) hmu
   have ht2 : 0 ≤ 2 * mu * m2 := Int.mul_nonneg h2mu hm2
-  omega
+  exact Int.le_trans (Int.add_nonneg ht1 ht2) hbound
 
 /-- Exact rescaling equivalence between `H = p^2 + mu * x^2 + g * x^4` and
     `H_half = (1/2) * (p^2 + mu * x^2) + g_half * x^4`:
@@ -85,13 +152,17 @@ theorem rescaling_half_hamiltonian_identity
     calc 4 * (t + 2) * (2 * g_half) * m_s
         = (4 * (t + 2) * 2) * g_half * m_s := by rw [← Int.mul_assoc (4 * (t + 2)) 2 g_half]
       _ = (8 * (t + 2)) * g_half * m_s := by
-          have : 4 * (t + 2) * 2 = 8 * (t + 2) := by omega
+          have : 4 * (t + 2) * 2 = 8 * (t + 2) := by
+            rw [Int.mul_comm (4 * (t + 2)) 2, ← Int.mul_assoc 2 4 (t + 2)]
+            rfl
           rw [this]
   have h2 : 4 * t * (2 * E_half) * m_s2 = 8 * t * E_half * m_s2 := by
     calc 4 * t * (2 * E_half) * m_s2
         = (4 * t * 2) * E_half * m_s2 := by rw [← Int.mul_assoc (4 * t) 2 E_half]
       _ = (8 * t) * E_half * m_s2 := by
-          have : 4 * t * 2 = 8 * t := by omega
+          have : 4 * t * 2 = 8 * t := by
+            rw [Int.mul_comm (4 * t) 2, ← Int.mul_assoc 2 4 t]
+            rfl
           rw [this]
   rw [h1, h2] at h_rec
   exact h_rec
@@ -133,7 +204,7 @@ theorem hankel_2x2_witness_identity (m0 m2 m4 : Int) :
             _ = 2 * (m0 * (m2 * m2)) := by rw [Int.mul_assoc 2 (m0 * m2) m2, Int.mul_assoc m0 m2 m2]
   have h3 : m0 * m0 * m4 = m0 * (m0 * m4) := Int.mul_assoc m0 m0 m4
   rw [h1, h2, h3, Int.mul_sub]
-  omega
+  exact int_x_sub_two_x_add_y (m0 * (m2 * m2)) (m0 * (m0 * m4))
 
 /-- Whenever `m0 > 0` and the 2x2 Hankel determinant `m0 * m4 - m2^2 < 0`,
     the explicit integer vector `v = (-m2, m0)` certifies `v^T H_2 v < 0`. -/
@@ -180,7 +251,7 @@ theorem hankel_3x3_adjugate_rows (m0 m2 m4 m6 m8 : Int) :
       have b : m4 * (m2 * m2) = m2 * m2 * m4 := Int.mul_comm m4 (m2 * m2)
       rw [a, b]
     rw [e1, e2, e3]
-    omega
+    exact int_cycle_sub_zero _ _ _
   · have e1 : m2 * (m2 * m6 - m4 * m4) = m2 * m2 * m6 - m2 * m4 * m4 := by
       rw [Int.mul_sub, ← Int.mul_assoc m2 m2 m6, ← Int.mul_assoc m2 m4 m4]
     have e2 : m4 * (m2 * m4 - m0 * m6) = m2 * m4 * m4 - m0 * m4 * m6 := by
@@ -196,7 +267,7 @@ theorem hankel_3x3_adjugate_rows (m0 m2 m4 m6 m8 : Int) :
       have b : m6 * (m2 * m2) = m2 * m2 * m6 := Int.mul_comm m6 (m2 * m2)
       rw [a, b]
     rw [e1, e2, e3]
-    omega
+    exact int_telescope_sub_zero _ _ _
   · have e2 : m6 * (m2 * m4 - m0 * m6) = m2 * (m4 * m6) - m0 * (m6 * m6) := by
       rw [Int.mul_sub]
       have a : m6 * (m2 * m4) = m2 * (m4 * m6) := by
@@ -216,7 +287,7 @@ theorem hankel_3x3_adjugate_rows (m0 m2 m4 m6 m8 : Int) :
     have e5 : m2 * (m2 * m8 - m4 * m6) = m2 * (m2 * m8) - m2 * (m4 * m6) :=
       Int.mul_sub m2 (m2 * m8) (m4 * m6)
     rw [e2, e3, e4, e5]
-    omega
+    exact int_sub_rearrange _ _ _ _ _
 
 theorem hankel_3x3_sylvester_obstruction (m0 m2 m4 m6 m8 : Int)
     (hd2 : 0 < m0 * m4 - m2 * m2)
@@ -272,11 +343,33 @@ def qIsPos (a : Q) : Bool :=
   | .ofNat (_ + 1), .ofNat (_ + 1) => true
   | _, _ => false
 
-/-- Exact pairwise balanced sum of rationals to keep kernel reduction depth logarithmic. -/
-def qSumPairs : List Q → List Q
-  | [] => []
-  | [x] => [x]
-  | x :: y :: rest => qAdd x y :: qSumPairs rest
+/-- Pure 1-step structural list helpers (zero WellFounded.fix, zero axioms). -/
+def listGetD {α : Type} : List α → Nat → α → α
+  | [], _, d => d
+  | x :: _, 0, _ => x
+  | _ :: xs, n + 1, d => listGetD xs n d
+
+def listAll {α : Type} (p : α → Bool) : List α → Bool
+  | [] => true
+  | x :: xs => p x && listAll p xs
+
+def intEq : Int → Int → Bool
+  | .ofNat a, .ofNat b => Nat.beq a b
+  | .negSucc a, .negSucc b => Nat.beq a b
+  | _, _ => false
+
+def qEq (a b : Q) : Bool :=
+  intEq a.num b.num && intEq a.den b.den
+
+/-- Exact pairwise balanced sum of rationals using strict 1-step structural recursion. -/
+def qSumPairsAux : List Q → Option Q → List Q
+  | [], none => []
+  | [], some x => [x]
+  | x :: xs, none => qSumPairsAux xs (some x)
+  | x :: xs, some y => qAdd y x :: qSumPairsAux xs none
+
+def qSumPairs (xs : List Q) : List Q :=
+  qSumPairsAux xs none
 
 def qSumTreeAux : Nat → List Q → Q
   | 0, xs => xs.foldl qAdd (qOfInt 0)
@@ -333,57 +426,60 @@ def momentsAnharmonic (E m2 mu g : Q) (K : Nat) : List Q :=
     momentsAnharmonicAux E mu g 2 (K - 1) m2 (qOfInt 1) (qOfInt 0) [m2, qOfInt 1]
 
 /-- Integer coefficient `c_s = sum_{i+j = 2*s} v_i * v_j` of moment `m_s` in `v^T M^(K) v`. -/
+def hankelCoeffAux (v : List Int) (twoS : Nat) : List Int → Nat → Int → Int
+  | [], _, acc => acc
+  | vi :: rest, i, acc =>
+    if Nat.ble (twoS + 1) i then acc
+    else
+      let acc' :=
+        match vi with
+        | .ofNat 0 => acc
+        | _ =>
+          let vj := listGetD v (twoS - i) 0
+          match vj with
+          | .ofNat 0 => acc
+          | _ => Int.add acc (Int.mul vi vj)
+      hankelCoeffAux v twoS rest (i + 1) acc'
+
 def hankelCoeff (v : List Int) (s : Nat) : Int :=
-  let twoS := 2 * s
-  let rec go (i : Nat) (xs : List Int) (acc : Int) : Int :=
-    match xs with
-    | [] => acc
-    | vi :: rest =>
-      if i > twoS then acc
-      else
-        let acc' :=
-          if vi == 0 then acc
-          else
-            let vj := v.getD (twoS - i) 0
-            if vj == 0 then acc else acc + vi * vj
-        go (i + 1) rest acc'
-  go 0 v 0
+  hankelCoeffAux v (2 * s) v 0 0
 
 /-- Exact Hankel quadratic form `v^T M^(K) v` where `M^(K)_{i,j} = m_{(i+j)/2}` for even `i+j`. -/
+def hankelQuadCollect (v : List Int) : List Q → Nat → List Q → List Q
+  | [], _, acc => acc
+  | msHead :: rest, s, acc =>
+    let c := hankelCoeff v s
+    let acc' :=
+      match c with
+      | .ofNat 0 => acc
+      | _ => qMul (qOfInt c) msHead :: acc
+    hankelQuadCollect v rest (s + 1) acc'
+
 def hankelQuadForm (m : List Q) (v : List Int) : Q :=
-  let rec collect (s : Nat) (ms : List Q) (acc : List Q) : List Q :=
-    match ms with
-    | [] => acc
-    | msHead :: rest =>
-      let c := hankelCoeff v s
-      let acc' := if c == 0 then acc else qMul (qOfInt c) msHead :: acc
-      collect (s + 1) rest acc'
-  qSumTree (collect 0 m [])
+  qSumTree (hankelQuadCollect v m 0 [])
 
 /-- Exact `LDL^T` positive-pivot and matrix reconstruction checker for a Hankel block. -/
+def checkLdltCollect : List Q → List Q → List Q → List Q → List Q
+  | lik :: rI, ljk :: rJ, dk :: rD, acc =>
+    checkLdltCollect rI rJ rD (qMul (qMul lik dk) ljk :: acc)
+  | _, _, _, acc => acc
+
 def checkLdltEntry (L : List (List Q)) (D : List Q) (i j : Nat) : Q :=
-  let rowI := L.getD i []
-  let rowJ := L.getD j []
-  let rec collect (xs ys ds : List Q) (acc : List Q) : List Q :=
-    match xs, ys, ds with
-    | lik :: rI, ljk :: rJ, dk :: rD =>
-      collect rI rJ rD (qMul (qMul lik dk) ljk :: acc)
-    | _, _, _ => acc
-  qSumTree (collect rowI rowJ D [])
+  qSumTree (checkLdltCollect (listGetD L i []) (listGetD L j []) D [])
+
+def checkLdltCols (m : List Q) (L : List (List Q)) (D : List Q) (shift i : Nat) : Nat → Bool
+  | 0 => true
+  | j' + 1 =>
+    qEq (checkLdltEntry L D i j') (listGetD m (i + j' + shift) (qOfInt 0)) &&
+      checkLdltCols m L D shift i j'
+
+def checkLdltRows (m : List Q) (L : List (List Q)) (D : List Q) (shift n : Nat) : Nat → Bool
+  | 0 => true
+  | i' + 1 =>
+    checkLdltCols m L D shift i' n && checkLdltRows m L D shift n i'
 
 def checkLdltRecon (m : List Q) (L : List (List Q)) (D : List Q) (shift : Nat) : Bool :=
-  let posOk := D.all qIsPos
-  let n := D.length
-  let rec checkCols (i j : Nat) : Bool :=
-    match j with
-    | 0 => true
-    | j' + 1 =>
-      (checkLdltEntry L D i j' == m.getD (i + j' + shift) (qOfInt 0)) && checkCols i j'
-  let rec checkRows (i : Nat) : Bool :=
-    match i with
-    | 0 => true
-    | i' + 1 => checkCols i' n && checkRows i'
-  posOk && checkRows n
+  listAll qIsPos D && checkLdltRows m L D shift D.length D.length
 
 /-! ## Section 5: Certified Harmonic Oscillator Positivity & Exclusions -/
 
@@ -393,8 +489,8 @@ def checkLdltRecon (m : List Q) (L : List (List Q)) (D : List Q) (shift : Nat) :
     with strictly positive pivots `D_e = [1, 1/2, 3/2, 45/4]`, `D_o = [1/2, 3/4, 15/4]`. -/
 theorem harmonic_E0_k6_moments_exact :
     momentsHarmonic (qOfInt 1) 6 =
-      [⟨1, 1⟩, ⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 8⟩, ⟨105, 16⟩, ⟨945, 32⟩, ⟨10395, 64⟩] := by
-  decide
+      [⟨1, 1⟩, ⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 8⟩, ⟨105, 16⟩, ⟨945, 32⟩, ⟨10395, 64⟩] :=
+  rfl
 
 theorem harmonic_E0_k6_ldlt_strict_pd :
     let m := momentsHarmonic (qOfInt 1) 6
@@ -411,8 +507,8 @@ theorem harmonic_E0_k6_ldlt_strict_pd :
       [⟨15, 4⟩, ⟨5, 1⟩, ⟨1, 1⟩]
     ]
     let Do : List Q := [⟨1, 2⟩, ⟨3, 4⟩, ⟨15, 4⟩]
-    checkLdltRecon m Le De 0 = true ∧ checkLdltRecon m Lo Do 1 = true := by
-  decide
+    checkLdltRecon m Le De 0 = true ∧ checkLdltRecon m Lo Do 1 = true :=
+  ⟨rfl, rfl⟩
 
 /-- Exact integer-witness exclusions for off-eigenstate energies of `H = p^2 + x^2`. -/
 theorem harmonic_off_eigenstate_exclusions_verified :
@@ -425,8 +521,8 @@ theorem harmonic_off_eigenstate_exclusions_verified :
     (hankelQuadForm (momentsHarmonic ⟨3, 2⟩ 6) [12, 0, -32, 0, 13, 0, -1] = ⟨-1418445, 65536⟩ ∧
      qIsNeg (hankelQuadForm (momentsHarmonic ⟨3, 2⟩ 6) [12, 0, -32, 0, 13, 0, -1]) = true) ∧
     (hankelQuadForm (momentsHarmonic (qOfInt 2) 6) [15, 0, -32, 0, 12, 0, -1] = ⟨-20325, 1024⟩ ∧
-     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt 2) 6) [15, 0, -32, 0, 12, 0, -1]) = true) := by
-  decide
+     qIsNeg (hankelQuadForm (momentsHarmonic (qOfInt 2) 6) [15, 0, -32, 0, 12, 0, -1]) = true) :=
+  ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
 
 /-! ## Section 6: Certified Quartic Anharmonic (`mu = 1, g = 1`) Exclusion Witnesses -/
 
@@ -450,7 +546,7 @@ theorem anharmonic_g1_boundary_witnesses_verified :
     (hankelQuadForm (momentsAnharmonic ⟨139, 100⟩ ⟨1529, 5000⟩ mu g 9)
       [0, 29, 0, -128, 0, 123, 0, -36, 0, 3] = ⟨-11753490152563811, 178500000000000⟩ ∧
      qIsNeg (hankelQuadForm (momentsAnharmonic ⟨139, 100⟩ ⟨1529, 5000⟩ mu g 9)
-      [0, 29, 0, -128, 0, 123, 0, -36, 0, 3]) = true) := by
-  decide
+      [0, 29, 0, -128, 0, 123, 0, -36, 0, 3]) = true) :=
+  ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
 
 end QuantumBootstrapCerts
