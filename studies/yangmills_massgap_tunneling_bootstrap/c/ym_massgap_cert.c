@@ -729,9 +729,23 @@ static char *bi_to_str(const BigInt *a) {
     char *buf = (char *)xmalloc(bufsz);
     char *p = buf;
     if (a->sign < 0) *p++ = '-';
-    p += sprintf(p, "%u", chunks[cnt - 1]);
+    {
+        uint32_t v = chunks[cnt - 1];
+        char tmp[16];
+        size_t k = 0;
+        do {
+            tmp[k++] = (char)('0' + (v % 10u));
+            v /= 10u;
+        } while (v > 0);
+        while (k > 0) *p++ = tmp[--k];
+    }
     for (size_t i = cnt - 1; i-- > 0;) {
-        p += sprintf(p, "%09u", chunks[i]);
+        uint32_t v = chunks[i];
+        for (int d = 8; d >= 0; d--) {
+            p[d] = (char)('0' + (v % 10u));
+            v /= 10u;
+        }
+        p += 9;
     }
     *p = '\0';
     free(chunks);
@@ -966,9 +980,12 @@ static char *br_to_frac_str(const BigRat *r) {
     char *ns = bi_to_str(&r->num);
     if (bi_is_one(&r->den)) return ns;
     char *ds = bi_to_str(&r->den);
-    size_t len = strlen(ns) + strlen(ds) + 2;
-    char *out = (char *)xmalloc(len);
-    sprintf(out, "%s/%s", ns, ds);
+    size_t nlen = strlen(ns);
+    size_t dlen = strlen(ds);
+    char *out = (char *)xmalloc(nlen + dlen + 2);
+    memcpy(out, ns, nlen);
+    out[nlen] = '/';
+    memcpy(out + nlen + 1, ds, dlen + 1);
     free(ns);
     free(ds);
     return out;
@@ -988,8 +1005,10 @@ static char *br_to_dec10(const BigRat *q, bool round_up) {
     uint64_t fpv = 0;
     if (fp.n >= 1) fpv |= (uint64_t)fp.d[0];
     if (fp.n >= 2) fpv |= ((uint64_t)fp.d[1] << 32);
-    char *out = (char *)xmalloc(strlen(ips) + 16);
-    sprintf(out, "%s%s.%010llu", neg ? "-" : "", ips, (unsigned long long)fpv);
+    size_t out_sz = strlen(ips) + 32;
+    char *out = (char *)xmalloc(out_sz);
+    int w = snprintf(out, out_sz, "%s%s.%010llu", neg ? "-" : "", ips, (unsigned long long)fpv);
+    if (w < 0 || (size_t)w >= out_sz) die("br_to_dec10 formatting overflow");
     free(ips);
     bi_clear(&scale); bi_clear(&p); bi_clear(&scaled); bi_clear(&ip); bi_clear(&fp);
     return out;
@@ -1028,10 +1047,13 @@ static char *br_to_sci12(const BigRat *q, bool round_up) {
     uint64_t fv = 0;
     if (frac.n >= 1) fv |= (uint64_t)frac.d[0];
     if (frac.n >= 2) fv |= ((uint64_t)frac.d[1] << 32);
-    char *out = (char *)xmalloc(32);
-    sprintf(out, "%llu.%012llue%c%02d",
-            (unsigned long long)lv, (unsigned long long)fv,
-            (exp >= 0) ? '+' : '-', (exp >= 0) ? exp : -exp);
+    size_t out_sz = 64;
+    char *out = (char *)xmalloc(out_sz);
+    long long abs_exp = (exp >= 0) ? (long long)exp : -(long long)exp;
+    int w = snprintf(out, out_sz, "%llu.%012llue%c%02lld",
+                     (unsigned long long)lv, (unsigned long long)fv,
+                     (exp >= 0) ? '+' : '-', abs_exp);
+    if (w < 0 || (size_t)w >= out_sz) die("br_to_sci12 formatting overflow");
     bi_clear(&p); bi_clear(&d); bi_clear(&ten_d);
     bi_clear(&scale); bi_clear(&num); bi_clear(&val); bi_clear(&ten_scale);
     bi_clear(&lead); bi_clear(&frac);
@@ -3303,10 +3325,13 @@ static int run_verify_all(const char *results_dir) {
     machin_pi_interval(&pi_m);
 
     size_t dlen = strlen(results_dir);
-    char *ym_path = (char *)xmalloc(dlen + 64);
-    char *dw_path = (char *)xmalloc(dlen + 64);
-    sprintf(ym_path, "%s/ym_massgap_certs.json", results_dir);
-    sprintf(dw_path, "%s/dw_tunneling_certs.json", results_dir);
+    size_t p_sz = dlen + 64;
+    char *ym_path = (char *)xmalloc(p_sz);
+    char *dw_path = (char *)xmalloc(p_sz);
+    int n_ym = snprintf(ym_path, p_sz, "%s/ym_massgap_certs.json", results_dir);
+    int n_dw = snprintf(dw_path, p_sz, "%s/dw_tunneling_certs.json", results_dir);
+    if (n_ym < 0 || (size_t)n_ym >= p_sz || n_dw < 0 || (size_t)n_dw >= p_sz)
+        die("results_dir path formatting overflow");
 
     JsonVal *ym_doc = json_load_file(ym_path);
     if (strcmp(j_str(j_get(ym_doc, "schema")), "yangmills_massgap_cert_v1") != 0)
