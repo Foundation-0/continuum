@@ -5,7 +5,13 @@
     "file": "lean/QuantumBootstrapCerts.lean",
     "toolchain": "leanprover/lean4:v4.36.0",
     "theorem_count": 14,
-    "status": "uncompiled_source"
+    "zero_axiom_theorems": 3,
+    "propext_only_theorems": 11,
+    "allowed_axioms": [
+      "propext"
+    ],
+    "leanchecker_fresh": true,
+    "status": "verified"
   },
   "total_elapsed_seconds_rounded": 123.33,
   "total_excluded_continuum_boxes": 7984,

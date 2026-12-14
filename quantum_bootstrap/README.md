@@ -51,11 +51,11 @@ On boundary frontier sweeps around the bootstrap islands:
 
 Three exact rational smoking-gun points from the $\mu = -5$ frontier (`false_exclusion_raw_eigvalsh` at $K=18$, `false_acceptance_raw_eigvalsh` at $K=18$, and `false_acceptance_reltol_1e12` at $K=16$) are archived with full exact witnesses in `results/wilkinson_tube_audit.json` and re-verified zero-float by both Python and C11.
 
-## Pure-`Init` Lean 4.36.0 Witness File (`uncompiled_source`)
+## Pure-`Init` Lean 4.36.0 Formalisation (`exact`, CI-Verified)
 
-`lean/QuantumBootstrapCerts.lean` (with `lean/lean-toolchain` pinned to `leanprover/lean4:v4.36.0`, `lean/lakefile.toml`, and `lean/VerifyAxioms.lean`) encodes 14 theorems covering the algebraic virial identity, global $K=2$ Cauchy–Schwarz $m_2$ bound, universal negative-energy impossibility for $\mu \ge 0, g \ge 0$, half-Hamiltonian rescaling equivalence, cleared-denominator Gaussian variational caps, universal $2\times 2$ and $3\times 3$ Hankel Sylvester adjugate obstructions, harmonic $E_0 = 1$ exact $LDL^\top$ strict positive-definiteness through $K=6$, and explicit anharmonic $g=1$ boundary witness exclusions in pure `Init` (zero external dependencies, zero `sorry`, zero `native_decide`, zero custom axioms).
+`lean/QuantumBootstrapCerts.lean` (with `lean/lean-toolchain` pinned to `leanprover/lean4:v4.36.0`, `lean/lakefile.toml`, and `lean/VerifyAxioms.lean`) proves 14 theorems covering the algebraic virial identity, global $K=2$ Cauchy–Schwarz $m_2$ bound, universal negative-energy impossibility for $\mu \ge 0, g \ge 0$, half-Hamiltonian rescaling equivalence, cleared-denominator Gaussian variational caps, universal $2\times 2$ and $3\times 3$ Hankel Sylvester adjugate obstructions, harmonic $E_0 = 1$ exact $LDL^\top$ strict positive-definiteness through $K=6$, and explicit anharmonic $g=1$ boundary witness exclusions in pure `Init` (zero external packages, zero `sorry`, zero `native_decide`, zero `Classical.choice`, zero `Quot.sound`).
 
-**Honest build status:** `lean/QuantumBootstrapCerts.lean` is tagged `uncompiled_source` prior to CI execution because available memory on the authoring host stayed below the local Lean build threshold; `.github/workflows/verify-quantum-bootstrap.yml` compiles it with Lean 4.36.0, runs `leanchecker --fresh`, and checks `#print axioms` (`⊆ {propext}`) across all 14 theorems on every pull request, and it can be built locally via `cd quantum_bootstrap/lean && lake build`.
+`.github/workflows/verify-quantum-bootstrap.yml` compiles both modules with SHA-256-verified Lean 4.36.0 (`0` warnings), replays every environment object through `leanchecker --fresh` (`RC = 0`), and audits `#print axioms` across all 14 theorems (`3` zero-axiom theorems, `11` `propext`-only theorems, strictly `⊆ {propext}`). To build locally: `cd quantum_bootstrap/lean && lake build`.
 
 ## Verification and Reproducibility
 
@@ -77,7 +77,7 @@ python3 -I -B quantum_bootstrap/python/run_study.py
 - `c/qbootstrap_cert.c` — zero-shared-code zero-float ISO C11 arbitrary-precision `BigInt`/`BigRat` verifier (`-std=c11 -O2 -Wall -Wextra -Werror`, zero `-lm`, ASan/UBSan clean; `exact`).
 - `python/wilkinson_audit.py` — two-regime binary64 Wilkinson-tube audit and Hermite-basis reference diagonaliser (`reference_numeric_only`).
 - `python/run_study.py` — end-to-end study generator and zero-float `--verify-only` verifier.
-- `lean/QuantumBootstrapCerts.lean`, `lean/VerifyAxioms.lean`, `lean/lean-toolchain`, `lean/lakefile.toml` — pure-`Init` Lean 4.36.0 algebraic identities and exact exclusion certificates (14 theorems; `uncompiled_source` pending CI verification).
+- `lean/QuantumBootstrapCerts.lean`, `lean/VerifyAxioms.lean`, `lean/lean-toolchain`, `lean/lakefile.toml` — pure-`Init` Lean 4.36.0 algebraic identities and exact exclusion certificates (14 theorems, `leanchecker --fresh` RC=0, axioms `⊆ {propext}`, 0 warnings).
 - `tests/test_qbootstrap_mutations.py` — 18 strict non-vacuous negative, mutation, dual-oracle, AST zero-float, file-size, and hygiene tests (zero bare `assert`s).
 - `results/` — verified sharded JSON certificates (`<700 KB` per file), Wilkinson-tube audit, and `summary.json`.
 - `check.sh` and `SHA256SUMS` — one-command deterministic verification and cryptographic manifest.
