@@ -85,7 +85,7 @@ The preprint gives a field on the 3-sphere divided by the binary icosahedral gro
 - The table reads $E(x) = E_*(1 + 1/x)$ and lists, for chosen inputs $x$, the nearest measured particle mass. Any energy can be reached by some $x$. The inputs are picked after the fact: $x = -1 - 4/(675\pi^2)$ for the electron, $x = \pi^2$ for the proton.
 - `checked` (check I): the electron mass is an input to $E_*$. The electron row returns that input times a fixed factor between 0.99979 and 0.99980.
 - `checked` (check I): the electron row misses the measured electron mass by more than 647,000 standard errors and the proton row by more than 2,075,000.
-- `checked` (check I): of 190 arbitrary target energies between 0.2 MeV and 171 GeV, 188 are matched at least as well as the electron row by an input of the same form with integers up to 1,000. 178 are matched ten times better. With no free integers, none of the 190 is matched.
+- `checked` (check I): of 190 arbitrary target energies between 0.2 MeV and 171 GeV, 188 are matched at least as well as the electron row by an input of the same form with integers up to 1,000. 178 are matched ten times better. With no free integers, none of the 190 is matched. A second program that tries every pair of integers up to 1,000 gives the same three counts.
 
 `not supported`. A match of this quality carries no information.
 
@@ -253,8 +253,11 @@ A build of the OpenAI Lean library for families 382 to 384 and 017, and review b
 cd studies/arithmetic-places-and-pi-unit
 python3 -I -B verify_places_pi_unit.py          # 10 PASS lines, exit code 0, about 5 seconds
 python3 -I -B verify_places_pi_unit.py --json   # the computed figures
+python3 -I -B oracle_independent.py            # 3 PASS lines: checks A, D and I by a second route
 python3 -I -B test_places_pi_unit.py            # prints nothing on success, exit code 0
 ```
+
+[`oracle_independent.py`](oracle_independent.py) imports nothing from the verifier. It recomputes checks A, D and I by other methods and compares the results with `figures.json`: heights by clearing denominators, point counts by a sweep that solves for the constant term, and $\pi$ from the Bailey–Borwein–Plouffe series. Its own figures are in [`oracle_figures.json`](oracle_figures.json).
 
 [`figures.json`](figures.json) is the output of the `--json` run. The workflow [`verify-arithmetic-places-and-pi-unit.yml`](../../.github/workflows/verify-arithmetic-places-and-pi-unit.yml) runs all of this on Python 3.11, 3.12 and 3.13 and fails if a figure changes.
 
@@ -264,7 +267,7 @@ python3 -I -B test_places_pi_unit.py            # prints nothing on success, exi
 
 - Standard library only. Integers and `fractions.Fraction` throughout, no floats. $\pi$ is enclosed to within $10^{-80}$ by Machin's formula, and the test suite repeats the digit checks with Størmer's formula.
 - The checks cover finite boxes. They illustrate the cited theorems and do not prove them.
-- The CI workflow scans the two Python files for floats and bare asserts and compares the computed figures with `figures.json`. The study has no tamper-refusal suite, unlike some other studies here.
+- The CI workflow scans the three Python files for floats and bare asserts and compares the computed figures with `figures.json` and `oracle_figures.json`. Checks A, D and I have a second route in separate code. Checks C and F have a second formula for $\pi$ only. Checks B, E, G and H have controls and no second route. The study has no tamper-refusal suite, unlike some other studies here.
 - The post is quoted as it was given to this session. I did not read it on X.
 - The OpenAI manuscripts were read at the level of abstracts, introductions and Lean statements. The gravity preprint was read in its abstract, introduction, Sections 2, 5.4 and 7, and acknowledgements. Their arguments were not checked.
 - Check I uses the electron and proton masses and the fine-structure constant from CODATA 2022.
