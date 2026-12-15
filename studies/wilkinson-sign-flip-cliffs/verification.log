@@ -1,0 +1,14 @@
+test -I -B 672eb8316fec83f94119a4193f9fc552513d56a147502f8be4830e017d817831
+test -I -O -B 672eb8316fec83f94119a4193f9fc552513d56a147502f8be4830e017d817831
+test -I -B -W error 672eb8316fec83f94119a4193f9fc552513d56a147502f8be4830e017d817831
+exp1_ieee_powerflow -I -B 5fbc4f4b08821a60ba93271e3202b8e96c138584d5eff94aba434aa9f85a262f
+exp1_ieee_powerflow -I -O -B 5fbc4f4b08821a60ba93271e3202b8e96c138584d5eff94aba434aa9f85a262f
+exp1_ieee_powerflow -I -B -W error 5fbc4f4b08821a60ba93271e3202b8e96c138584d5eff94aba434aa9f85a262f
+exp2_kuramoto_hessian -I -B cb1dfefebcba1a47e8035dcf9f8c41b35d88c1cac4a30de6b1823d7ee9bb1d42
+exp2_kuramoto_hessian -I -O -B cb1dfefebcba1a47e8035dcf9f8c41b35d88c1cac4a30de6b1823d7ee9bb1d42
+exp2_kuramoto_hessian -I -B -W error cb1dfefebcba1a47e8035dcf9f8c41b35d88c1cac4a30de6b1823d7ee9bb1d42
+exp3_orbital_lapack -I -B 20a7afb9e5b9cc6ae8051133be13bc6c4f5eab46bcaf0b7a726009292eccba2b
+exp3_orbital_lapack -I -O -B 20a7afb9e5b9cc6ae8051133be13bc6c4f5eab46bcaf0b7a726009292eccba2b
+exp3_orbital_lapack -I -B -W error 20a7afb9e5b9cc6ae8051133be13bc6c4f5eab46bcaf0b7a726009292eccba2b
+RESULTS.json e7119f6c815b6e42d1a46b8904c3a068d28a991e8f50732cc214a53f9dc22cb7
+conservative combined peak bytes 144752640
