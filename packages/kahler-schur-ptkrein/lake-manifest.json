@@ -1,6 +1,6 @@
 {"version": "1.3.0",
  "packagesDir": ".lake/packages",
  "packages": [],
- "name": "KahlerSchurPTKrein",
+ "name": "kahler_schur_ptkrein",
  "lakeDir": ".lake",
  "fixedToolchain": false}

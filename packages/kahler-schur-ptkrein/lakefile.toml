@@ -1,8 +1,18 @@
-# SPDX-License-Identifier: MIT
-name = "KahlerSchurPTKrein"
-version = "0.1.0"
-defaultTargets = ["KahlerSchurPTKrein"]
+# Copyright (c) 2026 Ahraz Arifuddin.
+# Released under Apache 2.0 license.
+
+name = "kahler_schur_ptkrein"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "KahlerSchurPTKrein"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
 
 [[lean_lib]]
 name = "KahlerSchurPTKrein"
-globs = ["KahlerSchurPTKrein.*"]

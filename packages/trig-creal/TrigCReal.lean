@@ -1,8 +1,0 @@
-import TrigCReal.RatQ
-import TrigCReal.ConstructiveReal
-import TrigCReal.TrigSeries
-import TrigCReal.ChebyshevNiven
-import TrigCReal.SqrtCReal
-import TrigCReal.UniversalArccos
-import TrigCReal.AlgebraicBridge
-import TrigCReal.RationalControls

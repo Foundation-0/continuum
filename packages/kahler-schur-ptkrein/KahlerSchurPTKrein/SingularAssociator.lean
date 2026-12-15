@@ -1,5 +1,7 @@
--- SPDX-License-Identifier: MIT
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
 KahlerSchurPTKrein.SingularAssociator
 Part A (2): Exact Q(i) field (`RatQI`), abstract `StarCommRing`, singular
 range-included Hermitian Schur congruence & PSD persistence, universal all-(nA, nC, nD)
@@ -13,9 +15,12 @@ identities, and the closed-form associator is instantiated at `RatQI` explicitly
 `SimpleStarField RatQI` instance). No PSD notion is defined over Q(i).
 Pure-Init Lean 4.36.0 ([propext, Quot.sound] only).
 -/
+module
 
-import KahlerSchurPTKrein.GaussInt
-import KahlerSchurPTKrein.KahlerSchur
+public import KahlerSchurPTKrein.GaussInt
+public import KahlerSchurPTKrein.KahlerSchur
+
+@[expose] public section
 
 namespace KahlerSchurPTKrein.SingularAssociator
 
@@ -1284,3 +1289,5 @@ theorem dark_mode_berry_leakage_witness_4x4 :
   · decide
 
 end KahlerSchurPTKrein.SingularAssociator
+
+end

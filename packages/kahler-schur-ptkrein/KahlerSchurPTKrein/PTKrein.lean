@@ -1,5 +1,7 @@
--- SPDX-License-Identifier: MIT
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
 KahlerSchurPTKrein.PTKrein
 Part C: PTKrein Schur-Complement Intertwining Preservation (PT-Symmetric Dark Modes vs.
 EP2 Jordan Degeneracy).
@@ -12,9 +14,12 @@ canonical 2x2 PT-metric positive-definiteness / broken indefiniteness / EP2 dark
 non-congruence, and defectiveness (nonzero nilpotent) of the 2x2 EP2 Hamiltonian.
 Pure-Init Lean 4.36.0 ([propext, Quot.sound] only).
 -/
+module
 
-import KahlerSchurPTKrein.GaussInt
-import KahlerSchurPTKrein.KahlerSchur
+public import KahlerSchurPTKrein.GaussInt
+public import KahlerSchurPTKrein.KahlerSchur
+
+@[expose] public section
 
 namespace KahlerSchurPTKrein.PTKrein
 
@@ -550,3 +555,5 @@ theorem ep2_hamiltonian_defective (kappa : Int) (hk : kappa ≠ 0) :
     exact hk h01
 
 end KahlerSchurPTKrein.PTKrein
+
+end

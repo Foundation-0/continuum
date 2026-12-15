@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KahlerSchurPTKrein.kahler_split_sym_skew",
+    "KahlerSchurPTKrein.kahler_uncertainty_2x2_psd_iff",
+    "KahlerSchurPTKrein.kahler_schur_lagrange_sos",
+    "KahlerSchurPTKrein.kahler_saturation_iff_plucker_zero",
+    "KahlerSchurPTKrein.herm_schur_congruence_cleared",
+    "KahlerSchurPTKrein.herm_schur_psd_iff",
+    "KahlerSchurPTKrein.dark_mode_correction_psd",
+    "KahlerSchurPTKrein.kahler_dark_mode_split_bound",
+    "KahlerSchurPTKrein.octahedron_bargmann_product",
+    "KahlerSchurPTKrein.qi_field_inverse",
+    "KahlerSchurPTKrein.zi_singular_schur_associator_closed_form",
+    "KahlerSchurPTKrein.qi_singular_schur_associator",
+    "KahlerSchurPTKrein.singular_herm_schur_congruence",
+    "KahlerSchurPTKrein.singular_herm_schur_psd_and_dark_correction",
+    "KahlerSchurPTKrein.dark_mode_berry_leakage_witness_4x4",
+    "KahlerSchurPTKrein.scaled_ldlt_dd_psd_sound",
+    "KahlerSchurPTKrein.cleared_ldlt_psd_sound",
+    "KahlerSchurPTKrein.cholesky_dd_psd_sound",
+    "KahlerSchurPTKrein.herm_scaled_ldlt_dd_psd_sound",
+    "KahlerSchurPTKrein.herm_cholesky_dd_psd_sound",
+    "KahlerSchurPTKrein.cholesky_dd_nonvacuity_and_sharpness",
+    "KahlerSchurPTKrein.krein_spectral_laws",
+    "KahlerSchurPTKrein.ep2_jordan_obstruction_2d",
+    "KahlerSchurPTKrein.krein_dark_mode_separates_ep2",
+    "KahlerSchurPTKrein.ptkrein_schur_preserves_intertwining",
+    "KahlerSchurPTKrein.pt2_unbroken_metric_posdef_iff",
+    "KahlerSchurPTKrein.pt2_broken_metric_indefinite_iff",
+    "KahlerSchurPTKrein.ep2_dark_mode_and_defective_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

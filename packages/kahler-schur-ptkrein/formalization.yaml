@@ -1,0 +1,536 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: "v0.4"
+
+project:
+  name: "Exact Z[i]/Q(i) Kahler-Schur-Plucker, Singular 3-Block Schur Associator, Scaled LDL*/DD & PT-Krein Invariants"
+  description: >-
+    A Hermitian matrix G over the Gaussian integers Z[i] splits cleanly into a symmetric real
+    part g = Re G and a skew-symmetric imaginary part Omega = 2 Im G. Working strictly inside
+    pure Lean 4.36.0 (Init only, zero external dependencies, zero Classical.choice, and zero
+    custom data types in Challenge.lean), this formalisation establishes twenty-eight theorems
+    across four coupled algebraic systems: (1) Kahler-Schur-Plucker identities over Z[i],
+    including the exact 2x2 Hermitian PSD biconditional, the exact Lagrange-Plucker sum of
+    squares and its vanishing characterisation, cleared-denominator Hermitian Schur congruence
+    and PSD equivalence, dark-mode correction positivity, the split 2D Kahler-Berry inequality
+    Omega(S_d)^2 + Omega(L_d)^2 <= 4 d^2 det g_A, and the finite octahedral Bargmann product
+    witness; (2) the singular 3-block Schur associator over both Z[i] and the Gaussian rationals
+    Q(i), giving an exact closed form in terms of the dark-sector cross-coupling defects
+    U = M_CD (I - D^+ M_DD) and V = (I - M_DD D^+) M_DC, proving associator vanishing when
+    U = V = 0, singular Hermitian Schur congruence and PSD equivalence, and an explicit 4x4
+    Hermitian witness with U != 0, V != 0, zero metric leakage (Delta g = 0), and nonzero
+    imaginary curvature leakage (Delta Omega_01 = -2); (3) soundness, non-vacuity, and sharpness
+    of exact integer scaled LDL^T and Hermitian Z[i] scaled LDL* plus diagonal-dominance PSD
+    certificate checkers; and (4) Z[i] PT-symmetric and Krein-space invariants, covering
+    Krein spectral laws, the 2D EP2 Jordan obstruction, separation of non-null Krein modes from
+    EP2 Jordan chains and non-real eigenvalues, single-step Schur intertwining preservation, and
+    the exact 2x2 phase-diagram biconditionals separating the unbroken positive-definite regime
+    (0 < kappa and gamma^2 < kappa^2), the broken indefinite regime (kappa^2 < gamma^2), and
+    defective EP2 coalescence (gamma = +/- kappa, kappa != 0). All results are exact finite-
+    dimensional algebraic theorems over Z[i] and Q(i); continuous complex manifolds, analytic
+    Chern-number integrals, Bareiss elimination solvers, and categorical functor laws lie
+    outside the scope of this formalisation.
+  authors:
+    - "Ahraz Arifuddin"
+  responsible_maintainers:
+    - "Ahraz Arifuddin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.RA"
+    - "math-ph"
+    - "math.FA"
+  msc2020:
+    - "15A09"
+    - "15A23"
+    - "15A45"
+    - "15B57"
+    - "46C20"
+    - "47B50"
+    - "81Q12"
+    - "68V20"
+
+sources:
+  - title: "Exact Z[i]/Q(i) Kahler-Schur-Plucker, Singular 3-Block Schur Associator, Scaled LDL*/DD & PT-Krein Invariants (Pure-Init Lean 4 Formalisation)"
+    authors:
+      - "Ahraz Arifuddin"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Self-contained pure-Init Lean 4.36.0 formalisation (zero Classical.choice, zero external
+      dependencies, zero custom data types in Challenge.lean) unifying Gaussian-integer
+      Kahler-Schur-Plucker bounds, singular 3-block Schur associator closed forms over Z[i] and
+      Q(i) with a 4x4 pure-imaginary Berry-leakage witness, exact integer scaled LDL^T/LDL*
+      diagonal-dominance PSD certificate checkers, and Z[i] PT/Krein spectral and 2x2 phase-
+      diagram characterisations. Many underlying Hermitian Schur, generalised-inverse quotient,
+      Bargmann, and Krein-space identities restate or adapt classical theorems in exact Z[i]/Q(i)
+      algebraic form; no claim of priority beyond this formal presentation is made.
+  - title: "Conditions for positive and nonnegative definiteness in terms of pseudoinverses"
+    authors:
+      - "Arthur Albert"
+    id: "https://doi.org/10.1137/0117041"
+    type: "paper"
+    location: "SIAM Journal on Applied Mathematics 17 (1969), no. 2, 434-440"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical characterisation of block Hermitian positive semidefiniteness via generalised
+      inverses and range inclusion (singular Schur complement).
+  - title: "An identity for the Schur complement of a matrix"
+    authors:
+      - "Douglas E. Crabtree"
+      - "Emilie V. Haynsworth"
+    id: "https://doi.org/10.1090/S0002-9939-1969-0244269-7"
+    type: "paper"
+    location: "Proceedings of the American Mathematical Society 22 (1969), 364-366"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical quotient formula for nested nonsingular Schur complements (Ostrowski-Crabtree-
+      Haynsworth).
+  - title: "A generalization of the Schur complement by means of the Moore-Penrose inverse"
+    authors:
+      - "David Carlson"
+      - "Emilie Haynsworth"
+      - "Thomas Markham"
+    id: "https://doi.org/10.1137/0126013"
+    type: "paper"
+    location: "SIAM Journal on Applied Mathematics 26 (1974), no. 1, 169-175"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical generalised Schur complement quotient identities using reflexive generalised
+      inverses under range conditions.
+  - title: "Shorted operators. II"
+    authors:
+      - "William N. Anderson Jr."
+      - "George E. Trapp"
+    id: "https://doi.org/10.1137/0128007"
+    type: "paper"
+    location: "SIAM Journal on Applied Mathematics 28 (1975), no. 1, 60-71"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical shorted-operator background for PSD Hermitian Schur complements and dark-mode
+      reductions.
+  - title: "Equalities and inequalities for inertias of Hermitian matrices with applications"
+    authors:
+      - "Yongge Tian"
+    id: "https://doi.org/10.1016/j.laa.2010.02.025"
+    type: "paper"
+    location: "Linear Algebra and its Applications 433 (2010), no. 1, 263-296"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background on quotient formulas and rank/inertia identities for generalised Schur
+      complements.
+  - title: "Riemannian structure on manifolds of quantum states"
+    authors:
+      - "J. P. Provost"
+      - "G. Vallee"
+    id: "https://doi.org/10.1007/BF02193559"
+    type: "paper"
+    location: "Communications in Mathematical Physics 76 (1980), no. 3, 289-301"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical quantum geometric tensor decomposition into symmetric metric and skew-symmetric
+      Berry curvature.
+  - title: "Note on Wigner's theorem on symmetry operations"
+    authors:
+      - "Valentine Bargmann"
+    id: "https://doi.org/10.1063/1.1704188"
+    type: "paper"
+    location: "Journal of Mathematical Physics 5 (1964), no. 7, 862-868"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of the three-point Bargmann invariant <u|v><v|w><w|u> evaluated over Z[i] in the
+      finite octahedral product witness.
+  - title: "Indefinite Inner Product Spaces"
+    authors:
+      - "Janos Bognar"
+    id: "https://doi.org/10.1007/978-3-642-65567-8"
+    type: "book"
+    location: "Ergebnisse der Mathematik und ihrer Grenzgebiete 78, Springer (1974)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical reference for Krein-space self-adjoint operators, neutral eigenvectors for
+      non-real eigenvalues, and biorthogonality.
+  - title: "Pseudo-Hermiticity versus PT symmetry: The necessary condition for the reality of the spectrum of a non-Hermitian Hamiltonian"
+    authors:
+      - "Ali Mostafazadeh"
+    id: "https://doi.org/10.1063/1.1418246"
+    type: "paper"
+    location: "Journal of Mathematical Physics 43 (2002), no. 1, 205-214"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical reference for pseudo-Hermitian intertwining eta H = H* eta and metric operators
+      in PT-symmetric quantum mechanics.
+  - title: "Sylvester's identity and multistep integer-preserving Gaussian elimination"
+    authors:
+      - "Erwin H. Bareiss"
+    id: "https://doi.org/10.1090/S0025-5718-1968-0226829-0"
+    type: "paper"
+    location: "Mathematics of Computation 22 (1968), no. 103, 565-578"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background context only: no Bareiss elimination algorithm is formalised here; Part B
+      certifies supplied integer scaled LDL^T and Hermitian LDL* factors together with
+      diagonally dominant residuals.
+
+related_formalizations:
+  - id: "https://github.com/Foundation-0/continuum/tree/627d439d8fffb84f8cb450203fa789cae8dd0b8c/packages/kahler-schur-ptkrein"
+    relationship: "builds-on"
+    note: >-
+      Original commit on Foundation-0/continuum main from which this submission branch descends
+      directly, preserving full commit history back to the initial discovery commit. This branch
+      ports all modules to Lean 4.36.0 module syntax, introduces the zero-custom-type Challenge.lean
+      review surface (300 lines, pure Init, Int x Int representation of Z[i] and cleared
+      (Int x Int) x Int representation of Q(i)), bridges all 28 exported theorems to the internal
+      GaussInt/RatQI proof library via KahlerSchurPTKrein.Bridge, sharpens hypotheses by dropping
+      redundant assumptions and upgrading one-way inequalities to exact biconditionals, and embeds
+      explicit non-vacuity and sharpness witnesses in Challenge.lean.
+
+status:
+  scope: >-
+    comparator.json audits all 28 declarations exported in Challenge.lean against Solution.lean
+    (pure Lean 4.36.0 Init, zero external dependencies, zero sorry in Solution and all internal
+    modules, zero native_decide, zero Classical.choice). Across all 28 exported theorems in
+    Solution.lean and all 1,334 local declarations across all 9 package modules
+    (KahlerSchurPTKrein.Defs, GaussInt, KahlerSchur, SingularAssociator, CholeskyDD, PTKrein,
+    Bridge, KahlerSchurPTKrein, and Solution), the exact axiom union is [propext, Quot.sound]
+    (27 exported theorems use [propext, Quot.sound]; octahedron_bargmann_product uses [propext]).
+    Quot.sound enters through function extensionality (funext) and the internal RatQI quotient
+    for Q(i); Classical.choice is never used. Scope boundaries: (a) all theorems are exact
+    finite-dimensional algebraic identities over Z[i] and Q(i) rather than analytic statements
+    on complex Hilbert spaces or continuous Kahler manifolds; (b) octahedron_bargmann_product
+    evaluates the finite Z[i] product of eight octahedral spinor triangles rather than a
+    continuous Chern-number integral; (c) Part B verifies supplied integer scaled LDL^T/LDL*
+    and diagonal-dominance PSD certificates and does not formalise Bareiss elimination;
+    (d) ptkrein_schur_preserves_intertwining proves the single-step Schur intertwining identity
+    over Z[i] without claiming categorical functor laws; (e) kahler_dark_mode_split_bound
+    proves the split 2D inequality Omega(S_d)^2 + Omega(L_d)^2 <= 4 d^2 det g_A, which is
+    incomparable in general to the standard (d Omega_A)^2 <= 4 d^2 det g_A bound because cross
+    terms 2 Omega(S_d) Omega(L_d) can take either sign.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "KahlerSchurPTKrein.kahler_split_sym_skew"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.kahler_uncertainty_2x2_psd_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.kahler_schur_lagrange_sos"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.kahler_saturation_iff_plucker_zero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.herm_schur_congruence_cleared"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.herm_schur_psd_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.dark_mode_correction_psd"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.kahler_dark_mode_split_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.octahedron_bargmann_product"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.qi_field_inverse"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.zi_singular_schur_associator_closed_form"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.qi_singular_schur_associator"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.singular_herm_schur_congruence"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.singular_herm_schur_psd_and_dark_correction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.dark_mode_berry_leakage_witness_4x4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.scaled_ldlt_dd_psd_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.cleared_ldlt_psd_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.cholesky_dd_psd_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.herm_scaled_ldlt_dd_psd_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.herm_cholesky_dd_psd_sound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.cholesky_dd_nonvacuity_and_sharpness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.krein_spectral_laws"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.ep2_jordan_obstruction_2d"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.krein_dark_mode_separates_ep2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.ptkrein_schur_preserves_intertwining"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.pt2_unbroken_metric_posdef_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.pt2_broken_metric_indefinite_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KahlerSchurPTKrein.ep2_dark_mode_and_defective_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        Automated mathematical derivation, pure-Init Lean 4.36.0 formalisation, pre-submission
+        sharpness review, and independent kernel and exact-arithmetic verification conducted
+        under the direction of the human author.
+  notes: >-
+    Automated tools assisted with proof engineering, Lean 4.36.0 module packaging, zero-custom-
+    type Challenge/Bridge separation, and verification checks. Ahraz Arifuddin directed the
+    research, reviewed all theorem statements and scope boundaries, and assumes sole human
+    authorship and maintenance responsibility.
+
+fidelity:
+  divergences: >-
+    (1) Zero-custom-type specification over Int x Int and (Int x Int) x Int: Challenge.lean
+    defines no custom inductive types or structures. Gaussian integers Z[i] are represented as
+    ZI := Int x Int, Gaussian rationals Q(i) as QI := (Int x Int) x Int with positivity guards
+    0 < d and cross-multiplied equality qiEq, and ring operations as a plain tuple Ops. Internal
+    proof modules define dedicated GaussInt and quotient RatQI types, and Bridge.lean proves
+    exact homomorphic transport between the two layers.
+    (2) Exact algebraic setting vs. analytic complex geometry: all Hermitian matrices, inner
+    products, Schur complements, and Krein operators act on finite-dimensional Z[i] or Q(i)
+    modules rather than continuous complex Hilbert spaces. In particular,
+    octahedron_bargmann_product is a finite product of eight exact Z[i] Bargmann triangles, not
+    a continuous Chern-number integral.
+    (3) Certificate verification vs. elimination algorithms: Part B certifies supplied integer
+    scaled LDL^T and Hermitian Z[i] scaled LDL* factors together with diagonally dominant
+    residuals; no Bareiss elimination routine is formalised inside Lean.
+    (4) Single-step Schur intertwining: ptkrein_schur_preserves_intertwining proves the cleared-
+    denominator intertwining identity for one Schur elimination step without claiming
+    functoriality or multi-step composition laws.
+    (5) Incomparable 2D split bound: kahler_dark_mode_split_bound bounds
+    Omega(S_d)^2 + Omega(L_d)^2 by 4 d^2 det g_A, whereas the classical single-matrix bound
+    bounds (Omega(S_d) + Omega(L_d))^2 = (d Omega_A)^2; neither dominates the other across all
+    signs of Omega(S_d) Omega(L_d).
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified on Lean v4.36.0 with zero external dependencies via scripts/check.sh (lake build,
+    source hygiene, Challenge/Defs/Solution/comparator/formalization.yaml alignment, kernel
+    Expr and levelParams parity across all 28 theorems and their local dependencies, full
+    axiom audit across all 28 exported theorems and all 1,334 local declarations across all
+    9 modules confirming axioms subset {propext, Quot.sound}, lake env leanchecker --fresh
+    Solution, and three-mode exact-arithmetic and mutation verification in verification/)
+    together with Palomar's full preflight pipeline and an independent read-only sharpness
+    audit. No independent external human peer review has taken place yet.
+
+alignment:
+  namespace: "KahlerSchurPTKrein"
+  statements:
+    - source: "Theorem 1 (Kahler symmetric/skew split): for Hermitian G over Z[i], metricRe G is symmetric, berryOmega G is skew-symmetric with zero diagonal, and every quadratic form zQuad G v has zero imaginary part."
+      lean: "KahlerSchurPTKrein.kahler_split_sym_skew"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (2x2 Kahler-Berry PSD biconditional): a 2x2 Hermitian Z[i] matrix G is PSD iff g_00 >= 0, g_11 >= 0, and Omega_01^2 <= 4 (g_00 g_11 - g_01^2)."
+      lean: "KahlerSchurPTKrein.kahler_uncertainty_2x2_psd_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (Lagrange-Plucker sum of squares): 4(|u|^2|v|^2 - (Re<u,v>)^2) - (2 Im<u,v>)^2 equals four times the nonnegative sum of squared 2x2 Plucker minors."
+      lean: "KahlerSchurPTKrein.kahler_schur_lagrange_sos"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (Kahler saturation characterisation): equality in the Lagrange-Plucker bound holds iff every 2x2 minor u_p v_q - u_q v_p vanishes."
+      lean: "KahlerSchurPTKrein.kahler_saturation_iff_plucker_zero"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (Cleared-denominator Hermitian Schur congruence): for D D_adj = d I, d^2 Q_block(x, y) = d Q_{S_d}(x) + Q_D(d y + D_adj B* x)."
+      lean: "KahlerSchurPTKrein.herm_schur_congruence_cleared"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 6 (Cleared-denominator Hermitian Schur PSD biconditional): for d > 0 and D PSD with D D_adj = d I, blockPSD A B D iff zPSD (clearedSchur A B d D_adj)."
+      lean: "KahlerSchurPTKrein.herm_schur_psd_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 7 (Dark-mode correction positivity and additive split): B D_adj B* is PSD and d g_A = g_{S_d} + g_{L_d}, d Omega_A = Omega_{S_d} + Omega_{L_d}."
+      lean: "KahlerSchurPTKrein.dark_mode_correction_psd"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 8 (Split 2D Kahler-Berry inequality): for a 2x2 visible block in a PSD block Hermitian matrix with d > 0 and D D_adj = d I, Omega(S_d)^2 + Omega(L_d)^2 <= 4 d^2 det g_A."
+      lean: "KahlerSchurPTKrein.kahler_dark_mode_split_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 9 (Octahedral Bargmann product witness): each of the eight exact Z[i] octahedral spinor triangles evaluates to (1, 1), their northern four-product to (-4, 0), and their full eight-product to (16, 0)."
+      lean: "KahlerSchurPTKrein.octahedron_bargmann_product"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 10 (Gaussian rational field inverse): every nonzero QI with positive denominator admits an exact two-sided inverse modulo qiEq."
+      lean: "KahlerSchurPTKrein.qi_field_inverse"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 11 (Z[i] singular 3-block Schur associator closed form): under reflexive generalised-inverse and range-inclusion hypotheses over Z[i], schurAssoc equals closedAssoc expressed via U and V."
+      lean: "KahlerSchurPTKrein.zi_singular_schur_associator_closed_form"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 12 (Q(i) singular 3-block Schur associator and vanishing criterion): over Q(i), schurAssoc matches closedAssoc modulo qiEq and vanishes whenever U = 0 and V = 0."
+      lean: "KahlerSchurPTKrein.qi_singular_schur_associator"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 13 (Singular Hermitian Schur congruence): under Hermitian D, D^+ and range inclusion D D^+ B* = B*, blockQuad splits into the singular Schur quadratic form plus Q_D(y + D^+ B* x)."
+      lean: "KahlerSchurPTKrein.singular_herm_schur_congruence"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 14 (Singular Hermitian Schur PSD biconditional and dark-mode positivity): under reflexive D^+ and range inclusion, blockPSD A B D iff zPSD (singSchur A B D^+), and darkCorr B D^+ is PSD."
+      lean: "KahlerSchurPTKrein.singular_herm_schur_psd_and_dark_correction"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 15 (4x4 pure-imaginary Berry-leakage witness): explicit 4x4 Hermitian block matrix satisfying all six closed-form hypotheses with U != 0, V != 0, Delta g = 0, and Delta Omega_01 = -2."
+      lean: "KahlerSchurPTKrein.dark_mode_berry_leakage_witness_4x4"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 16 (Real scaled LDL^T + DD PSD soundness): if d > 0, D >= 0, and d Z - L diag(D) L^T is diagonally dominant for symmetric Z, then rQuad Z x >= 0 for all x."
+      lean: "KahlerSchurPTKrein.scaled_ldlt_dd_psd_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 17 (Exact cleared LDL^T PSD soundness): if d > 0, D >= 0, and d Z = L diag(D) L^T, then rQuad Z x >= 0 for all x (symmetry follows automatically)."
+      lean: "KahlerSchurPTKrein.cleared_ldlt_psd_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 18 (Boolean real Cholesky-DD checker soundness): checkCholeskyDD = true implies PSD for symmetric integer matrices."
+      lean: "KahlerSchurPTKrein.cholesky_dd_psd_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 19 (Hermitian Z[i] scaled LDL* + l1-DD PSD soundness): if d > 0, D >= 0, and d M - L diag(D) L* is l1-diagonally dominant for Hermitian M, then zPSD M."
+      lean: "KahlerSchurPTKrein.herm_scaled_ldlt_dd_psd_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 20 (Boolean Hermitian Cholesky-DD checker soundness): checkHermCholeskyDD = true implies zPSD M for Hermitian Z[i] matrices."
+      lean: "KahlerSchurPTKrein.herm_cholesky_dd_psd_sound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 21 (Cholesky-DD non-vacuity and sharpness witnesses): three nontrivial acceptance witnesses (4x4 real, 2x2 scaled d=2 exact residual zero, 4x4 Hermitian) and two positive-diagonal non-PSD refusal witnesses with explicit negative quadratic-form vectors."
+      lean: "KahlerSchurPTKrein.cholesky_dd_nonvacuity_and_sharpness"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 22 (Krein spectral laws): for pseudo-Hermitian (eta, H), H is Krein-symmetric, non-real eigenvalues force Krein-null eigenvectors, and eigenvectors with conj(lam) != mu are Krein-orthogonal."
+      lean: "KahlerSchurPTKrein.krein_spectral_laws"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 23 (2D EP2 Jordan obstruction): for involutive Hermitian eta and nonzero 2D nilpotent Jordan pair N w = v with N^2 = 0 and pseudoHerm eta N, <v, v>_eta = 0 and <v, w>_eta != 0."
+      lean: "KahlerSchurPTKrein.ep2_jordan_obstruction_2d"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 24 (Krein dark-mode separation from EP2 and broken eigenvalues): a vector with nonzero Krein norm cannot lie in the image of any pseudo-Hermitian square-zero operator and can only carry real eigenvalues."
+      lean: "KahlerSchurPTKrein.krein_dark_mode_separates_ep2"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 25 (Single-step PT-Krein Schur intertwining): cleared-denominator Schur reduction preserves pseudo-Hermitian intertwining with the visible metric block eta_A."
+      lean: "KahlerSchurPTKrein.ptkrein_schur_preserves_intertwining"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 26 (2x2 PT unbroken metric positivity biconditional): ptMetric2 is Hermitian and intertwines ptHam2 (as does parityEta2), and is strictly positive definite iff 0 < kappa and gamma^2 < kappa^2."
+      lean: "KahlerSchurPTKrein.pt2_unbroken_metric_posdef_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 27 (2x2 PT broken metric indefiniteness biconditional): ptMetric2 takes both strictly positive and strictly negative quadratic-form values iff kappa^2 < gamma^2."
+      lean: "KahlerSchurPTKrein.pt2_broken_metric_indefinite_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 28 (2x2 EP2 defectiveness biconditional and dark-mode witness): ptHam2 is square-zero and nonzero iff gamma = +/- kappa and kappa != 0, and at gamma = kappa an explicit nonzero kernel vector annihilates both ptMetric2 and ptHam2 while pairing to 0 with itself and 1 with e_0 under parityEta2."
+      lean: "KahlerSchurPTKrein.ep2_dark_mode_and_defective_iff"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Lean 4 (v4.36.0); Arthur Albert; Douglas E. Crabtree, Emilie V. Haynsworth, David Carlson,
+  and Thomas Markham; William N. Anderson Jr. and George E. Trapp; Yongge Tian; J. P. Provost
+  and G. Vallee; Valentine Bargmann; Janos Bognar; Ali Mostafazadeh; and Erwin H. Bareiss.

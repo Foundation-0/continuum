@@ -1,10 +1,15 @@
--- SPDX-License-Identifier: MIT
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
 KahlerSchurPTKrein.GaussInt
 Pure-Init Lean 4.36.0 exact Gaussian integers Z[i], finite Fin-indexed sums,
 and arbitrary-dimension Z[i] matrix / Hermitian form algebra.
-Axioms: [propext, Quot.sound] only (zero Mathlib, zero Classical.choice, zero sorry).
+Axioms: [propext, Quot.sound] only (pure Init, zero Mathlib, zero Classical.choice).
 -/
+module
+
+@[expose] public section
 
 namespace KahlerSchurPTKrein
 
@@ -863,3 +868,5 @@ theorem gQuadForm_conj_congruence {m n : Nat} (G : GMat m m) (B : GMat m n) (x :
   rw [gMatVecMul_mul, gMatVecMul_mul, ← gInner_matVecMul_left]
 
 end KahlerSchurPTKrein
+
+end

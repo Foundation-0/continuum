@@ -1,5 +1,7 @@
--- SPDX-License-Identifier: MIT
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
 KahlerSchurPTKrein.KahlerSchur
 Part A (1): Cleared-denominator Z[i] Hermitian Kahler-Schur SOS,
 Fisher-Rao / Berry-curvature uncertainty bound, arbitrary-dimension block
@@ -8,8 +10,11 @@ split Kahler bound for the dark-mode decomposition, and an exact
 Bloch-octahedron Bargmann-invariant product (no Chern number is formalized).
 Pure-Init Lean 4.36.0 ([propext, Quot.sound] only).
 -/
+module
 
-import KahlerSchurPTKrein.GaussInt
+public import KahlerSchurPTKrein.GaussInt
+
+@[expose] public section
 
 namespace KahlerSchurPTKrein.KahlerSchur
 
@@ -779,3 +784,5 @@ theorem octahedron_bargmann_product :
   decide
 
 end KahlerSchurPTKrein.KahlerSchur
+
+end

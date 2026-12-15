@@ -1,5 +1,7 @@
--- SPDX-License-Identifier: MIT
 /-
+Copyright (c) 2026 Ahraz Arifuddin.
+Released under Apache 2.0 license.
+
 KahlerSchurPTKrein.CholeskyDD
 Part B: Scaled LDLᵀ / Diagonal-Dominance Cholesky Certificate
 (Real Symmetric Z and Hermitian Z[i]), all n and all r.
@@ -9,9 +11,12 @@ otherwise) is formalized; certificates are produced outside Lean and only checke
 "PSD" means non-negativity of the quadratic form on integer (Zⁿ / Z[i]ⁿ) test vectors.
 Pure-Init Lean 4.36.0 ([propext, Quot.sound] only).
 -/
+module
 
-import KahlerSchurPTKrein.GaussInt
-import KahlerSchurPTKrein.KahlerSchur
+public import KahlerSchurPTKrein.GaussInt
+public import KahlerSchurPTKrein.KahlerSchur
+
+@[expose] public section
 
 namespace KahlerSchurPTKrein.CholeskyDD
 
@@ -793,3 +798,5 @@ theorem nonvacuity_herm_cholesky_dd_4x4 :
   decide
 
 end KahlerSchurPTKrein.CholeskyDD
+
+end
