@@ -1,0 +1,8 @@
+name = "causal-endocrine-gating"
+defaultTargets = ["CausalEndocrine", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "CausalEndocrine"
+
+[[lean_lib]]
+name = "VerifyAxioms"
