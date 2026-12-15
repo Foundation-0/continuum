@@ -98,7 +98,9 @@ These are reusable in other exact studies.
 7. **A null test for a fitted formula.** To test a table that matches data to formula inputs, give the same formula arbitrary targets and the same freedom in its inputs, and count the matches. Then remove the freedom and count again. For the Zenodo table the counts were 188 of 190 and 0 of 190.
 8. **Count the same thing two ways.** An early version of check G compared a series with a word count that used the same recurrence, so it could not fail. The count is now a sum of binomial coefficients in the verifier and a direct enumeration in the tests.
 9. **A second route in separate code.** `oracle_independent.py` imports nothing from the verifier and reaches the same figures by other methods. For point counts it sweeps $(x, y, a)$ and solves $y^2 = x^3 + ax + b$ for $b$, which fills the counts for all curves over one prime in $p^3$ steps. For heights it clears denominators. For the mass table it uses a third formula for $\pi$ and tries every denominator. It runs in under one second.
-10. **Grade every claim.** The labels `known`, `claimed`, `checked`, `reading` and `not supported` kept announcements, theorems, computations and interpretation apart.
+10. **Compare item by item.** Totals can hide a mislabelled table. The tests compare the point count of each of the 19,968 curves between the two routes, and a table with the sign of $a$ flipped must fail that comparison.
+11. **Test the checker with mutants.** Change one sign or one constant in a copy of the checker and run it. If it still passes, the check has a blind spot. Both blind spots below were found this way by a reviewer.
+12. **Grade every claim.** The labels `known`, `claimed`, `checked`, `reading` and `not supported` kept announcements, theorems, computations and interpretation apart.
 
 ## Mistakes, kept as warnings
 
@@ -107,6 +109,9 @@ These are reusable in other exact studies.
 - A negative control for Mason–Stothers summed the radical degrees of three factors that were not coprime. The sum is only valid for coprime factors. Compute the radical of the product.
 - The first version of the note guessed that a new definition would give the integers a derivative. The OpenAI route generalizes the determinant. The guess is still recorded in the README, marked as wrong for that route.
 - The first version said the $p$-adic numbers came "two thousand years after the real line". The real line as a number system dates from the 19th century. The text now says magnitude has been in use since Greek geometry.
+
+- The first second route for check D compared only totals: the curve count and the set of traces. A copy that counted $y^2 = x^3 - ax + b$ under the label $(a, b)$ still passed. Six pinned point counts and the curve-by-curve comparison now refuse it.
+- The second route accepted any verifier null count at or below its own. It now requires equality, so a change in either direction fails.
 
 ## Negative results
 
@@ -117,6 +122,8 @@ These are reusable in other exact studies.
 ## Review
 
 Pull request 53 was approved and merged on 13 December 2026. The reviewer asked, as a follow-up, for a second route in separate code for checks A, D and I. `oracle_independent.py` is that follow-up.
+
+Pull request 58, which added it, was approved and merged on 15 December 2026. Its reviewer found the two blind spots listed under "Mistakes" by running mutants. Both are closed.
 
 ## Open tasks
 

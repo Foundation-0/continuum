@@ -189,8 +189,54 @@ def test_oracle_rejects_tampered_figures() -> None:
     expect_oracle_refused(lambda: o.oracle_curves(curves), "a wrong curve count")
     table = dict(figures["I_fitted_table"], electron_row_miss_in_standard_errors_above=647346)
     expect_oracle_refused(lambda: o.oracle_table(table), "a wrong electron row miss")
-    table = dict(figures["I_fitted_table"], null_targets_matched_as_well_as_the_electron_row=189)
-    expect_oracle_refused(lambda: o.oracle_table(table), "more null matches than a full search finds")
+    for key, wrong in (
+        ("null_targets_matched_as_well_as_the_electron_row", 189),
+        ("null_targets_matched_as_well_as_the_electron_row", 187),
+        ("null_targets_matched_ten_times_better", 179),
+        ("null_targets_matched_ten_times_better", 177),
+    ):
+        table = dict(figures["I_fitted_table"], **{key: wrong})
+        expect_oracle_refused(lambda: o.oracle_table(table), f"{key} = {wrong}")
+    own = json.loads((Path(__file__).resolve().parent / "oracle_figures.json").read_text(encoding="utf-8"))["I_fitted_table"]
+    expect(own["full_search_matched_as_well_as_the_electron_row"] == figures["I_fitted_table"]["null_targets_matched_as_well_as_the_electron_row"], "the two figure files hold the same null count")
+    expect(own["full_search_matched_ten_times_better"] == figures["I_fitted_table"]["null_targets_matched_ten_times_better"], "the two figure files hold the same ten-times count")
+
+
+def test_every_curve_agrees_between_the_two_routes() -> None:
+    curves = 0
+    flipped_differs = 0
+    for p in (q for q in range(5, 62) if v.is_prime(q)):
+        traces = v.curve_traces(p)
+        affine = o.affine_counts(p)
+        for a in range(p):
+            for b in range(p):
+                expect(((a, b) not in traces) == o.is_singular(p, a, b), f"singular test at p={p}, a={a}, b={b}")
+                if (a, b) in traces:
+                    expect(affine[a][b] + 1 == p + 1 - traces[(a, b)], f"point count at p={p}, a={a}, b={b}")
+                    # a table that counts y^2 = x^3 - a x + b under the label (a, b) must be caught
+                    flipped_differs += affine[(-a) % p][b] + 1 != p + 1 - traces[(a, b)]
+                    curves += 1
+    expect(curves == 19968, f"curves compared: {curves}")
+    expect(flipped_differs > 0, "a sign flip in a must change some point count")
+    # a third route for the small primes: count (x, y) pairs one curve at a time
+    for p in (5, 7, 11):
+        affine = o.affine_counts(p)
+        for a in range(p):
+            for b in range(p):
+                direct = sum(1 for x in range(p) for y in range(p) if (y * y - x * x * x - a * x - b) % p == 0)
+                expect(direct == affine[a][b], f"direct count at p={p}, a={a}, b={b}")
+    for (p, a, b), count in o.KNOWN_POINT_COUNTS.items():
+        direct = 1 + sum(1 for x in range(p) for y in range(p) if (y * y - x * x * x - a * x - b) % p == 0)
+        expect(direct == count == p + 1 - v.curve_traces(p)[(a, b)], f"pinned count at p={p}, a={a}, b={b}")
+    wrong = dict(o.KNOWN_POINT_COUNTS)
+    wrong[(5, 1, 1)] = 8
+    saved = o.KNOWN_POINT_COUNTS
+    o.KNOWN_POINT_COUNTS = wrong
+    try:
+        figures = json.loads((Path(__file__).resolve().parent / "figures.json").read_text(encoding="utf-8"))
+        expect_oracle_refused(lambda: o.oracle_curves(figures["D_curve_zeros"]), "a wrong pinned point count")
+    finally:
+        o.KNOWN_POINT_COUNTS = saved
 
 
 def test_oracle_search_against_a_double_loop() -> None:
@@ -217,6 +263,7 @@ def main() -> int:
     test_fitted_table_controls()
     test_three_formulas_for_pi_agree()
     test_oracle_rejects_tampered_figures()
+    test_every_curve_agrees_between_the_two_routes()
     test_oracle_search_against_a_double_loop()
     return 0
 

@@ -488,25 +488,32 @@ def check_base_pi() -> dict:
 
 # ------------------------------------------------ D. curves over finite fields
 
+def curve_traces(p: int) -> dict[tuple[int, int], int]:
+    """Trace t = p + 1 - #points for every nonsingular y^2 = x^3 + a x + b over the field with p elements."""
+    chi = [-1] * p
+    chi[0] = 0
+    for x in range(1, p):
+        chi[x * x % p] = 1
+    traces = {}
+    for a in range(p):
+        for b in range(p):
+            if (4 * a * a * a + 27 * b * b) % p == 0:
+                continue
+            traces[(a, b)] = -sum(chi[(x * x * x + a * x + b) % p] for x in range(p))
+    return traces
+
+
 def check_curve_zeros() -> dict:
     primes = [p for p in range(5, 62) if is_prime(p)]
     curves = 0
     report = {}
     for p in primes:
-        chi = [-1] * p
-        chi[0] = 0
-        for x in range(1, p):
-            chi[x * x % p] = 1
         seen: set[int] = set()
-        for a in range(p):
-            for b in range(p):
-                if (4 * a * a * a + 27 * b * b) % p == 0:
-                    continue
-                t = -sum(chi[(x * x * x + a * x + b) % p] for x in range(p))
-                # numerator of the zeta function is 1 - t T + p T^2 with T = p^(-s)
-                require(t * t < 4 * p, f"Hasse bound fails for p={p}, a={a}, b={b}")
-                seen.add(t)
-                curves += 1
+        for (a, b), t in curve_traces(p).items():
+            # numerator of the zeta function is 1 - t T + p T^2 with T = p^(-s)
+            require(t * t < 4 * p, f"Hasse bound fails for p={p}, a={a}, b={b}")
+            seen.add(t)
+            curves += 1
         allowed = {t for t in range(-2 * p, 2 * p + 1) if t * t < 4 * p}
         require(seen == allowed, f"not every allowed trace occurs for p={p}")
         report[str(p)] = len(allowed)
