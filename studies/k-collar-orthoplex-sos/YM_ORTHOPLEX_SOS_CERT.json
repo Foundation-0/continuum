@@ -1,0 +1,23 @@
+{
+  "all_checks_passed": true,
+  "arithmetic": "exact fractions.Fraction / int",
+  "deterministic": "no RNG",
+  "failure_count": 0,
+  "failures": [],
+  "key_identities": [
+    "p1a: v_N == (1+B)*(B/(1+B))^N*v_0 identically on extremal seq (N=1..10, B in {1/3,1/2,1,2,3})",
+    "p1b: W_{j+1} - t W_j == sum_{m=1}^k v_{j+m} - t*c_0(t)*v_j identically (k=1..5, 5 t's, basis/geom/burst/SU2 seqs)",
+    "p1b: collar condition => W_{N-k+1} <= t^{N-k+1} W_0 and v_N <= t^{N-k+1} W_0, zero exceptions",
+    "p1b: v_1=(t+t^2)v_0, v_2=0 => v_1 > t*v_0 (plain bound fails) but v_1 <= t*W_0 (Lyapunov prefactor necessary)",
+    "p2a: regular simplex (s=r+1, r=2,3) has Gram -1/r and attains Jensen equality for (1+u)^p, p=2,3,4, and u^2",
+    "p2b: orthoplex s=2r (r=2..5): rank r, 2r antipodal (-1), 4r(r-1) orthogonal (0), E_{(1+u)^m} == 4r(r-1) for all m>=1, dim ker = s-r",
+    "p2b: Zlatanov s=r+k (k=2, r=3,4): 2k antipodal, 4k(k-1) orthogonal within core, non-antipodal inner products >= 0, rank r",
+    "p2c: s=2r => max inner product == 0; s=2r+1 (r=2: max=3/5, r=3: max=2/3) strictly > 0, energy > 4r(r-1)",
+    "p3a: (x^2+y^2)*M == [xy(x^2+y^2-2)]^2 + [y(x^2-1)]^2 + [x(y^2-1)]^2 exactly in Q[x,y]",
+    "p3a: Newton cage v=(1,xy,x^2y,xy^2) forces Gram Q with Q_11 = -3 < 0 => M not SOS in Q[x,y]",
+    "p3a: moment matrix H=diag(1,2,1,1) is PD (Sylvester minors 1,2,2,2 > 0) and L(M) = -3 < 0 => Hahn-Banach/Farkas cert: M not in SOS cone",
+    "p3b: sum_{i=0}^r s^i + (1-s)*sum_{i=0}^{r-1}(r-i)s^i == r+1 exactly (r=1..8); bounded multiplier closes the SOS gap while bare M does not"
+  ],
+  "suite": "YM_ORTHOPLEX_SOS_BRAID",
+  "total_checks": 1270
+}
