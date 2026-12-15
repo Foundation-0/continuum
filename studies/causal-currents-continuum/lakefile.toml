@@ -1,0 +1,6 @@
+name = "causal-currents"
+defaultTargets = ["CausalCurrents"]
+
+[[lean_lib]]
+name = "CausalCurrents"
+globs = ["CausalCurrents", "CausalCurrents.+"]
