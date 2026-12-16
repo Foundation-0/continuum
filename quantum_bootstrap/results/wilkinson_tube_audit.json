@@ -16,7 +16,9 @@
         "log10_kappa_2_eq": 0.5719475475333593,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 4,
@@ -29,7 +31,9 @@
         "log10_kappa_2_eq": 1.355056629235917,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 6,
@@ -42,7 +46,9 @@
         "log10_kappa_2_eq": 2.239742914821783,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 8,
@@ -55,7 +61,9 @@
         "log10_kappa_2_eq": 3.1529013057768274,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 10,
@@ -68,7 +76,9 @@
         "log10_kappa_2_eq": 4.0772374256189625,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 12,
@@ -81,7 +91,9 @@
         "log10_kappa_2_eq": 5.007430308852222,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 14,
@@ -94,7 +106,9 @@
         "log10_kappa_2_eq": 5.941295311161206,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 16,
@@ -107,7 +121,9 @@
         "log10_kappa_2_eq": 6.877726110704493,
         "fp64_raw_eigvalsh_strict_psd": true,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 18,
@@ -120,7 +136,9 @@
         "log10_kappa_2_eq": 7.816076905708825,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 20,
@@ -133,7 +151,9 @@
         "log10_kappa_2_eq": 8.755932368711795,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 22,
@@ -146,7 +166,9 @@
         "log10_kappa_2_eq": 9.697006471322759,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 24,
@@ -159,7 +181,9 @@
         "log10_kappa_2_eq": 10.639092482852998,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 26,
@@ -172,7 +196,9 @@
         "log10_kappa_2_eq": 11.58203610717787,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 28,
@@ -185,7 +211,9 @@
         "log10_kappa_2_eq": 12.52571649212721,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 30,
@@ -198,7 +226,9 @@
         "log10_kappa_2_eq": 13.470155165540382,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 32,
@@ -211,7 +241,9 @@
         "log10_kappa_2_eq": 14.415816757446828,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 34,
@@ -224,7 +256,9 @@
         "log10_kappa_2_eq": 15.3577988639128,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 36,
@@ -237,7 +271,9 @@
         "log10_kappa_2_eq": 16.29301424915806,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 38,
@@ -250,7 +286,9 @@
         "log10_kappa_2_eq": 17.058376262419586,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": true,
-        "fp64_cholesky_psd": false
+        "fp64_cholesky_psd": false,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": true
       },
       {
         "K": 40,
@@ -263,7 +301,9 @@
         "log10_kappa_2_eq": 17.517113664712912,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": false,
-        "fp64_cholesky_psd": true
+        "fp64_cholesky_psd": true,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": false
       },
       {
         "K": 42,
@@ -276,7 +316,9 @@
         "log10_kappa_2_eq": 18.4069323860187,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": false,
-        "fp64_cholesky_psd": false
+        "fp64_cholesky_psd": false,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": false
       },
       {
         "K": 44,
@@ -289,13 +331,18 @@
         "log10_kappa_2_eq": 17.442328990201872,
         "fp64_raw_eigvalsh_strict_psd": false,
         "fp64_eq_eigvalsh_strict_psd": false,
-        "fp64_cholesky_psd": false
+        "fp64_cholesky_psd": false,
+        "exact_moments_is_psd": true,
+        "rounded_input_exact_is_psd": false
       }
     ],
     "harmonic_E0_cliffs": {
       "K_cliff_raw_eigvalsh": 18,
-      "K_cliff_eq_eigvalsh": 40,
-      "K_cliff_cholesky": 38
+      "K_cliff_eq_eigvalsh": null,
+      "K_cliff_cholesky": 38,
+      "K_cholesky_false_acceptance": [
+        40
+      ]
     },
     "anharmonic_and_double_well_traces": {
       "anharmonic_g0.1_E0": [

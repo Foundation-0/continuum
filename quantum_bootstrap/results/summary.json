@@ -366,8 +366,11 @@
     "backend": "numpy_lapack_fp64",
     "harmonic_E0_cliffs": {
       "K_cliff_raw_eigvalsh": 18,
-      "K_cliff_eq_eigvalsh": 40,
-      "K_cliff_cholesky": 38
+      "K_cliff_eq_eigvalsh": null,
+      "K_cliff_cholesky": 38,
+      "K_cholesky_false_acceptance": [
+        40
+      ]
     },
     "system_cliffs": {
       "anharmonic_g0.1_E0": {

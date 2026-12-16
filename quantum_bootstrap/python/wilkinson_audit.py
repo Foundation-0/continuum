@@ -235,9 +235,11 @@ def hermite_reference_spectrum(
 
 def run_condition_number_wall() -> Dict[str, object]:
     """Track raw vs equilibrated kappa_2(M^(K)) and exact-state FP64 breakdown cliffs."""
-    # Exact harmonic oscillator ground state (E_0 = 1, m_2 = 1/2): ZERO input error!
-    # Run K = 2, 4, ..., 44 to capture BOTH raw eigvalsh cliff (K=18) and
-    # diagonal-equilibrated / Cholesky intrinsic Hankel cliff (K=38..40).
+    # Exact harmonic oscillator ground state (E_0 = 1, m_2 = 1/2). The moments are
+    # exact rationals, but LAPACK receives their binary64 rounding (m_32 is the first
+    # unrepresentable moment), so for every K we also certify the rounded matrix with
+    # exact LDL^T and only call a K a solver cliff when that matrix is still PD.
+    # Run K = 2, 4, ..., 44 to capture the raw, equilibrated and Cholesky regimes.
     ho_e0_trace: List[Dict[str, object]] = []
     ho_cliffs: Dict[str, Optional[int]] = {
         "K_cliff_raw_eigvalsh": None,
@@ -252,15 +254,22 @@ def run_condition_number_wall() -> Dict[str, object]:
             ex = qb.exact_hankel_psd_certify(m_q, K, compress=False)
             _require(bool(ex["is_psd"]), f"HO_E0 exact PSD failed at K={K}")
         fp = fp64_full_hankel_diagnostics(m_q, K)
-        if ho_cliffs["K_cliff_raw_eigvalsh"] is None and not fp["fp64_raw_eigvalsh_strict_psd"]:
-            ho_cliffs["K_cliff_raw_eigvalsh"] = K
-        if ho_cliffs["K_cliff_eq_eigvalsh"] is None and not fp["fp64_eq_eigvalsh_strict_psd"]:
-            ho_cliffs["K_cliff_eq_eigvalsh"] = K
-        if ho_cliffs["K_cliff_cholesky"] is None and not fp["fp64_cholesky_psd"]:
-            ho_cliffs["K_cliff_cholesky"] = K
+        m_rounded = [Fraction(float(x)) for x in m_q]
+        rnd = qb.exact_hankel_psd_certify(m_rounded, K, compress=False)
+        rounded_psd = bool(rnd["is_psd"])
+        if rounded_psd:
+            if ho_cliffs["K_cliff_raw_eigvalsh"] is None and not fp["fp64_raw_eigvalsh_strict_psd"]:
+                ho_cliffs["K_cliff_raw_eigvalsh"] = K
+            if ho_cliffs["K_cliff_eq_eigvalsh"] is None and not fp["fp64_eq_eigvalsh_strict_psd"]:
+                ho_cliffs["K_cliff_eq_eigvalsh"] = K
+            if ho_cliffs["K_cliff_cholesky"] is None and not fp["fp64_cholesky_psd"]:
+                ho_cliffs["K_cliff_cholesky"] = K
+        elif fp["fp64_cholesky_psd"]:
+            ho_cliffs.setdefault("K_cholesky_false_acceptance", []).append(K)
         ho_e0_trace.append({
             "K": K,
-            "exact_is_psd": True,
+            "exact_moments_is_psd": True,
+            "rounded_input_exact_is_psd": rounded_psd,
             "exact_ldlt_verified": exact_checked,
             "lam_min_raw": fp["lam_min_raw"],
             "lam_max_raw": fp["lam_max_raw"],
