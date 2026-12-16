@@ -8,6 +8,7 @@ Each figure is recomputed by a different method and compared with figures.json:
   D  Point counts on y^2 = x^3 + a x + b by sweeping (x, y, a) and solving
      for b, where the verifier sums a quadratic character over x. Singular
      curves are found by a shared root of the cubic and its derivative.
+     Six counts are pinned, so a table with mislabelled curves is refused.
   I  pi from the Bailey-Borwein-Plouffe series, table rows from closed
      forms, and a full search over both integers of every input.
 
@@ -121,24 +122,51 @@ def oracle_places(expected: dict) -> dict:
 
 # ------------------------------------------------ D. point counts and the Hasse bound
 
+# Point counts, with the point at infinity, found by a third method: a plain loop
+# over all (x, y). Each one changes if a or b is negated or the two are swapped.
+KNOWN_POINT_COUNTS = {
+    (5, 1, 1): 9,
+    (7, 1, 3): 6,
+    (13, 2, 3): 18,
+    (31, 5, 9): 36,
+    (61, 60, 2): 64,
+    (61, 7, 11): 75,
+}
+
+
+def affine_counts(p: int) -> list[list[int]]:
+    """table[a][b] = number of (x, y) mod p with y^2 = x^3 + a x + b."""
+    table = [[0] * p for _ in range(p)]
+    for x in range(p):
+        cube = x * x * x
+        for y in range(p):
+            base = y * y - cube
+            for a in range(p):
+                table[a][(base - a * x) % p] += 1
+    return table
+
+
+def is_singular(p: int, a: int, b: int) -> bool:
+    """For p > 3: singular exactly when the cubic and its derivative share a root."""
+    return any((x * x * x + a * x + b) % p == 0 and (3 * x * x + a) % p == 0 for x in range(p))
+
+
 def oracle_curves(expected: dict) -> dict:
     primes = [p for p in small_primes(61) if p >= 5]
     curves = 0
+    pinned = 0
     traces_per_prime = {}
     for p in primes:
-        # affine[a][b] = number of (x, y) with y^2 = x^3 + a x + b
-        affine = [[0] * p for _ in range(p)]
-        for x in range(p):
-            cube = x * x * x
-            for y in range(p):
-                base = y * y - cube
-                for a in range(p):
-                    affine[a][(base - a * x) % p] += 1
+        affine = affine_counts(p)
+        for (q, a, b), count in KNOWN_POINT_COUNTS.items():
+            if q == p:
+                require(not is_singular(p, a, b), f"pinned curve is singular: p={p}, a={a}, b={b}")
+                require(affine[a][b] + 1 == count, f"point count for p={p}, a={a}, b={b}: {affine[a][b] + 1}")
+                pinned += 1
         seen = set()
         for a in range(p):
             for b in range(p):
-                # singular exactly when the cubic and its derivative share a root (p > 3)
-                if any((x * x * x + a * x + b) % p == 0 and (3 * x * x + a) % p == 0 for x in range(p)):
+                if is_singular(p, a, b):
                     continue
                 trace = p + 1 - (affine[a][b] + 1)      # one more point at infinity
                 require(trace * trace < 4 * p, f"Hasse bound fails for p={p}, a={a}, b={b}")
@@ -154,6 +182,7 @@ def oracle_curves(expected: dict) -> dict:
         "every_trace_in_hasse_interval_occurs": True,
         "traces_per_prime": traces_per_prime,
     }
+    require(pinned == len(KNOWN_POINT_COUNTS), "a pinned point count was not checked")
     require(figures == expected, f"D differs from figures.json: {figures}")
     return figures
 
@@ -270,9 +299,10 @@ def oracle_table(expected: dict) -> dict:
     as_good = sum(m <= bar for m in misses)
     ten_times_better = sum(10 * m <= bar for m in misses)
     no_freedom = sum(best_miss(t, lo, hi, 1) <= bar for t in targets)
-    # the verifier tries one fraction per exponent, so a full search can only match more
-    require(as_good >= expected["null_targets_matched_as_well_as_the_electron_row"], f"full search matched fewer: {as_good}")
-    require(ten_times_better >= expected["null_targets_matched_ten_times_better"], f"full search matched fewer: {ten_times_better}")
+    # The verifier tries one fraction per exponent, so a full search can only match
+    # more. The two agree today, and a change in either number in either direction is refused.
+    require(as_good == expected["null_targets_matched_as_well_as_the_electron_row"], f"full search matched {as_good}")
+    require(ten_times_better == expected["null_targets_matched_ten_times_better"], f"full search matched {ten_times_better} ten times better")
     require(no_freedom == 0, f"targets matched with no free integers: {no_freedom}")
     return {
         "pi_formula": "Bailey-Borwein-Plouffe 1997",

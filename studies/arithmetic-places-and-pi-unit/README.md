@@ -267,7 +267,7 @@ python3 -I -B test_places_pi_unit.py            # prints nothing on success, exi
 
 - Standard library only. Integers and `fractions.Fraction` throughout, no floats. $\pi$ is enclosed to within $10^{-80}$ by Machin's formula, and the test suite repeats the digit checks with Størmer's formula.
 - The checks cover finite boxes. They illustrate the cited theorems and do not prove them.
-- The CI workflow scans the three Python files for floats and bare asserts and compares the computed figures with `figures.json` and `oracle_figures.json`. Checks A, D and I have a second route in separate code. Checks C and F have a second formula for $\pi$ only. Checks B, E, G and H have controls and no second route. The study has no tamper-refusal suite, unlike some other studies here.
+- The CI workflow scans the three Python files for floats and bare asserts and compares the computed figures with `figures.json` and `oracle_figures.json`. Checks A, D and I have a second route in separate code, and the tests compare check D between the two routes one curve at a time. Checks C and F have a second formula for $\pi$ only. Checks B, E, G and H have controls and no second route. The study has no tamper-refusal suite, unlike some other studies here.
 - The post is quoted as it was given to this session. I did not read it on X.
 - The OpenAI manuscripts were read at the level of abstracts, introductions and Lean statements. The gravity preprint was read in its abstract, introduction, Sections 2, 5.4 and 7, and acknowledgements. Their arguments were not checked.
 - Check I uses the electron and proton masses and the fine-structure constant from CODATA 2022.
