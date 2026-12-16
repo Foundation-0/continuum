@@ -1,0 +1,140 @@
+{
+  "arithmetic": "exact int, Fraction and Q(sqrt3); zero floats; zero assert statements",
+  "bundle_three_vs_four": {
+    "defect_identity_instances": 24,
+    "four_vertex_sweep_F": [
+      "8/3",
+      "62/23",
+      "30/11",
+      "58/21",
+      "14/5"
+    ],
+    "separation_example": {
+      "A": "5",
+      "B": "2",
+      "D": "1",
+      "conductances_21_02_01_03": [
+        "225/64",
+        "225/56",
+        "1/8",
+        "6/7"
+      ],
+      "interior_F": "62/23",
+      "interval": [
+        "8/3",
+        "14/5"
+      ],
+      "k": "1/8",
+      "t": "2",
+      "three_vertex_forced_F": "14/5"
+    },
+    "three_vertex_bundles_with_FY_eq_U": 2304
+  },
+  "checks": {
+    "bundle_three_vs_four": 2390,
+    "hagedorn_tail": 17,
+    "hagedorn_unit": 16,
+    "inertia_enclosure": 574,
+    "pell_brackets": 119,
+    "rank_one_envelope": 12488,
+    "rank_one_realizability": 8130,
+    "signed_conductance_null": 2,
+    "single_edge_bundle_link": 216,
+    "source_hygiene": 3,
+    "three_observation_identifiability": 2406
+  },
+  "failures": [],
+  "hagedorn": {
+    "critical_C_lower": "0.55966732",
+    "critical_ratio_lower": "2.08961858",
+    "hagedorn_polynomial": "(y+1)^4 (y^2 - 4y + 1)",
+    "observed_abs_a12_over_12_pow5": "0.28488905",
+    "prefix_decimal": "-0.72764647",
+    "prefix_exact": "-2479248084397/8 + (1610318867525/9)*sqrt(3)",
+    "ratio_hypothesis_interval": [
+      "-0.73494685",
+      "-0.72764647"
+    ],
+    "ratio_hypothesis_r": "5104045/3186624",
+    "ratio_hypothesis_tail_upper": "0.00730038",
+    "reciprocity": "z(y) + z(1/y) = 2, carried entirely by the vector letter",
+    "unconditional": "no bound; a_13 = -10^6 or +10^6 leaves (-74/100, -72/100)"
+  },
+  "hygiene": {
+    "assert_statements": 0,
+    "float_calls": 0,
+    "float_literals": 0
+  },
+  "identifiability": {
+    "degenerate_zero_coupling": 0,
+    "identified": 401,
+    "perturbed_third_rejected": 401,
+    "single_edge_bundle_cases": 72
+  },
+  "inertia_enclosure": {
+    "cases": 100,
+    "certified_not_pd": 46,
+    "certified_pd": 7,
+    "forced_abstain": 47,
+    "gap_example": {
+      "B": [
+        [
+          "-84/125",
+          "-12/125"
+        ],
+        [
+          "-12/125",
+          "-91/125"
+        ]
+      ],
+      "rho": "1",
+      "spectrum": [
+        "-4/5",
+        "-3/5"
+      ]
+    },
+    "repo_guard_abstains_but_decidable": 2,
+    "repo_guard_unsound": 0
+  },
+  "payload_sha256": "fbf40ab6ef0a5e91d2475e113758464e86b29bf625fcca308206db2ec0bcfeb0",
+  "rank_one_envelope": {
+    "equality_G_eq_min_rho_cases_nonterminal": 0,
+    "gain_ceiling_max": "1",
+    "gain_ceiling_min": "20449/2424135993",
+    "instances": 401,
+    "terminal_edge_instances": 36,
+    "zero_coupling_instances": 0
+  },
+  "realizability": {
+    "boundary_G_eq_rho_path": "3/11",
+    "every_rational_G_on_3_vertices": 45,
+    "every_rational_G_on_4cycle_disjoint_edge": 45,
+    "grid_pairs_realized_on_triangle": 139,
+    "grid_pairs_refused_nonsquare": 5929,
+    "grid_pairs_refused_outside_region": 97,
+    "repo_pairs_on_4cycle_disjoint_edge": 365,
+    "repo_pairs_on_triangle": 365,
+    "wheatstone_witness": {
+      "G": "27889/38773",
+      "four_cycle_su_uw_wt_ts": [
+        "1",
+        "18/167",
+        "1",
+        "12/167"
+      ],
+      "rho": "191/203",
+      "triangle_c_st_c_sm_c_tm": [
+        "24",
+        "36",
+        "167"
+      ]
+    }
+  },
+  "signed_conductance_null": {
+    "instances_outside_passive_region": 19,
+    "min_resistance": "-60/413"
+  },
+  "status": "PASS",
+  "study": "gain-realizability-hagedorn-tail",
+  "total_checks": 26361
+}
