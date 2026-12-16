@@ -153,6 +153,27 @@ if s["D_CONTROL"]["any_solver"]["total_flips"] != 0:
 rate = s["D_PLANTED_COMBINED"]["any_solver_flip_rate"]
 if rate < 0.05:
     raise SystemExit(f"Planted flip rate below 5% gate: {rate}")
+# Kernel-robust hero claims: these held on SkylakeX, Haswell and Prescott.
+by_id = {c["id"]: c for c in rep["cases"]}
+def need(cid, **kw):
+    c = by_id.get(cid)
+    if c is None:
+        raise SystemExit(f"Missing hero case {cid}")
+    for k, v in kw.items():
+        if c.get(k) != v:
+            raise SystemExit(f"Hero claim {cid}.{k} = {c.get(k)!r}, expected {v!r}")
+for cid in ("C01_triple_false_spd_19_1024", "C02_triple_false_spd_19_32768",
+            "C04_triple_false_alarm_spd_3_1024"):
+    need(cid, unanimous_flip=True)
+need("C08_kkt_4x4_saddle_inertia_flip", evd_flip=True, evr_flip=True)
+need("C09_kkt_5x5_b2_pivot_inertia_flip", evd_flip=True, evr_flip=True)
+need("C10_dgesv_linear_solve_sign_flip", scipy_flip=True)
+if not by_id["C10_dgesv_linear_solve_sign_flip"].get("numpy_err"):
+    raise SystemExit("C10 numpy_err is empty")
+need("A11_acpf_2bus_past_nose_phantom", phantom_converged=True)
+for cid in ("B01_leo_interior_window_euclid_breach", "B02_leo_curved_gravity_deg4_breach",
+            "B04_leo_mahalanobis_macro_inv_cliff"):
+    need(cid, grid_flip=True)
 print(
     f"SCIPY_DIFFERENTIAL_LIVE: PASS (154/154 bin64-exact, "
     f"DC_M=0, A={s['A_POWER_GRID']['any_solver_flips']}/14, "
