@@ -1,4 +1,4 @@
-name: Verify Yang-Mills Mass Gap and Instanton Tunneling Bootstrap
+name: Verify x^2y^2 Yang-Mills QM and Double-Well Spectral Brackets
 
 on:
   pull_request:
