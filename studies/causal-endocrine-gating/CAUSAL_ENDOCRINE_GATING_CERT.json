@@ -1,0 +1,559 @@
+{
+  "arithmetic": "exact Fraction (Z/Q); zero floating-point operations",
+  "checks": {
+    "failed_labels": [],
+    "failures": 0,
+    "total": 15
+  },
+  "disk_audit_note": {
+    "files": [
+      {
+        "bytes": 42304,
+        "name": "CausalEndocrineGate.lean"
+      },
+      {
+        "bytes": 1073,
+        "name": "VerifyAxioms.lean"
+      },
+      {
+        "bytes": 151,
+        "name": "lake-manifest.json"
+      },
+      {
+        "bytes": 183,
+        "name": "lakefile.toml"
+      },
+      {
+        "bytes": 25,
+        "name": "lean-toolchain"
+      }
+    ],
+    "note": "Pre-existing Lean study directory inspected for file inventory only; every number in this certificate was recomputed independently from scratch in exact rational arithmetic; no claims copied.",
+    "studies_dir_present": true
+  },
+  "pillar1": {
+    "convex_box_trapping": {
+      "T": 100,
+      "eps_values": [
+        "1/16",
+        "1/8",
+        "1/4",
+        "1/2",
+        "1/1"
+      ],
+      "patterns": [
+        "all_zero",
+        "all_one",
+        "alternating",
+        "sawtooth",
+        "edge_thirds"
+      ]
+    },
+    "schur_cohn_2x2": {
+      "k_grid_size": 49,
+      "per_pair": [
+        {
+          "alpha": "1/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/16",
+          "k_crit": "19/4",
+          "max_stable_K_on_grid": "9/2"
+        },
+        {
+          "alpha": "1/2",
+          "det_at_k_crit": "1/1",
+          "eps": "1/16",
+          "k_crit": "17/2",
+          "max_stable_K_on_grid": "33/4"
+        },
+        {
+          "alpha": "3/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/16",
+          "k_crit": "49/4",
+          "max_stable_K_on_grid": "10/1"
+        },
+        {
+          "alpha": "1/1",
+          "det_at_k_crit": "1/1",
+          "eps": "1/16",
+          "k_crit": "16/1",
+          "max_stable_K_on_grid": "10/1"
+        },
+        {
+          "alpha": "1/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/8",
+          "k_crit": "11/4",
+          "max_stable_K_on_grid": "5/2"
+        },
+        {
+          "alpha": "1/2",
+          "det_at_k_crit": "1/1",
+          "eps": "1/8",
+          "k_crit": "9/2",
+          "max_stable_K_on_grid": "17/4"
+        },
+        {
+          "alpha": "3/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/8",
+          "k_crit": "25/4",
+          "max_stable_K_on_grid": "6/1"
+        },
+        {
+          "alpha": "1/1",
+          "det_at_k_crit": "1/1",
+          "eps": "1/8",
+          "k_crit": "8/1",
+          "max_stable_K_on_grid": "31/4"
+        },
+        {
+          "alpha": "1/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/4",
+          "k_crit": "7/4",
+          "max_stable_K_on_grid": "3/2"
+        },
+        {
+          "alpha": "1/2",
+          "det_at_k_crit": "1/1",
+          "eps": "1/4",
+          "k_crit": "5/2",
+          "max_stable_K_on_grid": "9/4"
+        },
+        {
+          "alpha": "3/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/4",
+          "k_crit": "13/4",
+          "max_stable_K_on_grid": "3/1"
+        },
+        {
+          "alpha": "1/1",
+          "det_at_k_crit": "1/1",
+          "eps": "1/4",
+          "k_crit": "4/1",
+          "max_stable_K_on_grid": "15/4"
+        },
+        {
+          "alpha": "1/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/2",
+          "k_crit": "5/4",
+          "max_stable_K_on_grid": "1/1"
+        },
+        {
+          "alpha": "1/2",
+          "det_at_k_crit": "1/1",
+          "eps": "1/2",
+          "k_crit": "3/2",
+          "max_stable_K_on_grid": "5/4"
+        },
+        {
+          "alpha": "3/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/2",
+          "k_crit": "7/4",
+          "max_stable_K_on_grid": "3/2"
+        },
+        {
+          "alpha": "1/1",
+          "det_at_k_crit": "1/1",
+          "eps": "1/2",
+          "k_crit": "2/1",
+          "max_stable_K_on_grid": "7/4"
+        },
+        {
+          "alpha": "1/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/1",
+          "k_crit": "1/1",
+          "max_stable_K_on_grid": "3/4"
+        },
+        {
+          "alpha": "1/2",
+          "det_at_k_crit": "1/1",
+          "eps": "1/1",
+          "k_crit": "1/1",
+          "max_stable_K_on_grid": "3/4"
+        },
+        {
+          "alpha": "3/4",
+          "det_at_k_crit": "1/1",
+          "eps": "1/1",
+          "k_crit": "1/1",
+          "max_stable_K_on_grid": "3/4"
+        },
+        {
+          "alpha": "1/1",
+          "det_at_k_crit": "1/1",
+          "eps": "1/1",
+          "k_crit": "1/1",
+          "max_stable_K_on_grid": "3/4"
+        }
+      ]
+    }
+  },
+  "pillar2": {
+    "verdicts": {
+      "A_dual_beats_both_with_cost": true,
+      "B_dual_zero_chatter": true,
+      "C_honest_null_fast_wins_zero_cost": true
+    },
+    "workloads": {
+      "A": {
+        "DUAL_ENDOCRINE": {
+          "c_sw_0": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 2,
+            "total_cost": "10753836252210662118453914967708546299075085183930356068139592476233/404399200007259596920005226305294460104557166338108587216554153738240",
+            "tracking_mse": "10753836252210662118453914967708546299075085183930356068139592476233/404399200007259596920005226305294460104557166338108587216554153738240"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 2,
+            "total_cost": "212953436255840460578456528120355776351353668352984649676416669345353/404399200007259596920005226305294460104557166338108587216554153738240",
+            "tracking_mse": "10753836252210662118453914967708546299075085183930356068139592476233/404399200007259596920005226305294460104557166338108587216554153738240"
+          }
+        },
+        "FAST_ONLY": {
+          "c_sw_0": {
+            "glitch_false_triggers": 4,
+            "tier_switch_count": 10,
+            "total_cost": "1/960",
+            "tracking_mse": "1/960"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 4,
+            "tier_switch_count": 10,
+            "total_cost": "2401/960",
+            "tracking_mse": "1/960"
+          }
+        },
+        "SLOW_ONLY": {
+          "c_sw_0": {
+            "glitch_false_triggers": 1,
+            "tier_switch_count": 4,
+            "total_cost": "109/960",
+            "tracking_mse": "109/960"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 1,
+            "tier_switch_count": 4,
+            "total_cost": "1069/960",
+            "tracking_mse": "109/960"
+          }
+        }
+      },
+      "B": {
+        "DUAL_ENDOCRINE": {
+          "c_sw_0": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 0,
+            "total_cost": "443831982672330143591324332186621131152469542169340962917040473503772023/113078212145816597093331040047546785012958969400039613319782796882727665664",
+            "tracking_mse": "443831982672330143591324332186621131152469542169340962917040473503772023/113078212145816597093331040047546785012958969400039613319782796882727665664"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 0,
+            "total_cost": "443831982672330143591324332186621131152469542169340962917040473503772023/113078212145816597093331040047546785012958969400039613319782796882727665664",
+            "tracking_mse": "443831982672330143591324332186621131152469542169340962917040473503772023/113078212145816597093331040047546785012958969400039613319782796882727665664"
+          }
+        },
+        "FAST_ONLY": {
+          "c_sw_0": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 59,
+            "total_cost": "25/256",
+            "tracking_mse": "25/256"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 59,
+            "total_cost": "3801/256",
+            "tracking_mse": "25/256"
+          }
+        },
+        "SLOW_ONLY": {
+          "c_sw_0": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 39,
+            "total_cost": "29/256",
+            "tracking_mse": "29/256"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 39,
+            "total_cost": "2525/256",
+            "tracking_mse": "29/256"
+          }
+        }
+      },
+      "C": {
+        "DUAL_ENDOCRINE": {
+          "c_sw_0": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 1,
+            "total_cost": "4519342733813348125200265675607323443/425352958651173079329218259289710264320",
+            "tracking_mse": "4519342733813348125200265675607323443/425352958651173079329218259289710264320"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 1,
+            "total_cost": "110857582396606617957504830498034889523/425352958651173079329218259289710264320",
+            "tracking_mse": "4519342733813348125200265675607323443/425352958651173079329218259289710264320"
+          }
+        },
+        "FAST_ONLY": {
+          "c_sw_0": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 1,
+            "total_cost": "0/1",
+            "tracking_mse": "0/1"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 1,
+            "total_cost": "1/4",
+            "tracking_mse": "0/1"
+          }
+        },
+        "SLOW_ONLY": {
+          "c_sw_0": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 1,
+            "total_cost": "3/64",
+            "tracking_mse": "3/64"
+          },
+          "c_sw_1_4": {
+            "glitch_false_triggers": 0,
+            "tier_switch_count": 1,
+            "total_cost": "19/64",
+            "tracking_mse": "3/64"
+          }
+        }
+      }
+    }
+  },
+  "pillar3": {
+    "hysteresis_B": {
+      "dual_switches": 0,
+      "fast_switches": 59
+    },
+    "lookahead_mutant_first_diff": [
+      9,
+      24,
+      39
+    ],
+    "prefix_causality": [
+      {
+        "T0": 10,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 25,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 40,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 10,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 25,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 40,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 10,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 25,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 40,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "A"
+      },
+      {
+        "T0": 10,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 25,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 40,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 10,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 25,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 40,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 10,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 25,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 40,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "B"
+      },
+      {
+        "T0": 10,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 25,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 40,
+        "controller": "FAST_ONLY",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 10,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 25,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 40,
+        "controller": "SLOW_ONLY",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 10,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 10,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 25,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 25,
+        "pass": true,
+        "workload": "C"
+      },
+      {
+        "T0": 40,
+        "controller": "DUAL_ENDOCRINE",
+        "first_diff_t": 40,
+        "pass": true,
+        "workload": "C"
+      }
+    ]
+  },
+  "pillar4": {
+    "control1": {
+      "K": "7/1",
+      "abs_x_T": "1735437571191442006179152503065008627513345641/178405961588244985132285746181186892047843328",
+      "det": "35/32",
+      "jury_stable": false,
+      "k_crit": "25/4"
+    },
+    "control2": {
+      "expected": 24,
+      "first_diff_t": 24
+    },
+    "control3": {
+      "box_violated": true,
+      "eps": "5/4"
+    }
+  },
+  "suite": "causal_endocrine_gating_exact_verification"
+}
