@@ -228,6 +228,18 @@ def test_every_curve_agrees_between_the_two_routes() -> None:
     for (p, a, b), count in o.KNOWN_POINT_COUNTS.items():
         direct = 1 + sum(1 for x in range(p) for y in range(p) if (y * y - x * x * x - a * x - b) % p == 0)
         expect(direct == count == p + 1 - v.curve_traces(p)[(a, b)], f"pinned count at p={p}, a={a}, b={b}")
+    # each relabelling must move at least two pinned counts, as the comment beside them says
+    def direct_count(p: int, a: int, b: int) -> int:
+        return 1 + sum(1 for x in range(p) for y in range(p) if (y * y - x * x * x - a * x - b) % p == 0)
+
+    moved = {"negate a": 0, "negate b": 0, "swap": 0}
+    for (p, a, b), count in o.KNOWN_POINT_COUNTS.items():
+        moved["negate a"] += direct_count(p, (-a) % p, b) != count
+        moved["negate b"] += direct_count(p, a, (-b) % p) != count
+        moved["swap"] += direct_count(p, b, a) != count
+        if p % 4 == 1:
+            expect(direct_count(p, a, (-b) % p) == count, f"negating b at p={p}, where -1 is a square")
+    expect(moved == {"negate a": 5, "negate b": 2, "swap": 4}, f"pinned counts moved by each relabelling: {moved}")
     wrong = dict(o.KNOWN_POINT_COUNTS)
     wrong[(5, 1, 1)] = 8
     saved = o.KNOWN_POINT_COUNTS
