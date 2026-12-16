@@ -1,6 +1,6 @@
 # ContinuumCore: Pure-`Init` Constructive Limits, Sine Enclosure & Two-Tier Firewall
 
-Self-contained pure-`Init` Lean `4.36.0` library (`core/`, zero Mathlib, zero external Lake packages, `"packages": []` in `core/lake-manifest.json`, zero `Classical.choice`, zero `sorryAx`) comprising **444** live-audited public declarations across 4 library modules (`40` axiom-free, `18` `[propext]`, `1` `[Quot.sound]`, `385` `[propext, Quot.sound]`), paired with a zero-shared-code exact-$\mathbb{Q}$ Python oracle, a mutation-hardened verification gate, and a strictly isolated specification-only Tier-1 Mathlib bridge blueprint (`analytic-bridge/`).
+Self-contained pure-`Init` Lean `4.36.0` library (`core/`, zero Mathlib, zero external Lake packages, `"packages": []` in `core/lake-manifest.json`, zero `Classical.choice`, zero `sorryAx`) comprising **444** public declarations audited by `VerifyAxioms.lean` and built by CI ([`verify-continuum-core.yml`](../../.github/workflows/verify-continuum-core.yml)) across 4 library modules (`40` axiom-free, `18` `[propext]`, `1` `[Quot.sound]`, `385` `[propext, Quot.sound]`), paired with a zero-shared-code exact-$\mathbb{Q}$ Python oracle, a mutation-hardened verification gate, and a strictly isolated specification-only Tier-1 Mathlib bridge blueprint (`analytic-bridge/`).
 
 ## Overview of Modules
 
