@@ -1,0 +1,5 @@
+name = "cross-arch-gauge-intertwiner"
+defaultTargets = ["CrossArchGaugeIntertwiner"]
+
+[[lean_lib]]
+name = "CrossArchGaugeIntertwiner"
