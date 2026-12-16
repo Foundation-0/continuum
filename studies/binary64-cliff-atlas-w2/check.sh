@@ -27,14 +27,14 @@ SCIPY_PY="${SCIPY_PYTHON:-$PY}"
 TMPDIR="$(mktemp -d "${TMPDIR:-/tmp}/w2_check.XXXXXX")"
 trap 'rm -rf "$TMPDIR"' EXIT
 
-echo "[1/9] Verifying SHA256SUMS integrity..."
+echo "[1/8] Verifying SHA256SUMS integrity..."
 if [[ "$SKIP_SHA" -eq 0 ]]; then
   sha256sum -c SHA256SUMS
 else
   echo "  (--skip-sha enabled)"
 fi
 
-echo "[2/9] Checking zero symlinks, zero bytecode, zero CRLF, zero bare asserts, and AST/C11 purity..."
+echo "[2/8] Checking zero symlinks, zero bytecode, zero CRLF, zero bare asserts, and AST/C11 purity..."
 "$PY" -I -B - << 'PY'
 import ast
 import os
@@ -78,23 +78,6 @@ allowed_exact_imports = {
 }
 allowed_math_attrs = {"gcd", "isqrt"}
 
-# Stdlib + optional daytona SDK import check on off-host shard orchestrator
-stdlib_cli_py = [Path("deploy/run_offhost_shards.py")]
-allowed_cli_imports = allowed_exact_imports | {"argparse", "os", "urllib", "daytona"}
-
-for p in stdlib_cli_py:
-    tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                top = alias.name.split(".")[0]
-                if top not in allowed_cli_imports:
-                    raise SystemExit(f"Non-allowed import {alias.name} in {p}:{node.lineno}")
-        if isinstance(node, ast.ImportFrom):
-            top = (node.module or "").split(".")[0]
-            if top not in allowed_cli_imports:
-                raise SystemExit(f"Non-allowed from-import {node.module} in {p}:{node.lineno}")
-
 for p in exact_py:
     tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
     for node in ast.walk(tree):
@@ -132,14 +115,14 @@ for cp in [Path("exact_tier2_core.h"), Path("exact_tier2_core.c")]:
 print(f"STATIC_HYGIENE_OK py_files={len(py_files)} exact_py={len(exact_py)}")
 PY
 
-echo "[3/9] Compiling ISO C11 adaptive guard (-O3 and ASan/UBSan)..."
+echo "[3/8] Compiling ISO C11 adaptive guard (-O3 and ASan/UBSan)..."
 gcc -std=c11 -O3 -pedantic-errors -Wall -Wextra -Werror \
   exact_cliff_guard.c exact_tier2_core.c -lm -o "$TMPDIR/guard_o3"
 gcc -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
   -pedantic-errors -Wall -Wextra -Werror \
   exact_cliff_guard.c exact_tier2_core.c -lm -o "$TMPDIR/guard_asan"
 
-echo "[4/9] Verifying 5-way byte-identical parity on golden_w2_certificate.txt (168 cases)..."
+echo "[4/8] Verifying 5-way byte-identical parity on golden_w2_certificate.txt (168 cases)..."
 "$PY" -I -B exact_cliff_guard.py --verify golden_w2_certificate.txt > "$TMPDIR/g_py1.out" 2> "$TMPDIR/g_py1.err"
 "$PY" -I -O -B exact_cliff_guard.py --verify golden_w2_certificate.txt > "$TMPDIR/g_py2.out" 2> "$TMPDIR/g_py2.err"
 "$PY" -I -B -W error exact_cliff_guard.py --verify golden_w2_certificate.txt > "$TMPDIR/g_py3.out" 2> "$TMPDIR/g_py3.err"
@@ -156,7 +139,7 @@ cmp -s "$TMPDIR/g_py1.out" "$TMPDIR/g_o3.out"
 cmp -s "$TMPDIR/g_py1.out" "$TMPDIR/g_asan.out"
 cat "$TMPDIR/g_py1.out"
 
-echo "[5/9] Generating full 10,600-case exact binary64 manifest and verifying 5-way parity..."
+echo "[5/8] Generating full 10,600-case exact binary64 manifest and verifying 5-way parity..."
 "$PY" -I -B exact_cliff_guard.py --generate-full "$TMPDIR/full_10600.txt" > /dev/null
 "$PY" -I -B exact_cliff_guard.py --verify "$TMPDIR/full_10600.txt" > "$TMPDIR/f_py1.out" 2> "$TMPDIR/f_py1.err"
 "$PY" -I -O -B exact_cliff_guard.py --verify "$TMPDIR/full_10600.txt" > "$TMPDIR/f_py2.out" 2> "$TMPDIR/f_py2.err"
@@ -174,7 +157,7 @@ cmp -s "$TMPDIR/f_py1.out" "$TMPDIR/f_o3.out"
 cmp -s "$TMPDIR/f_py1.out" "$TMPDIR/f_asan.out"
 cat "$TMPDIR/f_py1.out"
 
-echo "[6/9] Verifying C11 adaptive guard telemetry (0/10,600 flips, 0/2,000 S4 esc, <5% S5 esc)..."
+echo "[6/8] Verifying C11 adaptive guard telemetry (0/10,600 flips, 0/2,000 S4 esc, <5% S5 esc)..."
 "$TMPDIR/guard_o3" --guard-report "$TMPDIR/full_10600.txt" > "$TMPDIR/guard_o3.json"
 "$TMPDIR/guard_asan" --guard-report "$TMPDIR/full_10600.txt" > "$TMPDIR/guard_asan.json"
 cmp -s "$TMPDIR/guard_o3.json" "$TMPDIR/guard_asan.json"
@@ -192,7 +175,7 @@ if g["suites"]["S5_LATENCY"]["tier2_escalated"] >= 50:
 print(f"GUARD_TELEMETRY_OK total={g['total_cases']} silent_flips=0 s4_esc=0 s5_esc={g['suites']['S5_LATENCY']['tier2_escalated']}/1000")
 PY
 
-echo "[7/9] Running 36-mutant adversarial mutation-kill suite across 3 Python modes + C11 O3 + ASan/UBSan..."
+echo "[7/8] Running 36-mutant adversarial mutation-kill suite across 3 Python modes + C11 O3 + ASan/UBSan..."
 "$PY" -I -B test_mutations_w2.py "$TMPDIR/guard_o3" "$TMPDIR/guard_asan" > "$TMPDIR/m1.out"
 "$PY" -I -O -B test_mutations_w2.py "$TMPDIR/guard_o3" "$TMPDIR/guard_asan" > "$TMPDIR/m2.out"
 "$PY" -I -B -W error test_mutations_w2.py "$TMPDIR/guard_o3" "$TMPDIR/guard_asan" > "$TMPDIR/m3.out"
@@ -200,11 +183,8 @@ cmp -s "$TMPDIR/m1.out" "$TMPDIR/m2.out"
 cmp -s "$TMPDIR/m1.out" "$TMPDIR/m3.out"
 cat "$TMPDIR/m1.out"
 
-echo "[8/9] Verifying 16-shard off-host manifest dry run + C11 shard parity..."
-"$PY" -I -B deploy/run_offhost_shards.py --dry-run --verify-c11
-
 if [[ "$RUN_SCIPY" -eq 1 ]]; then
-  echo "[9/9] Running live NumPy/SciPy differential benchmark (--scipy)..."
+  echo "[8/8] Running live NumPy/SciPy differential benchmark (--scipy)..."
   "$SCIPY_PY" -I -B compare_scipy_w2.py "$TMPDIR/live_report.json" 60
   "$PY" -I -B - "$TMPDIR/live_report.json" w2_10600_benchmark_report.json << 'PY'
 import json, sys
@@ -218,7 +198,7 @@ if live["verification_digest"]["verdict_sha256"] != ref["verification_digest"]["
 print("LIVE_SCIPY_BENCHMARK_OK all_kill_gates_pass=true")
 PY
 else
-  echo "[9/9] Skipping live NumPy/SciPy benchmark (pass --scipy to run)."
+  echo "[8/8] Skipping live NumPy/SciPy benchmark (pass --scipy to run)."
 fi
 
 echo "ALL CHECKS PASSED."

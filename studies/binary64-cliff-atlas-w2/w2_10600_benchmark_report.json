@@ -1344,8 +1344,6 @@
       "s5_cases": 1000
     },
     "scipy_lapack_on_s5_1000": {
-      "guard_speedup_vs_scipy_dpotrf_x": 3.29,
-      "guard_speedup_vs_scipy_dsyevd_x": 22.29,
       "scipy_dpotrf_ns_per_mat": 5034.73,
       "scipy_dsyevd_ns_per_mat": 34063.12,
       "trio": {
@@ -1364,7 +1362,9 @@
         "unanimous_3of3_blindspot_rate": 0.013,
         "unanimous_false_alarm": 13,
         "unanimous_false_safe": 0
-      }
+      },
+      "guard_speedup_vs_scipy_wrapper_dpotrf_x": 3.29,
+      "guard_speedup_vs_scipy_wrapper_dsyevd_x": 22.29
     }
   },
   "schema_version": "w2_10600_benchmark_report_v1",
@@ -1374,5 +1374,6 @@
     "exact_bin64_entries_checked": 154374,
     "verdict_sha256": "05d3f33656a4d2f735b5b3263004b0bd6cfa7e1b2abddc894596abde3a3f6d37",
     "zero_rounding_verified": true
-  }
+  },
+  "cloud_offhost_note": "Off-host execution was not used: the full 10,600-case exact C11 + live SciPy benchmark executed locally under <250 MiB RSS ($0.00 spend)."
 }

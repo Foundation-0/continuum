@@ -841,8 +841,7 @@ def run_benchmark(study_dir, out_report_path, bench_reps=60):
                 "cloud_offhost_note": (
                     "Off-host Daytona/Baseten API tokens were not provisioned in the active shell "
                     "environment; full 10,600-case exact C11 + live SciPy benchmark executed locally "
-                    "under <250 MiB RSS ($0.00 spend). Ready-to-launch off-host shard manifests are "
-                    "provided in deploy/daytona_baseten_manifest.json and deploy/run_offhost_shards.py."
+                    "under <250 MiB RSS ($0.00 spend)."
                 ),
             },
             "verification_digest": {
@@ -878,8 +877,8 @@ def run_benchmark(study_dir, out_report_path, bench_reps=60):
                     "trio": finalize_trio(s5_trio),
                     "scipy_dsyevd_ns_per_mat": round(scipy_evd_ns, 2),
                     "scipy_dpotrf_ns_per_mat": round(scipy_chol_ns, 2),
-                    "guard_speedup_vs_scipy_dsyevd_x": round(scipy_evd_ns / max(c11_latency["guard_ns_per_mat"], 1.0), 2),
-                    "guard_speedup_vs_scipy_dpotrf_x": round(scipy_chol_ns / max(c11_latency["guard_ns_per_mat"], 1.0), 2),
+                    "guard_speedup_vs_scipy_wrapper_dsyevd_x": round(scipy_evd_ns / max(c11_latency["guard_ns_per_mat"], 1.0), 2),
+                    "guard_speedup_vs_scipy_wrapper_dpotrf_x": round(scipy_chol_ns / max(c11_latency["guard_ns_per_mat"], 1.0), 2),
                 },
             },
             "kill_gates": kill_gates,
@@ -897,7 +896,7 @@ def run_benchmark(study_dir, out_report_path, bench_reps=60):
             "s5_guard_overhead_pct": c11_latency["guard_overhead_pct"],
             "s5_guard_escalation_rate": c11_latency["guard_escalation_rate"],
             "s5_raw_chol_flips": c11_latency["raw_chol_silent_flips"],
-            "s5_guard_speedup_vs_scipy_dsyevd_x": report["observable_5_operational_latency_s5"]["scipy_lapack_on_s5_1000"]["guard_speedup_vs_scipy_dsyevd_x"],
+            "s5_guard_speedup_vs_scipy_wrapper_dsyevd_x": report["observable_5_operational_latency_s5"]["scipy_lapack_on_s5_1000"]["guard_speedup_vs_scipy_wrapper_dsyevd_x"],
             "wall_seconds": report["environment"]["wall_seconds"],
         }, indent=2, sort_keys=True))
         require(all_gates_pass, f"One or more kill gates failed: {kill_gates}")
