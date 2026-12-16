@@ -78,6 +78,6 @@
 | `deps/schur-steklov-galois/SchurSteklov/PolyIdentity.lean` | 1858 | `efc15d20f11e3bf4582b705514e2c5964253bd59adb40f11c3207f8675182d0c` |
 | `deps/schur-steklov-galois/SchurSteklov/AquariusA2.lean` | 390 | `e593662db8f8ccb988558c90c99aa499e85c1bf596cff9ac8ec2c24c97afa259` |
 | `deps/schur-steklov-galois/SchurSteklov/TaylorJet7A12.lean` | 3112 | `8e77d4ebb804f0dec3f74a8b55e4e009b4b6f0482d4c40e85e45fe9ff52334c7` |
-| `deps/schur-steklov-galois/SchurSteklov/GaloisDescent.lean` | 1311 | `24d4d08fa4b55eb23053ebf9f81c45d97ad60248c52f38003723fa22f5315368` |
+| `deps/schur-steklov-galois/SchurSteklov/GaloisDescent.lean` | 1302 | `a1b3f8c436f70d810c670f7da043f575957e5472001cf5b005a4eee6fdb0660c` |
 | `deps/schur-steklov-galois/SchurSteklov/ConcreteRings.lean` | 1133 | `42535cd1567e0d3b412e6ff89a783e81f8a041d5feabf2844d07f7268a0b4e03` |
 | `deps/schur-steklov-galois/SchurSteklov/SteklovEnvelope.lean` | 1172 | `de191123f4dc86e7de6a429a03e3ed69b44776057de4ca43865303b940aea4f7` |

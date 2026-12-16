@@ -1281,7 +1281,7 @@ EXPECTED_DEPS_SHAS: dict[str, str] = {
     "deps/schur-steklov-galois/SchurSteklov/ConcreteRings.lean":
         "42535cd1567e0d3b412e6ff89a783e81f8a041d5feabf2844d07f7268a0b4e03",
     "deps/schur-steklov-galois/SchurSteklov/GaloisDescent.lean":
-        "24d4d08fa4b55eb23053ebf9f81c45d97ad60248c52f38003723fa22f5315368",
+        "a1b3f8c436f70d810c670f7da043f575957e5472001cf5b005a4eee6fdb0660c",
     "deps/schur-steklov-galois/SchurSteklov/PolyIdentity.lean":
         "efc15d20f11e3bf4582b705514e2c5964253bd59adb40f11c3207f8675182d0c",
     "deps/schur-steklov-galois/SchurSteklov/SteklovEnvelope.lean":
