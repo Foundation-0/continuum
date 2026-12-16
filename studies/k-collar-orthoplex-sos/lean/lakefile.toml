@@ -1,0 +1,5 @@
+name = "kcollar"
+defaultTargets = ["KCollarOrthoplexSOS"]
+
+[[lean_lib]]
+name = "KCollarOrthoplexSOS"
