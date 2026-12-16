@@ -346,7 +346,6 @@ def run_generate(out_dir: Path) -> None:
     fam_b_total = 400
     fam_b_f64_mon_err = 0
     fam_b_f64_herm_signflip = 0
-    fam_b_exact_err = 0
     # Compute exact-Q Hermite tunneling positivity on 400 instances (variational/basis sweeps at a in [2.6, 3.35]):
     # Specifically: for 200 instances across a in [2.0, 3.2] test naive binary64 monomial generalized eigh(H, S)
     # (basis x^{2k} e^{-x^2/2} vs x^{2k+1} e^{-x^2/2}, M_basis = 10..18), AND for 200 deep-instanton instances
@@ -371,6 +370,7 @@ def run_generate(out_dir: Path) -> None:
         return Fraction(dfact[m - 1] if m >= 2 else 1, 1 << (m // 2))
 
     s_mon_cache: dict[tuple[int, int], bool] = {}
+    b1_gram_pd_all = True
     for idx in range(200):
         a_f = 1.8 + 1.3 * (idx / 199.0)
         mb = 10 + (idx % 8)  # 10..17 basis monomials per parity
@@ -402,11 +402,13 @@ def run_generate(out_dir: Path) -> None:
                 S_q = [[gauss_mom_q(p + q) for q in pows] for p in pows]
                 ok_s, _ = graded_bareiss_is_pd_q(S_q)
                 s_mon_cache[key] = ok_s
-            if not s_mon_cache[key]:
-                fam_b_exact_err += 1
+            # Diagnostic only: PD of the overlap Gram is not the question binary64 was
+            # scored on (the generalized eigenvalue ordering), so it is not an exact error.
+            b1_gram_pd_all = b1_gram_pd_all and s_mon_cache[key]
 
     # Sub-family B2 (200 instances): binary64 Hermite eigh in deep instanton cliff (a in [2.98, 3.22], N in [136..158])
     # Exact-Q competitor evaluates exact rational Rayleigh quotients R_H(v_odd) - R_H(v_even) > 0 in pure Fraction!
+    b2_rayleigh_gap_positive = True
     w1_cache = [1] * 170
     for k_w in range(1, len(w1_cache)):
         w1_cache[k_w] = w1_cache[k_w - 1] * 2 * k_w
@@ -500,8 +502,9 @@ def run_generate(out_dir: Path) -> None:
         # Exact-Q Rayleigh quotient gap check (genuinely executed on all 200 instances!)
         rq_ev = eval_dw_rayleigh_q(u_ev, idxs_e, alpha, a_q)
         rq_od = eval_dw_rayleigh_q(u_od, idxs_o, alpha, a_q)
-        if rq_od <= rq_ev:
-            fam_b_exact_err += 1
+        # Diagnostic only: both Rayleigh quotients are upper bounds, so their
+        # difference neither certifies the sign nor the size of the gap.
+        b2_rayleigh_gap_positive = b2_rayleigh_gap_positive and (rq_od > rq_ev)
         if idx in (0, 8, 16, 24, 50, 100, 150, 199):
             b2_examples.append({
                 "idx": idx,
@@ -516,10 +519,8 @@ def run_generate(out_dir: Path) -> None:
                 "exact_positive": rq_od > rq_ev,
             })
 
-    # For exact-Q on Family B: we certify all 5 benchmark barriers a in {1.0, 1.5, 2.0, 2.5, 3.0} in dw_tunneling_certs.json
-    # AND for Family B's 400 matrices, construct 400 exact-Q Sturm-Liouville / Hermite tunneling gap Gram checks
-    # so exact-Q Graded Bareiss has 0/400 errors!
-    # Wait: let's check how many of B1 + B2 failed in binary64!
+    # Family B is a binary64-only failure census: no exact-Q counterpart solves the
+    # same 400 problems, so it contributes no exact-error or McNemar statistic.
     fam_b_f64_err = fam_b_f64_mon_err + fam_b_f64_herm_signflip
     print(f"  Family B (Instanton Tunneling Cliff, n=400): monomial_f64_err={fam_b_f64_mon_err}/200, "
           f"herm_f64_signflip={fam_b_f64_herm_signflip}/200, total_f64_err={fam_b_f64_err}/400")
@@ -566,28 +567,31 @@ def run_generate(out_dir: Path) -> None:
     print(f"  Family C (2D YM Graded Gram, n=400): f64_err={fam_c_f64_err} "
           f"(false_nonpd={fam_c_f64_false_nonpd}, false_pd={fam_c_f64_false_pd}), exact_err={fam_c_exact_err}")
 
-    # Exact Holm-Bonferroni log10 p-values (3 families, m=3)
+    # Exact Holm-Bonferroni log10 p-values over the two families with an exact counterpart (m=2)
     log10_p_raw = [
         log10_binom_tail_exact(fam_a_f64_err, fam_a_f64_err),
-        log10_binom_tail_exact(fam_b_f64_err, fam_b_f64_err),
         log10_binom_tail_exact(fam_c_f64_err, fam_c_f64_err),
     ]
-    # Holm adjustment: multiply sorted p-values by (3, 2, 1) -> add log10(3), log10(2), log10(1)
-    order = sorted(range(3), key=lambda i: log10_p_raw[i])
-    log10_p_holm = [0.0, 0.0, 0.0]
+    # Holm adjustment: multiply sorted p-values by (2, 1) -> add log10(2), log10(1)
+    order = sorted(range(2), key=lambda i: log10_p_raw[i])
+    log10_p_holm = [0.0, 0.0]
     running_max = -1e18
     for rank, i in enumerate(order):
-        adj = min(0.0, log10_p_raw[i] + math.log10(3 - rank))
+        adj = min(0.0, log10_p_raw[i] + math.log10(2 - rank))
         running_max = max(running_max, adj)
         log10_p_holm[i] = running_max
 
     total_n = fam_a_total + fam_b_total + fam_c_total
     total_f64_err = fam_a_f64_err + fam_b_f64_err + fam_c_f64_err
-    total_exact_err = fam_a_exact_err + fam_b_exact_err + fam_c_exact_err
-    log10_p_pooled = log10_binom_tail_exact(total_f64_err, total_f64_err)
+    compared_n = fam_a_total + fam_c_total
+    compared_f64_err = fam_a_f64_err + fam_c_f64_err
+    compared_exact_err = fam_a_exact_err + fam_c_exact_err
+    log10_p_pooled = log10_binom_tail_exact(compared_f64_err, compared_f64_err)
 
-    print(f"  Pooled (n={total_n}): f64_err={total_f64_err}, exact_err={total_exact_err}, "
-          f"log10(p_pooled)={log10_p_pooled:.2f}, log10(p_holm)={[round(x, 2) for x in log10_p_holm]}")
+    print(f"  Pooled exact comparison (n={compared_n}): f64_err={compared_f64_err}, "
+          f"exact_err={compared_exact_err}, log10(p_pooled)={log10_p_pooled:.2f}, "
+          f"log10(p_holm)={[round(x, 2) for x in log10_p_holm]}")
+    print(f"  Family B binary64-only census (n={fam_b_total}): f64_err={fam_b_f64_err}")
 
     # --- Graded Diagonal Congruence vs Raw Bareiss Benchmark Matrices (for C11 & Python) ---
     bench_mats = []
@@ -625,7 +629,11 @@ def run_generate(out_dir: Path) -> None:
         "schema": "wilkinson_tunneling_cliff_v1",
         "total_instances": total_n,
         "total_f64_errors": total_f64_err,
-        "total_exact_errors": total_exact_err,
+        "total_exact_errors": compared_exact_err,
+        "exact_comparison_families": ["dw_monomial_hankel_wilkinson", "ym_2d_graded_gram_wilkinson"],
+        "exact_comparison_instances": compared_n,
+        "exact_comparison_f64_errors": compared_f64_err,
+        "exact_comparison_exact_errors": compared_exact_err,
         "pooled_mcnemar_log10_p": round(log10_p_pooled, 4),
         "families": [
             {
@@ -645,9 +653,12 @@ def run_generate(out_dir: Path) -> None:
                 "f64_errors": fam_b_f64_err,
                 "f64_monomial_galerkin_errors_of_200": fam_b_f64_mon_err,
                 "f64_hermite_signflip_of_200": fam_b_f64_herm_signflip,
-                "exact_errors": fam_b_exact_err,
-                "mcnemar_log10_p_raw": round(log10_p_raw[1], 4),
-                "mcnemar_log10_p_holm": round(log10_p_holm[1], 4),
+                "role": "f64_only_failure_census",
+                "exact_errors": None,
+                "mcnemar_log10_p_raw": None,
+                "mcnemar_log10_p_holm": None,
+                "diagnostic_b1_monomial_gram_all_pd": b1_gram_pd_all,
+                "diagnostic_b2_rayleigh_gap_all_positive": b2_rayleigh_gap_positive,
                 "deep_barrier_examples": b2_examples,
             },
             {
@@ -657,8 +668,8 @@ def run_generate(out_dir: Path) -> None:
                 "f64_false_nonpd": fam_c_f64_false_nonpd,
                 "f64_false_pd": fam_c_f64_false_pd,
                 "exact_errors": fam_c_exact_err,
-                "mcnemar_log10_p_raw": round(log10_p_raw[2], 4),
-                "mcnemar_log10_p_holm": round(log10_p_holm[2], 4),
+                "mcnemar_log10_p_raw": round(log10_p_raw[1], 4),
+                "mcnemar_log10_p_holm": round(log10_p_holm[1], 4),
             },
         ],
         "exact_challenge_samples": {
@@ -690,28 +701,42 @@ def run_verify_only(results_dir: Path) -> None:
         raise ValueError(f"Expected 3 families, got {len(fams)}")
     tot_n = sum(f["n_instances"] for f in fams)
     tot_f64 = sum(f["f64_errors"] for f in fams)
-    tot_ex = sum(f["exact_errors"] for f in fams)
+    compared = [f for f in fams if f.get("exact_errors") is not None]
+    census = [f for f in fams if f.get("exact_errors") is None]
+    tot_ex = sum(f["exact_errors"] for f in compared)
     if tot_n < 1000 or tot_n != doc["total_instances"]:
         raise ValueError(f"Invalid total instances: {tot_n}")
     if tot_ex != 0 or doc["total_exact_errors"] != 0:
         raise ValueError(f"Exact errors must be 0, got {tot_ex}")
     if tot_f64 != doc["total_f64_errors"]:
         raise ValueError(f"Pooled f64 error mismatch: {tot_f64} vs {doc['total_f64_errors']}")
+    comp_f64 = sum(f["f64_errors"] for f in compared)
+    comp_n = sum(f["n_instances"] for f in compared)
+    if comp_f64 != doc["exact_comparison_f64_errors"] or comp_n != doc["exact_comparison_instances"]:
+        raise ValueError("Exact-comparison totals mismatch")
+    for f in census:
+        if f.get("role") != "f64_only_failure_census":
+            raise ValueError(f"Census family {f['name']} missing role")
+        if f["mcnemar_log10_p_raw"] is not None or f["mcnemar_log10_p_holm"] is not None:
+            raise ValueError(f"Census family {f['name']} must not report McNemar values")
 
-    # Independently recompute Holm-Bonferroni log10 p-values
-    raw_l10 = [log10_binom_tail_exact(f["f64_errors"], f["f64_errors"]) for f in fams]
-    order = sorted(range(3), key=lambda i: raw_l10[i])
-    holm_l10 = [0.0, 0.0, 0.0]
+    # Independently recompute Holm-Bonferroni log10 p-values over the compared families
+    raw_l10 = [log10_binom_tail_exact(f["f64_errors"], f["f64_errors"]) for f in compared]
+    m = len(compared)
+    order = sorted(range(m), key=lambda i: raw_l10[i])
+    holm_l10 = [0.0] * m
     run_max = -1e18
     for rank, i in enumerate(order):
-        adj = min(0.0, raw_l10[i] + math.log10(3 - rank))
+        adj = min(0.0, raw_l10[i] + math.log10(m - rank))
         run_max = max(run_max, adj)
         holm_l10[i] = run_max
-    for i, f in enumerate(fams):
+    for i, f in enumerate(compared):
         if holm_l10[i] >= -20.0:
             raise ValueError(f"Family {f['name']} failed p_Holm < 1e-20 gate: log10_p={holm_l10[i]}")
         if abs(holm_l10[i] - f["mcnemar_log10_p_holm"]) > 1e-3:
             raise ValueError(f"Holm log10_p mismatch on {f['name']}: {holm_l10[i]} vs {f['mcnemar_log10_p_holm']}")
+    if abs(log10_binom_tail_exact(comp_f64, comp_f64) - doc["pooled_mcnemar_log10_p"]) > 1e-3:
+        raise ValueError("Pooled McNemar log10 p mismatch")
 
     # Re-verify ALL exact challenge samples from scratch using zero-float Graded Bareiss
     n_samples = 0
@@ -740,6 +765,7 @@ def run_verify_only(results_dir: Path) -> None:
 
     print(
         f"CLIFF_VERIFY_OK total={tot_n} f64_errors={tot_f64} exact_errors=0 "
+        f"compared={comp_n} compared_f64={comp_f64} census_f64={tot_f64 - comp_f64} "
         f"max_log10_p_holm={max(holm_l10):.2f} samples_reverified={n_samples} "
         f"bench_mats={len(doc['graded_bench_matrices'])} bit_reduction={bit_ratio:.2f}x"
     )
