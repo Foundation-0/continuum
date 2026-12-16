@@ -4,6 +4,10 @@
   The constructive arithmetic and finite sums are adapted from CaelisContinuumInversion.
   Matrix equality below is entrywise on the indicated rectangle. Values outside it
   are irrelevant. Rational identities use common denominators throughout.
+  The ridge parameter is an integer (`l : Int`) and `S` is an integer matrix, so the
+  Families 1-3 theorems cover lambda in Z>=0 (a = 1/lambda in {1, 1/2, 1/3, ...}).
+  A rational ridge a = a_n/a_d is handled only through the cleared `ridge`/`pencil`
+  form (`ridge_resolvent_decode`, `ridge_normal`).
 -/
 prelude
 import Init.NotationExtra
