@@ -30,7 +30,9 @@ require(np.finfo(np.float64).eps == 2*U, "expected binary64")
 
 def dump(d):
     print(json.dumps(d, allow_nan=False, sort_keys=True, separators=(",", ":")))
-    require(resource.getrusage(0).ru_maxrss*1024 < 280000000, "RSS budget")
+    # ru_maxrss is bytes on macOS, kilobytes on Linux.
+    rss = resource.getrusage(0).ru_maxrss*(1 if sys.platform == "darwin" else 1024)
+    require(rss < 280000000, "RSS budget")
 
 
 def m(q):

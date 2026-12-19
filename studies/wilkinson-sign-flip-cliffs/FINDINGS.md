@@ -152,7 +152,7 @@ The retained-factor calculation reuses a two-axis diagonal solve and the same bi
 
 ## Reproduction and limits
 
-From the experiment directory, set `PYTHON` to the absolute executable name of the study virtual environment. Run the following command.
+From the experiment directory, set `PYTHON` to any Python executable with NumPy, SciPy and mpmath installed. No specific virtual environment is required. Run the following command.
 
 ```bash
 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 "$PYTHON" -I -B run_all.py
@@ -160,5 +160,5 @@ CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 "$PYTHON" -I -B run_all.py
 
 The runner pins numerical libraries to one thread, checks the source syntax tree, exercises known-inertia congruences and a centered Gaussian disk, and compares the complete outputs of three isolated interpreter modes byte for byte. All matched. The combined peak memory estimate was 144,752,640 bytes. Different LAPACK builds, rounding paths or operation orders may move measured extrema.
 
-`RESULTS.json` contains the complete probe records, oracle checks, exact rational bounds, traces, denominators, source hashes and mode digests. Inertia triples are ordered negative, zero, positive. Angle denominators $d$ identify $\alpha=4\arctan(1/d)$. Each orbital reference key combines axis ratio, isotropic flag and $d$. `DESIGN.md` records the comparison plan. The reusable decisions are to test the original operator, protect geometry before subtraction, and escalate unresolved signs to a calculation that still has the original inputs.
+`RESULTS.json` contains the complete probe records, oracle checks, exact rational bounds, traces, denominators, source hashes and mode digests. Inertia triples are ordered negative, zero, positive. Angle denominators $d$ identify $\alpha=4\arctan(1/d)$. Each orbital reference key combines axis ratio, isotropic flag and $d$. The reusable decisions are to test the original operator, protect geometry before subtraction, and escalate unresolved signs to a calculation that still has the original inputs.
 

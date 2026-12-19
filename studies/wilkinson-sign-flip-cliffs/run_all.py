@@ -13,7 +13,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parent
-PYTHON = Path.home()/".venvs/aletheia-gpu/bin/python3"
+PYTHON = Path(sys.executable)  # any Python with numpy, scipy and mpmath installed
 MODES = [["-I","-B"],["-I","-O","-B"],["-I","-B","-W","error"]]
 JOBS = ("exp1_ieee_powerflow","exp2_kuramoto_hessian","exp3_orbital_lapack")
 LIMIT = 300_000_000
@@ -31,7 +31,7 @@ def audit():
         tree = ast.parse(p.read_text())
         check(not any(isinstance(x,ast.Assert) for x in ast.walk(tree)), "bare assertion in "+p.name)
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in files+[ROOT/"DESIGN.md"]}
+            for p in files+[ROOT/"README.md",ROOT/"FINDINGS.md",ROOT/"SUMMARY.json"]}
 
 
 def self_test():
@@ -82,7 +82,7 @@ def invoke(flags,job,path):
                     raise ValueError("memory guard")
                 time.sleep(0.05)
             check(proc.returncode==0,f"{job} failed with {proc.returncode}")
-    high = max(high,resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss*1024+hwm("self"))
+    high = max(high,resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss*(1 if sys.platform=="darwin" else 1024)+hwm("self"))
     check(high<LIMIT,"memory ceiling")
     return high
 
@@ -99,7 +99,7 @@ def equal(a,b):
 
 def main():
     check(sys.flags.isolated and sys.dont_write_bytecode, "use -I -B")
-    check(Path(sys.executable)==PYTHON,"use the requested virtual environment")
+    check(PYTHON.is_file(),"python executable not found")
     check(os.environ.get("CUDA_VISIBLE_DEVICES")=="" and os.environ.get("PYTHONDONTWRITEBYTECODE")=="1",
           "set CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1")
     if sys.argv[1:]==["--self-test"]:
