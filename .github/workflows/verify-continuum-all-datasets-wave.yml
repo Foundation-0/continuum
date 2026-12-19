@@ -1,0 +1,42 @@
+name: Verify continuum transformation wave
+
+on:
+  pull_request:
+    paths:
+      - 'studies/continuum-all-datasets-wave/**'
+      - '.github/workflows/verify-continuum-all-datasets-wave.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/continuum-all-datasets-wave/**'
+      - '.github/workflows/verify-continuum-all-datasets-wave.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        working-directory: studies/continuum-all-datasets-wave
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify study inputs
+        run: sha256sum -c SHA256SUMS
+      - name: Strict C11, ASan, UBSan, rational parity and offline tests in three modes
+        run: make -j2 check
+      - name: Check bytecode hygiene
+        run: test -z "$(find . -name __pycache__ -print -quit)"
