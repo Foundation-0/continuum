@@ -210,7 +210,7 @@ def transport():
     l, b, c = coeffs
     require((l-c, l+c, l+b+c, l-b+c) ==
             (Q(-10869, 65536), Q(5657225, 1048576), Q(88497, 8192), Q(-6583, 524288)),
-            "source mode-3 factors")
+            "mode-3 factors from exact-torax-transport-boxes")
     require(l*l-c*c < 0 and (l*l-c*c)**2-(b*(l-c))**2 < 0, "two Schur minors")
     require(1-(1-theta)*RAW*loss(2, e, i, gamma, beta)[1][1] == Q(-965, 1024),
             "explicit-side diagonal")
@@ -321,7 +321,7 @@ def pt_dimer():
     jac = lambda z: ((2*z[0], 2*z[1]), (interval(2), interval(0)))
     center = (Q(1, 64), Q(65, 64))
     _, _, norm = krawczyk(f, jac, box(center, Q(1, 16)))
-    require(norm == Q(8, 65), "source EP2 norm")
+    require(norm == Q(8, 65), "EP2 norm from exact-box-krawczyk-compiler")
     certify("PT augmented EP2", f, jac, box(center, Q(1, 16)))
     require(krawczyk(f, jac, box(center, Q(1)))[0] == "inconclusive", "large EP2 box")
 
@@ -410,7 +410,8 @@ def folds():
     profile = (Q(4, 3)+2*join, 2*join, join)
     certify("transport full three-cell low equilibrium", full_f, full_jac, box(profile, r))
 
-    # At S=16/3 +/- 2^-54 the original clipped study reports 1 vs 3 roots.
+    # At S=16/3 +/- 2^-54 the clipped-branch count in
+    # exact-torax-transport-boxes/FOLDS.md is 1 vs 3 roots.
     # Clear the positive denominator and shift g=2+t to keep cancellations
     # exact even in intervals which are extremely close to the fold.
     for sign in (-1, 1):
@@ -422,7 +423,8 @@ def folds():
         certify("transport near-join low "+str(sign), raw_f, raw_jac,
                 box((Q(341, 256)-2,), Q(1, 256)))
         if sign > 0:
-            # The source boxes are good brackets, but tighter centering keeps
+            # The boxes in exact-torax-transport-boxes are good brackets, but
+            # tighter centering keeps
             # interval derivative dependency from making the test inconclusive.
             for label, fnear, jnear, lo, hi in (
                     ("middle", raw_f, raw_jac, Q(-4, 2**27), Q(-2, 2**27)),
@@ -470,11 +472,11 @@ def main():
     f2 = lambda z: (z[0].square(),)
     j2 = lambda z: ((2*z[0],),)
     require(krawczyk(f2, j2, box((Q(1, 64),), Q(1, 16)))[2] == 4,
-            "source singular-root noncontraction")
+            "singular-root noncontraction")
     pt_dimer()
     transport()
     folds()
-    print(f"PASS: {checks} exact checks; original full-domain safety FALSE; repaired safety TRUE")
+    print(f"PASS: {checks} exact checks; full-domain safety at h=3/4 FALSE; repaired safety TRUE")
 
 
 if __name__ == "__main__":

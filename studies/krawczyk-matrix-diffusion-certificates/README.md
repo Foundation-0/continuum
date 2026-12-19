@@ -8,13 +8,21 @@ All arithmetic uses Python `fractions.Fraction` over $\mathbb{Q}$; no floats app
 
 [`verify_krawczyk_interior_certificates.py`](verify_krawczyk_interior_certificates.py) — 180 exact checks.
 
-A frozen finite-volume modal pencil in physical units is replayed with exact interval arithmetic. The original full-domain safety claim fails at the raw step size $h = 3/4$; the repaired step $h = 64/231$ certifies $\rho < 31/32$ across both entire closed domains. The verifier proves:
+Certificate A is an independent exact replay of results already on main. The modal pencil, the seven-coordinate pocket, the step repair and the fold loads come from [exact-torax-transport-boxes](../exact-torax-transport-boxes/BOXES.md), with the fold systems in [FOLDS.md](../exact-torax-transport-boxes/FOLDS.md) and the step threshold in [THRESHOLD.md](../exact-torax-transport-boxes/THRESHOLD.md). The PT dimer grid minima and the EP2 system come from [exact-box-krawczyk-compiler](../exact-box-krawczyk-compiler/README.md). This study recomputes those values with its own interval code and imports nothing from either study.
+
+A frozen finite-volume modal pencil in physical units is replayed with exact interval arithmetic. The full-domain safety claim in exact-torax-transport-boxes fails at the raw step size $h = 3/4$; the repaired step $h = 64/231$ certifies $\rho < 31/32$ across both entire closed domains. The verifier proves:
 
 - **Seven-dimensional interior pockets.** For two peak centres on grids $n \in \{16, 32, 64\}$, a full seven-parameter tick neighbourhood (five rates plus two spatial coordinates) is certified to lie strictly inside the unstable region, using endpoint eigenvalue monotonicity rather than dependency-inflated determinant intervals.
 - **Flip boundary transversality.** On each peak's centre-line, the boundary where $p(-1) = 0$ is localised by bracket search and certified by a Krawczyk step; the transversal derivative is strictly positive, confirming an interior flip.
 - **Fold loads.** The nonlinear flux $q(g) = g\left(1 + \frac{25}{3(1+g^2)}\right)$ has critical loads $S = 16/3$ (lower fold, a double root at $g=2$) and $S = 7\sqrt{7/3}/2$ (upper fold). Augmented systems pairing $q(g) - S = 0$ with $q'(g) = 0$ are certified at both folds, including a clipped-branch variant with a generalised segment Jacobian split at $g=2$. A singular fixed-load profile persists at the fold — the Krawczyk operator correctly returns "singular preconditioner" rather than promoting it to a certificate.
 - **PT-symmetric dimer.** Exact Hermite sign on discrete grids, a negative rectangle enclosure, a certified circle-section root, and an augmented exceptional-point (EP2) system with contraction norm $8/65$.
 - **Rejection controls.** Boundary contact, singular preconditioners, off-centre folds, and large boxes all correctly return "inconclusive" or "singular preconditioner" — the verifier cannot be fooled into certifying a non-contractive or non-inclusive image.
+
+### Hand argument: why two extremal pencils bound the box
+
+The pocket and closed-domain checks evaluate only two extremal pencils, so they rest on a monotonicity argument that the verifier does not check. The argument is as follows. The spatial modes are $k \in \{0, 1, 3\}$, the eigenvalues of the three-cell Laplacian with eigenvectors $(1,1,1)$, $(1,0,-1)$ and $(1,-2,1)$, as defined in [BOXES.md](../exact-torax-transport-boxes/BOXES.md). For mode $k$ the loss matrix is $A_k = \begin{pmatrix} u & -\gamma \\ -2\gamma & v \end{pmatrix}$ with $u = 1/8 + k(\nu_e + b) + \gamma$ and $v = 1/8 + k(\nu_i + b) + 2\gamma$. With $W = \operatorname{diag}(2, 1)$, the product $W A_k$ is symmetric, and the quadratic form splits as $2(1/8 + k(\nu_e + b)) z_e^2 + (1/8 + k(\nu_i + b)) z_i^2 + 2\gamma (z_e - z_i)^2$. Each rate therefore adds a positive semidefinite term, so by the min-max principle both ordered eigenvalues of $A_k$ increase weakly with each rate. The multiplier $f(\lambda) = (1 - (1 - \theta) h \lambda) / (1 + \theta h \lambda)$ decreases in $\lambda$ and increases in $\theta$. Low rates with high $\theta$ thus bound every multiplier from above, and high rates with low $\theta$ bound every multiplier from below. Those are the two extremal pencils the code checks exactly.
+
+The coefficient $2$ in the explicit-side diagonal check is not a fourth mode. It is the middle cell's Laplacian diagonal entry, so the diagonal of the matrix built with coefficient $2$ gives the largest diagonal entries of the full loss matrix. That check tests nonnegativity of the explicit-side diagonal in the original coordinates. The spectral checks use modes $0$, $1$ and $3$.
 
 ## Certificate B: Matrix & Cross-Diffusion Turing Instability
 
@@ -37,11 +45,11 @@ for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
 done
 ```
 
-All three flag configurations exit $0$ with byte-identical stdout for each script.
+All three flag configurations exit $0$ with byte-identical stdout for each script. The path-scoped workflow `.github/workflows/verify-krawczyk-matrix-diffusion-certificates.yml` runs the same loop on Python 3.11, 3.12 and 3.13, compares the three outputs byte for byte per script, and checks the SHA-256 values below against the files.
 
 SHA-256:
 
-- `verify_krawczyk_interior_certificates.py`: `f370e9889c44ed18a6ef87f175f84587ca5c12d087b2df8a71906dabfcdb7e23`
+- `verify_krawczyk_interior_certificates.py`: `421f08b860597fa47974ac2e27dc872f472c45282fb9c0961a8fdbcc9c5fba1b`
 - `verify_matrix_cross_diffusion_turing.py`: `fd127d4bb9d772d455ff8d91170d32f337c33845718d8a566644885346ef2942`
 
 ## Scope
