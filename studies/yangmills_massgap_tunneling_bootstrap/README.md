@@ -4,7 +4,7 @@
 
 Non-compact flat valleys and exponentially small barrier splittings break floating-point spectral solvers from opposite ends. In the spatially homogeneous two-dimensional $SU(2)$ Yang–Mills mechanics Hamiltonian
 $$H_{\mathrm{YM}} = p_x^2 + p_y^2 + x^2 y^2,$$
-the potential vanishes along the entire $x$- and $y$-axes, yet quantum confinement forces a purely discrete spectrum with a strictly positive mass gap $\Delta E = E_1 - E_0 > 0$ (Simon 1983). In the one-dimensional symmetric double-well
+the potential vanishes along the entire $x$- and $y$-axes, yet quantum confinement forces a purely discrete spectrum with a strictly positive spectral gap $\Delta E = E_1 - E_0 > 0$ (Simon 1983). In the one-dimensional symmetric double-well
 $$H_{\mathrm{DW}}(a) = p^2 + (x^2 - a^2)^2,$$
 instanton tunnelling splits the even ground state $E_0^{(+)}$ and the odd first excited state $E_1^{(-)}$ by $\Delta E_{\mathrm{tun}}(a) \sim e^{-4 a^3 / 3}$; by $a = 3$, the splitting sits at $4.49 \times 10^{-14}$ against eigenvalues near $5.94$, so standard IEEE-754 double precision loses almost all significant digits and frequently flips the sign of $E_1^{(-)} - E_0^{(+)}$ altogether.
 
@@ -14,7 +14,7 @@ This study provides self-contained, zero-float exact rational ($\mathbb{Q}$) spe
 
 ### 1. Certified Spectral Bracket for the $x^2y^2$ Yang–Mills Quantum-Mechanics Model ($H_{\mathrm{YM}} = p_x^2 + p_y^2 + x^2 y^2$)
 
-Under the dihedral symmetry group $D_4$ acting on $(x, y)$, $L^2(\mathbb{R}^2)$ decomposes into five irreducible representations: $A_1$ (even–even, $x \leftrightarrow y$ symmetric), $A_2$ (odd–odd, antisymmetric), $B_1$ (even–even, antisymmetric), $B_2$ (odd–odd, symmetric), and the doubly degenerate vector sector $E$ (odd–even $\oplus$ even–odd). An unconditional proof of the global mass gap must certify not only that $E_0(A_1) < E_0(E)$, but also that every other sector floor and the first excited state within $A_1$ lie strictly above $E_0^{\mathrm{UB}}(E)$.
+Under the dihedral symmetry group $D_4$ acting on $(x, y)$, $L^2(\mathbb{R}^2)$ decomposes into five irreducible representations: $A_1$ (even–even, $x \leftrightarrow y$ symmetric), $A_2$ (odd–odd, antisymmetric), $B_1$ (even–even, antisymmetric), $B_2$ (odd–odd, symmetric), and the doubly degenerate vector sector $E$ (odd–even $\oplus$ even–odd). Certifying the global spectral gap for this model must show not only that $E_0(A_1) < E_0(E)$, but also that every other sector floor and the first excited state within $A_1$ lie strictly above $E_0^{\mathrm{UB}}(E)$.
 
 | Spectral quantity | Exact certified lower bound | Exact certified upper bound | Certification mechanism |
 | :--- | :--- | :--- | :--- |
@@ -68,7 +68,7 @@ Across the **two adversarial families with an exact-$\mathbb{Q}$ counterpart** (
 - **Graded diagonal congruence & Sylvester/Bareiss algebra (Theorems 12–19):** Exact quadratic-form congruence, forward and division-free converse PD preservation ($M \succ 0 \iff D M D \succ 0$), exact $2\times 2$ and $3\times 3$ congruence determinant laws, facial-reduction Cholesky congruence ($Q Y_t Q^T \succeq 0$), exact $2\times 2$ Bareiss–Sylvester criterion, and $2\times 2$ Courant–Fischer upper bound certification.
 - **Operator enclosure, deflation & Weyl duality (Theorems 20–25):** Division-free Newton–Schulz inverse lower bound ($G^{-1} \succeq 2K - K G K$), Gershgorin diagonal dominance PSD enclosure, rank-1 and rank-2 Weyl deflation positivity, Weyl-algebra dual certificate soundness, and symmetrised KMS contraction identity.
 
-Scope note: the Lean development proves the underlying exact finite-dimensional algebraic, congruence, deflation, and spectral-ordering laws over $\mathbb{Z}$; the infinite-dimensional continuum bridge (self-adjointness, $D_4$ decomposition, Dirichlet–Neumann bracketing on $[-L, L]^2$, and standard Weyl-algebra operator representation) follows established functional-analytic results (Simon 1983; Kato 1949; Bazley & Fox 1961), while every rational certificate matrix and polynomial identity is audited exactly by the Python/C11 verifiers. The certified bracket is therefore a computer-assisted rigorous result conditional on that unformalised operator theory.ited directly by the independent zero-float Python and C11 verifiers.
+Scope note: the Lean development proves the underlying exact finite-dimensional algebraic, congruence, deflation, and spectral-ordering laws over $\mathbb{Z}$; the infinite-dimensional continuum bridge (self-adjointness, $D_4$ decomposition, Dirichlet–Neumann bracketing on $[-L, L]^2$, and standard Weyl-algebra operator representation) follows established functional-analytic results (Simon 1983; Kato 1949; Bazley & Fox 1961), while every rational certificate matrix and polynomial identity is audited exactly by the Python/C11 verifiers. The certified bracket is therefore a computer-assisted rigorous result conditional on that unformalised operator theory.
 
 ## Reproducing Everything Locally
 
@@ -83,7 +83,7 @@ bash studies/yangmills_massgap_tunneling_bootstrap/check.sh
 2. Cryptographic manifest check (`sha256sum -c SHA256SUMS`).
 3. Compilation of `c/ym_massgap_cert.c` under both `-std=c11 -O2 -Wall -Wextra -Werror` and `-std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Werror`.
 4. **5-way byte-for-byte parity** (`cmp -s`) across `python3 -I -B`, `python3 -I -O -B`, `python3 -I -B -W error`, C11 `-O2`, and C11 `ASan/UBSan`.
-5. C11 Graded Diagonal Congruence Bareiss benchmark (`16/16` PD agreement, `>= 3×` speedup and bit-width reduction).
+5. C11 Graded Diagonal Congruence Bareiss benchmark (`16/16` PD agreement, `>= 3x` bit-width reduction).
 6. **22-mutation adversarial test suite** (`tests/test_massgap_mutations.py`, `22/22` killed across all three isolated Python modes and C11) plus `--verify-only` internal-consistency checking of the Wilkinson–tunnelling cliff counters and re-run of `24` stored challenge matrices.
 7. Pure-`Init` Lean `4.36.0` build (`lake build MassGapTunnelingCerts && lake build VerifyAxioms`), external kernel verification (`leanchecker --fresh`), and strict axiom check (`VerifyAxioms.lean`).
 

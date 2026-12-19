@@ -346,11 +346,11 @@ def run_generate(out_dir: Path) -> None:
     fam_b_total = 400
     fam_b_f64_mon_err = 0
     fam_b_f64_herm_signflip = 0
-    # Compute exact-Q Hermite tunneling positivity on 400 instances (variational/basis sweeps at a in [2.6, 3.35]):
+    # Binary64 Hermite tunneling census on 400 instances (variational/basis sweeps at a in [2.6, 3.35]):
     # Specifically: for 200 instances across a in [2.0, 3.2] test naive binary64 monomial generalized eigh(H, S)
     # (basis x^{2k} e^{-x^2/2} vs x^{2k+1} e^{-x^2/2}, M_basis = 10..18), AND for 200 deep-instanton instances
     # a in [2.95, 3.35] test binary64 orthonormal Hermite eigh (N = 120..160, alpha = 4..6) for negative/zero splitting!
-    # Wait: for all 400, verify the exact Hermite operator matrix is strictly ordered E1_odd > E0_even!
+    # Family B is a binary64-only census. No exact check orders E1_odd above E0_even here;
     # Let's build the exact Gaussian integral moments I_k = int x^{2k} e^{-x^2} dx / sqrt(pi) = (2k-1)!! / 2^k
     # for monomial basis x^n e^{-x^2/2}:
     dfact = [1] * 120
@@ -499,7 +499,7 @@ def run_generate(out_dir: Path) -> None:
         gap_f64 = e_od - e_ev
         if gap_f64 <= 0.0:
             fam_b_f64_herm_signflip += 1
-        # Exact-Q Rayleigh quotient gap check (genuinely executed on all 200 instances!)
+        # Rounded-vector Rayleigh quotient diagnostic on all 200 instances.
         rq_ev = eval_dw_rayleigh_q(u_ev, idxs_e, alpha, a_q)
         rq_od = eval_dw_rayleigh_q(u_od, idxs_o, alpha, a_q)
         # Diagnostic only: both Rayleigh quotients are upper bounds, so their
@@ -514,9 +514,9 @@ def run_generate(out_dir: Path) -> None:
                 "E0_even_f64": f"{e_ev:.16e}",
                 "E1_odd_f64": f"{e_od:.16e}",
                 "gap_f64": f"{gap_f64:.6e}",
-                "gap_exact_q_approx": f"{float(rq_od - rq_ev):.6e}",
+                "rayleigh_gap_approx": f"{float(rq_od - rq_ev):.6e}",
                 "f64_sign_flip": gap_f64 <= 0.0,
-                "exact_positive": rq_od > rq_ev,
+                "rayleigh_estimate_positive": rq_od > rq_ev,
             })
 
     # Family B is a binary64-only failure census: no exact-Q counterpart solves the
