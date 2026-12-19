@@ -4,14 +4,15 @@ import Init
 # H4IsotropyCert — exact algebraic certificate for the 600-cell / H4 B6 cancellation
 # and the observer-patch-holography (OPH) finite-screen physics audit.
 
-Pure-`Init` Lean 4 (v4.36.0), zero external dependencies.  Every identity below is a
-rational identity cleared to exact integer arithmetic and proved by `decide` (kernel
-computation) or by purely algebraic rearrangement (no large numerals are ever
-computed), so the certificate is complete by construction: every theorem is closed by
-kernel computation alone, with no placeholders and no native code generation, and no
-axioms beyond `[propext, Classical.choice, Quot.sound]` (most theorems use none).
-The companion `verify.py` proves the same facts geometrically in exact `Q(√5)` arithmetic;
-this file certifies the rational core algebraically.
+Pure-`Init` Lean 4 (v4.36.0), zero external dependencies.  Scope, stated
+plainly: this file certifies only the arithmetic of the stated
+coefficients and counts.  It does not formalise the icosians, the
+spherical design, the stationarity law or the holonomy; those are
+checked geometrically in the companion `verify.py` in exact `Q(√5)`
+arithmetic.  Twenty of the 27 theorems are `by decide` on small integer
+literals; the rest are algebraic rearrangement.  No placeholders, no
+native code generation, and no axioms beyond
+`[propext, Classical.choice, Quot.sound]` (most theorems use none).
 
 ## 1. Icosahedral B6 cancellation (ports / seams / faces hop orbits)
 
@@ -136,13 +137,17 @@ theorem flat_deficit : ∀ r ∈ ([1, 2] : List Int), (6 * r) * (6 * r) = (6 - 0
 theorem deficit_linear : ∀ r ∈ ([1, 2] : List Int), 6 * r - 5 * r = r := by decide
 
 /-!
-## 3. Dimension exclusion for compact simple Lie algebras of dimension ≤ 12
+## 3. Dimension arithmetic for the simple dimensions 3, 8 and 10
 
 The compact simple Lie algebras of dimension at most 12 are su(2) (dim 3), su(3) (dim 8)
-and so(5) ≅ sp(2) (dim 10).  The trichotomy arithmetic used by the audit: dimension 11
-forces the product su(2)×su(3) (11 = 3+8, the unique two-simple decomposition), and
-dimension 12 is never simple and never a product of two or three simple factors —
-it decomposes as 3+3+3+3 (four su(2)) or, with a u(1) factor, as 1+3+8.
+and so(5) ≅ sp(2) (dim 10).  This section checks arithmetic about that
+list only: neither 11 nor 12 is in it, 11 = 3+8 is the unique sum of two
+listed dimensions, and 12 is not a sum of two or three listed dimensions.
+That is not a classification of decompositions once u(1) factors are
+allowed: 12 also decomposes as 1+1+10, 1+1+1+1+8 and 3+3+3+1+1+1, and
+11 as 1+10, none of which these theorems exclude.  The two decompositions
+of 12 recorded below, 3+3+3+3 and 1+3+8, are examples, not an exhaustive
+list.  No README claim rests on this section.
 -/
 
 -- The compact simple dimensions ≤ 12.
@@ -171,7 +176,7 @@ theorem twelve_no_pair :
 theorem twelve_no_triple :
     (triples simpleDims simpleDims simpleDims |>.filter fun (a, b, c) => a + b + c == 12) = [] := by decide
 
--- The two decompositions of 12 used by the trichotomy: four su(2) factors, or u(1)+su(2)+su(3).
+-- Two decompositions of 12, recorded as examples: four su(2) factors, and u(1)+su(2)+su(3).
 theorem twelve_four_su2 : 3 + 3 + 3 + 3 = 12 := by decide
 theorem twelve_u1_su2_su3 : 1 + 3 + 8 = 12 := by decide
 

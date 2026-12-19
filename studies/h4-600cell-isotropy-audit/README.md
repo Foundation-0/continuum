@@ -1,14 +1,27 @@
 # H4 / 600-cell isotropy audit
 
-Three exact certificates, one geometric core. The 600-cell's 120 icosians in Z[φ]⁴ form a
-spherical 11-design — its projected 3D hop stencil cancels the degree-6, -8 and -10
-anisotropies exactly (B₆ = B₈ = B₁₀ = 0) — and the same icosahedral arithmetic that makes
-the stencil isotropic also fixes the finite-screen stationarity law and constrains which
-global gauge group a seam net can holographically encode. Everything below is proved twice:
-algebraically in `H4IsotropyCert.lean` (pure-`Init` Lean 4.36.0, kernel-checked by
-`leanchecker --fresh`) and geometrically in `verify.py` (exact Q(√5) arithmetic, 85/85
-checks). No `sorry`, no `native_decide`, no axioms beyond `[propext, Classical.choice,
-Quot.sound]`.
+The 600-cell's 120 icosians in Z[φ]⁴ form a spherical 11-design. Its
+projected 3D hop stencil cancels the degree-6, -8 and -10 anisotropies
+exactly (B₆ = B₈ = B₁₀ = 0). The same icosahedral arithmetic is then read
+against a finite seam-net screen and a gauge-group question. Those two
+readings are interpretation, stated in sections 2 and 3.
+
+What each part checks, stated plainly:
+
+- `verify.py` does the geometric work in exact Q(√5) arithmetic: the
+  design, the stencil moments, the screen counts and the holonomy. It
+  passes 85 checks standalone. Six further checks need carrier records
+  from an external repository, run only with `--oph-repo`, and are
+  reported as skipped in a standalone run.
+- `H4IsotropyCert.lean` (pure-`Init` Lean 4.36.0) certifies only the
+  arithmetic of the stated coefficients and counts: that the quoted
+  beta values cancel at the quoted weights, the cut-count witness, the
+  record count 775,200, the deficit identities, and the dimension list
+  arithmetic. It does not formalise the icosians, the design, the
+  stationarity law or the holonomy. Twenty of its 27 theorems are
+  `by decide` on small integer literals. No `sorry`, no
+  `native_decide`, and CI requires every theorem to report only axioms
+  from `[propext, Classical.choice, Quot.sound]`.
 
 ## 1. Spherical design and stencil isotropy
 
@@ -31,7 +44,12 @@ The lower coefficients C₄ = −1/20 and B₀ = 1/840 are orbit-independent (an
 resp. 6-design), so every mix preserves them. The full 600-cell stencil is SO(4)-isotropic
 through k¹⁰; the projected 3D stencil kills B₆, B₈ and B₁₀ simultaneously.
 
-## 2. Finite Jacobson stationarity on the OPH screen
+## 2. Finite Jacobson stationarity on the OPH screen (interpretation)
+
+OPH is observer-patch holography. This section reads the seam-net counts
+in that frame. The counts themselves are checked in `verify.py`; the
+stationarity reading is interpretation, and the Lean file checks only
+the cut-count arithmetic behind it.
 
 On the product (opening) ensemble of the level-0 seam-net screen — 20 icosahedral homes, 30
 seams, 12 pentagonal corners — the exact first variation of S + K along a fixed-volume
@@ -49,10 +67,12 @@ configurations (0,1,1,1) and (1,1,1,1) differ by one cut, giving
 
 > d(S+K)[e_0111 − e_1111] = ln 5 ≠ 0
 
-The openness term K is cut-blind — it depends only on region volume, not on where the cut
-falls — so the entire variation lives in S. The discrete area deficit on the seam net is
+The openness term K is cut-blind: it depends only on region volume, not on where the cut
+falls, so the entire variation lives in S. The discrete area deficit on the seam net is
 linear in the radius (A_flat − A_cone = r per enclosed π/3 defect), not cubic as smooth
-curvature would give.
+curvature would give. The geometric statement behind the deficit is
+checked in `verify.py`, and part of it only with `--oph-repo`; the Lean
+file checks the arithmetic identities (5r)² = 5(5r²) and 6r − 5r = r.
 
 ## 3. Global gauge-group holonomy
 
@@ -68,10 +88,17 @@ indistinguishable by this observable.
 
 ```bash
 lake build
+lake env lean VerifyAxioms.lean                 # #print axioms for every theorem
 lake env leanchecker --fresh H4IsotropyCert    # independent kernel re-check
-lake env leanchecker --fresh VerifyAxioms       # prints #print axioms for every theorem
-python3 -I -B verify.py                         # 85/85 exact-arithmetic checks
+python3 -I -B verify.py                         # 85/85 exact-arithmetic checks, 6 skipped
+python3 -I -B verify.py --cert /tmp/cert.json   # then: cmp /tmp/cert.json CERT.json
+sha256sum -c SHA256SUMS
 ```
 
 `verify.py` runs identically under `-I -B`, `-I -O -B` and `-I -B -W error` (matching
 SHA-256 across all three). Six upstream-carrier checks are skipped without `--oph-repo`.
+`CERT.json` is the standalone certificate, so the replay can be compared
+byte for byte. CI runs the build, the axiom audit, `leanchecker --fresh`
+and the three interpreter modes on every change to this directory.
+
+Licence: MIT for code, CC BY 4.0 for prose.
