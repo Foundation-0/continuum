@@ -74,7 +74,7 @@ The sharp split between `f64_eci_inv_201pt` (`501` errors) and `f64_eci_solve_20
 
 The split between fast fixed-precision approximation and exact rational boundary certification has a precise antecedent in classical algebraic analysis, though its domain differs cleanly from floating-point matrix algebra. In *al-Mu'adalat*, Sharaf al-Din al-Tusi isolated positive-root existence for cubic equations by testing the exact algebraic discriminant at the stationary point—a direct structural ancestor of testing the exact quadratic existence discriminant in `S2_ACPF2` and Sturm–Habicht root-counting in `S3_ORB` rather than trusting an iterative root-finder near a double root. Al-Samaw'al (*al-Bahir*) developed exact rational polynomial manipulation, while Jamshid al-Kashi (*Miftah al-Hisab*) worked explicitly across the boundary between exact rational expressions and truncated sexagesimal/decimal fixed-place representations. The boundary of that parallel should be kept explicit: classical treatises did not formulate IEEE-754 binary64 backward-error envelopes, Householder tridiagonalization rounding, or Rump's shifted-Cholesky matrix tube; those belong to modern numerical linear algebra.
 
-## Scope, Limitations, and Off-Host Cloud Execution Manifests
+## Scope and Limitations
 
 - **Grid topologies:** `S2_IEEE14` and `S2_IEEE30` use the canonical 20-branch and 41-branch IEEE topologies augmented with one stiff substation tie; `S2_IEEE57` and `S2_IEEE118` use deterministic meshed 57-bus and 118-bus corridor graphs rather than full MATPOWER branch tables (tagged explicitly in `w2_10600_benchmark_report.json`).
 - **Orbital grid alignment:** Because `ST2` and `ST4` place closest approach at half-integer ticks $k + 1/2$, a 201-point uniform grid on $[0, 10]$ (step `0.05 s`) samples $t^\star$ directly, which is why `f64_eci_solve_201pt` records zero errors here; shifting $t^\star$ off-grid reproduces discrete misses on any finite uniform sample grid, whereas continuous-time Sturm–Habicht remains exact for arbitrary rational $t^\star \in [t_0, t_1]$.
@@ -84,7 +84,7 @@ The split between fast fixed-precision approximation and exact rational boundary
 
 ```bash
 cd studies/binary64-cliff-atlas-w2
-./check.sh          # SHA256SUMS, static AST/C11 hygiene, 5-way parity (168 + 10,600), 36 mutants, 16-shard dry run
+./check.sh          # SHA256SUMS, static AST/C11 hygiene, 5-way parity (168 + 10,600), 36 mutants
 ./check.sh --scipy  # Additionally runs live NumPy/SciPy differential benchmark across all 10,600 cases
 ```
 
@@ -92,7 +92,7 @@ cd studies/binary64-cliff-atlas-w2
 
 - `exact_tier2_core.h`, `exact_tier2_core.c` — Zero-float, zero-heap ISO C11 arbitrary-precision exact rational certifier ($LDL^\top$/Bunch–Kaufman, Kron/DC M-matrix, 2-bus AC-PF, Sturm–Habicht).
 - `exact_cliff_guard.c` — Adaptive two-tier C11 guard (Tier 1 Rump/Bernstein fast float64 filter + Tier 2 exact escalation) and latency benchmark harness.
-- `exact_cliff_guard.py` — Independent stdlib-only, zero-float generator and exact verifier for all 10,600 cases (`golden_w2_certificate.txt` + full + shards).
+- `exact_cliff_guard.py` — Independent stdlib-only, zero-float generator and exact verifier for all 10,600 cases (`golden_w2_certificate.txt` + full set).
 - `compare_scipy_w2.py` — Live NumPy/SciPy observable audit (`dsyevd`, `dsyevr`, `dpotrf`, Newton–Raphson, 5 orbital pipelines, latency) with fail-closed kill gates.
 - `test_mutations_w2.py` — 36-mutant adversarial suite verifying 100% kill rate across 3 isolated Python modes, C11 `-O3`, and C11 ASan/UBSan.
 - `golden_w2_certificate.txt` — 168-case stratified golden manifest across all 14 sub-suites.

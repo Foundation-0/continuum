@@ -839,9 +839,7 @@ def run_benchmark(study_dir, out_report_path, bench_reps=60):
                 "wall_seconds": round(time.perf_counter() - t_start, 2),
                 "execution_mode": "local_low_ram_c11_and_scipy",
                 "cloud_offhost_note": (
-                    "Off-host Daytona/Baseten API tokens were not provisioned in the active shell "
-                    "environment; full 10,600-case exact C11 + live SciPy benchmark executed locally "
-                    "under <250 MiB RSS ($0.00 spend)."
+                    "Off-host execution was not used: the full 10,600-case exact C11 + live SciPy benchmark executed locally under <250 MiB RSS ($0.00 spend)."
                 ),
             },
             "verification_digest": {

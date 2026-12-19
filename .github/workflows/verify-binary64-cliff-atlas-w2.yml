@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run full stdlib + C11 O3 + ASan/UBSan + mutation + shard check
+      - name: Run full stdlib + C11 O3 + ASan/UBSan + mutation
         working-directory: studies/binary64-cliff-atlas-w2
         shell: bash
         run: |
