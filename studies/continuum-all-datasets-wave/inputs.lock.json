@@ -1,0 +1,405 @@
+{
+  "schema": "continuum-all-datasets-wave/inputs-lock/v1",
+  "about": "Expected content of every local input read by `make replay`, checked before extraction, and the expected extracted tables, checked after. Paths are relative to CONTINUUM_DATA_ROOT (base \"data\") or CONTINUUM_MODEL_DIR (base \"model\"). A null sha256 is not yet pinned and blocks the replay until a maintainer records it with scripts/inputs_lock.py --record.",
+  "measured_with": {
+    "python": "3.12",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "tokenizers": "0.23.3"
+  },
+  "inputs": [
+    {
+      "id": "malecns/body-annotations",
+      "streams": [
+        "D1"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "hf-datasets/flyem-male-cns-v1/body-annotations-male-cns-v1.0-minconf-0.5.feather",
+      "sha256": null,
+      "access": "public",
+      "origin": "FlyEM male CNS connectome v1.0 (Janelia) Arrow feather export. The exact download source was not recorded by the measured run; the reader checks the row counts 25,568,639 / 211,577 / 1,835,518."
+    },
+    {
+      "id": "malecns/body-neurotransmitters",
+      "streams": [
+        "D1"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "hf-datasets/flyem-male-cns-v1/body-neurotransmitters-male-cns-v1.0.feather",
+      "sha256": null,
+      "access": "public",
+      "origin": "FlyEM male CNS connectome v1.0 (Janelia) Arrow feather export. The exact download source was not recorded by the measured run; the reader checks the row counts 25,568,639 / 211,577 / 1,835,518."
+    },
+    {
+      "id": "malecns/connectome-weights",
+      "streams": [
+        "D1"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "hf-datasets/flyem-male-cns-v1/connectome-weights-male-cns-v1.0-minconf-0.5-significant-only.feather",
+      "sha256": null,
+      "access": "public",
+      "origin": "FlyEM male CNS connectome v1.0 (Janelia) Arrow feather export. The exact download source was not recorded by the measured run; the reader checks the row counts 25,568,639 / 211,577 / 1,835,518."
+    },
+    {
+      "id": "wave9/eumemic_gaia_dr4_readiness",
+      "streams": [
+        "D2"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "hf-datasets/wave9-fly-connectome-exoplanets-20261125/clones/exoplanets-frontier/results/eumemic_gaia_dr4_readiness.csv",
+      "sha256": "f332cf6c2140de2cd9e3c9eaf443d1d1d9eada981cbdbfbc57df3b9471361746",
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers."
+    },
+    {
+      "id": "heritage/qdl-master-catalog",
+      "streams": [
+        "D3"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "hf-datasets/islamic-scientific-heritage-text/catalogs_and_indexes/british_library_qdl_master_catalog/bl_qdl_master_catalog.jsonl",
+      "sha256": null,
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers."
+    },
+    {
+      "id": "heritage/discipline-texts",
+      "streams": [
+        "D3"
+      ],
+      "base": "data",
+      "kind": "tree",
+      "path": "hf-datasets/islamic-scientific-heritage-text",
+      "glob": "0*/**/*.jsonl",
+      "sha256": null,
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers. Pinned as a tree digest over every file matching the glob that the reader scans."
+    },
+    {
+      "id": "bayt/arabic-lexicon-certificate",
+      "streams": [
+        "D3"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "hf-datasets/bayt-al-hikma-ref/arabic-lexicon/arabic_lexicon_certificate.json",
+      "sha256": "96d855fac3d017f716adf67f4d8af1a6eb8b620372b93ae5a945ee6a1da62586",
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers."
+    },
+    {
+      "id": "e5-small/tokenizer.json",
+      "streams": [
+        "D3"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": ".cache/huggingface/hub/models--intfloat--multilingual-e5-small/snapshots/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json",
+      "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "access": "public",
+      "origin": "https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json"
+    },
+    {
+      "id": "e5-small/model.safetensors",
+      "streams": [
+        "D3"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": ".cache/huggingface/hub/models--intfloat--multilingual-e5-small/snapshots/614241f622f53c4eeff9890bdc4f31cfecc418b3/model.safetensors",
+      "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+      "access": "public",
+      "origin": "https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/model.safetensors"
+    },
+    {
+      "id": "bayt/readme",
+      "streams": [
+        "D4a"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "hf-datasets/bayt-al-hikma-ref/README.md",
+      "sha256": null,
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers."
+    },
+    {
+      "id": "smollm2-135m/config.json",
+      "streams": [
+        "D4a"
+      ],
+      "base": "model",
+      "kind": "file",
+      "path": "config.json",
+      "sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+      "access": "public",
+      "origin": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/blob/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/config.json"
+    },
+    {
+      "id": "smollm2-135m/tokenizer.json",
+      "streams": [
+        "D4a"
+      ],
+      "base": "model",
+      "kind": "file",
+      "path": "tokenizer.json",
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "access": "public",
+      "origin": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/blob/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/tokenizer.json"
+    },
+    {
+      "id": "smollm2-135m/model.safetensors",
+      "streams": [
+        "D4a"
+      ],
+      "base": "model",
+      "kind": "file",
+      "path": "model.safetensors",
+      "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "access": "public",
+      "origin": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/blob/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/model.safetensors"
+    },
+    {
+      "id": "rope-dpcm/smollm-diagnostics",
+      "streams": [
+        "D4b"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/pc-wsc-rope-dpcm/studies/rope_dpcm/results/smollm.json",
+      "sha256": "dbb39307487cef4a29e21f8d8daeded705ddb9e6dd6bbf0e6ab56b12bb0c18a2",
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers."
+    },
+    {
+      "id": "siliquant/smollm2-135m-weights-report",
+      "streams": [
+        "D4b"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/siliquant-gguf/benchmarks/pcwsc-w-smollm2-135m.json",
+      "sha256": "c996148535b51736f54d3f1ecc209ec9f620e0c365ced5ef888408c4f333da3d",
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers."
+    },
+    {
+      "id": "verge/__init__.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/__init__.py",
+      "sha256": "42d121947ac60eff2f5ce10906d8524f659b97198d472695222cd967e4a127b5",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/__init__.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/ef_compression.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/ef_compression.py",
+      "sha256": "2057225ea3dddef4fdf4ee8e14d7f88d532d28d7bdd4a7a5c8d73bbd7e3de200",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/ef_compression.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/exact.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/exact.py",
+      "sha256": "389a90c1f735660532c20dea82a512507298db028ae3167907e4cf2cc3a0e084",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/exact.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/lakatos.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/lakatos.py",
+      "sha256": "e9ce4d148d753638ad9d2b43f18a7924abb7e4cf2d4ecbb73d6f216c7717f163",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/lakatos.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/lattices.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/lattices.py",
+      "sha256": "6f2d439fed05200b975ded1d99b80e124f931aa84b9ddecd9fa122d922f2130e",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/lattices.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/periodic.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/periodic.py",
+      "sha256": "1a032c6e72f549fb122d49ac2d0a86f40b53d72b39a6c68cc8176e449dbb7712",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/periodic.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/reverse_math.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/reverse_math.py",
+      "sha256": "f967e04d8dda1095c6de61102c7486704959eb97f8452e4f33469059dfb6f087",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/reverse_math.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/stability.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/stability.py",
+      "sha256": "ccab4664ed96f7656745944df86e0d08fc49f467aab9a1faa2ee87382b5614e5",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/stability.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "verge/symbol.py",
+      "streams": [
+        "D5"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/verge-stability/verge/symbol.py",
+      "sha256": "f3b2974e22f6f71d10f6b253c4ae2afbe17ec8e6ff0e44dff5273af22174f57f",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/verge/blob/b422c9a18c282e6933b99b51443a0f3564487e34/verge/symbol.py (git clone https://github.com/Foundation-0/verge Projects/verge-stability && git -C Projects/verge-stability checkout b422c9a18c282e6933b99b51443a0f3564487e34)"
+    },
+    {
+      "id": "incentre-lattices/path",
+      "streams": [
+        "D5b"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/incentre-lattices/autoresearch-fold/best/path.npz",
+      "sha256": "510d0c79016068198b8f5af8b127067a200498557bcdb01e1da27ac4e78bddd5",
+      "access": "restricted",
+      "origin": "Restricted local copy held by the study maintainers. Not redistributed; request access from the Foundation-0 maintainers."
+    },
+    {
+      "id": "math0/mzv",
+      "streams": [
+        "D6"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/math0-openai-tensor-schanuel/dec12_engines/mzv/mzv.py",
+      "sha256": "3feefadff2d439e068eb8599f5c01939091c28eac562a0b65ce9c1fdfe40c3a1",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/math0/blob/306b407ffa05f583bb1910aa9dc69b709109688a/dec12_engines/mzv/mzv.py (git clone https://github.com/Foundation-0/math0 Projects/math0-openai-tensor-schanuel && git -C Projects/math0-openai-tensor-schanuel checkout 306b407ffa05f583bb1910aa9dc69b709109688a)"
+    },
+    {
+      "id": "hist0ria/jing-fang-table",
+      "streams": [
+        "D7"
+      ],
+      "base": "data",
+      "kind": "file",
+      "path": "Projects/hist0ria/excavations/jing-fang-table/jing_fang_table.json",
+      "sha256": "23d9c2458e7236137d403ca9d9b25da9c044a9bc62e08d0ae7f364dd13abc97b",
+      "access": "public",
+      "origin": "https://github.com/Foundation-0/hist0ria/blob/1baa646c6a93734420ef6eb13a73a97872a53742/excavations/jing-fang-table/jing_fang_table.json (git clone https://github.com/Foundation-0/hist0ria Projects/hist0ria && git -C Projects/hist0ria checkout 1baa646c6a93734420ef6eb13a73a97872a53742)"
+    }
+  ],
+  "streams": {
+    "D1": {
+      "shape": [
+        512,
+        16
+      ],
+      "sha256": "a6fb4c1b6890130efd3dbab394691b0bdd7b5637b45ada6999e3cf85823915b0"
+    },
+    "D2": {
+      "shape": [
+        2421,
+        14
+      ],
+      "sha256": "46ce6109b3a1cc9e368b0362fe71fab507e98e71c74041bc5d48486ae720a8e4"
+    },
+    "D3": {
+      "shape": [
+        384,
+        16
+      ],
+      "sha256": "f2e9ada976016320dfb3904f3d1abf875c647f6f40a3fa21c4264597b5803194",
+      "passages_sha256": "a25461db469b15d57e35c33bdf26c0bf0b63f45e70b6e26f44ac397f57f373cf"
+    },
+    "D4a": {
+      "shape": [
+        384,
+        32
+      ],
+      "sha256": "c1cb985316183f654326f21d214b6dc23f9b24f3022110f460fc03041703c074",
+      "tokens_sha256": "f299d3f69fb12e1ed5b015c31c4438ba335b4505fc5e4c283df1ece4bb439d3b",
+      "weights_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+    },
+    "D4b": {
+      "shape": [
+        90,
+        6
+      ],
+      "sha256": "16557f9b79acd53d21bb2ada3f801930deed1d9a8f7b7c7062a8382258c569ad"
+    },
+    "D5": {
+      "shape": [
+        500,
+        16
+      ],
+      "sha256": "72177cfc151b28fc966fabbce8455f168b821e00dd91c9276d1a004f1a65a5fc"
+    },
+    "D5b": {
+      "shape": [
+        793,
+        16
+      ],
+      "sha256": "e6f20329aeb58a81e3c83a9b667b2530c011b6738addfcc1d0383544fe765e34"
+    },
+    "D6": {
+      "shape": [
+        331,
+        16
+      ],
+      "sha256": "21ad5d1922038c3965b0be86174fc8667478534d7fba6f262f42fe863582d31b"
+    },
+    "D7": {
+      "shape": [
+        60,
+        10
+      ],
+      "sha256": "96d7030167696e9f6dcec9aad2aa92e5937dec3d7342cdd49c455ee24ac237d9"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+name = "quantum_bootstrap_certs"
+version = "0.1.0"
+defaultTargets = ["QuantumBootstrapCerts", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "QuantumBootstrapCerts"
+
+[[lean_lib]]
+name = "VerifyAxioms"

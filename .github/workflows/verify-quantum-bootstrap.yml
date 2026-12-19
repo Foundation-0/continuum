@@ -1,0 +1,193 @@
+name: Verify Quantum Bootstrap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "quantum_bootstrap/**"
+      - ".github/workflows/verify-quantum-bootstrap.yml"
+  pull_request:
+    paths:
+      - "quantum_bootstrap/**"
+      - ".github/workflows/verify-quantum-bootstrap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-python-c11:
+    name: Zero-Float Python + ISO C11 (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full zero-float Python, C11 -O2/ASan/UBSan, SHA256SUMS, and 18/18 mutation suite
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          HF_HUB_OFFLINE: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          bash quantum_bootstrap/check.sh
+
+      - name: Verify clean tree, CRLF, symlinks, and strict <800 KB file-size cap
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          import sys
+
+          root = Path("quantum_bootstrap")
+          max_bytes = 800_000
+          text_exts = {".py", ".c", ".h", ".lean", ".toml", ".sh", ".md", ".json"}
+          biggest = 0
+          for p in sorted(root.rglob("*")):
+              if p.is_symlink():
+                  raise SystemExit(f"Forbidden symlink: {p}")
+              if p.is_dir():
+                  if p.name in {"__pycache__", ".lake"}:
+                      raise SystemExit(f"Forbidden build/cache dir: {p}")
+                  continue
+              sz = p.stat().st_size
+              if sz > biggest:
+                  biggest = sz
+              if sz >= max_bytes:
+                  raise SystemExit(f"File exceeds {max_bytes} B cap: {p} ({sz} B)")
+              if p.suffix in text_exts or p.name in {"SHA256SUMS", "lean-toolchain"}:
+                  raw = p.read_bytes()
+                  if b"\r\n" in raw:
+                      raise SystemExit(f"CRLF detected in {p}")
+          print(f"QUANTUM_BOOTSTRAP_TREE_HYGIENE_OK (max_file_bytes={biggest})")
+          PY
+
+  verify-lean:
+    name: Pure-Init Lean 4.36.0 + leanchecker + Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Cache Lean 4.36.0 toolchain under ~/.elan
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.elan/toolchains/leanprover--lean4---v4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          LEAN_DIR="$HOME/.elan/toolchains/leanprover--lean4---v4.36.0"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Build, leanchecker --fresh, and audit axioms (<= {propext})
+        env:
+          LEAN_BIN_SHA256: "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+        run: |
+          set -euo pipefail
+          LEAN_DIR="$HOME/.elan/toolchains/leanprover--lean4---v4.36.0"
+          test -f "$LEAN_DIR/bin/lean" && ! test -L "$LEAN_DIR/bin/lean"
+          test -f "$LEAN_DIR/bin/lake" && ! test -L "$LEAN_DIR/bin/lake"
+          test -f "$LEAN_DIR/bin/leanchecker" && ! test -L "$LEAN_DIR/bin/leanchecker"
+          printf '%s  %s\n' "$LEAN_BIN_SHA256" "$LEAN_DIR/bin/lean" | sha256sum -c -
+          export PATH="$LEAN_DIR/bin:$PATH"
+          lean --version | grep -Fq "version 4.36.0,"
+
+          BUILD_DIR="${RUNNER_TEMP}/qb_lean_build"
+          rm -rf "${BUILD_DIR:?}"
+          cp -R quantum_bootstrap/lean "$BUILD_DIR"
+          cd "$BUILD_DIR"
+
+          set +e
+          lake build 2>&1 | tee "${RUNNER_TEMP}/lean_build.log"
+          LAKE_RC=${PIPESTATUS[0]}
+          set -e
+          if [ "$LAKE_RC" -ne 0 ]; then
+            echo "lake build failed with rc=$LAKE_RC" >&2
+            exit "$LAKE_RC"
+          fi
+
+          LEAN_PATH="$BUILD_DIR/.lake/build/lib/lean" leanchecker --fresh QuantumBootstrapCerts
+          LEAN_PATH="$BUILD_DIR/.lake/build/lib/lean" leanchecker --fresh VerifyAxioms
+
+          python3 -I -B - "${RUNNER_TEMP}/lean_build.log" "$BUILD_DIR" <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          log_text = Path(sys.argv[1]).read_text(encoding="utf-8")
+          build_dir = Path(sys.argv[2])
+
+          warnings = [ln for ln in log_text.splitlines() if "warning:" in ln.lower()]
+          if warnings:
+              raise SystemExit(f"Lean build emitted warnings: {warnings[:5]}")
+
+          src = (build_dir / "QuantumBootstrapCerts.lean").read_text(encoding="utf-8")
+          src_nc = re.sub(r"/-.*?-/", "", src, flags=re.DOTALL)
+          src_nc = re.sub(r"--[^\n]*", "", src_nc)
+          if re.search(r"\b(sorry|admit|axiom|native_decide)\b", src_nc):
+              raise SystemExit("Forbidden sorry/admit/axiom/native_decide token in Lean source")
+          thms = re.findall(r"^theorem\s+([A-Za-z0-9_']+)", src, re.MULTILINE)
+          if len(thms) != 14:
+              raise SystemExit(f"Expected 14 theorems, found {len(thms)}: {thms}")
+
+          allowed_axioms = {"propext"}
+          seen = {}
+          for m in re.finditer(r"'QuantumBootstrapCerts\.([^']+)' does not depend on any axioms", log_text):
+              seen[m.group(1)] = set()
+          for m in re.finditer(r"'QuantumBootstrapCerts\.([^']+)' depends on axioms: \[([^\]]*)\]", log_text):
+              axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+              seen[m.group(1)] = axs
+
+          missing = [t for t in thms if t not in seen]
+          if missing:
+              raise SystemExit(f"Missing #print axioms output for theorems: {missing}")
+
+          bad = {t: sorted(axs) for t, axs in seen.items() if not axs.issubset(allowed_axioms)}
+          if bad:
+              raise SystemExit(f"Disallowed axioms detected (allowed <= {sorted(allowed_axioms)}): {bad}")
+
+          manifest = json.loads((build_dir / "lake-manifest.json").read_text(encoding="utf-8"))
+          if manifest.get("packages"):
+              raise SystemExit(f"External Lean packages forbidden: {manifest['packages']}")
+
+          zero_ax = sum(1 for axs in seen.values() if not axs)
+          propext_only = sum(1 for axs in seen.values() if axs == {"propext"})
+          print(
+              f"QUANTUM_BOOTSTRAP_LEAN_OK (theorems={len(thms)}, "
+              f"zero_axioms={zero_ax}, propext_only={propext_only}, warnings=0, leanchecker_fresh=0)"
+          )
+          PY

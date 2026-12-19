@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="944"
+     viewBox="0 0 1260 944" role="img" aria-labelledby="title description">
+<title id="title">Reconstruction error by coding budget</title>
+<desc id="description">Nine step charts compare plain and adaptive low-rank codes,
+uniform quantization and single-precision SVD. A dot marks the fixed wrap code.</desc>
+<style>
+text { font-family: "DejaVu Sans", Arial, sans-serif }
+path { fill: none; stroke-linejoin: round; stroke-width: 2.7 }
+.grid { stroke: #d9e2ea; stroke-width: 1 }
+.plain { stroke: #104d89; stroke-width: 3.6 }
+.adaptive { stroke: #f18c24; stroke-dasharray: 6 5 }
+.uniform { stroke: #008369 }
+.svd32 { stroke: #905abc }
+.fixed { fill: #bd1749; stroke: white; stroke-width: 1.6 }
+</style>
+<rect width="1260" height="944" fill="white"/>
+<text x="55" y="41" font-size="29" fill="#122b45" font-weight="700" text-anchor="start">Reconstruction error by coding budget</text>
+<text x="55" y="72" font-size="17" fill="#486077" font-weight="400" text-anchor="start">Each step gives the lowest error within budget. Ratios compare the fixed code with the best plain code at the same cost.</text>
+<path class="plain" d="M55,107h41"/>
+<text x="107" y="113" font-size="17" fill="#122b45" font-weight="400" text-anchor="start">Plain dyadic</text>
+<path class="adaptive" d="M280,107h41"/>
+<text x="332" y="113" font-size="17" fill="#122b45" font-weight="400" text-anchor="start">Adaptive wraps</text>
+<path class="uniform" d="M540,107h41"/>
+<text x="592" y="113" font-size="17" fill="#122b45" font-weight="400" text-anchor="start">Uniform</text>
+<path class="svd32" d="M735,107h41"/>
+<text x="787" y="113" font-size="17" fill="#122b45" font-weight="400" text-anchor="start">SVD32</text>
+<circle class="fixed" cx="923" cy="107" r="6"/>
+<text x="940" y="113" font-size="17" fill="#122b45" font-weight="400" text-anchor="start">Fixed wraps (r, b, q) = (2, 3, 2)</text>
+<g transform="translate(24 519) rotate(-90)">
+<text x="0" y="0" font-size="17" fill="#122b45" font-weight="700" text-anchor="middle">Squared error / input energy</text>
+</g>
+<g transform="translate(89 183)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D1</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">FlyEM hubs</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">1.60× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<text x="-10" y="5.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">1</text>
+<path class="grid" d="M0,43.0h350"/>
+<text x="-10" y="48.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.75</text>
+<path class="grid" d="M0,86.0h350"/>
+<text x="-10" y="91.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.5</text>
+<path class="grid" d="M0,129.0h350"/>
+<text x="-10" y="134.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.25</text>
+<path class="grid" d="M0,172.0h350"/>
+<text x="-10" y="177.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0</text>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M220.23,41.30H247.02V75.79H262.72V107.42H273.87V123.32H282.53V136.85H289.60V146.71H295.58V155.10H300.76V162.06H305.33V166.06H309.42V168.59H313.12V169.87H316.50V170.93H319.61V171.53H322.48V171.78H325.16V171.95H327.67V172.00H350"/>
+<path class="uniform" d="M189.06,99.69H231.34V124.55H242.46V163.33H251.10V170.13H258.16V171.57H264.13V171.89H269.31V171.97H273.87V171.99H277.96V172.00H350"/>
+<path class="plain" d="M26.92,0.00H130.79V38.31H141.29V40.34H149.55V40.90H156.35V67.47H167.18V72.57H175.63V74.30H182.58V108.48H193.57V118.23H202.13V120.33H209.14V146.09H220.23V156.89H228.84V159.92H235.89V165.19H247.02V168.78H255.66V170.89H262.72V171.72H350"/>
+<path class="adaptive" d="M26.92,0.00H78.26V5.83H130.79V38.31H141.29V40.34H149.55V40.90H156.35V67.47H167.18V72.57H175.63V74.30H182.58V108.48H193.57V118.23H202.13V120.33H209.14V146.09H220.23V156.89H228.84V159.92H235.89V165.19H247.02V168.78H255.66V170.89H262.72V171.72H350"/>
+<circle class="fixed" cx="195.71" cy="85.82" r="5.5"/></g>
+<g transform="translate(486 183)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D2</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">TESS and Gaia</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">1.54× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<path class="grid" d="M0,43.0h350"/>
+<path class="grid" d="M0,86.0h350"/>
+<path class="grid" d="M0,129.0h350"/>
+<path class="grid" d="M0,172.0h350"/>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M224.88,57.94H251.66V82.90H267.37V102.06H278.52V118.94H287.17V133.96H294.24V144.89H300.22V155.03H305.41V162.59H309.98V167.53H314.07V169.98H317.77V171.61H321.14V171.93H324.25V172.00H327.13V172.00H350"/>
+<path class="uniform" d="M189.15,120.19H231.36V132.75H242.48V164.95H251.11V170.54H258.17V171.67H264.14V171.92H269.32V171.98H273.88V172.00H277.97V172.00H350"/>
+<path class="plain" d="M32.11,0.00H135.47V53.67H145.96V56.96H154.21V57.68H161.01V75.92H171.84V80.11H180.29V81.91H187.23V109.81H198.22V114.39H206.78V116.84H213.79V146.53H224.88V158.74H233.49V161.47H235.37V165.95H246.50V169.24H255.13V171.13H262.19V171.77H350"/>
+<path class="adaptive" d="M32.11,0.00H61.39V1.18H135.47V53.67H145.96V56.96H154.21V57.68H156.05V57.97H161.01V75.92H171.84V80.11H180.29V81.91H187.23V109.81H198.22V114.39H206.78V116.84H213.79V146.53H224.88V158.74H233.49V161.47H235.37V165.95H246.50V169.24H255.13V171.13H262.19V171.77H350"/>
+<circle class="fixed" cx="190.32" cy="76.02" r="5.5"/></g>
+<g transform="translate(883 183)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D3</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">Scientific heritage</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">1.43× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<path class="grid" d="M0,43.0h350"/>
+<path class="grid" d="M0,86.0h350"/>
+<path class="grid" d="M0,129.0h350"/>
+<path class="grid" d="M0,172.0h350"/>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M220.23,56.82H247.02V80.84H262.72V98.48H273.87V112.23H282.53V123.96H289.60V133.64H295.58V141.12H300.76V148.12H305.33V153.13H309.42V157.72H313.12V162.00H316.50V165.49H319.61V168.46H322.48V170.57H325.16V171.95H327.67V172.00H350"/>
+<path class="uniform" d="M189.06,110.43H231.34V148.98H242.46V167.71H251.10V171.07H258.16V171.79H264.13V171.95H269.31V171.99H273.87V172.00H277.96V172.00H350"/>
+<path class="plain" d="M26.92,0.00H130.79V54.47H141.29V55.96H149.55V56.56H156.35V70.59H167.18V73.12H175.63V75.49H182.58V104.81H193.57V109.33H202.13V111.03H209.14V139.34H220.23V144.14H228.84V147.01H235.89V163.69H247.02V168.60H255.66V170.82H262.72V171.67H268.70V171.67H350"/>
+<path class="adaptive" d="M26.92,0.00H130.79V54.47H141.29V55.96H149.55V56.56H156.35V70.59H167.18V73.12H175.63V75.49H182.58V104.81H193.57V109.33H202.13V111.03H209.14V139.34H220.23V144.14H228.84V147.01H235.89V163.69H247.02V168.60H255.66V170.82H262.72V171.67H268.70V171.67H350"/>
+<circle class="fixed" cx="191.15" cy="76.01" r="5.5"/></g>
+<g transform="translate(89 433)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D4a</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">RoPE keys</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">1.06× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<text x="-10" y="5.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">1</text>
+<path class="grid" d="M0,43.0h350"/>
+<text x="-10" y="48.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.75</text>
+<path class="grid" d="M0,86.0h350"/>
+<text x="-10" y="91.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.5</text>
+<path class="grid" d="M0,129.0h350"/>
+<text x="-10" y="134.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.25</text>
+<path class="grid" d="M0,172.0h350"/>
+<text x="-10" y="177.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0</text>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M197.37,18.21H224.17V30.06H239.88V39.59H251.04V48.68H259.69V57.22H266.76V65.63H272.75V73.78H277.93V81.47H282.50V88.73H286.59V95.56H290.29V101.87H293.67V107.88H296.77V113.50H299.65V118.98H302.33V124.26H304.84V129.30H307.19V134.10H309.41V138.70H311.51V142.68H313.50V146.40H315.40V149.95H317.20V153.17H318.93V156.08H320.58V158.79H322.17V161.23H323.69V163.65H325.15V165.83H326.57V167.50H327.93V169.05H329.25V170.15H330.52V171.17H331.75V172.00H350"/>
+<path class="uniform" d="M188.76,114.77H231.23V150.78H242.38V168.15H251.04V171.15H258.11V171.80H264.09V171.95H269.27V171.99H273.84V172.00H277.93V172.00H350"/>
+<path class="plain" d="M0.00,0.00H107.69V16.75H118.25V17.52H126.55V18.04H133.38V24.69H144.24V26.28H152.72V27.60H159.67V43.07H170.69V45.57H179.26V47.13H186.28V71.87H197.37V75.29H205.99V77.95H213.04V78.70H219.00V78.79H239.88V159.60H251.04V165.25H259.69V170.08H266.76V171.49H272.75V171.49H350"/>
+<path class="adaptive" d="M0.00,0.00H107.69V16.75H118.25V17.52H126.55V18.04H133.38V24.69H144.24V26.28H152.72V27.60H159.67V43.07H170.69V45.57H179.26V47.13H186.28V71.87H197.37V75.29H204.77V75.97H205.99V77.95H212.81V83.53H218.07V85.37H224.32V87.81H239.88V159.60H251.04V165.25H259.69V170.08H266.76V171.49H272.75V171.49H350"/>
+<circle class="fixed" cx="183.48" cy="39.22" r="5.5"/></g>
+<g transform="translate(486 433)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D4b</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">KV heads</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">4.72× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<path class="grid" d="M0,43.0h350"/>
+<path class="grid" d="M0,86.0h350"/>
+<path class="grid" d="M0,129.0h350"/>
+<path class="grid" d="M0,172.0h350"/>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M256.39,120.97H283.11V168.31H298.80V171.34H309.94V171.96H318.58V172.00H325.65V172.00H350"/>
+<path class="uniform" d="M190.70,111.81H231.89V138.81H242.88V166.44H251.43V170.73H258.44V171.70H264.37V171.93H269.52V171.98H274.06V172.00H278.13V172.00H350"/>
+<path class="plain" d="M78.70,0.00H168.14V113.47H178.33V119.06H186.39V120.51H193.07V158.95H203.73V165.67H212.08V167.78H218.96V168.15H229.87V169.82H234.35V170.04H238.37V171.34H245.35V171.79H253.91V171.81H260.92V171.94H350"/>
+<path class="adaptive" d="M78.70,0.00H107.40V1.91H168.14V113.47H178.33V119.06H186.39V120.51H193.07V158.95H203.73V165.67H212.08V167.78H218.96V168.15H229.87V169.82H234.35V170.04H238.37V171.34H245.35V171.79H253.91V171.81H260.92V171.94H350"/>
+<circle class="fixed" cx="216.48" cy="152.06" r="5.5"/></g>
+<g transform="translate(883 433)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D5</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">Brillouin surfaces</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">1.91× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<path class="grid" d="M0,43.0h350"/>
+<path class="grid" d="M0,86.0h350"/>
+<path class="grid" d="M0,129.0h350"/>
+<path class="grid" d="M0,172.0h350"/>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M220.23,127.29H247.02V146.32H262.72V156.13H273.87V163.00H282.53V169.39H289.60V170.58H295.58V171.20H300.76V171.60H305.33V171.86H309.42V171.92H313.12V171.96H316.50V171.97H319.61V171.99H322.48V171.99H325.16V172.00H327.67V172.00H350"/>
+<path class="uniform" d="M189.06,83.98H231.34V96.49H242.46V153.27H251.10V167.80H258.16V171.03H264.13V171.76H269.31V171.94H273.87V171.99H277.96V172.00H350"/>
+<path class="plain" d="M26.92,0.00H130.79V109.83H141.29V122.12H149.55V124.81H156.35V127.37H167.18V138.66H175.63V142.75H182.58V149.50H193.57V156.75H202.13V159.88H209.14V163.66H220.23V168.78H228.84V170.48H235.89V171.01H241.85V171.28H255.66V171.74H262.72V171.91H268.70V171.92H350"/>
+<path class="adaptive" d="M26.92,0.00H63.00V0.29H100.18V20.09H130.79V109.83H141.29V122.12H149.55V124.81H156.35V127.37H167.18V138.66H175.63V142.75H182.58V149.50H193.57V156.75H202.13V159.88H209.14V163.66H220.23V168.78H228.84V170.48H235.89V171.01H241.85V171.28H255.66V171.74H262.72V171.91H268.70V171.92H350"/>
+<circle class="fixed" cx="196.99" cy="142.83" r="5.5"/></g>
+<g transform="translate(89 683)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D5b</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">Lattice frames</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">1.68× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<text x="-10" y="5.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">1</text>
+<path class="grid" d="M0,43.0h350"/>
+<text x="-10" y="48.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.75</text>
+<path class="grid" d="M0,86.0h350"/>
+<text x="-10" y="91.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.5</text>
+<path class="grid" d="M0,129.0h350"/>
+<text x="-10" y="134.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0.25</text>
+<path class="grid" d="M0,172.0h350"/>
+<text x="-10" y="177.0" font-size="14" fill="#486077" font-weight="400" text-anchor="end">0</text>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M220.23,139.14H247.02V160.47H262.72V169.70H273.87V170.98H282.53V171.54H289.60V171.89H295.58V171.93H300.76V171.96H305.33V171.98H309.42V171.99H313.12V172.00H316.50V172.00H319.61V172.00H322.48V172.00H325.16V172.00H327.67V172.00H350"/>
+<path class="uniform" d="M189.06,132.20H231.34V160.00H242.46V169.64H251.10V171.50H258.16V171.87H264.13V171.97H269.31V171.99H273.87V172.00H277.96V172.00H350"/>
+<path class="plain" d="M26.92,0.00H130.79V135.88H141.29V137.65H149.55V138.79H156.35V155.19H167.18V158.39H175.63V159.99H182.58V166.05H193.57V168.71H202.13V170.41H209.14V170.82H220.23V171.15H228.84V171.70H235.89V171.85H255.66V171.91H262.72V171.98H350"/>
+<path class="adaptive" d="M26.92,0.00H124.34V4.19H130.79V135.88H141.29V137.65H149.55V138.79H156.35V155.19H167.18V158.39H175.63V159.99H182.58V166.05H193.57V168.71H202.13V170.41H209.14V170.82H220.23V171.15H228.84V171.70H235.89V171.85H255.66V171.91H262.72V171.98H350"/>
+<circle class="fixed" cx="168.34" cy="149.14" r="5.5"/></g>
+<g transform="translate(486 683)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D6</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">abc triples</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">1.39× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<path class="grid" d="M0,43.0h350"/>
+<path class="grid" d="M0,86.0h350"/>
+<path class="grid" d="M0,129.0h350"/>
+<path class="grid" d="M0,172.0h350"/>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M220.23,42.28H247.02V70.92H262.72V94.79H273.87V112.89H282.53V129.66H289.60V142.75H295.58V151.70H300.76V158.58H305.33V164.25H309.42V167.68H313.12V170.03H316.50V171.03H319.61V171.72H322.48V172.00H325.16V172.00H327.67V172.00H350"/>
+<path class="uniform" d="M189.06,117.60H231.34V139.56H242.46V167.22H251.10V170.94H258.16V171.68H264.13V171.94H269.31V171.98H273.87V172.00H277.96V172.00H350"/>
+<path class="plain" d="M26.92,0.00H130.79V39.68H141.29V41.17H149.55V41.91H156.35V65.22H167.18V66.59H175.63V68.39H182.58V102.59H193.57V106.30H202.13V110.04H209.14V148.29H220.23V153.45H228.84V157.36H235.89V165.41H247.02V169.06H255.66V171.17H262.72V171.78H268.70V171.80H350"/>
+<path class="adaptive" d="M26.92,0.00H63.00V0.43H130.79V39.68H141.29V41.17H149.55V41.91H156.35V65.22H167.18V66.59H175.63V68.39H182.58V102.59H193.57V106.30H202.13V110.04H209.14V148.29H220.23V153.45H228.84V157.36H235.89V165.41H247.02V169.06H255.66V171.17H262.72V171.78H268.70V171.80H350"/>
+<circle class="fixed" cx="190.92" cy="75.73" r="5.5"/></g>
+<g transform="translate(883 683)">
+<text x="0" y="-17" font-size="15" fill="#486077" font-weight="700" text-anchor="start">D7</text>
+<text x="40" y="-17" font-size="18" fill="#122b45" font-weight="700" text-anchor="start">Jing Fang pitches</text>
+<text x="350" y="-17" font-size="15" fill="#486077" font-weight="400" text-anchor="end">0.81× plain</text>
+<path class="grid" d="M0,0.0h350"/>
+<path class="grid" d="M0,43.0h350"/>
+<path class="grid" d="M0,86.0h350"/>
+<path class="grid" d="M0,129.0h350"/>
+<path class="grid" d="M0,172.0h350"/>
+<path class="grid" d="M26.92,0v172"/>
+<text x="26.92" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/64</text>
+<path class="grid" d="M80.77,0v172"/>
+<text x="80.77" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/16</text>
+<path class="grid" d="M134.62,0v172"/>
+<text x="134.62" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1/4</text>
+<path class="grid" d="M188.46,0v172"/>
+<text x="188.46" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">1</text>
+<path class="grid" d="M242.31,0v172"/>
+<text x="242.31" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">4</text>
+<path class="grid" d="M296.15,0v172"/>
+<text x="296.15" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">16</text>
+<path class="grid" d="M350.00,0v172"/>
+<text x="350.0" y="192" font-size="14" fill="#486077" font-weight="400" text-anchor="middle">64</text>
+<path class="svd32" d="M240.18,94.57H266.83V121.70H282.48V139.45H293.61V156.24H302.25V163.79H309.32V169.96H315.29V171.95H320.47V172.00H325.03V172.00H350"/>
+<path class="uniform" d="M190.48,116.02H231.82V149.83H242.82V166.97H251.39V171.01H258.40V171.75H264.34V171.93H269.49V171.98H274.04V172.00H278.10V172.00H350"/>
+<path class="plain" d="M74.61,0.00H153.19V91.73H163.06V93.46H170.92V94.24H177.46V114.34H187.94V120.06H196.19V121.19H202.98V148.59H213.80V153.98H222.25V155.51H229.19V167.41H237.71V169.08H240.18V169.88H248.74V171.44H255.75V171.81H261.68V171.83H264.34V171.91H270.28V171.93H350"/>
+<path class="adaptive" d="M74.61,0.00H115.20V1.13H147.87V25.90H153.19V91.73H163.06V93.46H170.92V94.24H174.70V116.60H180.67V118.45H185.85V119.40H187.94V120.06H190.42V129.20H198.20V131.58H202.98V148.59H210.23V154.73H219.41V158.65H226.82V159.73H229.19V167.41H237.71V169.08H240.18V169.88H243.12V170.95H248.74V171.44H251.12V171.47H255.75V171.81H257.74V171.85H264.34V171.91H265.95V171.94H350"/>
+<circle class="fixed" cx="198.20" cy="130.60" r="5.5"/></g>
+<text x="661" y="921" font-size="17" fill="#122b45" font-weight="700" text-anchor="middle">Budget in bits per entry (log scale)</text>
+</svg>

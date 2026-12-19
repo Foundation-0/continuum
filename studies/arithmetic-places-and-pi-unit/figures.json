@@ -1,0 +1,191 @@
+{
+  "A_places_product_formula": {
+    "all_places_but_2_changes": 16,
+    "height_of_1_8_9": "9",
+    "points": 4,
+    "rationals_checked": 7200,
+    "real_place_alone_changes": 24,
+    "scalars": 6
+  },
+  "B_pi_unit_polynomial_abc": {
+    "best_hit_below_10000": [
+      1,
+      4374,
+      4375,
+      210
+    ],
+    "integer_hits_below": {
+      "100": 6,
+      "1000": 31,
+      "10000": 120
+    },
+    "polynomial_box": "degree <= 3, coefficients in [-2, 2]",
+    "polynomial_triples_checked": 178872,
+    "polynomial_triples_tight": 274,
+    "polynomial_violations": 0,
+    "reyssat": {
+      "a": 2,
+      "b": 6436341,
+      "c": 6436343,
+      "quality_between": [
+        "162/100",
+        "163/100"
+      ],
+      "rad": 15042
+    }
+  },
+  "C_base_pi": {
+    "digits_certified_per_number": 30,
+    "expansions": {
+      "1": "1.000000000000000000000000000000",
+      "10": "100.010221222211211220011112102012",
+      "2": "2.000000000000000000000000000000",
+      "3": "3.000000000000000000000000000000",
+      "4": "10.220122021121110301000010110010",
+      "5": "11.220122021121110301000010110010",
+      "6": "12.220122021121110301000010110010",
+      "7": "20.202112002100000030020121222100",
+      "8": "21.202112002100000030020121222100",
+      "9": "22.202112002100000030020121222100"
+    },
+    "second_name_for_1": "0.301102111002022113000102000210",
+    "sum_2_plus_2": "10.220122021121110301000010110010"
+  },
+  "D_curve_zeros": {
+    "curves_checked": 19968,
+    "every_trace_in_hasse_interval_occurs": true,
+    "primes": [
+      5,
+      61
+    ],
+    "traces_per_prime": {
+      "11": 13,
+      "13": 15,
+      "17": 17,
+      "19": 17,
+      "23": 19,
+      "29": 21,
+      "31": 23,
+      "37": 25,
+      "41": 25,
+      "43": 27,
+      "47": 27,
+      "5": 9,
+      "53": 29,
+      "59": 31,
+      "61": 31,
+      "7": 11
+    },
+    "violations": 0
+  },
+  "E_pi_denominator": {
+    "odd_basel_over_pi_2": "1/8",
+    "sandwich_terms": 400,
+    "sandwich_widths": {
+      "2": "1/160400",
+      "4": "481201/12380390592000000",
+      "6": "128641602001/530874450022451200000000000"
+    },
+    "zeta_2k_over_pi_2k": {
+      "10": "1/93555",
+      "12": "691/638512875",
+      "2": "1/6",
+      "4": "1/90",
+      "6": "1/945",
+      "8": "1/9450"
+    }
+  },
+  "F_continued_fraction": {
+    "convergent": "355/113",
+    "error_between": [
+      "1/(294*113^2)",
+      "1/(292*113^2)"
+    ],
+    "partial_quotients": [
+      3,
+      7,
+      15,
+      1,
+      292,
+      1,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1,
+      14,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "G_mzv_weights": {
+    "dimensions_weight_0_to_12": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      12
+    ],
+    "weight_12": {
+      "claimed_dimension": 12,
+      "index_lists": 1024
+    },
+    "weight_30": {
+      "claimed_dimension": 1897,
+      "index_lists": 268435456
+    },
+    "weights_checked": 30
+  },
+  "H_pi_approximation": {
+    "convergents_tested": 148,
+    "denominators_above_1e20": {
+      "count": 114,
+      "exponent_below": "103/50"
+    },
+    "largest_partial_quotient": {
+      "index": 4,
+      "value": 292
+    },
+    "partial_quotients_certified": 150,
+    "worst_convergent": {
+      "exponent_below": "173/50",
+      "fraction": "22/7"
+    }
+  },
+  "I_fitted_table": {
+    "E_star_MeV_between": [
+      "851.4049",
+      "851.4050"
+    ],
+    "electron_row_miss_in_standard_errors_above": 647347,
+    "electron_row_over_input_electron_mass_between": [
+      "0.99979",
+      "0.99980"
+    ],
+    "null_targets": 190,
+    "null_targets_matched_as_well_as_the_electron_row": 188,
+    "null_targets_matched_ten_times_better": 178,
+    "proton_row_miss_in_standard_errors_above": 2075044
+  },
+  "pi_enclosure": {
+    "formulas": [
+      "Machin 1706",
+      "Stormer 1896"
+    ],
+    "width_below": "1e-80"
+  }
+}
