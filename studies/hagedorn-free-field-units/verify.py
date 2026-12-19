@@ -3,7 +3,6 @@
 # ///
 """Factor the thermal Hagedorn polynomials over Z and isolate their positive roots."""
 
-import argparse
 from collections import Counter
 from itertools import product
 import json
@@ -11,11 +10,6 @@ import sys
 
 
 def verify():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dependency-path", help="optional path to installed SymPy")
-    options = parser.parse_args()
-    if options.dependency_path:
-        sys.path.append(options.dependency_path)
     from sympy import Poly, ZZ, resultant, symbols
 
     y, u = symbols("y u")
@@ -105,4 +99,7 @@ def verify():
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify(), sort_keys=True))
+    result = verify()
+    print(json.dumps(result, sort_keys=True))
+    if result["counterexamples"]:
+        sys.exit(1)
