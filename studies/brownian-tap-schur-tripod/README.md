@@ -44,6 +44,10 @@ and $Z=\begin{pmatrix}5&3\\3&5\end{pmatrix}/2$.
 The CAT(0) midpoint inequality would give
 $1/2=d_B^2(M,Z)\le 10-\sqrt{82}-1/2$, yet $\sqrt{82}>9$.
 These physical and geometric interpretations are outside the Lean proofs.
+The rational verifier checks the Bures example exactly: the midpoint
+formula, the eigenvalues $4$ and $1$ of $Z$, and the trace and determinant
+of $\sqrt{P}Z\sqrt{P}$ reduce the failure of the midpoint inequality to
+$82>81$.
 
 ## Four points suffice
 
@@ -57,11 +61,19 @@ Which quantity goes into the squared-distance slots of Cayley–Menger matters.
 Squaring those unit-arm path distances gives determinant $-32$.
 Putting effective resistance itself in those slots for arms of resistance
 $1,1/2,1/3$ gives $4/3$. Here the leaves can lie on orthogonal axes with
-radii equal to the square roots of their arm resistances.
+radii equal to the square roots of their arm resistances. This
+Cayley-Menger contrast repeats the result already proved in pure Init in
+the [Thomson study](../thomson-schur-resistance-gram/). The tripod
+obstruction and the bordered Gram test also appear in the
+[Schur-Green study](../schur-green-information-bessel/); the two studies
+cross-reference each other and neither imports the other.
 
 ## Reproduce
 
-Run in this directory with Lean and Mathlib 4.36.0.
+This study uses Mathlib, not pure Init. The 22 Lean theorems are expected
+to depend only on `[propext, Classical.choice, Quot.sound]`, and CI fails
+if any theorem reports an axiom outside that set. Run in this directory
+with Lean and Mathlib 4.36.0.
 
 ```sh
 lake exe cache get

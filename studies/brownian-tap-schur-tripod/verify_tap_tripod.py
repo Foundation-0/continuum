@@ -89,6 +89,30 @@ def tripod():
     print("Tripod", *values)
 
 
+def bures():
+    # P = diag(4, 1), Q = diag(1, 4), Z = [[5, 3], [3, 5]] / 2.
+    # Bures midpoint of the commuting pair: (P + Q + 2 sqrt(PQ)) / 4 = 9I/4,
+    # since sqrt(PQ) = diag(2, 2).
+    require((4 + 1 + 2*2) == 9 and (1 + 4 + 2*2) == 9, "Bures midpoint")
+    z = [[Q(5, 2), Q(3, 2)], [Q(3, 2), Q(5, 2)]]
+    # Eigenvalues 4 and 1 on (1, 1) and (1, -1), so tr sqrt(Z) = 3 and
+    # d_B^2(9I/4, Z) = 9/2 + 5 - 2*(3/2)*3 = 1/2.
+    require([sum(row) for row in z] == [4, 4], "Z eigenvalue 4")
+    require([z[0][0] - z[0][1], z[1][0] - z[1][1]] == [1, -1], "Z eigenvalue 1")
+    require(Q(9, 2) + 5 - 9 == Q(1, 2), "d_B^2(M, Z)")
+    # sqrt(P) Z sqrt(P) = [[10, 3], [3, 5/2]] has trace 25/2 and
+    # determinant 16, so (tr sqrt(sqrt(P) Z sqrt(P)))^2 = 25/2 + 2*4 = 41/2
+    # and d_B^2(P, Z) = 5 + 5 - 2*sqrt(41/2) = 10 - sqrt(82). The same holds
+    # for Q by symmetry, and d_B^2(P, Q) = (2-1)^2 + (1-2)^2 = 2.
+    a = [[Q(10), Q(3)], [Q(3), Q(5, 2)]]
+    require(a[0][0] + a[1][1] == Q(25, 2) and det(a) == 16, "sqrt(P) Z sqrt(P)")
+    require(Q(25, 2) + 8 == Q(41, 2) and 4 * Q(41, 2) == 82, "d_B^2(P, Z)")
+    # The CAT(0) midpoint inequality would need 1/2 <= 10 - sqrt(82) - 1/2,
+    # that is sqrt(82) <= 9. It fails because 82 > 81.
+    require(82 > 81, "Bures midpoint inequality fails")
+    print("Bures midpoint counterexample: 82 > 81")
+
+
 if __name__ == "__main__":
     alphabet = (Q(1, 2), Q(2, 3), Q(3, 2))
     chains = subsets = 0
@@ -103,3 +127,4 @@ if __name__ == "__main__":
     require(check_chain(alphabet, (1, 2, 3)) == Q(19, 2), "shift energy")
     print(chains, "chains,", subsets, "tap sets,", 3 * subsets, "augmented determinants")
     tripod()
+    bures()

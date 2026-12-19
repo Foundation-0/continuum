@@ -183,7 +183,7 @@ theorem minimum_energy (x : Fin m → ℝ) :
   simpa using (c.interior_positive f).posSemidef.dotProduct_mulVec_nonneg (z + y)
 
 /-- The scalar Schur test with the Gram block first. -/
-theorem entropy (v : Fin n → ℝ) (H : ℝ) :
+theorem bordered_psd_iff (v : Fin n → ℝ) (H : ℝ) :
     0 ≤ H - v ⬝ᵥ c.gram⁻¹ *ᵥ v ↔
       (fromBlocks c.gram (of fun i (_ : Unit) => v i) (of fun i (_ : Unit) => v i)ᴴ
         (of fun _ _ : Unit => H)).PosSemidef := by

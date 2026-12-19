@@ -17,7 +17,7 @@ import TapTripod
 #print axioms TapTripod.Clock.tap
 #print axioms TapTripod.Clock.tap_inverse
 #print axioms TapTripod.Clock.minimum_energy
-#print axioms TapTripod.Clock.entropy
+#print axioms TapTripod.Clock.bordered_psd_iff
 #print axioms TapTripod.Tripod.metric
 #print axioms TapTripod.Tripod.kernel_eq
 #print axioms TapTripod.Tripod.negative
