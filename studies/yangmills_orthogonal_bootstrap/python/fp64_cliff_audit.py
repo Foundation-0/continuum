@@ -1352,11 +1352,12 @@ def generate_all(results_dir):
             ],
             "double_well_mu-5_E0_ref": brackets_1d["double_well_mu-5"]["E0_ref_N80"],
             "double_well_mu-5_E1_hi_unconditional": brackets_1d["double_well_mu-5"]["unconditional_E1_hermite_rr_cert"]["E_hi_dec12"],
-            "double_well_mu-5_DeltaE_K22": [
-                brackets_1d["double_well_mu-5"]["tunneling_K22_E1_island"]["DeltaE_bracket_lo_dec12"],
-                brackets_1d["double_well_mu-5"]["tunneling_K22_E1_island"]["DeltaE_bracket_hi_dec12"],
-            ],
+            "double_well_mu-5_DeltaE_hi_unconditional": brackets_1d["double_well_mu-5"]["tunneling_K22_E1_island"]["DeltaE_bracket_hi_dec12"],
             "double_well_mu-5_DeltaE_ref": brackets_1d["double_well_mu-5"]["DeltaE_ref_N80"],
+        },
+        "heuristic_1d_estimates": {
+            "double_well_mu-5_DeltaE_K22_heuristic_lower_edge": brackets_1d["double_well_mu-5"]["tunneling_K22_E1_island"]["DeltaE_bracket_lo_dec12"],
+            "note": "Lower edge from the K=22 island feasibility edge E1_lo = -3.252. Heuristic, not certified. Only the DeltaE upper bound in exact_1d_brackets is unconditional.",
         },
         "exact_2d_ym_brackets": {
             "massive_YM_m1_g1_E0": [

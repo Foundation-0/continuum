@@ -3,7 +3,13 @@ name: Verify Yang-Mills & Orthogonal Bootstrap
 on:
   push:
     branches: [main]
+    paths:
+      - "studies/yangmills_orthogonal_bootstrap/**"
+      - ".github/workflows/verify-yangmills-orthogonal-bootstrap.yml"
   pull_request:
+    paths:
+      - "studies/yangmills_orthogonal_bootstrap/**"
+      - ".github/workflows/verify-yangmills-orthogonal-bootstrap.yml"
   workflow_dispatch:
 
 permissions:

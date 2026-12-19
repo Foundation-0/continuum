@@ -12,11 +12,12 @@
     ],
     "double_well_mu-5_E0_ref": -3.410142761239,
     "double_well_mu-5_E1_hi_unconditional": "-3.250675362279",
-    "double_well_mu-5_DeltaE_K22": [
-      "0.158142761167",
-      "0.159473402324"
-    ],
-    "double_well_mu-5_DeltaE_ref": 0.159467398951
+    "double_well_mu-5_DeltaE_ref": 0.159467398951,
+    "double_well_mu-5_DeltaE_hi_unconditional": "0.159473402324"
+  },
+  "heuristic_1d_estimates": {
+    "double_well_mu-5_DeltaE_K22_heuristic_lower_edge": "0.158142761167",
+    "note": "Lower edge from the K=22 island feasibility edge E1_lo = -3.252. Heuristic, not certified. Only the DeltaE upper bound in exact_1d_brackets is unconditional."
   },
   "exact_2d_ym_brackets": {
     "massive_YM_m1_g1_E0": [

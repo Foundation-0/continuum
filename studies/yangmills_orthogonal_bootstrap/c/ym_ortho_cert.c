@@ -3790,10 +3790,10 @@ int main(int argc, char **argv) {
         size_t n2d = verify_2d_samples_file(p5);
 
         printf("YM_ORTHO_EXACT_VERIFY_OK (samples_1d=%zu, bareiss_rows=%zu, samples_2d=%zu, "
-               "quartic_E0=[%s,%s], dw_E0=[%s,%s], dw_dE=[%s,%s], "
+               "quartic_E0=[%s,%s], dw_E0=[%s,%s], dw_dE_hi=%s (heuristic_lo=%s), "
                "ym_massive=[%s,%s], ym_pure=[%s,%s])\n",
                n1d, nbits, n2d,
-               q_lo, q_hi, dw_lo, dw_hi, dE_lo, dE_hi,
+               q_lo, q_hi, dw_lo, dw_hi, dE_hi, dE_lo,
                m_lo, m_hi, p_lo, p_hi);
         return 0;
     }

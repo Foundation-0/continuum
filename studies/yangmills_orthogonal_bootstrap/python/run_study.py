@@ -255,7 +255,7 @@ def verify_all(results_dir):
         f"(samples_1d={n1d}, bareiss_rows={nbits}, samples_2d={n2d}, "
         f"quartic_E0=[{b1d['quartic_g1_E0'][0]},{b1d['quartic_g1_E0'][1]}], "
         f"dw_E0=[{b1d['dw_E0'][0]},{b1d['dw_E0'][1]}], "
-        f"dw_dE=[{b1d['dw_DeltaE'][0]},{b1d['dw_DeltaE'][1]}], "
+        f"dw_dE_hi={b1d['dw_DeltaE'][1]} (heuristic_lo={b1d['dw_DeltaE'][0]}), "
         f"ym_massive=[{b2d['massive_YM_m1_g1'][0]},{b2d['massive_YM_m1_g1'][1]}], "
         f"ym_pure=[{b2d['pure_YM_m0_g1'][0]},{b2d['pure_YM_m0_g1'][1]}])"
     )
