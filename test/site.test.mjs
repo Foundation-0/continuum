@@ -103,3 +103,15 @@ test("the atlas HTML links and the instrument data agree", () => {
     assert.ok(html.includes(audit), `index.html does not carry ${audit}`);
   }
 });
+
+test("the canonical and og:url name the page's own address on continuum.fdn0.org", () => {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)">/);
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]+)">/);
+  assert.ok(canonical, "index.html has no rel=canonical link");
+  assert.ok(ogUrl, "index.html has no og:url");
+  assert.equal(canonical[1], "https://continuum.fdn0.org/site/");
+  assert.equal(ogUrl[1], "https://continuum.fdn0.org/site/");
+  const stub = read(".github/workflows/pages.yml");
+  assert.ok(stub.includes('<link rel="canonical" href="https://continuum.fdn0.org/site/">'), "the landing stub's canonical does not name the page");
+  assert.ok(stub.includes('<meta property="og:url" content="https://continuum.fdn0.org/site/">'), "the landing stub's og:url does not name the page");
+});

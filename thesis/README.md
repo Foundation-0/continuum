@@ -1,6 +1,6 @@
 # Thesis: On Relational Perception
 
-[`continuum.md`](continuum.md) is the research framework behind this repository: the essay "On Relational Perception: A Framework for Reading the Continuum". It is a research program, not a result. The site at <https://foundation-0.github.io/continuum/> grades it as *Proposed*.
+[`continuum.md`](continuum.md) is the research framework behind this repository: the essay "On Relational Perception: A Framework for Reading the Continuum". It is a research program, not a result. The site at <https://continuum.fdn0.org/> grades it as *Proposed*.
 
 ## Status of the claims
 

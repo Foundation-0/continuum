@@ -10,7 +10,7 @@ theory of reality as transformations within a single continuum
 | [`packages/kahler-schur-ptkrein/`](packages/kahler-schur-ptkrein/VERIFICATION_RECEIPT.md) | Pure-`Init` Lean 4.36.0 library (`KahlerSchurPTKrein`, 266 theorems): exact algebraic Kähler–Schur–Plücker identities and PT-symmetric Krein-space invariants over exact Gaussian rationals. Every theorem depends on at most `[propext, Quot.sound]`; an exact $\mathbb{Q}(i)$ Python cross-check and its test suite are included. MIT. Not checked by CI. |
 | [`thesis/`](thesis/README.md) | The research framework as an essay, [`continuum.md`](thesis/continuum.md), with its claims labelled as known results, hypotheses or proposals. Not checked by CI. |
 | [`audits/2026-11-22/`](audits/2026-11-22/README.md) | Dated whole-repository audit of 22 November 2026, with the independent checkers that produced its verdicts in `checks/`. |
-| [`site/`](site/index.html) | The thesis as a single page on the Eido loom, published at <https://foundation-0.github.io/continuum/>. |
+| [`site/`](site/index.html) | The thesis as a single page on the Eido loom, published at <https://continuum.fdn0.org/>. |
 | [`packages/schur-steklov-galois/`](packages/schur-steklov-galois/README.md) | Pure-`Init` Lean 4.36.0 library (`SchurSteklov`, 230 theorems): all-even-$N$ Steklov–Schur Galois descent for $N \in \{2,4,6,8,12\}$, a 7-jet Picard ODE certificate, and the odd-Basel $\pi^2/8$ sandwich. Every theorem depends on at most `[propext, Quot.sound]`; an exact-`Fraction` Python cross-check and its negative-control suite are included. See its [verification receipt](packages/schur-steklov-galois/VERIFICATION_RECEIPT.md). MIT. Not checked by CI. |
 | [`packages/pi-packing-covering-dichotomy/`](packages/pi-packing-covering-dichotomy/README.md) | Pure-`Init` Lean 4.36.0 library (`PiDichotomy`, 203 theorems): packing-vs-covering $\pi$-rationality dichotomy — Niven–Chebyshev rational iff and $\mathbb{Z}[\phi]$ / $\mathbb{Z}[\phi,\sqrt{2}]$ norm obstructions, regular-polytope and simply-laced root-shell classifications (Class I $\{A_2, A_3, D_4, A_7, D_8, E_8\}$), and the Leech degree-9 design certificate. Every theorem depends on at most `[propext, Quot.sound]`; an exact-arithmetic Python cross-check and its boundary/negative-control suite are included. MIT. Not checked by CI. |
 | [`packages/wall-breaker-adelic/`](packages/wall-breaker-adelic/README.md) | Pure-`Init` Lean 4.36.0 library (`WallBreakerA`, 228 public declarations): nonlinear DtN $Y$–$\Delta$ $r=2$ equivalence vs $r=3$ Farkas impossibility, $L$-level Bruhat–Tits three-regime resistance phase transition, global discrete injectivity of the transverse crossing slope $S_d$ ($d \ge 2$), all-flux clone-splitting gauge invariance, and rational `(-1, 0, +1)` sharpness-wall cumulant separation. Every declaration depends on at most `[propext, Quot.sound]` (146 zero-axiom). MIT. Not checked by CI. |
@@ -42,7 +42,7 @@ CI runs both commands in three interpreter modes (`-I -B`, `-I -O -B`, `-I -B -W
 
 ## Site
 
-**Site:** <https://foundation-0.github.io/continuum/> — the thesis as a
+**Site:** <https://continuum.fdn0.org/> — the thesis as a
 single page on a single medium, with live instruments for its claims:
 twist a projective probe and watch the cross-ratio stand still, couple
 a probe to the slits and run the Sorkin test, coarse-grain a field and
