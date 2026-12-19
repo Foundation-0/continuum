@@ -1,0 +1,9 @@
+name = "yangmills_ortho_certs"
+version = "0.1.0"
+defaultTargets = ["YangMillsOrthoCerts", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "YangMillsOrthoCerts"
+
+[[lean_lib]]
+name = "VerifyAxioms"

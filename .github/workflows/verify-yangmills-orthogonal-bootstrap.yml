@@ -1,0 +1,132 @@
+name: Verify Yang-Mills & Orthogonal Bootstrap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/yangmills_orthogonal_bootstrap/**"
+      - ".github/workflows/verify-yangmills-orthogonal-bootstrap.yml"
+  pull_request:
+    paths:
+      - "studies/yangmills_orthogonal_bootstrap/**"
+      - ".github/workflows/verify-yangmills-orthogonal-bootstrap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-python-c11:
+    name: Zero-Float 5-Way Parity & 18 Mutations (Python ${{ matrix.python-version }} + C11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full zero-float verification, 5-way parity, 18 mutations, SHA256SUMS, and hygiene
+        working-directory: studies/yangmills_orthogonal_bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash check.sh
+
+  verify-lean-436:
+    name: Lean 4.36.0 Kernel & Axiom Audit (18/18 Theorems, axioms <= {propext})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Lean 4.36.0 toolchain under ~/.elan
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.elan/toolchains/leanprover--lean4---v4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          LEAN_DIR="$HOME/.elan/toolchains/leanprover--lean4---v4.36.0"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Build Lean 4.36.0 proofs, run leanchecker --fresh, and verify axioms <= {propext}
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+          LEAN_BIN_SHA256: "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+        run: |
+          set -euo pipefail
+          LEAN_DIR="$HOME/.elan/toolchains/leanprover--lean4---v4.36.0"
+          test -f "$LEAN_DIR/bin/lean" && ! test -L "$LEAN_DIR/bin/lean"
+          test -f "$LEAN_DIR/bin/lake" && ! test -L "$LEAN_DIR/bin/lake"
+          test -x "$LEAN_DIR/bin/leanchecker" && ! test -L "$LEAN_DIR/bin/leanchecker"
+          printf '%s  %s\n' "$LEAN_BIN_SHA256" "$LEAN_DIR/bin/lean" | sha256sum -c -
+          export PATH="$LEAN_DIR/bin:$PATH"
+          lean --version | grep -Fq "version 4.36.0,"
+
+          BUILD_DIR="${RUNNER_TEMP}/lean_ym_ortho_build"
+          cp -r studies/yangmills_orthogonal_bootstrap/lean "$BUILD_DIR"
+          cd "$BUILD_DIR"
+          lake build
+          LEAN_PATH="$PWD/.lake/build/lib/lean" leanchecker --fresh YangMillsOrthoCerts
+          LEAN_PATH="$PWD/.lake/build/lib/lean" leanchecker --fresh VerifyAxioms
+          AX_OUT="$(LEAN_PATH="$PWD/.lake/build/lib/lean" lean VerifyAxioms.lean)"
+          echo "$AX_OUT"
+          python3 -I -B - "$AX_OUT" << 'PY'
+          import re
+          import sys
+
+          txt = sys.argv[1]
+          lines = [
+              ln.strip()
+              for ln in txt.splitlines()
+              if "depends on axioms" in ln or "does not depend on any axioms" in ln
+          ]
+          if len(lines) != 18:
+              raise SystemExit(f"Expected 18 theorem axiom lines, got {len(lines)}")
+          for ln in lines:
+              if "does not depend on any axioms" in ln:
+                  continue
+              m = re.search(r"depends on axioms: \[(.*)\]", ln)
+              if not m:
+                  raise SystemExit(f"Unparsed axiom line: {ln}")
+              axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              if not axs.issubset({"propext"}):
+                  raise SystemExit(f"Forbidden axioms in {ln}: {axs}")
+          print("ALL 18/18 THEOREMS VERIFIED: axioms <= {propext}, leanchecker --fresh RC=0")
+          PY
+          cd "${GITHUB_WORKSPACE}"
+          test ! -e studies/yangmills_orthogonal_bootstrap/lean/.lake
+          test ! -e studies/yangmills_orthogonal_bootstrap/__pycache__
