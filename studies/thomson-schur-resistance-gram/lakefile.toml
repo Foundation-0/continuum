@@ -1,0 +1,10 @@
+name = "Network"
+version = "0.1.0"
+defaultTargets = ["Network", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "Network"
+globs = ["Network", "Network.*"]
+
+[[lean_lib]]
+name = "VerifyAxioms"
