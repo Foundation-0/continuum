@@ -1,0 +1,5 @@
+name = "abstain"
+version = "0.1.0"
+defaultTargets = ["HermitianDescartesAbstain"]
+[[lean_lib]]
+name = "HermitianDescartesAbstain"

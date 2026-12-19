@@ -1,0 +1,7 @@
+name = "Jerk"
+version = "0.1.0"
+defaultTargets = ["Jerk"]
+
+[[lean_lib]]
+name = "Jerk"
+globs = ["Jerk", "Jerk.*"]

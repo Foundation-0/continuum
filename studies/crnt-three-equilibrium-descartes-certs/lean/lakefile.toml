@@ -1,0 +1,7 @@
+name = "CrntThreeEquilibriumCert"
+version = "0.1.0"
+defaultTargets = ["CrntThreeEquilibriumCert"]
+
+[[lean_lib]]
+name = "CrntThreeEquilibriumCert"
+globs = ["CrntThreeEquilibriumCert"]

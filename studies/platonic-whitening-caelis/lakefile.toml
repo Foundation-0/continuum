@@ -1,0 +1,6 @@
+name = "platonic-whitening"
+defaultTargets = ["PlatonicWhitening"]
+
+[[lean_lib]]
+name = "PlatonicWhitening"
+globs = ["PlatonicWhitening", "PlatonicWhitening.*"]

@@ -1,0 +1,1100 @@
+{
+  "arithmetic": "exact int / fractions.Fraction (zero floats)",
+  "failures": 0,
+  "pillars": {
+    "pillar1": {
+      "amnesia_ratio_t12": "59604644775390625/282429536481",
+      "codec": {
+        "kernel_vector": [
+          4,
+          3,
+          0,
+          0
+        ],
+        "latent_rank": 4,
+        "token_rank": 2
+      }
+    },
+    "pillar2": {
+      "latent_bound": "1/32",
+      "token_err_T16": "1/2"
+    },
+    "pillar3": {
+      "S_values": {
+        "1": "1",
+        "1024": "1025/2",
+        "16": "205/13",
+        "2": "1025/513",
+        "256": "205",
+        "4": "1025/257",
+        "64": "1025/17",
+        "8": "1025/129"
+      }
+    },
+    "pillar4": {
+      "latent_recovery": "100%",
+      "onehot_recovery": "0%",
+      "winner_margin": "25x"
+    },
+    "pillar5": {
+      "aligned": "0 loss",
+      "digital_repeater": "error 0 vs continuous 5/2"
+    }
+  },
+  "records": [
+    {
+      "check": "P1: Q^T Q == I_4 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: det Q == 1 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: ||z0||^2 == 2",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_0||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^0 z_0 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_1||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^1 z_1 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_2||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^2 z_2 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_3||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^3 z_3 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_4||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^4 z_4 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_5||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^5 z_5 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_6||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^6 z_6 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_7||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^7 z_7 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_8||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^8 z_8 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_9||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^9 z_9 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_10||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^10 z_10 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_11||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^11 z_11 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: latent ||z_12||^2 == 2 (0 drift)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (Q^T)^12 z_12 == z0 (exact invertibility)",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_0||^2 == 2*(9/25)^0 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_1||^2 == 2*(9/25)^1 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_2||^2 == 2*(9/25)^2 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_3||^2 == 2*(9/25)^3 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_4||^2 == 2*(9/25)^4 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_5||^2 == 2*(9/25)^5 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_6||^2 == 2*(9/25)^6 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_7||^2 == 2*(9/25)^7 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_8||^2 == 2*(9/25)^8 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_9||^2 == 2*(9/25)^9 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_10||^2 == 2*(9/25)^10 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_11||^2 == 2*(9/25)^11 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token ||z~_12||^2 == 2*(9/25)^12 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: (25/9)^12 > 200000 exact",
+      "result": "PASS"
+    },
+    {
+      "check": "P1: token energy at t=12 < 1/100000 of initial",
+      "result": "PASS"
+    },
+    {
+      "check": "codec left inverse",
+      "result": "PASS"
+    },
+    {
+      "check": "codec intertwines the step",
+      "result": "PASS"
+    },
+    {
+      "check": "encoded dynamics have rank four in five coordinates",
+      "result": "PASS"
+    },
+    {
+      "check": "projection and rotation do not commute",
+      "result": "PASS"
+    },
+    {
+      "check": "projection is idempotent",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "power matches iteration at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "decoded operator at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "rank four versus two at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "token collision at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "latent separation at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "singular core null at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "second visible readout detects the discarded coordinates",
+      "result": "PASS"
+    },
+    {
+      "check": "deficient output and input codecs both cap rank",
+      "result": "PASS"
+    },
+    {
+      "check": "deficient readout kills a nonzero rotated state",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: true z_16 == 3/2",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: boundary codec error <= 1/32 (constant in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 1 == 1/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 2 == 2/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 3 == 3/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 4 == 4/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 5 == 5/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 6 == 6/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 7 == 7/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 8 == 8/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 9 == 9/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 10 == 10/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 11 == 11/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 12 == 12/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 13 == 13/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 14 == 14/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 15 == 15/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token cumulative error at step 16 == 16/32 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: token error at T=16 == 16/32 == 1/2",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: error_tok / (Delta/2) >= 8x",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: step-1 token rounding error == 1/32 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: error at T=2 >= (1/32)*(3/2)^(T-1) == 3/64",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: error at T=4 >= (1/32)*(3/2)^(T-1) == 27/256",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: error at T=8 >= (1/32)*(3/2)^(T-1) == 2187/4096",
+      "result": "PASS"
+    },
+    {
+      "check": "P2: error at T=16 >= (1/32)*(3/2)^(T-1) == 14348907/1048576",
+      "result": "PASS"
+    },
+    {
+      "check": "neutral boundary lands on the grid",
+      "result": "PASS"
+    },
+    {
+      "check": "negative tie goes up",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 13",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 13",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 14",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 14",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 15",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 15",
+      "result": "PASS"
+    },
+    {
+      "check": "grid-aligned drive null at 16",
+      "result": "PASS"
+    },
+    {
+      "check": "signed residual recurrence at 16",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: asymptote 1 + 2V/d == 1025",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(1) == 1 exactly (T* = 1 crossover)",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(1) < S(2) strict monotone",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(2) < S(4) strict monotone",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(4) < S(8) strict monotone",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(8) < S(16) strict monotone",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(16) < S(64) strict monotone",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(64) < S(256) strict monotone",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(256) < S(1024) strict monotone",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(1) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(2) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(4) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(8) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(16) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(64) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(256) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(1024) < 1025 asymptote",
+      "result": "PASS"
+    },
+    {
+      "check": "P3: S(1024) == 1025/2 exactly",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: e_1^T H2 H1 z0 == lambda_1^2 * w_1 (zero cross-talk)",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: e_2^T H2 H1 z0 == lambda_2^2 * w_2 (zero cross-talk)",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: e_3^T H2 H1 z0 == lambda_3^2 * w_3 (zero cross-talk)",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: e_4^T H2 H1 z0 == lambda_4^2 * w_4 (zero cross-talk)",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: true winner e_4 score == 5/2",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: prior-argmax e_1 score == 1/10",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: exact 25x margin",
+      "result": "PASS"
+    },
+    {
+      "check": "P4: argmax prior is e_1",
+      "result": "PASS"
+    },
+    {
+      "check": "unique posterior reversal",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 1",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 2",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 3",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 4",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 5",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 6",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 7",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 8",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 9",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 10",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 11",
+      "result": "PASS"
+    },
+    {
+      "check": "lost channel at 12",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: continuous latent x_20 == 7/2",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: continuous error == 5/2 (linear in T)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 1",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 2",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 3",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 4",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 5",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 6",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 7",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 8",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 9",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 10",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 11",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 12",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 13",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 14",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 15",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 16",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 17",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 18",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 19",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater snaps to 1 at step 20",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: digital repeater error == 0 across all 20 steps",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: at eta=5/8 > 1/2 repeater advances each step (x_20 == 21)",
+      "result": "PASS"
+    },
+    {
+      "check": "threshold probe at 3/8",
+      "result": "PASS"
+    },
+    {
+      "check": "threshold probe at 4/8",
+      "result": "PASS"
+    },
+    {
+      "check": "aligned rotation commutes with projection",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: P_V Q_aligned P_V == Q_aligned P_V (V strictly invariant)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_0||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_1||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_2||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_3||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_4||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_5||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_6||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_7||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_8||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_9||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_10||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_11||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    },
+    {
+      "check": "P5: aligned dynamics ||z_12||^2 == 2 (0 energy loss)",
+      "result": "PASS"
+    }
+  ],
+  "title": "Latent Codec Duality Certificate",
+  "total_checks": 263
+}
