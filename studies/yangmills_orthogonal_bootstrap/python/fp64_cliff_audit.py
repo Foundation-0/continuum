@@ -696,7 +696,7 @@ def extract_exact_congruence_dual_cert(meta, r, H0_q, Hc_q, blocks_q, y_init, mu
     cert = dict(meta)
     cert["r"] = r
     cert["E_lo"] = yme.frac_to_str(E_lo)
-    cert["E_lo_dec12"] = yme.frac_to_dec_str(E_lo, 12)
+    cert["E_lo_dec12"] = yme.frac_to_dec_str(E_lo, 12, "floor")
     cert["blocks"] = [
         {
             "name": blocks_q[bi][0],
@@ -737,7 +737,7 @@ def generate_1d_hermite_rr_cert(mu, g, parity, omega, D, bits=24):
         "D": D,
         "trial_vector": [yme.frac_to_str(x) for x in vq],
         "E_hi": yme.frac_to_str(E_hi),
-        "E_hi_dec12": yme.frac_to_dec_str(E_hi, 12),
+        "E_hi_dec12": yme.frac_to_dec_str(E_hi, 12, "ceil"),
     }
     yme.verify_1d_hermite_rr_cert(cert)
     return cert, float(evals[0])
@@ -845,7 +845,7 @@ def generate_1d_brackets():
             "unconditional_kms_dual_cert": q_dual,
             "unconditional_hermite_rr_cert": q_rr,
             "bracket_width_dec12": yme.frac_to_dec_str(
-                yme.str_to_frac(q_rr["E_hi"]) - yme.str_to_frac(q_dual["E_lo"]), 12
+                yme.str_to_frac(q_rr["E_hi"]) - yme.str_to_frac(q_dual["E_lo"]), 12, "ceil"
             ),
         },
         "double_well_mu-5": {
@@ -855,18 +855,18 @@ def generate_1d_brackets():
             "unconditional_E0_kms_dual_cert": dw_dual,
             "unconditional_E0_hermite_rr_cert": dw_e0_rr,
             "unconditional_E1_hermite_rr_cert": dw_e1_rr,
-            "E0_bracket_width_dec12": yme.frac_to_dec_str(E0_hi - E0_lo, 12),
+            "E0_bracket_width_dec12": yme.frac_to_dec_str(E0_hi - E0_lo, 12, "ceil"),
             "tunneling_K22_E1_island": {
                 "scope": "exact_rational_grid_scan_on_D_4_ridge_with_unconditional_E0_and_E1_hi",
                 "K": K_isl,
                 "E1_island_lo": yme.frac_to_str(E1_isl_lo),
-                "E1_island_lo_dec12": yme.frac_to_dec_str(E1_isl_lo, 12),
+                "E1_island_lo_dec12": yme.frac_to_dec_str(E1_isl_lo, 12, "floor"),
                 "E1_island_hi": yme.frac_to_str(E1_isl_hi),
-                "E1_island_hi_dec12": yme.frac_to_dec_str(E1_isl_hi, 12),
+                "E1_island_hi_dec12": yme.frac_to_dec_str(E1_isl_hi, 12, "ceil"),
                 "DeltaE_bracket_lo": yme.frac_to_str(dE_lo),
-                "DeltaE_bracket_lo_dec12": yme.frac_to_dec_str(dE_lo, 12),
+                "DeltaE_bracket_lo_dec12": yme.frac_to_dec_str(dE_lo, 12, "floor"),
                 "DeltaE_bracket_hi": yme.frac_to_str(dE_hi),
-                "DeltaE_bracket_hi_dec12": yme.frac_to_dec_str(dE_hi, 12),
+                "DeltaE_bracket_hi_dec12": yme.frac_to_dec_str(dE_hi, 12, "ceil"),
                 "feasible_witnesses": [
                     {"E": yme.frac_to_str(e), "m2": yme.frac_to_str(m2)} for e, m2 in e1_feasible[:6]
                 ],
@@ -973,7 +973,7 @@ def generate_2d_hermite_rr_cert(m2, g, omega, D_max, bits=22):
         "dim": dim,
         "trial_vector": [yme.frac_to_str(x) for x in vq],
         "E_hi": yme.frac_to_str(E_hi),
-        "E_hi_dec12": yme.frac_to_dec_str(E_hi, 12),
+        "E_hi_dec12": yme.frac_to_dec_str(E_hi, 12, "ceil"),
     }
     yme.verify_2d_hermite_rr_cert(cert)
     return cert, float(evals[0])
@@ -1034,9 +1034,9 @@ def generate_2d_ym_certs_and_audit():
             },
             "unconditional_dual_certs": dual_certs,
             "unconditional_2d_hermite_rr_cert": rr_cert,
-            "best_E_lo_dec12": yme.frac_to_dec_str(E_lo, 12),
-            "best_E_hi_dec12": yme.frac_to_dec_str(E_hi, 12),
-            "bracket_width_dec12": yme.frac_to_dec_str(E_hi - E_lo, 12),
+            "best_E_lo_dec12": yme.frac_to_dec_str(E_lo, 12, "floor"),
+            "best_E_hi_dec12": yme.frac_to_dec_str(E_hi, 12, "ceil"),
+            "bracket_width_dec12": yme.frac_to_dec_str(E_hi - E_lo, 12, "ceil"),
             "reference_contained_strictly": True,
         }
 

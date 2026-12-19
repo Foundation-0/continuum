@@ -41,18 +41,29 @@ def str_to_frac(s):
     return Fraction(int(s), 1)
 
 
-def frac_to_dec_str(q, digits=12):
-    """Exact decimal string rounded half-to-even via integer arithmetic only."""
+def frac_to_dec_str(q, digits=12, rounding="nearest"):
+    """Exact decimal string via integer arithmetic only.
+
+    rounding="nearest" rounds half-to-even. "floor" rounds toward
+    negative infinity and "ceil" toward positive infinity, so a printed
+    lower bound never exceeds the exact value and a printed upper bound
+    never falls below it.
+    """
     if not isinstance(q, Fraction):
         raise TypeError("Expected Fraction")
+    if rounding not in ("nearest", "floor", "ceil"):
+        raise ValueError(f"Unknown rounding mode: {rounding}")
     neg = q < 0
     a = -q if neg else q
     scale = 10 ** digits
     scaled = a * scale
     n, d = scaled.numerator, scaled.denominator
     quot, rem = divmod(n, d)
-    twice = rem * 2
-    if twice > d or (twice == d and (quot % 2 == 1)):
+    if rounding == "nearest":
+        twice = rem * 2
+        if twice > d or (twice == d and (quot % 2 == 1)):
+            quot += 1
+    elif rem != 0 and ((rounding == "ceil") != neg):
         quot += 1
     whole, frac = divmod(quot, scale)
     sign = "-" if neg and (whole != 0 or frac != 0) else ""

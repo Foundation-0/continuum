@@ -133,7 +133,11 @@ def verify_1d_brackets(results_dir):
     q_hi = yme.verify_1d_hermite_rr_cert(q["unconditional_hermite_rr_cert"])
     if not (q_lo < q_hi):
         raise ValueError("quartic_g1 E_lo >= E_hi")
-    if yme.frac_to_dec_str(q_hi - q_lo, 12) != q["bracket_width_dec12"]:
+    if yme.frac_to_dec_str(q_lo, 12, "floor") != q["unconditional_kms_dual_cert"]["E_lo_dec12"]:
+        raise ValueError("quartic_g1 E_lo_dec12 mismatch")
+    if yme.frac_to_dec_str(q_hi, 12, "ceil") != q["unconditional_hermite_rr_cert"]["E_hi_dec12"]:
+        raise ValueError("quartic_g1 E_hi_dec12 mismatch")
+    if yme.frac_to_dec_str(q_hi - q_lo, 12, "ceil") != q["bracket_width_dec12"]:
         raise ValueError("quartic_g1 bracket width mismatch")
 
     # double_well_mu-5
@@ -143,7 +147,13 @@ def verify_1d_brackets(results_dir):
     dw_e1_hi = yme.verify_1d_hermite_rr_cert(dw["unconditional_E1_hermite_rr_cert"])
     if not (dw_e0_lo < dw_e0_hi < dw_e1_hi):
         raise ValueError("double_well_mu-5 ordering E0_lo < E0_hi < E1_hi failed")
-    if yme.frac_to_dec_str(dw_e0_hi - dw_e0_lo, 12) != dw["E0_bracket_width_dec12"]:
+    if yme.frac_to_dec_str(dw_e0_lo, 12, "floor") != dw["unconditional_E0_kms_dual_cert"]["E_lo_dec12"]:
+        raise ValueError("double_well_mu-5 E0 E_lo_dec12 mismatch")
+    if yme.frac_to_dec_str(dw_e0_hi, 12, "ceil") != dw["unconditional_E0_hermite_rr_cert"]["E_hi_dec12"]:
+        raise ValueError("double_well_mu-5 E0 E_hi_dec12 mismatch")
+    if yme.frac_to_dec_str(dw_e1_hi, 12, "ceil") != dw["unconditional_E1_hermite_rr_cert"]["E_hi_dec12"]:
+        raise ValueError("double_well_mu-5 E1 E_hi_dec12 mismatch")
+    if yme.frac_to_dec_str(dw_e0_hi - dw_e0_lo, 12, "ceil") != dw["E0_bracket_width_dec12"]:
         raise ValueError("double_well_mu-5 E0 bracket width mismatch")
 
     # Verify K=22 E1 island feasible witnesses + K=20 tunneling gap infeasible witnesses
@@ -181,11 +191,19 @@ def verify_1d_brackets(results_dir):
         raise ValueError("Double-well DeltaE bracket arithmetic mismatch")
     if not (Fraction(0, 1) < dE_lo < dE_hi):
         raise ValueError("Double-well DeltaE bracket ordering failed")
+    if yme.frac_to_dec_str(E1_isl_lo, 12, "floor") != isl["E1_island_lo_dec12"]:
+        raise ValueError("Double-well E1_island_lo_dec12 mismatch")
+    if yme.frac_to_dec_str(yme.str_to_frac(isl["E1_island_hi"]), 12, "ceil") != isl["E1_island_hi_dec12"]:
+        raise ValueError("Double-well E1_island_hi_dec12 mismatch")
+    if yme.frac_to_dec_str(dE_lo, 12, "floor") != isl["DeltaE_bracket_lo_dec12"]:
+        raise ValueError("Double-well DeltaE_bracket_lo_dec12 mismatch")
+    if yme.frac_to_dec_str(dE_hi, 12, "ceil") != isl["DeltaE_bracket_hi_dec12"]:
+        raise ValueError("Double-well DeltaE_bracket_hi_dec12 mismatch")
 
     return {
-        "quartic_g1_E0": (yme.frac_to_dec_str(q_lo, 12), yme.frac_to_dec_str(q_hi, 12), q_nblks),
-        "dw_E0": (yme.frac_to_dec_str(dw_e0_lo, 12), yme.frac_to_dec_str(dw_e0_hi, 12), dw_nblks),
-        "dw_DeltaE": (yme.frac_to_dec_str(dE_lo, 12), yme.frac_to_dec_str(dE_hi, 12)),
+        "quartic_g1_E0": (yme.frac_to_dec_str(q_lo, 12, "floor"), yme.frac_to_dec_str(q_hi, 12, "ceil"), q_nblks),
+        "dw_E0": (yme.frac_to_dec_str(dw_e0_lo, 12, "floor"), yme.frac_to_dec_str(dw_e0_hi, 12, "ceil"), dw_nblks),
+        "dw_DeltaE": (yme.frac_to_dec_str(dE_lo, 12, "floor"), yme.frac_to_dec_str(dE_hi, 12, "ceil")),
     }
 
 
@@ -198,21 +216,25 @@ def verify_2d_ym_certs(results_dir):
         total_blocks = 0
         for dcert in entry["unconditional_dual_certs"]:
             E_lo, _, nblks = yme.verify_kms_dual_cert(dcert)
+            if yme.frac_to_dec_str(E_lo, 12, "floor") != dcert["E_lo_dec12"]:
+                raise ValueError(f"2D YM {label}: E_lo_dec12 mismatch")
             total_blocks += nblks
             if best_lo is None or E_lo > best_lo:
                 best_lo = E_lo
         E_hi = yme.verify_2d_hermite_rr_cert(entry["unconditional_2d_hermite_rr_cert"])
         if not (best_lo < E_hi):
             raise ValueError(f"2D YM {label}: E_lo >= E_hi")
-        if yme.frac_to_dec_str(best_lo, 12) != entry["best_E_lo_dec12"]:
+        if yme.frac_to_dec_str(best_lo, 12, "floor") != entry["best_E_lo_dec12"]:
             raise ValueError(f"2D YM {label}: best_E_lo_dec12 mismatch")
-        if yme.frac_to_dec_str(E_hi, 12) != entry["best_E_hi_dec12"]:
+        if yme.frac_to_dec_str(E_hi, 12, "ceil") != entry["best_E_hi_dec12"]:
             raise ValueError(f"2D YM {label}: best_E_hi_dec12 mismatch")
-        if yme.frac_to_dec_str(E_hi - best_lo, 12) != entry["bracket_width_dec12"]:
+        if yme.frac_to_dec_str(E_hi, 12, "ceil") != entry["unconditional_2d_hermite_rr_cert"]["E_hi_dec12"]:
+            raise ValueError(f"2D YM {label}: E_hi_dec12 mismatch")
+        if yme.frac_to_dec_str(E_hi - best_lo, 12, "ceil") != entry["bracket_width_dec12"]:
             raise ValueError(f"2D YM {label}: bracket_width_dec12 mismatch")
         out[label] = (
-            yme.frac_to_dec_str(best_lo, 12),
-            yme.frac_to_dec_str(E_hi, 12),
+            yme.frac_to_dec_str(best_lo, 12, "floor"),
+            yme.frac_to_dec_str(E_hi, 12, "ceil"),
             len(entry["unconditional_dual_certs"]),
             total_blocks,
         )

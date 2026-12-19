@@ -827,7 +827,9 @@ static void br_parse_str(BigRat *out, const char *s) {
     br_normalize(out);
 }
 
-static void br_to_dec12(char *buf, size_t bufsz, const BigRat *q) {
+/* mode: -1 rounds toward negative infinity (lower bound), +1 toward
+   positive infinity (upper bound), 0 rounds half-to-even. */
+static void br_to_dec12_mode(char *buf, size_t bufsz, const BigRat *q, int mode) {
     bool neg = q->num.sign < 0;
     BigInt absn, scale, scaled, quot, rem, twice, one, whole, frac;
     bi_init(&absn); bi_init(&scale); bi_init(&scaled); bi_init(&quot);
@@ -840,7 +842,13 @@ static void br_to_dec12(char *buf, size_t bufsz, const BigRat *q) {
     bi_divmod_abs(&quot, &rem, &scaled, &q->den);
     bi_shl(&twice, &rem, 1);
     int c = bi_cmp(&twice, &q->den);
-    if (c > 0 || (c == 0 && quot.len > 0 && (quot.d[0] & 1u) == 1u)) {
+    bool round_up;
+    if (mode == 0) {
+        round_up = (c > 0 || (c == 0 && quot.len > 0 && (quot.d[0] & 1u) == 1u));
+    } else {
+        round_up = (!bi_is_zero(&rem) && ((mode > 0) != neg));
+    }
+    if (round_up) {
         bi_add(&quot, &quot, &one);
     }
     bi_divmod_abs(&whole, &frac, &quot, &scale);
@@ -850,7 +858,7 @@ static void br_to_dec12(char *buf, size_t bufsz, const BigRat *q) {
     uint64_t whole_u = 0;
     if (whole.len >= 1) whole_u |= (uint64_t)whole.d[0];
     if (whole.len >= 2) whole_u |= ((uint64_t)whole.d[1] << 32);
-    if (whole.len > 2) die("Whole part overflow in br_to_dec12");
+    if (whole.len > 2) die("Whole part overflow in br_to_dec12_mode");
     const char *sgn = (neg && (whole_u != 0 || frac_u != 0)) ? "-" : "";
     snprintf(buf, bufsz, "%s%llu.%012llu", sgn, (unsigned long long)whole_u, (unsigned long long)frac_u);
     bi_free(&absn); bi_free(&scale); bi_free(&scaled); bi_free(&quot);
@@ -3588,10 +3596,12 @@ static void verify_1d_brackets_file(const char *path,
     if (br_cmp(&q_lo, &q_hi) >= 0) die("quartic_g1 E_lo >= E_hi");
     br_sub(&q_w, &q_hi, &q_lo);
     char wbuf[64];
-    br_to_dec12(wbuf, sizeof(wbuf), &q_w);
+    br_to_dec12_mode(wbuf, sizeof(wbuf), &q_w, 1);
     if (strcmp(wbuf, j_str(j_req(q, "bracket_width_dec12"))) != 0) die("quartic_g1 bracket width mismatch");
-    br_to_dec12(q_lo_s, 64, &q_lo);
-    br_to_dec12(q_hi_s, 64, &q_hi);
+    br_to_dec12_mode(q_lo_s, 64, &q_lo, -1);
+    br_to_dec12_mode(q_hi_s, 64, &q_hi, 1);
+    if (strcmp(q_lo_s, j_str(j_req(j_req(q, "unconditional_kms_dual_cert"), "E_lo_dec12"))) != 0) die("quartic_g1 E_lo_dec12 mismatch");
+    if (strcmp(q_hi_s, j_str(j_req(j_req(q, "unconditional_hermite_rr_cert"), "E_hi_dec12"))) != 0) die("quartic_g1 E_hi_dec12 mismatch");
 
     const JsonVal *dw = j_req(root, "double_well_mu-5");
     BigRat dw_lo, dw_hi, dw_e1_hi, dw_w;
@@ -3601,10 +3611,15 @@ static void verify_1d_brackets_file(const char *path,
     verify_1d_hermite_rr_cert_json(j_req(dw, "unconditional_E1_hermite_rr_cert"), &dw_e1_hi);
     if (br_cmp(&dw_lo, &dw_hi) >= 0 || br_cmp(&dw_hi, &dw_e1_hi) >= 0) die("double_well ordering failed");
     br_sub(&dw_w, &dw_hi, &dw_lo);
-    br_to_dec12(wbuf, sizeof(wbuf), &dw_w);
+    br_to_dec12_mode(wbuf, sizeof(wbuf), &dw_w, 1);
     if (strcmp(wbuf, j_str(j_req(dw, "E0_bracket_width_dec12"))) != 0) die("double_well width mismatch");
-    br_to_dec12(dw_lo_s, 64, &dw_lo);
-    br_to_dec12(dw_hi_s, 64, &dw_hi);
+    br_to_dec12_mode(dw_lo_s, 64, &dw_lo, -1);
+    br_to_dec12_mode(dw_hi_s, 64, &dw_hi, 1);
+    if (strcmp(dw_lo_s, j_str(j_req(j_req(dw, "unconditional_E0_kms_dual_cert"), "E_lo_dec12"))) != 0) die("double_well E0 E_lo_dec12 mismatch");
+    if (strcmp(dw_hi_s, j_str(j_req(j_req(dw, "unconditional_E0_hermite_rr_cert"), "E_hi_dec12"))) != 0) die("double_well E0 E_hi_dec12 mismatch");
+    char dw_e1_hi_s[64];
+    br_to_dec12_mode(dw_e1_hi_s, sizeof(dw_e1_hi_s), &dw_e1_hi, 1);
+    if (strcmp(dw_e1_hi_s, j_str(j_req(j_req(dw, "unconditional_E1_hermite_rr_cert"), "E_hi_dec12"))) != 0) die("double_well E1 E_hi_dec12 mismatch");
 
     const JsonVal *isl = j_req(dw, "tunneling_K22_E1_island");
     size_t K_isl = (size_t)j_i64(j_req(isl, "K"));
@@ -3667,8 +3682,19 @@ static void verify_1d_brackets_file(const char *path,
     br_parse_str(&exp_hi, j_str(j_req(isl, "DeltaE_bracket_hi")));
     if (!br_eq(&dE_lo, &exp_lo) || !br_eq(&dE_hi, &exp_hi)) die("DeltaE bracket arithmetic mismatch");
     if (br_cmp(&zero, &dE_lo) >= 0 || br_cmp(&dE_lo, &dE_hi) >= 0) die("DeltaE bracket ordering failed");
-    br_to_dec12(dE_lo_s, 64, &dE_lo);
-    br_to_dec12(dE_hi_s, 64, &dE_hi);
+    br_to_dec12_mode(dE_lo_s, 64, &dE_lo, -1);
+    br_to_dec12_mode(dE_hi_s, 64, &dE_hi, 1);
+    if (strcmp(dE_lo_s, j_str(j_req(isl, "DeltaE_bracket_lo_dec12"))) != 0) die("DeltaE_bracket_lo_dec12 mismatch");
+    if (strcmp(dE_hi_s, j_str(j_req(isl, "DeltaE_bracket_hi_dec12"))) != 0) die("DeltaE_bracket_hi_dec12 mismatch");
+    char isl_lo_s[64], isl_hi_s[64];
+    BigRat E1_isl_hi;
+    br_init(&E1_isl_hi);
+    br_parse_str(&E1_isl_hi, j_str(j_req(isl, "E1_island_hi")));
+    br_to_dec12_mode(isl_lo_s, sizeof(isl_lo_s), &E1_isl_lo, -1);
+    br_to_dec12_mode(isl_hi_s, sizeof(isl_hi_s), &E1_isl_hi, 1);
+    if (strcmp(isl_lo_s, j_str(j_req(isl, "E1_island_lo_dec12"))) != 0) die("E1_island_lo_dec12 mismatch");
+    if (strcmp(isl_hi_s, j_str(j_req(isl, "E1_island_hi_dec12"))) != 0) die("E1_island_hi_dec12 mismatch");
+    br_free(&E1_isl_hi);
 
     br_free(&q_lo); br_free(&q_hi); br_free(&q_w);
     br_free(&dw_lo); br_free(&dw_hi); br_free(&dw_e1_hi); br_free(&dw_w);
@@ -3695,6 +3721,9 @@ static void verify_2d_certs_file(const char *path,
         bool have_lo = false;
         for (size_t i = 0; i < dcerts->len; i++) {
             verify_kms_dual_cert_json(dcerts->arr[i], &cur_lo);
+            char cur_lo_s[64];
+            br_to_dec12_mode(cur_lo_s, sizeof(cur_lo_s), &cur_lo, -1);
+            if (strcmp(cur_lo_s, j_str(j_req(dcerts->arr[i], "E_lo_dec12"))) != 0) die("2D YM E_lo_dec12 mismatch");
             if (!have_lo || br_cmp(&cur_lo, &best_lo) > 0) {
                 br_copy(&best_lo, &cur_lo);
                 have_lo = true;
@@ -3703,12 +3732,13 @@ static void verify_2d_certs_file(const char *path,
         verify_2d_hermite_rr_cert_json(j_req(entry, "unconditional_2d_hermite_rr_cert"), &E_hi);
         if (br_cmp(&best_lo, &E_hi) >= 0) die("2D YM E_lo >= E_hi");
         char b_lo[64], b_hi[64], b_w[64];
-        br_to_dec12(b_lo, sizeof(b_lo), &best_lo);
-        br_to_dec12(b_hi, sizeof(b_hi), &E_hi);
+        br_to_dec12_mode(b_lo, sizeof(b_lo), &best_lo, -1);
+        br_to_dec12_mode(b_hi, sizeof(b_hi), &E_hi, 1);
         br_sub(&width, &E_hi, &best_lo);
-        br_to_dec12(b_w, sizeof(b_w), &width);
+        br_to_dec12_mode(b_w, sizeof(b_w), &width, 1);
         if (strcmp(b_lo, j_str(j_req(entry, "best_E_lo_dec12"))) != 0) die("2D YM best_E_lo_dec12 mismatch");
         if (strcmp(b_hi, j_str(j_req(entry, "best_E_hi_dec12"))) != 0) die("2D YM best_E_hi_dec12 mismatch");
+        if (strcmp(b_hi, j_str(j_req(j_req(entry, "unconditional_2d_hermite_rr_cert"), "E_hi_dec12"))) != 0) die("2D YM E_hi_dec12 mismatch");
         if (strcmp(b_w, j_str(j_req(entry, "bracket_width_dec12"))) != 0) die("2D YM bracket_width_dec12 mismatch");
         strcpy(lo_outs[s], b_lo);
         strcpy(hi_outs[s], b_hi);
