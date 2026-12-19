@@ -1,95 +1,349 @@
-// The continuum page. One document, one medium (the Eido loom), and four
-// instruments that compute the page's claims live:
+// The continuum page, on the continuum engine (engine.js, field.js).
 //
-//   frame     the style point (Eido D1): twist your probe; hue is a
-//             circular mean, and no number on the page moves with it.
+//   field     one function phi(x, y; s) behind the page; s is how far you
+//             have read, and the field deforms through one physical
+//             picture per section (PHASES below) without a single cut.
+//   rail      the navigation is the path of the argument, with a marker
+//             that slides along it continuously as s changes.
+//   margin    a caption for what the field is doing, and a Fourier curve
+//             that deforms with s while its measured winding number
+//             stays pinned at 1.
+//   title     each letter's weight is a sample of a standing wave.
+//   net       a signal read by a net you can coarsen and shift: samples
+//             move, recovered amplitudes do not, until the net aliases.
 //   quotient  four points under a projective probe: coordinates move,
-//             the cross-ratio does not (continuum-math.js).
-//   slits     two-slit probe coupling and the Sorkin triple-slit test,
-//             with the scaling that separates looped from Kerr.
-//   scale     block averaging with the commutation defect printed for
-//             the naive and the renormalised macro dynamics.
-//   atlas     the exact instruments now on main through pull request 16 as a value field:
-//             cell area is file size in bytes, nothing else.
+//             the cross-ratio does not.
+//   slits     two-slit probe coupling and the Sorkin triple-slit test.
+//   scale     block averaging with the commutation defect printed.
+//   atlas     the audited instruments as a treemap: area is bytes.
 //
-// Reading is Eido D6: the whole article condenses as it is skimmed
-// (condensed.json, authored ahead of time), on the reading score, with
-// the panel's off switch. Without the variants it falls back to the
-// plain reading weave, exactly as on the Eido site.
+// The mathematics is in continuum-math.js and is tested in Node.
 
-import { mixAestheticPresets } from "../../src/aesthetic-mixer.js";
-import { mountSimplexPad } from "../../src/simplex-pad.js";
-import { layoutCells, layerThreads, hitTest } from "../../src/cell-layout.js";
-import { setupReadingWeave } from "../../src/reading-weave.js";
-import { loadCondensed, setupCondense } from "../../src/condense.js";
-import { scene, setHue, mediumState, onFrame, onPalette, reduced } from "./loom.js";
-import { threadDisplacement } from "./loom-core.js";
+import { scene, onFrame, onPalette, palette, reduced, kick, place, onPlace, trackSections, initTheme } from "./engine.js";
+import { initField } from "./field.js";
 import {
   PROBE_POINTS, crossRatio, mobius,
   visibility, sorkin, twoSlitIntensity, screenU, SLITS,
   FIELD, emergence,
+  SIGNAL, NYQUIST_N, signalAt, sampleNet, netSpectrum, aliasOf,
+  squarify, FORMS, blendForms, traceCurve,
 } from "./continuum-math.js";
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const MONO = '"JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace';
-const scenes = [];
-const track = (handle) => { scenes.push(handle); return handle; };
 const fmt = (v, d = 4) => (Math.abs(v) !== 0 && Math.abs(v) < 1e-3 ? v.toExponential(2) : v.toFixed(d));
 
-/* ---------- The medium, written out ---------- */
+/* ---------- The field's seven pictures ---------- */
 
-function paintMedium() {
-  const el = $("#medium-eq");
-  if (!el) return;
-  const m = mediumState();
-  el.textContent =
-    `y(x, t) = Σ aₙ · sin(nπx / W) · cos(2π·n·f₁·t + n·φᵢ)     n = 1 … ${m.amps.length}\n` +
-    `f₁ = ${m.f1.toFixed(3)} Hz   t = ${m.t.toFixed(1)} s   ${m.threads} threads   a = ${m.amps.map((a) => a.toFixed(2)).join("  ")}`;
+export const PHASES = [
+  { id: "thesis", name: "Chladni plate", f: "cos 3πx cos 5πy − cos 5πx cos 3πy",
+    note: "Two vibration modes of a square plate. Sand gathers on the bright nodal lines, the only places the plate never moves." },
+  { id: "frame", name: "Plate through a probe", f: "f₀(φ(p)),  φ(p) = (Ap + b)/(c·p + 1)",
+    note: "The same plate seen through a wandering projective probe. Every coordinate moves; which nodal lines meet which does not." },
+  { id: "grammar", name: "Three-source interference", f: "Σⱼ cos(k|p − sⱼ| − ωt)",
+    note: "Three coherent sources. Almost everything cancels; the fringes are what refuses to." },
+  { id: "scale", name: "Block average", f: "π_b f₂,  b breathing",
+    note: "The fringes coarse-grained in blocks that grow and shrink. Short waves die first; long ones survive the zoom." },
+  { id: "atlas", name: "Quasicrystal", f: "Σ₀⁴ cos(k p·e₍₇₂°ⱼ₎ ± ωt)",
+    note: "Five plane waves 72° apart. Ordered everywhere, periodic nowhere: a structure no single cell can tile." },
+  { id: "record", name: "Fork grating", f: "cos(kx + Σ qⱼ arg(p − vⱼ)),  qⱼ = ±1",
+    note: "A grating carrying four phase vortices. Each fork has winding ±1, a fact no smooth twist of the field can erase." },
+  { id: "program", name: "Spiral waves", f: "cos(k r ± θ − ωt)",
+    note: "Two kinematic spirals, the shape an excitable medium such as a Belousov–Zhabotinsky dish draws as it turns." },
+];
+
+/* ---------- Title: a standing wave worn as weight ---------- */
+
+const title = { spans: [], t: 0 };
+const TITLE_MODES = [[1, 1, 0.031, 0.2], [2, 0.5, 0.062, 1.4], [3, 0.33, 0.093, 2.6], [5, 0.2, 0.155, 0.7]];
+
+function titleWave(u, t) {
+  let y = 0, n = 0;
+  for (const [k, a, f, ph] of TITLE_MODES) { y += a * Math.sin(k * Math.PI * u) * Math.cos(2 * Math.PI * f * t + ph); n += a; }
+  return y / n;
 }
 
-/* ---------- Your frame: style as a point (Eido D1) ---------- */
-
-// Two presets sit at hue 0.95 and 0.05, five percent apart on the
-// circle and ninety apart on a line, so the circular mean is visible:
-// blending them stays red, where a linear average would give cyan.
-const PRESETS = {
-  wave: { rounding: 0.9, density: 0.35, hue: 0.5444, contrast: 0.06 },
-  grid: { rounding: 0.0, density: 0.9, hue: 0.05, contrast: 0.02 },
-  grain: { rounding: 0.45, density: 0.15, hue: 0.95, contrast: 0.22 },
-};
-const PRESET_NAMES = Object.keys(PRESETS);
-const frameState = { w: [0.6, 0.2, 0.2] };
-
-function applyFrame() {
-  const v = mixAestheticPresets(PRESETS, Object.fromEntries(PRESET_NAMES.map((n, i) => [n, frameState.w[i]])));
-  setHue(v.hue * 360);
-  const root = document.documentElement.style;
-  root.setProperty("--rounding", v.rounding.toFixed(4));
-  root.setProperty("--density", v.density.toFixed(4));
-  root.setProperty("--contrast", v.contrast.toFixed(4));
-  const el = $("#frame-state");
-  if (el) {
-    el.textContent =
-      `w [${frameState.w.map((x) => x.toFixed(2)).join(", ")}]  Σ ${frameState.w.reduce((a, b) => a + b, 0).toFixed(2)}\n` +
-      `hue ${(v.hue * 360).toFixed(0)}°  rounding ${v.rounding.toFixed(2)}  density ${v.density.toFixed(2)}  contrast ${v.contrast.toFixed(2)}`;
+function initTitle() {
+  const h1 = $(".opening h1");
+  if (!h1) return;
+  const word = h1.textContent.trim();
+  h1.setAttribute("aria-label", word);
+  h1.textContent = "";
+  for (const ch of word) {
+    const span = document.createElement("span");
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = ch;
+    h1.append(span);
+    title.spans.push(span);
   }
-  return v;
+  paintTitle();
 }
 
-function initFrame() {
-  const host = $("#frame-pad");
-  if (!host) return;
-  mountSimplexPad(host, {
-    labels: ["Wave", "Grid", "Grain"],
-    weights: frameState.w,
-    hues: PRESET_NAMES.map((n) => PRESETS[n].hue),
-    onChange: (w) => { frameState.w = w; applyFrame(); },
+function paintTitle() {
+  const n = title.spans.length;
+  title.spans.forEach((span, i) => {
+    span.style.fontWeight = String(Math.round(400 + 300 * titleWave((i + 0.5) / n, title.t)));
   });
-  applyFrame();
 }
 
-/* ---------- Quotient out the observer: the cross-ratio ---------- */
+/* ---------- Rail, margin and hero: everything that reads s ---------- */
+
+function initRail() {
+  const marker = $(".rail .marker");
+  const out = $(".rail .s-read");
+  const links = $$(".rail .track a");
+  const n = links.length;
+  onPlace((pl) => {
+    if (marker) marker.style.setProperty("--s", ((pl.s + 0.5) / n).toFixed(4));
+    if (out) out.textContent = `s = ${pl.s.toFixed(2)}`;
+    const cur = Math.round(pl.s);
+    links.forEach((a, k) => { if (k === cur) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+  });
+}
+
+function phaseText(pl) {
+  const a = PHASES[pl.i], b = PHASES[pl.j];
+  const blending = pl.j !== pl.i && pl.u > 0.005;
+  return { a, b, blending };
+}
+
+function initHero() {
+  const el = $("#field-eq");
+  const note = $("#field-note");
+  const names = $$("#field-name, #field-name-m");
+  let lastI = -1, lastBlend = null;
+  const paint = () => {
+    const pl = place;
+    const { a, b, blending } = phaseText(pl);
+    if (el) {
+      el.textContent = blending
+        ? `φ(x, y; s) = (1 − u)·f${sub(pl.i)} + u·f${sub(pl.j)}     s = ${pl.s.toFixed(3)}   u = ${pl.u.toFixed(3)}\n` +
+          `f${sub(pl.i)}  ${a.f}\nf${sub(pl.j)}  ${b.f}`
+        : `φ(x, y; s) = f${sub(pl.i)}(x, y, t)     s = ${pl.s.toFixed(3)}\n` +
+          `f${sub(pl.i)}  ${a.f}\n${probeLine()}`;
+    }
+    if (pl.i !== lastI || blending !== lastBlend) {
+      lastI = pl.i; lastBlend = blending;
+      for (const n of names) {
+        n.textContent = a.name;
+        if (blending) {
+          const arrow = document.createElement("span");
+          arrow.className = "arrow";
+          arrow.textContent = " → ";
+          n.append(arrow, b.name);
+        }
+      }
+      if (note) note.textContent = blending ? `Every frame on the way is a valid field; the page never cuts. Next: ${b.note}` : a.note;
+    }
+  };
+  onPlace(paint);
+  setInterval(() => { if (!reduced()) paint(); }, 250);
+}
+
+let fieldHandle = null;
+const sub = (k) => "₀₁₂₃₄₅₆₇₈₉"[k];
+const probeLine = () => {
+  const k = fieldHandle ? fieldHandle.probeStrength() : 0;
+  return k > 0.05 ? `probe on · contour net ×${(1 + 2 * k).toFixed(2)} near the pointer · φ = 0 unchanged` : "probe off · a pointer over the field refines its net";
+};
+
+function initMargin() {
+  const canvas = $("#portrait-stage");
+  const out = $("#portrait-numbers");
+  if (!canvas) return;
+  const names = place.sections.map((el) => el.dataset.plate || el.id);
+  let lastText = 0;
+  const h = scene(canvas, (ctx, { w, h: H, pal, t }) => {
+    ctx.clearRect(0, 0, w, H);
+    const pl = place;
+    const ids = place.sections.map((el) => el.id);
+    const coeffs = blendForms(FORMS[ids[pl.i]] || FORMS.thesis, FORMS[ids[pl.j]] || FORMS.thesis, pl.u);
+    const still = reduced();
+    const drift = still ? 0 : t * 0.07;
+    const c = traceCurve(coeffs, drift);
+    const R = Math.min(w, H) * 0.46 / (1 + c.rest);
+    const cx = w / 2, cy = H / 2;
+    ctx.strokeStyle = pal.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8); ctx.stroke();
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(2, (1 - c.rest) * R), 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.save();
+    ctx.shadowColor = pal.crest(0.7);
+    ctx.shadowBlur = 10;
+    ctx.strokeStyle = pal.crest(0.95);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    c.pts.forEach(([x, y], k) => { const X = cx + x * R, Y = cy - y * R; if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+    // The Fourier chain that draws the tracer point.
+    const th = still ? 0.6 : (t * 0.35) % (Math.PI * 2);
+    let x = 0, y = 0;
+    const HK = [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+    const order = HK.map((k, idx) => [k, coeffs[idx]]).filter(([, [re, im]]) => Math.hypot(re, im) > 1e-3)
+      .sort((p, q) => Math.hypot(...q[1]) - Math.hypot(...p[1]));
+    ctx.lineWidth = 0.8;
+    for (const [k, [re, im]] of order) {
+      const r = Math.hypot(re, im);
+      ctx.strokeStyle = pal.node(0.3);
+      ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, r * R, 0, Math.PI * 2); ctx.stroke();
+      const a = k * th + (k - 1) * drift;
+      const nx = x + re * Math.cos(a) - im * Math.sin(a);
+      const ny = y + re * Math.sin(a) + im * Math.cos(a);
+      ctx.strokeStyle = pal.node(0.6);
+      ctx.beginPath(); ctx.moveTo(cx + x * R, cy - y * R); ctx.lineTo(cx + nx * R, cy - ny * R); ctx.stroke();
+      x = nx; y = ny;
+    }
+    ctx.fillStyle = pal.trough(1);
+    ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, 3, 0, Math.PI * 2); ctx.fill();
+    const now = performance.now();
+    if (out && (still || now - lastText > 120)) {
+      lastText = now;
+      const to = pl.j !== pl.i && pl.u > 0.005 ? ` → §${String(pl.j + 1).padStart(2, "0")}` : "";
+      out.textContent =
+        `§${String(pl.i + 1).padStart(2, "0")} ${names[pl.i]}${to}\n` +
+        `winding  w = ${c.winding.toFixed(3)}   fixed\n` +
+        `length   L = ${c.length.toFixed(3)}   moves\n` +
+        `area     A = ${c.area.toFixed(3)}   moves\n` +
+        `Σ|cₖ|/|c₁| = ${c.rest.toFixed(3)} < 1`;
+    }
+  });
+  onPlace(() => h.invalidate());
+}
+
+/* ---------- 1 · Change of net ---------- */
+
+const net = { N: 24, delta: 0.25 };
+
+function paintNet() {
+  const el = $("#net-numbers");
+  if (!el) return;
+  const { ys } = sampleNet(net.N, net.delta);
+  const spec = netSpectrum(ys);
+  const got = SIGNAL.map(({ k }) => (k < spec.length ? spec[k] : NaN));
+  const head = ys.slice(0, 6).map((v) => v.toFixed(3).padStart(7)).join(" ");
+  const safe = net.N > NYQUIST_N;
+  const folded = SIGNAL.filter(({ k }) => aliasOf(k, net.N) !== k);
+  el.textContent =
+    `net  N = ${String(net.N).padStart(2)}   δ = ${net.delta.toFixed(2)}   samples ${head} …\n` +
+    `true      a(k = 1, 3, 7) = ${SIGNAL.map((c) => c.a.toFixed(4)).join("  ")}\n` +
+    `recovered a(k = 1, 3, 7) = ${got.map((v) => (Number.isFinite(v) ? v.toFixed(4) : "  —   ")).join("  ")}   ` +
+    (safe ? `exact: N > ${NYQUIST_N}` : `aliased: ${folded.map(({ k }) => `${k} → ${aliasOf(k, net.N)}`).join(", ")}`);
+}
+
+function initNet() {
+  const canvas = $("#net-stage");
+  if (!canvas) return;
+  const h = scene(canvas, (ctx, { w, h: H, pal, t }) => {
+    ctx.clearRect(0, 0, w, H);
+    const split = w > 560 ? w * 0.68 : w;
+    const plotH = w > 560 ? H : H * 0.62;
+    const L = 8, R = split - 16, T = 22, B = plotH - 22;
+    const mid = (T + B) / 2, amp = (B - T) / 2 / 2.05;
+    const X = (x) => L + x * (R - L);
+    const Y = (v) => mid - v * amp;
+    ctx.strokeStyle = pal.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L, mid); ctx.lineTo(R, mid); ctx.stroke();
+    // The continuum: drawn in as the figure arrives.
+    const grow = reduced() ? 1 : Math.min(1, t / 1.4);
+    ctx.save();
+    ctx.shadowColor = pal.crest(0.7);
+    ctx.shadowBlur = 8;
+    ctx.strokeStyle = pal.crest(0.9);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let k = 0; k <= 600 * grow; k += 1) { const x = k / 600; const yy = Y(signalAt(x)); if (k) ctx.lineTo(X(x), yy); else ctx.moveTo(X(x), yy); }
+    ctx.stroke();
+    ctx.restore();
+    // The net: where it looks, and what it sees.
+    const { xs, ys } = sampleNet(net.N, net.delta);
+    const safe = net.N > NYQUIST_N;
+    xs.forEach((x, j) => {
+      ctx.strokeStyle = pal.node(0.28);
+      ctx.beginPath(); ctx.moveTo(X(x), T - 6); ctx.lineTo(X(x), B + 6); ctx.stroke();
+      ctx.fillStyle = safe ? pal.node(1) : pal.trough(1);
+      ctx.beginPath(); ctx.arc(X(x), Y(ys[j]), 3.2, 0, Math.PI * 2); ctx.fill();
+    });
+    // What the net would reconstruct: the lowest-frequency curve through its samples.
+    const spec = netSpectrum(ys);
+    if (!safe) {
+      ctx.strokeStyle = pal.trough(0.75);
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let k = 0; k <= 600; k += 1) {
+        const x = k / 600;
+        let v = 0;
+        // Band-limited interpolation through the samples (trigonometric, period 1).
+        const Nn = ys.length;
+        for (let m = 0; m <= Math.floor(Nn / 2); m += 1) {
+          let re = 0, im = 0;
+          for (let j = 0; j < Nn; j += 1) { const a = (-2 * Math.PI * m * j) / Nn; re += ys[j] * Math.cos(a); im += ys[j] * Math.sin(a); }
+          const scale = (m === 0 || 2 * m === Nn ? 1 : 2) / Nn;
+          // The sample at j sits at (j + delta) / N: undo the offset in the phase.
+          const ph = 2 * Math.PI * m * (x * Nn - net.delta) / Nn;
+          v += scale * (re * Math.cos(ph) - im * Math.sin(ph));
+        }
+        if (k) ctx.lineTo(X(x), Y(v)); else ctx.moveTo(X(x), Y(v));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.font = `500 10px ${MONO}`;
+    ctx.fillStyle = pal.muted;
+    ctx.fillText(safe ? "— SIGNAL   ● WHAT THE NET READS" : "— SIGNAL   ● NET   - - WHAT THE NET BELIEVES", L, 12);
+    // The spectrum the net recovers, against the truth.
+    const sx0 = w > 560 ? split + 8 : L, sx1 = w - 8;
+    const sy0 = w > 560 ? T : plotH + 16, sy1 = w > 560 ? B : H - 18;
+    const bins = 12;
+    const bw = (sx1 - sx0) / bins;
+    const BY = (v) => sy1 - (v / 1.05) * (sy1 - sy0 - 12);
+    ctx.strokeStyle = pal.line;
+    ctx.beginPath(); ctx.moveTo(sx0, sy1); ctx.lineTo(sx1, sy1); ctx.stroke();
+    for (let m = 1; m <= bins; m += 1) {
+      const x = sx0 + (m - 0.5) * bw;
+      const v = m < spec.length ? spec[m] : 0;
+      const truth = SIGNAL.find((c) => c.k === m)?.a ?? 0;
+      if (v > 1e-6) {
+        const ok = Math.abs(v - truth) < 1e-6;
+        ctx.fillStyle = ok ? pal.crest(0.75) : pal.trough(0.8);
+        ctx.fillRect(x - bw * 0.28, BY(v), bw * 0.56, sy1 - BY(v));
+      }
+      if (truth) {
+        ctx.strokeStyle = pal.ink2;
+        ctx.strokeRect(x - bw * 0.36, BY(truth) - 1, bw * 0.72, 2);
+      }
+      if (m >= spec.length) { ctx.fillStyle = pal.faint; ctx.fillRect(x - bw * 0.4, sy0 + 10, bw * 0.8, sy1 - sy0 - 10); }
+      ctx.fillStyle = pal.muted;
+      ctx.textAlign = "center";
+      ctx.fillText(String(m), x, sy1 + 12);
+      ctx.textAlign = "start";
+    }
+    ctx.fillStyle = pal.muted;
+    ctx.fillText("|a(k)| RECOVERED  ▭ TRUE", sx0, sy0 - 6 > 8 ? sy0 - 6 : 12);
+  });
+  const bind = (id, key, f) => {
+    const input = $(id);
+    if (!input) return;
+    input.addEventListener("input", () => {
+      net[key] = Number(input.value);
+      const out = $(`${id}-out`);
+      if (out) out.textContent = f(net[key]);
+      paintNet();
+      h.invalidate();
+    });
+  };
+  bind("#net-n", "N", (v) => String(v));
+  bind("#net-delta", "delta", (v) => v.toFixed(2));
+  paintNet();
+}
+
+/* ---------- 2 · Quotient out the observer: the cross-ratio ---------- */
 
 const probe = { alpha: 1.6, beta: 0.8, gamma: 0.22 };
 
@@ -108,7 +362,7 @@ function paintQuotient() {
 function initQuotient() {
   const canvas = $("#quotient-stage");
   if (!canvas) return;
-  const handle = track(scene(canvas, {
+  const handle = scene(canvas, {
     frame(ctx, { w, h, pal, t }) {
       ctx.clearRect(0, 0, w, h);
       const ys = PROBE_POINTS.map((x) => mobius(x, probe));
@@ -160,7 +414,7 @@ function initQuotient() {
         });
       }
     },
-  }));
+  });
   const bind = (id, key) => {
     const input = $(id);
     if (!input) return;
@@ -178,7 +432,7 @@ function initQuotient() {
   paintQuotient();
 }
 
-/* ---------- Subtractive selection: slits and the Sorkin test ---------- */
+/* ---------- 3 · Subtractive selection: slits and the Sorkin test ---------- */
 
 const slitState = { mode: "two", gamma: 0.5, coupling: 0.35, eta: 0.05, lambda: 1 };
 
@@ -213,7 +467,7 @@ function paintSlits() {
 function initSlits() {
   const canvas = $("#slit-stage");
   if (!canvas) return;
-  const handle = track(scene(canvas, {
+  const handle = scene(canvas, {
     frame(ctx, { w, h, pal, t }) {
       ctx.clearRect(0, 0, w, h);
       const { P, I3 } = slitCurves();
@@ -270,7 +524,7 @@ function initSlits() {
       if (I3) { ctx.fillStyle = pal.trough(1); ctx.fillText("- - I_ABC(u) · SCALED TO FIT", 8, 32); }
       void screenU;
     },
-  }));
+  });
   const refresh = () => { paintSlits(); handle.invalidate(); };
   $$("[data-slit-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -301,7 +555,7 @@ function initSlits() {
   paintSlits();
 }
 
-/* ---------- The vertical axis: coarse-graining ---------- */
+/* ---------- 4 · The vertical axis: coarse-graining ---------- */
 
 const scaleState = { b: 4 };
 
@@ -318,7 +572,7 @@ function paintScale() {
 function initScale() {
   const canvas = $("#scale-stage");
   if (!canvas) return;
-  const handle = track(scene(canvas, {
+  const handle = scene(canvas, {
     frame(ctx, { w, h, pal }) {
       ctx.clearRect(0, 0, w, h);
       const e = emergence(scaleState.b);
@@ -347,7 +601,7 @@ function initScale() {
         ctx.beginPath(); ctx.moveTo(ox - 4.5, oy + k * cell); ctx.lineTo(ox - 9, oy + k * cell); ctx.stroke();
       }
     },
-  }));
+  });
   $$("[data-block]").forEach((btn) => {
     btn.addEventListener("click", () => {
       scaleState.b = Number(btn.dataset.block);
@@ -359,12 +613,13 @@ function initScale() {
   paintScale();
 }
 
-/* ---------- Atlas: the verified instruments as a value field ---------- */
+/* ---------- 5 · Atlas: the audited instruments, area is bytes ---------- */
 
 // Bytes are the file sizes on main through pull request 16,
 // at merge commit 4f78015e (git cat-file -s). hrefs point
 // at that commit, a full SHA, not at a moving branch name.
-// Area encodes bytes and nothing else; threads join each family.
+// Area encodes bytes and nothing else (a squarified treemap); threads
+// join each family.
 export const INSTRUMENTS = [
   { name: "double-slit observer", file: "double_slit_continuum_observer.py", bytes: 56613, audit: "AUDIT-054", family: "exact", href: "https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-double-slit-continuum/double_slit_continuum_observer.py" },
   { name: "optimal inertia rank", file: "optimal_inertia_rank.py", bytes: 56500, audit: "AUDIT-006R", family: "exact", href: "https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/optimal_inertia_rank.py" },
@@ -375,7 +630,7 @@ export const INSTRUMENTS = [
   { name: "two-loop omitted variable", file: "two_loop_omitted_variable.py", bytes: 16404, audit: "AUDIT-005", family: "exact", href: "https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/two_loop_omitted_variable.py" },
 ];
 
-const atlasState = { layout: null, hit: -1 };
+const atlasState = { cells: null, hit: -1, hover: -1 };
 
 function paintAtlasReadout() {
   const el = $("#atlas-readout");
@@ -389,283 +644,88 @@ function paintAtlasReadout() {
 function initAtlas() {
   const canvas = $("#atlas-stage");
   if (!canvas) return;
-  const handle = track(scene(canvas, {
-    frame(ctx, { w, h, pal }) {
-      ctx.clearRect(0, 0, w, h);
-      const items = INSTRUMENTS.map((it) => ({ weight: it.bytes, labelLength: it.name.length }));
-      const layout = layoutCells(items, { width: w, height: h });
-      atlasState.layout = layout;
-      const threads = layerThreads(layout.cells, INSTRUMENTS.map((it) => it.family));
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 4]);
-      for (const e of threads) {
-        const A = layout.cells[e.a];
-        const B = layout.cells[e.b];
-        ctx.strokeStyle = pal.voice(INSTRUMENTS[e.a].family === "exact" ? 0 : 1, 0.45);
-        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
-      }
-      ctx.setLineDash([]);
-      ctx.font = `500 11px ${MONO}`;
-      layout.cells.forEach((c, i) => {
-        const it = INSTRUMENTS[i];
-        const v = it.family === "exact" ? 0 : 1;
-        ctx.fillStyle = pal.voice(v, i === atlasState.hit ? 0.2 : 0.07);
-        ctx.fillRect(c.x - c.half, c.y - c.half, c.side, c.side);
-        ctx.save();
-        if (i === atlasState.hit) { ctx.shadowColor = pal.voice(v, 0.9); ctx.shadowBlur = 16; }
-        ctx.strokeStyle = pal.voice(it.family === "exact" ? 0 : 1, i === atlasState.hit ? 1 : 0.8);
-        ctx.lineWidth = i === atlasState.hit ? 2.5 : 1.4;
-        ctx.strokeRect(c.x - c.half, c.y - c.half, c.side, c.side);
-        ctx.restore();
-        ctx.fillStyle = pal.ink2 || pal.ink;
-        ctx.textAlign = "center";
-        ctx.fillText(it.name, c.x, c.y + c.half + 14, Math.max(c.labelW, c.side));
-        ctx.textAlign = "start";
-      });
-    },
-  }));
-  canvas.addEventListener("pointerdown", (ev) => {
-    if (!atlasState.layout) return;
-    const r = canvas.getBoundingClientRect();
-    atlasState.hit = hitTest(atlasState.layout, ev.clientX - r.left, ev.clientY - r.top);
-    paintAtlasReadout();
-    handle.invalidate();
-  });
-  paintAtlasReadout();
-}
-
-/* ---------- The title is a thread of the medium ---------- */
-
-// Each letter of the title samples the same standing wave the medium draws
-// behind the page, y(x, t) at thread 0, and wears it as font weight on the
-// variable serif. The word never changes; only its weight field moves, on
-// the medium's own clock (one breath is about half a minute).
-const titleState = { spans: [] };
-
-function initTitle() {
-  const h1 = $(".opening h1");
-  if (!h1 || h1.dataset.split) return;
-  const word = h1.textContent.trim();
-  h1.dataset.split = "1";
-  h1.setAttribute("aria-label", word);
-  h1.textContent = "";
-  for (const ch of word) {
-    const span = document.createElement("span");
-    span.className = "glyph";
-    span.setAttribute("aria-hidden", "true");
-    span.textContent = ch;
-    h1.append(span);
-    titleState.spans.push(span);
-  }
-  paintTitle();
-}
-
-function paintTitle() {
-  const n = titleState.spans.length;
-  if (!n) return;
-  const m = mediumState();
-  const norm = m.amps.reduce((a, b) => a + Math.abs(b), 0) || 1;
-  titleState.spans.forEach((span, i) => {
-    const y = threadDisplacement((i + 0.5) / n, 0, m.t, m.amps) / norm;
-    span.style.fontWeight = String(Math.round(400 + 260 * y));
-  });
-}
-
-/* ---------- Margin: a homotopy of the page ---------- */
-
-// A closed curve z(θ) = Σ cₖ e^{ikθ} that deforms continuously as you read,
-// from each section's form into the next. Every form keeps c₁ = 1 and
-// Σ_{k≠1} |cₖ| < 1, and blends are convex, so by Rouché the curve can never
-// cross the dashed disc around the origin: its winding number is pinned at
-// 1 while length and area move. The readout measures w from the drawn
-// points; it does not assert it.
-const FORMS = {
-  thesis: { 1: [1, 0] },
-  frame: { 1: [1, 0], [-1]: [0.42, 0] },
-  grammar: { 1: [1, 0], [-5]: [0.22, 0], 7: [0.08, 0] },
-  scale: { 1: [1, 0], [-2]: [0.18, 0], 4: [0.09, 0], [-5]: [0.06, 0], 7: [0.045, 0], [-8]: [0.035, 0] },
-  atlas: { 1: [1, 0], [-3]: [0.12, 0], 5: [0.045, 0], [-7]: [0.022, 0] },
-  record: { 1: [1, 0], [-2]: [0.25, 0], 4: [-0.06, 0] },
-  program: { 1: [1, 0], 2: [0.36, 0], 3: [0.12, 0], [-1]: [0.12, 0] },
-};
-const K = [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8];
-const portrait = { s: 0, sections: [] };
-
-export function blendForms(a, b, u) {
-  return K.map((k) => {
-    const p = a[k] || [0, 0], q = b[k] || [0, 0];
-    return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
-  });
-}
-
-/** Sample the curve; returns points plus measured winding, length and area. */
-export function traceCurve(coeffs, drift, n = 480) {
-  const pts = [];
-  for (let j = 0; j < n; j += 1) {
-    const th = (j / n) * Math.PI * 2;
-    let x = 0, y = 0;
-    K.forEach((k, idx) => {
-      const [re, im] = coeffs[idx];
-      if (!re && !im) return;
-      const a = k * th + (k - 1) * drift;
-      x += re * Math.cos(a) - im * Math.sin(a);
-      y += re * Math.sin(a) + im * Math.cos(a);
-    });
-    pts.push([x, y]);
-  }
-  let turn = 0, len = 0, area = 0;
-  for (let j = 0; j < n; j += 1) {
-    const [x0, y0] = pts[j], [x1, y1] = pts[(j + 1) % n];
-    let d = Math.atan2(y1, x1) - Math.atan2(y0, x0);
-    if (d > Math.PI) d -= Math.PI * 2;
-    if (d < -Math.PI) d += Math.PI * 2;
-    turn += d;
-    len += Math.hypot(x1 - x0, y1 - y0);
-    area += (x0 * y1 - x1 * y0) / 2;
-  }
-  const rest = coeffs.reduce((acc, [re, im], idx) => (K[idx] === 1 ? acc : acc + Math.hypot(re, im)), 0);
-  return { pts, winding: turn / (Math.PI * 2), length: len, area, rest };
-}
-
-function readPosition() {
-  const secs = portrait.sections;
-  if (!secs.length) return;
-  const probe = window.scrollY + window.innerHeight * 0.4;
-  let i = 0;
-  while (i + 1 < secs.length && secs[i + 1].el.offsetTop <= probe) i += 1;
-  const top = secs[i].el.offsetTop;
-  const next = secs[i + 1] ? secs[i + 1].el.offsetTop : top + secs[i].el.offsetHeight;
-  const frac = Math.min(1, Math.max(0, (probe - top) / Math.max(1, next - top)));
-  // Hold each section's own form while it is read; deform toward the next near its end.
-  const u = Math.min(1, Math.max(0, (frac - 0.55) / 0.45));
-  portrait.s = probe < top ? 0 : i + u * u * (3 - 2 * u);
-}
-
-function initPortrait() {
-  const canvas = $("#portrait-stage");
-  const out = $("#portrait-numbers");
-  if (!canvas) return;
-  portrait.sections = $$("#paper > section").map((el) => ({ el, id: el.id, name: el.dataset.plate || el.id }));
-  if (!portrait.sections.length) return;
-  let lastText = 0;
-  const handle = track(scene(canvas, {
-    frame(ctx, { w, h, pal, t }) {
-      ctx.clearRect(0, 0, w, h);
-      const secs = portrait.sections;
-      const i = Math.min(secs.length - 1, Math.floor(portrait.s));
-      const j = Math.min(secs.length - 1, i + 1);
-      const u = portrait.s - i;
-      const coeffs = blendForms(FORMS[secs[i].id] || FORMS.thesis, FORMS[secs[j].id] || FORMS.thesis, u);
-      const still = reduced();
-      const drift = still ? 0 : t * 0.07;
-      const c = traceCurve(coeffs, drift);
-      const R = Math.min(w, h) * 0.46 / (1 + c.rest);
-      const cx = w / 2, cy = h / 2;
-      // Crosshair and the forbidden disc |z| < 1 − Σ|cₖ|.
-      ctx.strokeStyle = pal.line;
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8); ctx.stroke();
-      ctx.setLineDash([2, 3]);
-      ctx.beginPath(); ctx.arc(cx, cy, Math.max(2, (1 - c.rest) * R), 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-      // The curve.
-      ctx.save();
-      ctx.shadowColor = pal.crest(0.7);
-      ctx.shadowBlur = 10;
-      ctx.strokeStyle = pal.crest(0.95);
-      ctx.lineWidth = 1.4;
+  const GAP = 5;
+  const handle = scene(canvas, (ctx, { w, h, pal, t }) => {
+    ctx.clearRect(0, 0, w, h);
+    const rects = squarify(INSTRUMENTS.map((it) => it.bytes), w, h);
+    atlasState.cells = rects;
+    const grow = reduced() ? 1 : Math.min(1, t / 1.2);
+    const centre = (r) => [r.x + r.w / 2, r.y + r.h / 2];
+    // Threads join each family in order of size.
+    ctx.setLineDash([3, 4]);
+    ctx.lineWidth = 1;
+    for (const fam of ["exact", "sampled"]) {
+      const idx = INSTRUMENTS.map((it, i) => (it.family === fam ? i : -1)).filter((i) => i >= 0);
+      ctx.strokeStyle = pal.voice(fam === "exact" ? 0 : 1, 0.4);
       ctx.beginPath();
-      c.pts.forEach(([x, y], k) => { const X = cx + x * R, Y = cy - y * R; if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
-      ctx.closePath();
+      idx.forEach((i, k) => { const [x, y] = centre(rects[i]); if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
       ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    rects.forEach((r, i) => {
+      const it = INSTRUMENTS[i];
+      const v = it.family === "exact" ? 0 : 1;
+      const on = i === atlasState.hit, hov = i === atlasState.hover;
+      // Cells grow from their centres as the figure arrives.
+      const k = Math.min(1, Math.max(0, grow * 1.6 - i * 0.08));
+      const cw = (r.w - GAP) * k, ch = (r.h - GAP) * k;
+      const x = r.x + (r.w - cw) / 2, y = r.y + (r.h - ch) / 2;
+      ctx.fillStyle = pal.voice(v, on ? 0.22 : hov ? 0.14 : 0.07);
+      ctx.fillRect(x, y, cw, ch);
+      ctx.save();
+      if (on) { ctx.shadowColor = pal.voice(v, 0.9); ctx.shadowBlur = 16; }
+      ctx.strokeStyle = pal.voice(v, on ? 1 : 0.7);
+      ctx.lineWidth = on ? 2 : 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, cw - 1, ch - 1);
       ctx.restore();
-      // Epicycles: the Fourier chain that draws the tracer point.
-      const th = still ? 0.6 : (t * 0.35) % (Math.PI * 2);
-      let x = 0, y = 0;
-      const order = K.map((k, idx) => [k, coeffs[idx]]).filter(([, [re, im]]) => re || im)
-        .sort((a, b) => Math.hypot(...b[1]) - Math.hypot(...a[1]));
-      ctx.lineWidth = 0.8;
-      for (const [k, [re, im]] of order) {
-        const r = Math.hypot(re, im);
-        if (r < 1e-3) continue;
-        ctx.strokeStyle = pal.voice(2, 0.28);
-        ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, r * R, 0, Math.PI * 2); ctx.stroke();
-        const a = k * th + (k - 1) * drift;
-        const nx = x + re * Math.cos(a) - im * Math.sin(a);
-        const ny = y + re * Math.sin(a) + im * Math.cos(a);
-        ctx.strokeStyle = pal.voice(2, 0.55);
-        ctx.beginPath(); ctx.moveTo(cx + x * R, cy - y * R); ctx.lineTo(cx + nx * R, cy - ny * R); ctx.stroke();
-        x = nx; y = ny;
+      if (k < 1) return;
+      // A tiny bar of bytes along the bottom: the same number, read as length.
+      ctx.fillStyle = pal.voice(v, 0.55);
+      ctx.fillRect(x + 8, y + ch - 10, (cw - 16) * (it.bytes / INSTRUMENTS[0].bytes), 2);
+      ctx.fillStyle = pal.ink2;
+      ctx.font = `600 11px ${MONO}`;
+      if (cw > 90 && ch > 44) {
+        ctx.fillText(it.name, x + 8, y + 18, cw - 16);
+        ctx.fillStyle = pal.muted;
+        ctx.font = `500 10px ${MONO}`;
+        ctx.fillText(`${it.audit} · ${(it.bytes / 1000).toFixed(1)} kB`, x + 8, y + 33, cw - 16);
+      } else if (cw > 40 && ch > 22) {
+        ctx.fillText(it.audit, x + 6, y + 16, cw - 12);
       }
-      ctx.fillStyle = pal.voice(1, 1);
-      ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, 3, 0, Math.PI * 2); ctx.fill();
-      const now = performance.now();
-      if (out && (still || now - lastText > 120)) {
-        lastText = now;
-        const from = `§${String(i + 1).padStart(2, "0")} ${secs[i].name}`;
-        const to = j !== i && u > 0.005 ? `→ §${String(j + 1).padStart(2, "0")}` : "";
-        out.textContent =
-          `${from} ${to}\n` +
-          `winding  w = ${c.winding.toFixed(3)}   fixed\n` +
-          `length   L = ${c.length.toFixed(3)}   moves\n` +
-          `area     A = ${c.area.toFixed(3)}   moves\n` +
-          `Σ|cₖ|/|c₁| = ${c.rest.toFixed(3)} < 1`;
-      }
-    },
-  }));
-  const update = () => { readPosition(); handle.invalidate(); };
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-}
-
-/* ---------- Reading: the article answers how it is read (Eido D6) ---------- */
-
-// Condensing is opt-in here. Eido starts it live, rewriting unread prose
-// as soon as it senses skimming; on a research page that is the reader's
-// call, so a first visit starts with it off and the panel docked. One
-// press on the dock and a level turns it on; the choice is then kept.
-const CONDENSE_KEY = "continuum-condense";
-
-function condenseOptIn() {
-  try {
-    if (new URLSearchParams(location.search).has("condense")) return;
-    if (localStorage.getItem(`${CONDENSE_KEY}-seen`)) return;
-    localStorage.setItem(`${CONDENSE_KEY}-seen`, "1");
-    localStorage.setItem(`${CONDENSE_KEY}-off`, "1");
-    localStorage.setItem(`${CONDENSE_KEY}-min`, "1");
-  } catch { /* storage unavailable: Eido's defaults apply */ }
-}
-
-function initReading() {
-  loadCondensed("condensed.json").then((data) => {
-    if (!data) return setupReadingWeave({ motion: false, panel: false });
-    condenseOptIn();
-    const reading = setupReadingWeave({ motion: false, panel: false });
-    if (reading) setupCondense(data, reading, { noun: "page", storage: CONDENSE_KEY });
-    return undefined;
-  }).catch(() => setupReadingWeave({ motion: false, panel: false }));
+    });
+  });
+  const at = (ev) => {
+    if (!atlasState.cells) return -1;
+    const r = canvas.getBoundingClientRect();
+    const x = ev.clientX - r.left, y = ev.clientY - r.top;
+    return atlasState.cells.findIndex((c) => x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h);
+  };
+  canvas.addEventListener("pointerdown", (ev) => { atlasState.hit = at(ev); paintAtlasReadout(); handle.invalidate(); });
+  canvas.addEventListener("pointermove", (ev) => {
+    const k = at(ev);
+    if (k !== atlasState.hover) { atlasState.hover = k; canvas.style.cursor = k >= 0 ? "pointer" : "default"; handle.invalidate(); }
+  });
+  canvas.addEventListener("pointerleave", () => { atlasState.hover = -1; handle.invalidate(); });
+  paintAtlasReadout();
 }
 
 /* ---------- Boot ---------- */
 
+initTheme($("[data-theme-toggle]"));
+trackSections("#paper > section");
+const fieldCanvas = $("canvas.field");
+if (fieldCanvas) fieldHandle = initField(fieldCanvas, { getPlace: () => place, palette, reduced, onFrame, onPalette, kick });
 initTitle();
-initFrame();
+initRail();
+initHero();
+initMargin();
+initNet();
 initQuotient();
 initSlits();
 initScale();
 initAtlas();
-initPortrait();
-initReading();
-paintMedium();
-// Canvases drew with fallback fonts if the vendored ones were still loading.
-document.fonts?.ready.then(() => scenes.forEach((h) => h.invalidate()));
-onPalette(() => scenes.forEach((h) => h.invalidate()));
-if (!reduced()) {
-  let lastPaint = 0;
-  onFrame((now) => {
-    if (now - lastPaint > 500) { lastPaint = now; paintMedium(); }
-    paintTitle();
-  });
-}
-
+onFrame((now, dt) => {
+  if (reduced()) return;
+  title.t += dt;
+  paintTitle();
+});

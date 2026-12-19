@@ -12,6 +12,8 @@ import {
   visibility, sorkin, twoSlitIntensity, slitIntensity,
   FIELD, fieldValues, diffusionStep, blockAverage, modeAmplitude,
   blockAttenuation, emergence,
+  SIGNAL, NYQUIST_N, sampleNet, netSpectrum, aliasOf, signalAt,
+  squarify, FORMS, blendForms, traceCurve,
 } from "../site/assets/continuum-math.js";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: got ${a}, want ${b} ± ${tol}`);
@@ -129,4 +131,70 @@ test("the field and its diffusion are deterministic", () => {
   assert.deepEqual([...fieldValues()], [...fieldValues()]);
   assert.deepEqual([...diffusionStep(fieldValues(), FIELD.N)], [...diffusionStep(fieldValues(), FIELD.N)]);
   assert.throws(() => blockAverage(fieldValues(), FIELD.N, 5), /does not divide/);
+});
+
+test("above Nyquist, every net recovers the same amplitudes whatever its offset", () => {
+  for (let N = NYQUIST_N + 1; N <= 48; N += 1) {
+    for (const delta of [0, 0.137, 0.5, 0.91]) {
+      const spec = netSpectrum(sampleNet(N, delta).ys);
+      for (let m = 0; m < spec.length; m += 1) {
+        const want = SIGNAL.find((c) => c.k === m)?.a ?? 0;
+        near(spec[m], want, 1e-12, `N=${N} delta=${delta} bin ${m}`);
+      }
+    }
+  }
+});
+
+test("the samples themselves move with the offset (the net is not the signal)", () => {
+  const a = sampleNet(24, 0).ys, b = sampleNet(24, 0.4).ys;
+  assert.ok(a.some((v, i) => Math.abs(v - b[i]) > 0.05));
+  near(sampleNet(24, 0.4).ys[3], signalAt(3.4 / 24), 1e-15, "sample is the signal at its point");
+});
+
+test("below Nyquist the top frequency folds onto its alias", () => {
+  assert.equal(aliasOf(7, 12), 5);
+  assert.equal(aliasOf(7, 10), 3);
+  // N = 12: 7 lands alone on bin 5 with its own amplitude.
+  const s12 = netSpectrum(sampleNet(12, 0.3).ys);
+  near(s12[5], 0.35, 1e-12, "N=12 bin 5");
+  // N = 10: 7 lands on 3 and interferes with the true 3, so bin 3 depends on the offset.
+  const at = (d) => netSpectrum(sampleNet(10, d).ys)[3];
+  assert.ok(Math.abs(at(0) - at(0.5)) > 0.05, "aliased bin is offset-dependent");
+});
+
+test("squarify tiles the box with areas proportional to weight", () => {
+  const ws = [56613, 56500, 49182, 35346, 29603, 28952, 16404];
+  const W = 640, H = 360;
+  const rs = squarify(ws, W, H);
+  const total = ws.reduce((a, b) => a + b, 0);
+  let sum = 0;
+  rs.forEach((r, i) => {
+    near(r.w * r.h, (ws[i] / total) * W * H, 1e-6, `area ${i}`);
+    assert.ok(r.x >= -1e-9 && r.y >= -1e-9 && r.x + r.w <= W + 1e-9 && r.y + r.h <= H + 1e-9, `cell ${i} inside`);
+    sum += r.w * r.h;
+  });
+  near(sum, W * H, 1e-6, "tiles the box");
+  for (let i = 0; i < rs.length; i += 1) for (let j = i + 1; j < rs.length; j += 1) {
+    const a = rs[i], b = rs[j];
+    const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+    const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    assert.ok(ox <= 1e-6 || oy <= 1e-6, `cells ${i} and ${j} overlap`);
+  }
+});
+
+test("every margin form and blend satisfies Rouche's bound and winds once", () => {
+  const names = Object.keys(FORMS);
+  for (let i = 0; i < names.length; i += 1) {
+    const a = FORMS[names[i]], b = FORMS[names[(i + 1) % names.length]];
+    for (const u of [0, 0.25, 0.5, 0.75, 1]) {
+      for (const drift of [0, 1.3, 4.4]) {
+        const c = traceCurve(blendForms(a, b, u), drift);
+        assert.ok(c.rest < 1, `${names[i]} u=${u}: rest ${c.rest}`);
+        near(c.winding, 1, 1e-9, `${names[i]} u=${u} drift=${drift}`);
+        const minR = Math.min(...c.pts.map(([x, y]) => Math.hypot(x, y)));
+        assert.ok(minR >= 1 - c.rest - 1e-9, "never enters the forbidden disc");
+      }
+    }
+  }
+  near(traceCurve(blendForms(FORMS.thesis, FORMS.thesis, 0)).area, Math.PI, 1e-3, "the circle has area pi");
 });
