@@ -32,26 +32,7 @@ jobs:
         if: github.event_name != 'pull_request'
       - name: Assemble the site
         if: github.event_name != 'pull_request'
-        run: |
-          mkdir _site
-          cp -R site _site/
-          touch _site/.nojekyll
-          cat > _site/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <meta name="color-scheme" content="dark light">
-            <meta http-equiv="refresh" content="0; url=site/">
-            <link rel="canonical" href="site/">
-            <title>Continuum</title>
-            <style>html{background:#070f19;color:#eef4fc;font:1rem system-ui,sans-serif}@media (prefers-color-scheme:light){html{background:#faf5eb;color:#102135}}body{margin:0;min-height:100vh;display:grid;place-items:center}a{color:inherit}</style>
-          </head>
-          <body>
-            <p><a href="site/">Continuum</a></p>
-          </body>
-          </html>
-          HTML
+        run: node scripts/build-pages.mjs _site
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         if: github.event_name != 'pull_request'
         with:
