@@ -1,0 +1,6 @@
+name = "quasicrystal"
+defaultTargets = ["QuasicrystalInvariants"]
+
+[[lean_lib]]
+name = "QuasicrystalInvariants"
+globs = ["QuasicrystalInvariants.*"]

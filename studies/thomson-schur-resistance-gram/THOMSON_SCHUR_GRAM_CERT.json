@@ -1,0 +1,167 @@
+{
+  "arithmetic": "exact fractions.Fraction, zero floating-point",
+  "capacity_kernel_K_d": {
+    "closed_forms_exact": true,
+    "sandwich_d_over_2_lt_K_lt_3d_over_4": true,
+    "strictly_increasing": true,
+    "values": {
+      "10": "2500000000/387420489",
+      "11": "285311670611/40000000000",
+      "12": "2229025112064/285311670611",
+      "2": "1",
+      "3": "27/16",
+      "4": "64/27",
+      "5": "3125/1024",
+      "6": "11664/3125",
+      "7": "823543/186624",
+      "8": "4194304/823543",
+      "9": "387420489/67108864"
+    }
+  },
+  "failure_labels": [],
+  "negative_controls": {
+    "adversarial_cm": "-32",
+    "disconnected_nullity_2": true,
+    "k13_contrast": true,
+    "k13_resistance_cm": "4/3",
+    "k13_shortest_path_cm": "-32",
+    "signed_conductance_breaks_positivity": true
+  },
+  "networks": {
+    "complete_K4": {
+      "edges": 6,
+      "energy_and_reduction": {
+        "kron_3terminal_energy": true,
+        "kron_schur_2x2_identity": true,
+        "m": 6,
+        "n": 4,
+        "pythagorean_excess": true,
+        "terminal_pairs": 6,
+        "thomson_dirichlet": true
+      },
+      "foster_and_updates": {
+        "foster_exact": true,
+        "foster_sum_exact": "3",
+        "sherman_morrison_exact": true
+      },
+      "geometry_and_resolvent": {
+        "faddeev_leverrier_resolvent": true,
+        "gram_minors_psd": true,
+        "pinv_moore_penrose": true,
+        "resistance_via_pinv_all_pairs": true,
+        "schoenberg_minors_psd": true,
+        "triangle_inequality_all_triples": true
+      },
+      "nodes": 4
+    },
+    "triangular_prism": {
+      "edges": 9,
+      "energy_and_reduction": {
+        "kron_3terminal_energy": true,
+        "kron_schur_2x2_identity": true,
+        "m": 9,
+        "n": 6,
+        "pythagorean_excess": true,
+        "terminal_pairs": 15,
+        "thomson_dirichlet": true
+      },
+      "foster_and_updates": {
+        "foster_exact": true,
+        "foster_sum_exact": "5",
+        "sherman_morrison_exact": true
+      },
+      "geometry_and_resolvent": {
+        "faddeev_leverrier_resolvent": true,
+        "gram_minors_psd": true,
+        "pinv_moore_penrose": true,
+        "resistance_via_pinv_all_pairs": true,
+        "schoenberg_minors_psd": true,
+        "triangle_inequality_all_triples": true
+      },
+      "nodes": 6
+    },
+    "two_shell_ladder": {
+      "edges": 8,
+      "energy_and_reduction": {
+        "kron_3terminal_energy": true,
+        "kron_schur_2x2_identity": true,
+        "m": 8,
+        "n": 6,
+        "pythagorean_excess": true,
+        "terminal_pairs": 15,
+        "thomson_dirichlet": true
+      },
+      "foster_and_updates": {
+        "foster_exact": true,
+        "foster_sum_exact": "5",
+        "sherman_morrison_exact": true
+      },
+      "geometry_and_resolvent": {
+        "faddeev_leverrier_resolvent": true,
+        "gram_minors_psd": true,
+        "pinv_moore_penrose": true,
+        "resistance_via_pinv_all_pairs": true,
+        "schoenberg_minors_psd": true,
+        "triangle_inequality_all_triples": true
+      },
+      "nodes": 6
+    },
+    "wheatstone_bridge": {
+      "edges": 5,
+      "energy_and_reduction": {
+        "kron_3terminal_energy": true,
+        "kron_schur_2x2_identity": true,
+        "m": 5,
+        "n": 4,
+        "pythagorean_excess": true,
+        "terminal_pairs": 6,
+        "thomson_dirichlet": true
+      },
+      "foster_and_updates": {
+        "foster_exact": true,
+        "foster_sum_exact": "3",
+        "sherman_morrison_exact": true
+      },
+      "geometry_and_resolvent": {
+        "faddeev_leverrier_resolvent": true,
+        "gram_minors_psd": true,
+        "pinv_moore_penrose": true,
+        "resistance_via_pinv_all_pairs": true,
+        "schoenberg_minors_psd": true,
+        "triangle_inequality_all_triples": true
+      },
+      "nodes": 4
+    },
+    "wheel_W5": {
+      "edges": 8,
+      "energy_and_reduction": {
+        "kron_3terminal_energy": true,
+        "kron_schur_2x2_identity": true,
+        "m": 8,
+        "n": 5,
+        "pythagorean_excess": true,
+        "terminal_pairs": 10,
+        "thomson_dirichlet": true
+      },
+      "foster_and_updates": {
+        "foster_exact": true,
+        "foster_sum_exact": "4",
+        "sherman_morrison_exact": true
+      },
+      "geometry_and_resolvent": {
+        "faddeev_leverrier_resolvent": true,
+        "gram_minors_psd": true,
+        "pinv_moore_penrose": true,
+        "resistance_via_pinv_all_pairs": true,
+        "schoenberg_minors_psd": true,
+        "triangle_inequality_all_triples": true
+      },
+      "nodes": 5
+    }
+  },
+  "suite": "thomson_schur_gram",
+  "totals": {
+    "checks": 639,
+    "failures": 0
+  }
+}

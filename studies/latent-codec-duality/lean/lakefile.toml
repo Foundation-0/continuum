@@ -1,0 +1,7 @@
+name = "latent_codec_duality"
+version = "0.1.0"
+defaultTargets = ["LatentCodecDuality"]
+
+[[lean_lib]]
+name = "LatentCodecDuality"
+globs = ["LatentCodecDuality", "LatentCodecDuality.+"]

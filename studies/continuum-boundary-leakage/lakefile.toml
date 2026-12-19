@@ -1,0 +1,6 @@
+name = "boundary-leakage"
+version = "1.0.0"
+defaultTargets = ["BoundaryLeakage"]
+
+[[lean_lib]]
+name = "BoundaryLeakage"
