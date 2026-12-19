@@ -123,7 +123,10 @@ def oracle_places(expected: dict) -> dict:
 # ------------------------------------------------ D. point counts and the Hasse bound
 
 # Point counts, with the point at infinity, found by a third method: a plain loop
-# over all (x, y). Each one changes if a or b is negated or the two are swapped.
+# over all (x, y). Taken together they refuse a table in which a is negated, b is
+# negated, or the two are swapped: each of those changes moves at least two of the
+# six counts. No single count is moved by all three. Negating b never moves a count
+# when p = 1 mod 4, because -1 is then a square and x -> -x maps one curve to the other.
 KNOWN_POINT_COUNTS = {
     (5, 1, 1): 9,
     (7, 1, 3): 6,

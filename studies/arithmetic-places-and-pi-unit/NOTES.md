@@ -112,6 +112,7 @@ These are reusable in other exact studies.
 
 - The first second route for check D compared only totals: the curve count and the set of traces. A copy that counted $y^2 = x^3 - ax + b$ under the label $(a, b)$ still passed. Six pinned point counts and the curve-by-curve comparison now refuse it.
 - The second route accepted any verifier null count at or below its own. It now requires equality, so a change in either direction fails.
+- A comment beside the six pinned point counts said each one changes if $a$ or $b$ is negated or the two are swapped. That was false. Negating $a$ moves five of the six, swapping moves four, and negating $b$ moves two. The comment now says what holds, and a test counts the moves. The same false sentence is in the description of pull request 66 and in its commit message.
 
 ## Negative results
 
@@ -124,6 +125,8 @@ These are reusable in other exact studies.
 Pull request 53 was approved and merged on 13 December 2026. The reviewer asked, as a follow-up, for a second route in separate code for checks A, D and I. `oracle_independent.py` is that follow-up.
 
 Pull request 58, which added it, was approved and merged on 15 December 2026. Its reviewer found the two blind spots listed under "Mistakes" by running mutants. Both are closed.
+
+Pull request 66, which closed them, was approved and merged on 16 December 2026. Its reviewer found the false comment listed last under "Mistakes".
 
 ## Open tasks
 
