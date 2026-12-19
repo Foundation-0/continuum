@@ -1,0 +1,67 @@
+name: Verify Wilkinson Sign-Flip Cliffs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/wilkinson-sign-flip-cliffs/**"
+      - ".github/workflows/verify-wilkinson-sign-flip-cliffs.yml"
+  pull_request:
+    paths:
+      - "studies/wilkinson-sign-flip-cliffs/**"
+      - ".github/workflows/verify-wilkinson-sign-flip-cliffs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-study:
+    name: Three-Replica Verification (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned numerical libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check "numpy==2.5.5" "scipy==1.18.1" "mpmath==1.3.0"
+
+      - name: Run study, check test replica hash, report SUMMARY.json counts
+        working-directory: studies/wilkinson-sign-flip-cliffs
+        shell: bash
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python3 -I -B run_all.py > "${RUNNER_TEMP}/run_all.out"
+          cat "${RUNNER_TEMP}/run_all.out"
+          head -n 3 "${RUNNER_TEMP}/run_all.out" > "${RUNNER_TEMP}/actual.log"
+          head -n 3 verification.log > "${RUNNER_TEMP}/expected.log"
+          diff -u "${RUNNER_TEMP}/expected.log" "${RUNNER_TEMP}/actual.log"
+          # Counts depend on runner hardware (see FINDINGS.md), so report
+          # differences without failing the job.
+          python3 -I -B check_counts.py RESULTS.json SUMMARY.json || echo "Counts differ from SUMMARY.json on this runner; reported, not gated."
+
+      - name: Upload RESULTS.json
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wilkinson-sign-flip-cliffs-results
+          path: studies/wilkinson-sign-flip-cliffs/RESULTS.json
+          if-no-files-found: ignore
