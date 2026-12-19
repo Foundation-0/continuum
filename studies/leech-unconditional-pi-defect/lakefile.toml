@@ -1,0 +1,22 @@
+name = "LeechUnconditionalPiDefect"
+version = "0.1.0"
+defaultTargets = ["LeechUnconditionalPiDefect"]
+
+[[lean_lib]]
+name = "TrigCReal"
+srcDir = "../../packages/trig-creal"
+globs = ["TrigCReal", "TrigCReal.*"]
+
+[[lean_lib]]
+name = "PiDichotomy"
+srcDir = "../../packages/pi-packing-covering-dichotomy"
+globs = ["PiDichotomy", "PiDichotomy.*"]
+
+[[lean_lib]]
+name = "CoxeterPiDichotomy"
+srcDir = "../../packages/coxeter-pi-dichotomy-nonade"
+globs = ["CoxeterPiDichotomy", "CoxeterPiDichotomy.*"]
+
+[[lean_lib]]
+name = "LeechUnconditionalPiDefect"
+globs = ["LeechUnconditionalPiDefect", "LeechUnconditionalPiDefect.*"]

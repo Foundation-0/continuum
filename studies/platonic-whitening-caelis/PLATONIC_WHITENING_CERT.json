@@ -1,0 +1,283 @@
+{
+  "arithmetic": "exact Q (fractions.Fraction), zero floats",
+  "checks": [
+    {
+      "check": "no-nuisance Pi_X == Pi_Y exactly (0/1 drift)",
+      "detail": "max|Pi_X - Pi_Y| = 0",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "Pi_X idempotent (Pi^2 = Pi)",
+      "detail": "",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "Pi_X symmetric",
+      "detail": "",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "tr(Pi_X) = d exactly",
+      "detail": "tr = 4",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "T^T N_perp = 0 exactly",
+      "detail": "",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "Y W_Y = T exactly (task readout preserved)",
+      "detail": "",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "task projector Pi_T preserved across frames with nuisance",
+      "detail": "",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "full projector Pi_X != Pi_Y with nuisance (diverges)",
+      "detail": "max drift = 991671783974503809349503881957301340880022075446000506360181466/6083182633944102756937632934372545524328389383312827875811067589",
+      "status": "pass",
+      "suite": "A"
+    },
+    {
+      "check": "isotropic cloud has X^T X = I (kappa^2 = 1)",
+      "detail": "e(S) = ['4', '6', '4', '1']",
+      "status": "pass",
+      "suite": "B"
+    },
+    {
+      "check": "hard whitening blind to all tested maps (Pi_XA == Pi_X)",
+      "detail": "7/7 shears",
+      "status": "pass",
+      "suite": "B"
+    },
+    {
+      "check": "FL + 3-body CM invariants detect each tested map",
+      "detail": "7/7 shears",
+      "status": "pass",
+      "suite": "B"
+    },
+    {
+      "check": "d=3 stereographic points on S^{d-1} with ||u||^2 = 1 in Q",
+      "detail": "",
+      "status": "pass",
+      "suite": "C"
+    },
+    {
+      "check": "d=4 stereographic points on S^{d-1} with ||u||^2 = 1 in Q",
+      "detail": "",
+      "status": "pass",
+      "suite": "C"
+    },
+    {
+      "check": "O(d) invariance of Gram/CM/FL invariants: 0 drift",
+      "detail": "max drift = 0",
+      "status": "pass",
+      "suite": "C"
+    },
+    {
+      "check": "chiral: det[u,v,w] invariant (+1x) under SO(3)",
+      "detail": "24192/13999561 -> 24192/13999561",
+      "status": "pass",
+      "suite": "C"
+    },
+    {
+      "check": "chiral: det[u,v,w] flips sign (-1x) under Householder O(3)\\SO(3)",
+      "detail": "24192/13999561 -> -24192/13999561",
+      "status": "pass",
+      "suite": "C"
+    },
+    {
+      "check": "O(d)-rotated frame: Align = 1 exactly",
+      "detail": "Align = 1",
+      "status": "pass",
+      "suite": "D"
+    },
+    {
+      "check": "GL_d-sheared frame: Align_raw < 1",
+      "detail": "Align_raw = 872324733373398878206239057515625/894733688293286905591249660571158",
+      "status": "pass",
+      "suite": "D"
+    },
+    {
+      "check": "whitened projectors: Align_whitened = 1 exactly",
+      "detail": "Align_w = 1",
+      "status": "pass",
+      "suite": "D"
+    },
+    {
+      "check": "20/20 scrambled-row nulls: Align_null < Align_true",
+      "detail": "20/20",
+      "status": "pass",
+      "suite": "D"
+    },
+    {
+      "check": "strong GL_4 reparam: Align_raw < 1/2",
+      "detail": "Align_raw = 230084360285015733116840018/461251770582005868890334885",
+      "status": "pass",
+      "suite": "E"
+    },
+    {
+      "check": "whitened Grassmannian alignment = 1 exactly (Pi_X = Pi_Y)",
+      "detail": "Align_w = 1",
+      "status": "pass",
+      "suite": "E"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=2, A=[['1', '-3/2'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=2, A=[['2', '0'], ['0', '-3/2']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=2, A=[['1', '0'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=2, A=[['2', '0'], ['0', '-1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=2, A=[['1', '2/3'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=2, A=[['2', '0'], ['0', '2/3']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=3, A=[['1', '-3/2'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=3, A=[['2', '0'], ['0', '-3/2']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=3, A=[['1', '0'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=3, A=[['2', '0'], ['0', '-1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=3, A=[['1', '2/3'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=3, A=[['2', '0'], ['0', '2/3']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=4, A=[['1', '-3/2'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=4, A=[['2', '0'], ['0', '-3/2']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=4, A=[['1', '0'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=4, A=[['2', '0'], ['0', '-1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=4, A=[['1', '2/3'], ['0', '1']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "coordinate recovery and Gram separation",
+      "detail": "rows=4, A=[['2', '0'], ['0', '2/3']]",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "d=2 orthogonal action with determinant 1",
+      "detail": "",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "d=2 orthogonal action with determinant -1",
+      "detail": "",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "d=3 orthogonal action with determinant 1",
+      "detail": "",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "d=3 orthogonal action with determinant -1",
+      "detail": "",
+      "status": "pass",
+      "suite": "F"
+    },
+    {
+      "check": "rank deficiency can hide metric distortion",
+      "detail": "",
+      "status": "pass",
+      "suite": "F"
+    }
+  ],
+  "experiment": "platonic whitening vs Cayley-Menger O(d) invariants",
+  "summary": {
+    "caelis_shear_detects": 7,
+    "failures": 0,
+    "null_dominance": "20/20",
+    "total_checks": 45,
+    "whitening_blind_shears": 7
+  }
+}

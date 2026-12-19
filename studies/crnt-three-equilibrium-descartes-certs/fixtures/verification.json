@@ -1,0 +1,159 @@
+{
+  "ablation": {
+    "adversarial_mutants_killed": 64,
+    "adversarial_mutants_total": 64,
+    "candidates_generated": 65,
+    "deficiency_zero_nulls": {
+      "autocatalytic_dzt": {
+        "bistability_cert": false,
+        "positive_roots": 1
+      },
+      "reversible_mm": {
+        "bistability_cert": false,
+        "positive_roots": 1
+      }
+    },
+    "false_bistability_certs_on_dzt": 0,
+    "incidental_bistable_scrambles": [
+      {
+        "name": "shuffle_14",
+        "stability": [
+          "stable",
+          "unstable",
+          "stable"
+        ]
+      }
+    ],
+    "mutant_false_accepts": 0,
+    "witnesses": {
+      "closed_switch": {
+        "descartes_variations": 3,
+        "positive_roots": 3,
+        "reason": "certified",
+        "stability": [
+          "stable",
+          "unstable",
+          "stable"
+        ]
+      },
+      "schlogl_open": {
+        "descartes_variations": 3,
+        "positive_roots": 3,
+        "reason": "certified",
+        "stability": [
+          "stable",
+          "unstable",
+          "stable"
+        ]
+      }
+    }
+  },
+  "binary64_cusp_trap": {
+    "binary64_positive_roots": 1,
+    "discriminant_positive": true,
+    "eps": "1/100000000",
+    "eps_denominator_digits": 8,
+    "exact_cubic_discriminant": "10000000200000001/100000000000000000000000000000000",
+    "exact_positive_roots": 3,
+    "primitive_int_cubic": [
+      -400000002,
+      800000003,
+      -500000001,
+      100000000
+    ],
+    "rates": {
+      "c": "500000001/50000000",
+      "k1": "1/2",
+      "k2": "1/2",
+      "k3": "126666667400000001/16666666700000000",
+      "k4": "66666667/166666667"
+    }
+  },
+  "c_battery": {
+    "expected_sha256": "412b786e4c36d041ff96acffaa73d86177aa1229e8c139bdc7de06f2ce16d0fa",
+    "num_vectors": 57
+  },
+  "closed_switch": {
+    "cubic_discriminant": "64",
+    "descartes_positive_variations": 3,
+    "exact_positive_roots": 3,
+    "primitive_int_cubic": [
+      -6,
+      11,
+      -6,
+      1
+    ],
+    "roots": [
+      "1",
+      "2",
+      "3"
+    ],
+    "stability": [
+      "stable",
+      "unstable",
+      "stable"
+    ]
+  },
+  "futile_cycle": {
+    "descartes_positive_variations": 3,
+    "physical_interval": [
+      "0",
+      "2"
+    ],
+    "positive_roots_in_interval": 1,
+    "primitive_int_cubic": [
+      -30,
+      47,
+      -19,
+      2
+    ]
+  },
+  "routh_hurwitz_2d": {
+    "charpoly": [
+      "2",
+      "3",
+      "1"
+    ],
+    "stable": true,
+    "witnesses": {
+      "a0_pos": true,
+      "a1_pos": true
+    }
+  },
+  "routh_hurwitz_3d": {
+    "charpoly": [
+      "6",
+      "11",
+      "6",
+      "1"
+    ],
+    "stable": true,
+    "witnesses": {
+      "a0_pos": true,
+      "a2_pos": true,
+      "a2a1_gt_a0": true,
+      "a2a1_minus_a0": "60"
+    }
+  },
+  "schlogl_open": {
+    "cubic_discriminant": "4",
+    "descartes_positive_variations": 3,
+    "exact_positive_roots": 3,
+    "primitive_int_cubic": [
+      -6,
+      11,
+      -6,
+      1
+    ],
+    "roots": [
+      "1",
+      "2",
+      "3"
+    ],
+    "stability": [
+      "stable",
+      "unstable",
+      "stable"
+    ]
+  }
+}
