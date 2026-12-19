@@ -1,7 +1,9 @@
 # After the proofs: a derivative for the integers, and a distance that is not a tree
 
-A reading note, 19 December 2026. AI-assisted; no human has reviewed it. It
-follows [Arithmetic places and the unit π](../arithmetic-places-and-pi-unit/README.md)
+A reading note, 19 December 2026. AI-assisted. One review, on the pull request
+that added it, found seven errors in the first version; they are corrected in
+place and each correction says what stood there before. Nothing beyond that
+review has checked it. It follows [Arithmetic places and the unit π](../arithmetic-places-and-pi-unit/README.md)
 and uses its labels.
 
 That study ended with two questions to ask of the definition behind the
@@ -28,7 +30,7 @@ hand-written definitions are not proved to agree with the textbook ones.
 | | |
 |---|---|
 | Rewrite | `github.com/lsernau/abc-lean`, commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16`, Lean 4.36.0, Apache-2.0 |
-| Read here | the README's overview and the opening comments of `Seed/Main`, `Model/Geodesic/Main`, `Model/Adelic/Main`, `ModP/SpectralMeasure/Main`, `Zeta/CastelnuovoSeveri`, `WittVanishing/Main`, `Vojta/Derivations/Main` |
+| Read here | the README's overview and the opening comments of `Seed/Main`, `Model/Geodesic/Main`, `Model/Adelic/Main`, `ModP/SpectralMeasure/Main`, `Zeta/CastelnuovoSeveri`, `WittVanishing/Main`, `Vojta/Derivations/Main`, `Vojta/ShortBasis/Main`; the docstring of `HasNonTreeFunctional` and the statement of `apply_sum_le` in `Seed/Tensor/Functional.lean`; the statements in `Theorems/Abc.lean` |
 | Not read | the proofs themselves |
 
 Opening comments are not checked by Lean. Every sentence below that describes
@@ -97,17 +99,32 @@ unit resistors in a square. Effective resistance between neighbours is
 `1·3/(1+3) = 3/4`, between opposite corners `2·2/(2+2) = 1`. The diagonal sum is
 `2`; both side sums are `3/2`. Resistance distance on a cycle breaks the
 four-point condition in the same direction, and on a tree it never does
-(`known`: on a tree it is the path metric). The chain and tripod studies in
-this repository ([Brownian taps](../brownian-tap-schur-tripod/README.md),
-[Thomson](../thomson-schur-resistance-gram/README.md)) are on the tree side of
-this line. Resistance is not a functional in the proof's sense, so this is an
-analogy to test, not a case.
+(`known`: on a tree it is the path metric). In this repository the tree side
+is [Brownian taps](../brownian-tap-schur-tripod/README.md), whose networks are
+a grounded chain and a tripod. The
+[Thomson study](../thomson-schur-resistance-gram/README.md) is on the other
+side: its five verified networks (Wheatstone bridge, `K₄`, 5-vertex wheel,
+triangular prism, two-shell ladder) all contain cycles, and only its weighted
+star is a tree. Resistance is not a functional in the proof's sense, so this
+is an analogy to test, not a case.
 
-One thing I could not settle from the comment: sums of cut ranks over two
-different cuts of a square already break the four-point condition as metrics,
-so the content of the theorem must lie in what a functional is required to
-respect (the relation `≼` and its bounds). Reading `Seed/Tensor` settles this
-and is the first task for anyone using this section.
+Why a simpler example does not do (`proved upstream`; the argument is in the
+docstring of `HasNonTreeFunctional` in `Seed/Tensor/Functional.lean`). The
+rank across one cut gives distance `1` across the cut and `0` otherwise, a
+tree with one edge. The product of the ranks across the two crossing cuts
+`{0,1}|{2,3}` and `{0,3}|{1,2}` of a square would give sides `1` and diagonals
+`2`, which breaks the four-point condition. It is not a functional. Put
+`m × m` identity matrices on the sides `01` and `12`. Their ranks across the
+two cuts are `1, m` and `m, 1`, so each has product `m`. Their entrywise sum
+has both ranks at least `m − 1`, so its product is at least `(m − 1)²`. A
+functional's value on a sum of two tensors, each of value at most `b`, is at
+most `b` times its value on the unit tensor with two indices (`apply_sum_le`),
+here `4m`, and `(m − 1)² > 4m` once `m ≥ 6`. So the content of the theorem is
+in what a functional must respect: any single cut is a tree, the obvious way
+to combine two cuts fails the bound on sums, and something that passes every
+bound and is still not a tree has to be found another way. An earlier version
+of this note said this point could not be settled from the comment. It is
+settled in the source, a few lines from the statement.
 
 ### 2. The object is known only through every admissible probe
 
@@ -124,10 +141,23 @@ Strassen's 1988 duality (`known`) doing structural work in number theory. The
 earlier study proposed adding Strassen's spectrum to II.4 as a `known` case.
 It can now also be cited for I.3, as the mechanism of a proof.
 
-A caution that the thesis should take on board: the diagonal argument is the
-kind used in the hierarchy theorems of complexity theory, and the constants it
-yields are double exponentials. Knowing an object only through its invariants
-has a price, and here the price is visible in the bounds.
+A caution that the thesis should take on board, corrected after review. The
+diagonal argument is the kind used in the hierarchy theorems of complexity
+theory, and it is qualitative: it shows that a non-tree functional exists and
+gives no constant. The magnification to a normed plane, the Gaussians and the
+height then pass through compactness and ultralimits, which also carry no
+constants. The explicit bounds are produced later and elsewhere: in the range
+conditions of the vanishing step (`WittVanishing/Main`, `InVanishingRange`)
+and in the short-basis and derivation steps of the Vojta part
+(`Vojta/ShortBasis/Main`, `Vojta/Derivations/Main`), which ask for parameters
+at least three exponentials above a growing scale (`tower 3`). The constant
+that comes out for abc with `ε = 1/(n+1)` is `K = exp(2^(2^(12n+89)))`
+(`Theorems.abc_explicit`): three nested exponentials in `n`, so `log K` is a
+double exponential. An earlier version of this note said that the diagonal
+argument yields double exponentials. Both halves of that were wrong. What can
+be said is narrower: an object known only through its invariants was shown to
+exist with no bound at all, and the bounds that the theorems do carry were
+paid for separately, at tower height.
 
 ### 3. Digits carry a spectral measure
 
@@ -141,9 +171,21 @@ is the scale-invariant measure. The digits of a p-adic number are the levels of
 a discrete scale tower with step `p`, and the proof spreads each level over a
 continuous scale variable with exactly the measure that the thesis's
 log-periodic law is written in. The earlier study said "the search is for the
-scale symmetry of the integers". `reading`: the proof does not find a single
-scale step. It works with all scales at once, weighted by `dμ/μ`, at one large
-prime.
+scale symmetry of the integers". `reading`, corrected after review: this part
+of the proof does find a single scale step, and the step is `p`. Frobenius
+multiplies degrees by `p`, so rounding a weight up commutes with multiplying
+it by `p` (`⌈p f⌉ = p ⌈f⌉`), and the weights live on the circle `ℝ₊ / p^ℤ`.
+The file unrolls that circle by `μ = p^u / 𝔥`: the measure `dμ/μ` sits on one
+period `(1/𝔥, p/𝔥]`, and dimension is `n dμ/μ` over it. That is exactly the
+thesis's discrete scale invariance with `λ = p`, with the continuous variable
+`μ` as the phase within one period. The other steps come in later and from
+outside this file: in the Castelnuovo–Severi inequality for primes
+(`Zeta/CastelnuovoSeveri`) the test functions are compared at `μ` and at
+`m μ` for prime powers `m`, weighted by von Mangoldt's function. So the
+picture is one exact step `p` at the working prime, and the set of all
+prime-power scalings as the thing the inequality sums over. An earlier
+version of this note said the proof "works with all scales at once" in this
+file. It does not.
 
 ## Section III after the Riemann hypothesis
 
@@ -177,12 +219,19 @@ case". That case is no longer open in the same way.
   has been connected to the zeros.
 - `known` plus `proved upstream`: the de Bruijn–Newman constant `Λ` satisfies
   `Λ ≥ 0` (Rodgers and Tao, 2018), and the Riemann hypothesis is equivalent to
-  `Λ ≤ 0`. So `Λ = 0`. Running the heat equation backwards from the zeta
-  function by any amount, however small, produces zeros off the line.
-  `reading`: under a one-parameter smoothing of the kind Section II.1 calls
-  scale flow, the integers sit exactly on the boundary. The hypothesis is true
-  with no margin. I did not find `Λ = 0` stated in the rewrite or in the
-  verification notes; it is a two-line consequence and should be recorded.
+  `Λ ≤ 0`. So `Λ = 0`. The direction matters and an earlier version of this
+  note had it reversed. With `H_t(z) = ∫ e^{tu²} Φ(u) cos(zu) du`, the family
+  satisfies `∂_t H = −∂_z² H`, and the zeros of `H_t` are all real exactly
+  when `t ≥ Λ`. Negative `t` is the forward heat equation, that is, Gaussian
+  smoothing of `H_0` in `z`; positive `t` is the backward direction, which
+  sharpens. So `Λ = 0` says: smoothing the function by any positive amount,
+  however small, moves some zeros off the line, and sharpening it by any
+  amount keeps them all on it. `reading`: under a one-parameter smoothing of
+  the kind Section II.1 calls scale flow, the integers sit exactly on the
+  boundary, and it is the smoothing direction, the one coarse-graining
+  resembles, that destroys the property. The hypothesis is true with no
+  margin. I did not find `Λ = 0` stated in the rewrite or in the verification
+  notes; it is a two-line consequence and should be recorded.
 
 What the Riemann hypothesis does not give: the statistics of the gaps between
 zeros (Montgomery's pair correlation and the random-matrix laws) remain
@@ -210,8 +259,11 @@ changes to it are for its maintainers.
 
 ## What would change this note
 
-- A reading of `Seed/Tensor` that shows the non-tree theorem is about
-  something other than what Section 1 above takes it to be.
+- A reading of the proof of `hasNonTreeFunctional` (the folders under
+  `Seed`, not only the statement and its docstring) that shows the non-tree
+  theorem is about something other than what Section 1 above takes it to be.
+  The statement, the bound on sums and the cut-rank counterexample have been
+  read; the proof has not.
 - A finding that the textbook definitions and the hand-written ones disagree.
 - Any retraction upstream.
 
