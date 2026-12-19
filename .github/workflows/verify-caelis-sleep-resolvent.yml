@@ -1,0 +1,61 @@
+name: Verify Caelis Sleep Resolvent (Pure-Init Lean 4.36.0 + Exact-Q + ISO C11)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/caelis-sleep-resolvent/**"
+      - ".github/workflows/verify-caelis-sleep-resolvent.yml"
+  pull_request:
+    paths:
+      - "studies/caelis-sleep-resolvent/**"
+      - ".github/workflows/verify-caelis-sleep-resolvent.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: ""
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify-caelis-sleep-resolvent:
+    name: Pure-Init Lean 4.36.0 + Exact-Q Python + ISO C11 + 88 Mutants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Cache Lean 4.36.0 release archive
+        id: cache-lean4-archive
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0-archive
+          key: lean4-archive-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Download, SHA-256 verify, and extract Lean 4.36.0
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          ARCHIVE_DIR: ${{ runner.tool_cache }}/lean-4.36.0-archive
+          ARCHIVE_FILE: ${{ runner.tool_cache }}/lean-4.36.0-archive/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          mkdir -p "$ARCHIVE_DIR"
+          if [ ! -f "$ARCHIVE_FILE" ]; then
+            curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+              -o "$ARCHIVE_FILE" "$LEAN_TARBALL_URL"
+          fi
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$ARCHIVE_FILE" | sha256sum -c -
+          LEAN_DIR=$(mktemp -d "${RUNNER_TEMP}/lean-4.36.0.XXXXXX")
+          tar --zstd -xf "$ARCHIVE_FILE" --strip-components=1 -C "$LEAN_DIR"
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0,"
+          test -x "$LEAN_DIR/bin/leanchecker"
+
+      - name: Run five-stage verification harness
+        run: bash studies/caelis-sleep-resolvent/check.sh

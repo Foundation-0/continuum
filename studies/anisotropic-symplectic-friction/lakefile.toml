@@ -1,0 +1,5 @@
+name = "anisotropic-symplectic"
+defaultTargets = ["AnisotropicSymplectic"]
+
+[[lean_lib]]
+name = "AnisotropicSymplectic"

@@ -1,0 +1,7 @@
+name = "S262WorkQueue"
+version = "0.1.0"
+defaultTargets = ["S262WorkQueue"]
+
+[[lean_lib]]
+name = "S262WorkQueue"
+globs = ["S262WorkQueue", "S262WorkQueue.*"]
