@@ -1,7 +1,14 @@
 {
- "headline": "Wilkinson sign-flip cliffs: falsified on IEEE 14/30-bus AC power flow; positive silent false-PD cliffs on Kuramoto swing-equation Hessians and orbital conjunction ellipsoids (LAPACK dsyevd/dpotrf/dgesv); a shift cannot recover a lost sign.",
+ "headline": "Wilkinson sign-flip cliffs: universal linear sign-flip-width law falsified on IEEE 14/30-bus AC power flow (0/22 sign errors per system in the requested range; sign lost only at gaps of 1e-28 or smaller); positive silent false-PD cliffs on Kuramoto swing-equation Hessians and orbital conjunction ellipsoids (LAPACK dsyevd/dpotrf/dgesv); a shift cannot recover a lost sign.",
  "exp1_ieee_powerflow": {
-  "verdict": "falsified: no critical sign lost on either AC benchmark in the prescribed load range",
+  "verdict": "universal linear sign-flip-width law falsified: no critical sign lost on either AC benchmark in the requested range; AC cliffs exist at gaps of 1e-28 or smaller, at the quadratic fold scale",
+  "requested_range": {
+   "gap_exponents": "6-16",
+   "states_per_system": 22,
+   "bus14_eig_or_lu_errors": 0,
+   "bus30_eig_or_lu_errors": 0
+  },
+  "event_counts_scope": "bus14_event_counts and bus30_event_counts cover all 52 states per system, gap exponents 4-38",
   "bus14_event_counts": {
    "accidental_lower_vs_mode": 26,
    "cast_eig": 6,
@@ -433,7 +440,7 @@
   "/trig/nonsingular/slogdet_zero/count": 5
  },
  "exp3_orbital_lapack_counts": {
-  "source": "FINDINGS.md, Orbital conjunctions section",
+  "source": "RESULTS.json paths: exp3_orbital_lapack.unique3, exp3_orbital_lapack.summary3.3D.random, exp3_orbital_lapack.summary2.direct.random, exp3_orbital_lapack.summary2.subtract.random, exp3_orbital_lapack.repair",
   "random_anisotropic_grid": {
    "direct_relative_direction": {
     "cholesky_errors": "447/2614",

@@ -10,5 +10,3 @@ exp2_kuramoto_hessian -I -B -W error cb1dfefebcba1a47e8035dcf9f8c41b35d88c1cac4a
 exp3_orbital_lapack -I -B 20a7afb9e5b9cc6ae8051133be13bc6c4f5eab46bcaf0b7a726009292eccba2b
 exp3_orbital_lapack -I -O -B 20a7afb9e5b9cc6ae8051133be13bc6c4f5eab46bcaf0b7a726009292eccba2b
 exp3_orbital_lapack -I -B -W error 20a7afb9e5b9cc6ae8051133be13bc6c4f5eab46bcaf0b7a726009292eccba2b
-RESULTS.json e7119f6c815b6e42d1a46b8904c3a068d28a991e8f50732cc214a53f9dc22cb7
-conservative combined peak bytes 144752640

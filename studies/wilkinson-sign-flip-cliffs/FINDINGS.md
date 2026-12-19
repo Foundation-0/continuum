@@ -1,6 +1,6 @@
 # Wilkinson tubes and stability sign errors in binary64
 
-**The universal cliff hypothesis failed.** Neither AC benchmark lost the critical sign at a known state in the prescribed load range. Signed swing networks did lose it, even against the exact matrix of stored binary64 numbers. For conjunctions, rotation and the method of forming the relative velocity changed the outcome at the same condition number. A verified sign test can abstain and escalate. Adding a shift cannot recover an original sign or a lost direction.
+**The universal linear sign-flip-width law is falsified.** Neither AC benchmark lost the critical sign at a known state in the prescribed load range (0/22 per system). The sign is lost at much smaller gaps, 10^-28 or below, so AC power flow does have cliffs. Their width follows the quadratic fold scale, not a linear width in unit roundoff times condition number. Signed swing networks did lose it, even against the exact matrix of stored binary64 numbers. For conjunctions, rotation and the method of forming the relative velocity changed the outcome at the same condition number. A verified sign test can abstain and escalate. Adding a shift cannot recover an original sign or a lost direction.
 
 Counts are fractions of deterministic grid points, deliberately concentrated near singularities. PD means positive definite. Permutations, branches and angles are paired measurements. These are not field failure probabilities. A width below is the **largest sampled absolute offset with an error**. An empty set is recorded as null. No interval between probes is presumed safe or monotone.
 
@@ -150,6 +150,10 @@ The 112-decimal-digit reference keeps degree 144. A centered isotropic case also
 
 The retained-factor calculation reuses a two-axis diagonal solve and the same binary64 quadrature. The maximum rational upper bound on its relative probability error across the three methods and 360 distinct parameter combinations was **below $6.854\,10^{-16}$**. Exact projection identities were checked for all 6,120 rotated pairs including controls. This repair requires the uncollapsed inputs and the specified geometry. If only a singular rounded matrix or two identical rounded velocities survive, flag the input and request better data.
 
+## Relation to the Binary64 Cliff Atlas (#61)
+
+#61 covers the same three domains: Kuramoto Hessian false-PD cliffs on the IEEE topologies (A04, A06), orbital conjunction ellipsoid flips (B03-B06), and AC power flow with past-nose Newton acceptance (A11). Its grouping of AC power flow with the cliffs and the falsification here are consistent. The AC cliffs are real: Newton accepts states past the nose, and the critical sign is lost at gaps of 10^-28 or smaller. What is falsified is the narrower claim that the sign-flip width is a universal linear function of unit roundoff times condition number in the original coordinates. In the requested range the width is far smaller than that law predicts, and onset follows the quadratic fold scale instead.
+
 ## Reproduction and limits
 
 From the experiment directory, set `PYTHON` to any Python executable with NumPy, SciPy and mpmath installed. No specific virtual environment is required. Run the following command.
@@ -158,7 +162,7 @@ From the experiment directory, set `PYTHON` to any Python executable with NumPy,
 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 "$PYTHON" -I -B run_all.py
 ```
 
-The runner pins numerical libraries to one thread, checks the source syntax tree, exercises known-inertia congruences and a centered Gaussian disk, and compares the complete outputs of three isolated interpreter modes byte for byte. All matched. The combined peak memory estimate was 144,752,640 bytes. Different LAPACK builds, rounding paths or operation orders may move measured extrema.
+The runner pins numerical libraries to one thread, checks the source syntax tree, exercises known-inertia congruences and a centered Gaussian disk, and compares the complete outputs of three isolated interpreter modes byte for byte. All matched. The 12 replica hashes in `verification.log` are the portable check. The `RESULTS.json` hash and the combined peak memory figure depend on the environment: the file embeds source hashes and Python and library versions, and recorded peaks were 144,752,640 and 146,231,296 bytes in two environments. Replica hashes reproduced with Python 3.12.3, numpy 2.5.5, scipy 1.18.1 and mpmath 1.3.0, and CI pins those versions. Different LAPACK builds, rounding paths or operation orders may move measured extrema.
 
 `RESULTS.json` contains the complete probe records, oracle checks, exact rational bounds, traces, denominators, source hashes and mode digests. Inertia triples are ordered negative, zero, positive. Angle denominators $d$ identify $\alpha=4\arctan(1/d)$. Each orbital reference key combines axis ratio, isotropic flag and $d$. The reusable decisions are to test the original operator, protect geometry before subtraction, and escalate unresolved signs to a calculation that still has the original inputs.
 
