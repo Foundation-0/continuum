@@ -1,0 +1,104 @@
+{
+  "study": "studies/leech-unconditional-pi-defect",
+  "license": "Apache-2.0",
+  "status": "VERIFIED",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "pure_init": true,
+    "modules": [
+      {
+        "file": "LeechUnconditionalPiDefect/SidelnikovTensor.lean",
+        "lines": 2219,
+        "public_theorems": 111,
+        "private_theorems": 0,
+        "total_theorems": 111
+      },
+      {
+        "file": "LeechUnconditionalPiDefect/PolarRationality.lean",
+        "lines": 1657,
+        "public_theorems": 64,
+        "private_theorems": 3,
+        "total_theorems": 67
+      },
+      {
+        "file": "LeechUnconditionalPiDefect/GolayLeechShell.lean",
+        "lines": 3686,
+        "public_theorems": 147,
+        "private_theorems": 6,
+        "total_theorems": 153
+      },
+      {
+        "file": "LeechUnconditionalPiDefect/Co0Transitivity.lean",
+        "lines": 2303,
+        "public_theorems": 45,
+        "private_theorems": 51,
+        "total_theorems": 96
+      },
+      {
+        "file": "LeechUnconditionalPiDefect/MainTheorem.lean",
+        "lines": 886,
+        "public_theorems": 15,
+        "private_theorems": 17,
+        "total_theorems": 32
+      }
+    ],
+    "total_theorems": 459,
+    "public_theorems": 382,
+    "private_theorems": 77,
+    "verify_axioms_targets": 29,
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "disallowed_axioms_found": 0,
+    "classical_choice_uses": 0,
+    "sorry_uses": 0,
+    "native_decide_or_compiler_trust_uses": 0,
+    "full_env_constants_checked": 1990,
+    "full_env_bad_constants": 0,
+    "lake_build_warnings": 0,
+    "leanchecker_fresh_rc": 0
+  },
+  "independent_oracles": {
+    "canonical_payload_sha256": "43f0760a8d2420df6566bfc299679408bacce55088b73d8a01123d9d4029c26b",
+    "full_report_stdout_sha256": "52d86fe4c2323a1d525be993347b252031815ef1fba5977eec4605232a392547",
+    "byte_identical_runs": [
+      "python3 -I -B verify_leech_unconditional.py",
+      "python3 -I -O -B verify_leech_unconditional.py",
+      "python3 -I -B -W error verify_leech_unconditional.py",
+      "cc -std=c11 -O3 -Wall -Wextra -Werror verify_leech_unconditional.c",
+      "cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined verify_leech_unconditional.c"
+    ],
+    "stderr_bytes_all_runs": 0,
+    "floating_point_ops": 0,
+    "bare_python_asserts": 0
+  },
+  "mutation_suite": {
+    "script": "test_leech_unconditional.py",
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "mutants_total": 27,
+    "mutants_killed": 27,
+    "kill_rate_pct": 100,
+    "stdout_bytes_on_pass": 0,
+    "stderr_bytes_on_pass": 0
+  },
+  "scope_accounting": {
+    "unconditionally_proved": [
+      "Full 196,560-vector Leech minimal shell Lambda_24(4) from G_24 (Nodup, InLeech, normSqI = 32, antipodal, spans Q^24)",
+      "Co_0 automorphism transitivity on all 196,560 minimal vectors via M_24, Golay sign flips, and Conway sextet involution zeta",
+      "Exact spherical 11-design over arbitrary commutative RingView (k = 1..5 match S^23, all odd moments 1..11 vanish) with k = 6 failure sharpness",
+      "Direct discharge of hdesign in PiDichotomy.Leech.leech_conditional_spherical_pi_defect and CoxeterPiDichotomy.PiDichotomyUpgrade.leech_conditional_spherical_creal_pi_defect",
+      "Constructive polar-polytope vertex rationality (w* in P^o(Lambda_24(4)) intersect Q^24) extending to global CReal minimax optimality over all p : Fin 24 -> CReal",
+      "Strict unconditional bounds 1/12 <= ||w*||^2 < 1/8 and 1 < 4 cos^2 theta_cov = pCov/qCov <= 3/2 < 2, yielding RealDichotomyClass (piDiv 3) theta_cov .classII_packRational_covDefect",
+      "Exact 24x24 integer Cramer certificates over CReal for qDeepHole (B_deep * A_deep = 8*I, 4 cos^2 = 2, theta = pi/4) and qType3 (B_type3 * A_type3 = 24*I, 4 cos^2 = 3/2)"
+    ],
+    "residual_out_of_scope": [
+      "Exact enumeration of the ~1.197e21 facets of conv(Lambda_24(4)) to identify the unique rational value of 4 cos^2 theta_cov inside (1, 3/2] (unnecessary for theta_cov notin pi*Q)",
+      "Conway-Parker-Sloane 23-orbit classification of Euclidean deep holes of the infinite lattice Lambda_24 in R^24 (separate from the finite minimal-shell covering on S^23)"
+    ]
+  }
+}
