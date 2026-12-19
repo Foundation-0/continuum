@@ -1,7 +1,14 @@
 // The pure half of the continuum instruments: no DOM, so every number the
 // page prints can be checked in Node (test/continuum-math.test.mjs).
 //
-// Three instruments, one per claim the page makes checkable:
+// Instruments, one per claim the page makes checkable:
+//
+//   0. The change of net. A continuous periodic signal read by a net of
+//      N samples at offset delta. Every sample moves with N and delta;
+//      the amplitudes recovered by a discrete Fourier transform do not
+//      (the shift theorem), exactly as long as N exceeds twice the
+//      highest frequency. Below that the net aliases, and the page shows
+//      the invariant breaking rather than hiding it.
 //
 //   1. The observer quotient. Four points on a line, seen through a
 //      projective probe (a Mobius map). Every coordinate moves when the
@@ -27,11 +34,73 @@
 //      attenuates a mode by a known sinc factor, which the tests use
 //      as an independent oracle.
 //
+//   4. The atlas layout (a squarified treemap: area is bytes, nothing
+//      else) and the margin homotopy (a Fourier curve whose winding
+//      number Rouche's theorem pins at 1 while it deforms).
+//
 // Everything here is floating-point illustration of claims whose exact
 // rational forms live in the repository's Python instruments. The page
 // says so beside each figure; the identities that must hold exactly
 // (I_ABC = 0 in the linear regime, cross-ratio invariance, scaling
 // exponents) are asserted in the tests to floating-point tolerance.
+
+/* ------------------------------------------------------------------ */
+/* 0. Change of net: sampling, offsets and aliasing                   */
+/* ------------------------------------------------------------------ */
+
+/** The signal: integer frequencies k with amplitudes a and phases theta. */
+export const SIGNAL = Object.freeze([
+  Object.freeze({ k: 1, a: 1, theta: 0.3 }),
+  Object.freeze({ k: 3, a: 0.6, theta: 1.9 }),
+  Object.freeze({ k: 7, a: 0.35, theta: 4.1 }),
+]);
+/** Above this many samples per period the net holds every frequency in SIGNAL. */
+export const NYQUIST_N = 2 * Math.max(...SIGNAL.map((c) => c.k));
+
+/** The continuous signal at x in [0, 1). */
+export function signalAt(x, signal = SIGNAL) {
+  let v = 0;
+  for (const { k, a, theta } of signal) v += a * Math.cos(2 * Math.PI * k * x + theta);
+  return v;
+}
+
+/** One reading of the signal by a net: N samples at x_j = (j + delta) / N. */
+export function sampleNet(N, delta, signal = SIGNAL) {
+  const xs = [], ys = [];
+  for (let j = 0; j < N; j += 1) {
+    const x = (j + delta) / N;
+    xs.push(x);
+    ys.push(signalAt(x, signal));
+  }
+  return { xs, ys };
+}
+
+/**
+ * Amplitude spectrum recovered from the samples: |X_m| * 2 / N for
+ * m = 1 ... floor(N / 2) (the Nyquist bin, when N is even, counts once).
+ * Index m of the result is frequency m; index 0 is the mean.
+ */
+export function netSpectrum(ys) {
+  const N = ys.length;
+  const out = [];
+  for (let m = 0; m <= Math.floor(N / 2); m += 1) {
+    let re = 0, im = 0;
+    for (let j = 0; j < N; j += 1) {
+      const a = (-2 * Math.PI * m * j) / N;
+      re += ys[j] * Math.cos(a);
+      im += ys[j] * Math.sin(a);
+    }
+    const mag = Math.hypot(re, im) / N;
+    out.push(m === 0 || 2 * m === N ? mag : 2 * mag);
+  }
+  return out;
+}
+
+/** Where frequency k lands for a net of N samples per period (folded alias). */
+export function aliasOf(k, N) {
+  const r = ((k % N) + N) % N;
+  return Math.min(r, N - r);
+}
 
 /* ------------------------------------------------------------------ */
 /* 1. Cross-ratio under a projective probe                            */
@@ -349,4 +418,116 @@ export function emergence(b) {
     varBefore: variance(f),
     varAfter: variance(lifted),
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* 4a. Atlas layout: a squarified treemap                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Squarified treemap (Bruls, Huizing, van Wijk 2000) of positive weights
+ * in a w x h rectangle. Returns rectangles in input order; each area is
+ * exactly weight / total * w * h, and the rectangles tile the box.
+ */
+export function squarify(weights, w, h) {
+  const total = weights.reduce((a, b) => a + b, 0);
+  const order = weights.map((v, i) => ({ i, a: (v / total) * w * h })).sort((p, q) => q.a - p.a);
+  const out = new Array(weights.length);
+  let x = 0, y = 0, W = w, H = h;
+  const worst = (row, side) => {
+    const sum = row.reduce((s, r) => s + r.a, 0);
+    let mx = 0;
+    for (const r of row) {
+      const len = sum / side;
+      const other = r.a / len;
+      mx = Math.max(mx, len / other, other / len);
+    }
+    return mx;
+  };
+  let rest = order.slice();
+  while (rest.length) {
+    const side = Math.min(W, H);
+    const row = [rest[0]];
+    let k = 1;
+    while (k < rest.length && worst([...row, rest[k]], side) <= worst(row, side)) { row.push(rest[k]); k += 1; }
+    rest = rest.slice(k);
+    const sum = row.reduce((s, r) => s + r.a, 0);
+    if (W >= H) {
+      const cw = sum / H;
+      let cy = y;
+      for (const r of row) { const ch = r.a / cw; out[r.i] = { x, y: cy, w: cw, h: ch }; cy += ch; }
+      x += cw; W -= cw;
+    } else {
+      const ch = sum / W;
+      let cx = x;
+      for (const r of row) { const cw = r.a / ch; out[r.i] = { x: cx, y, w: cw, h: ch }; cx += cw; }
+      y += ch; H -= ch;
+    }
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4b. Margin homotopy: a Fourier curve with a pinned winding number  */
+/* ------------------------------------------------------------------ */
+
+/** Harmonics the margin curve may use. */
+export const HARMONICS = Object.freeze([-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8]);
+
+/**
+ * One form per section: complex coefficients c_k as [re, im]. Every form
+ * has c_1 = 1 and sum over k != 1 of |c_k| < 1, and convex blends keep
+ * both, so by Rouche's theorem every curve on the way winds exactly once
+ * round the origin and never enters the disc |z| < 1 - sum |c_k|.
+ */
+export const FORMS = Object.freeze({
+  thesis: { 1: [1, 0] },
+  frame: { 1: [1, 0], [-1]: [0.42, 0] },
+  grammar: { 1: [1, 0], [-5]: [0.22, 0], 7: [0.08, 0] },
+  scale: { 1: [1, 0], [-2]: [0.18, 0], 4: [0.09, 0], [-5]: [0.06, 0], 7: [0.045, 0], [-8]: [0.035, 0] },
+  atlas: { 1: [1, 0], [-3]: [0.12, 0], 5: [0.045, 0], [-7]: [0.022, 0] },
+  record: { 1: [1, 0], [-2]: [0.25, 0], 4: [-0.06, 0] },
+  program: { 1: [1, 0], 2: [0.36, 0], 3: [0.12, 0], [-1]: [0.12, 0] },
+});
+
+/** Convex blend of two forms, as an array aligned with HARMONICS. */
+export function blendForms(a, b, u) {
+  return HARMONICS.map((k) => {
+    const p = a[k] || [0, 0], q = b[k] || [0, 0];
+    return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+  });
+}
+
+/**
+ * Sample z(theta) = sum c_k exp(i (k theta + (k - 1) drift)). The drift
+ * turns each harmonic against the fundamental, which moves the shape but
+ * not any |c_k|. Returns the points and what is measured from them:
+ * winding number about 0, length, signed area, and sum_{k != 1} |c_k|.
+ */
+export function traceCurve(coeffs, drift = 0, n = 480) {
+  const pts = [];
+  for (let j = 0; j < n; j += 1) {
+    const th = (j / n) * Math.PI * 2;
+    let x = 0, y = 0;
+    HARMONICS.forEach((k, idx) => {
+      const [re, im] = coeffs[idx];
+      if (!re && !im) return;
+      const a = k * th + (k - 1) * drift;
+      x += re * Math.cos(a) - im * Math.sin(a);
+      y += re * Math.sin(a) + im * Math.cos(a);
+    });
+    pts.push([x, y]);
+  }
+  let turn = 0, length = 0, area = 0;
+  for (let j = 0; j < n; j += 1) {
+    const [x0, y0] = pts[j], [x1, y1] = pts[(j + 1) % n];
+    let d = Math.atan2(y1, x1) - Math.atan2(y0, x0);
+    if (d > Math.PI) d -= Math.PI * 2;
+    if (d < -Math.PI) d += Math.PI * 2;
+    turn += d;
+    length += Math.hypot(x1 - x0, y1 - y0);
+    area += (x0 * y1 - x1 * y0) / 2;
+  }
+  const rest = coeffs.reduce((acc, [re, im], idx) => (HARMONICS[idx] === 1 ? acc : acc + Math.hypot(re, im)), 0);
+  return { pts, winding: turn / (Math.PI * 2), length, area, rest };
 }

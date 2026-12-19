@@ -34,7 +34,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           mkdir _site
-          cp -R site src css _site/
+          cp -R site _site/
           touch _site/.nojekyll
           cat > _site/index.html <<'HTML'
           <!doctype html>
