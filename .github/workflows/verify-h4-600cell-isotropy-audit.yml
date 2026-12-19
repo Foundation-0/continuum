@@ -1,0 +1,105 @@
+name: Verify H4 600-Cell Isotropy Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/h4-600cell-isotropy-audit/**"
+      - ".github/workflows/verify-h4-600cell-isotropy-audit.yml"
+  pull_request:
+    paths:
+      - "studies/h4-600cell-isotropy-audit/**"
+      - ".github/workflows/verify-h4-600cell-isotropy-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: ""
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify-study:
+    name: Pure-Init Lean 4.36.0 Build, Axiom Audit and Exact Python Verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Lean 4.36.0 release archive
+        id: cache-lean4-archive
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0-archive
+          key: lean4-archive-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Download, SHA-256 verify, and extract Lean 4.36.0
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          ARCHIVE_DIR: ${{ runner.tool_cache }}/lean-4.36.0-archive
+          ARCHIVE_FILE: ${{ runner.tool_cache }}/lean-4.36.0-archive/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          mkdir -p "$ARCHIVE_DIR"
+          if [ ! -f "$ARCHIVE_FILE" ]; then
+            curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+              -o "$ARCHIVE_FILE" "$LEAN_TARBALL_URL"
+          fi
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$ARCHIVE_FILE" | sha256sum -c -
+          LEAN_DIR=$(mktemp -d "${RUNNER_TEMP}/lean-4.36.0.XXXXXX")
+          tar --zstd -xf "$ARCHIVE_FILE" --strip-components=1 -C "$LEAN_DIR"
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0,"
+          test -x "$LEAN_DIR/bin/leanchecker"
+
+      - name: Run the study verification
+        working-directory: studies/h4-600cell-isotropy-audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build > "${RUNNER_TEMP}/build.log" 2>&1 || { cat "${RUNNER_TEMP}/build.log"; exit 1; }
+          cat "${RUNNER_TEMP}/build.log"
+          if grep -i 'warning:' "${RUNNER_TEMP}/build.log"; then exit 1; fi
+          lake env lean VerifyAxioms.lean > "${RUNNER_TEMP}/axioms.log"
+          cat "${RUNNER_TEMP}/axioms.log"
+          python3 -I -B - "${RUNNER_TEMP}/axioms.log" H4IsotropyCert.lean <<'PYEOF'
+          import re, sys
+          lines = [l for l in open(sys.argv[1]).read().splitlines() if l.strip()]
+          theorems = re.findall(r"^theorem (\S+)", open(sys.argv[2]).read(), re.M)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          audited = []
+          for line in lines:
+              m = re.match(r"'(?:H4IsotropyCert\.)?(\S+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])$", line)
+              if not m:
+                  raise SystemExit(f"unparsed axiom line: {line}")
+              audited.append(m.group(1))
+              axioms = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
+              if not axioms <= allowed:
+                  raise SystemExit(f"axioms outside the expected set: {line}")
+          if sorted(audited) != sorted(theorems):
+              raise SystemExit(f"axiom audit names {sorted(audited)} != theorems {sorted(theorems)}")
+          print(f"{len(theorems)} theorems within [propext, Classical.choice, Quot.sound]")
+          PYEOF
+          lake env leanchecker --fresh H4IsotropyCert
+          sha256sum -c SHA256SUMS
+          python3 -I -B verify.py --cert "${RUNNER_TEMP}/cert.json" > /dev/null
+          cmp "${RUNNER_TEMP}/cert.json" CERT.json
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags verify.py > "${RUNNER_TEMP}/verify.out"
+            cat "${RUNNER_TEMP}/verify.out"
+            if [ -f "${RUNNER_TEMP}/verify.first" ]; then
+              cmp "${RUNNER_TEMP}/verify.first" "${RUNNER_TEMP}/verify.out"
+            else
+              cp "${RUNNER_TEMP}/verify.out" "${RUNNER_TEMP}/verify.first"
+            fi
+          done

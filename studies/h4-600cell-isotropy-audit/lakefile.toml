@@ -1,0 +1,8 @@
+name = "h4-600cell-isotropy-audit"
+defaultTargets = ["H4IsotropyCert", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "H4IsotropyCert"
+
+[[lean_lib]]
+name = "VerifyAxioms"

@@ -1,0 +1,29 @@
+import H4IsotropyCert
+
+#print axioms H4IsotropyCert.b6_cancel_25_32_raw
+#print axioms H4IsotropyCert.b6_cancel_25_32_normalized
+#print axioms H4IsotropyCert.b6_cancel_25_27_raw
+#print axioms H4IsotropyCert.b6_cancel_25_27_normalized
+#print axioms H4IsotropyCert.b6_cancel_625_512_243_raw
+#print axioms H4IsotropyCert.mix_total_weight
+#print axioms H4IsotropyCert.c4_orbit_independent
+#print axioms H4IsotropyCert.b0_orbit_independent
+#print axioms H4IsotropyCert.mix_c4_normalization
+#print axioms H4IsotropyCert.mix_b0_normalization
+#print axioms H4IsotropyCert.b6_ratio_port_seam
+#print axioms H4IsotropyCert.witness_cut_count_open
+#print axioms H4IsotropyCert.witness_cut_count_closed
+#print axioms H4IsotropyCert.witness_gap_nonzero
+#print axioms H4IsotropyCert.stationarity_iff_equal_cut_counts
+#print axioms H4IsotropyCert.microcanonical_Z
+#print axioms H4IsotropyCert.fact_20_eq
+#print axioms H4IsotropyCert.cone_deficit
+#print axioms H4IsotropyCert.flat_deficit
+#print axioms H4IsotropyCert.deficit_linear
+#print axioms H4IsotropyCert.dim11_not_simple
+#print axioms H4IsotropyCert.dim12_not_simple
+#print axioms H4IsotropyCert.eleven_unique_pair
+#print axioms H4IsotropyCert.twelve_no_pair
+#print axioms H4IsotropyCert.twelve_no_triple
+#print axioms H4IsotropyCert.twelve_four_su2
+#print axioms H4IsotropyCert.twelve_u1_su2_su3

@@ -1,0 +1,26 @@
+{
+ "checks_passed": 85,
+ "checks_skipped": 6,
+ "checks_total": 85,
+ "highlights": {
+  "b0": "1/840",
+  "b6_port": "2/7875",
+  "b6_seam": "-1/12600",
+  "beta_face": "-64/189",
+  "beta_port": "64/175",
+  "beta_seam": "-2/7",
+  "c4": "-1/20",
+  "cancel_25_27": "0",
+  "cancel_25_32": "0",
+  "h2_A5_F2": 1,
+  "h2_A5_F3": 0,
+  "kappa_in_no_gamma": true,
+  "microcanonical_Z": 775200,
+  "weights_11_design": [
+   "625",
+   "512",
+   "243"
+  ]
+ },
+ "mode": "standalone"
+}

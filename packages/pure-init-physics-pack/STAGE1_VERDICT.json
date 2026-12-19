@@ -1,0 +1,345 @@
+{
+  "axiom_verification_mode": "live_lean_4_36_0",
+  "exact_oracle_crosschecks": {
+    "bernoulli_pinsker_kernel": "9/70",
+    "bernoulli_pinsker_lhs": "1/8",
+    "bogomolny_2d_abelian_higgs_verified": true,
+    "bogomolny_chain_bps_energies": {
+      "n=1": "8",
+      "n=2": "80",
+      "n=3": "728",
+      "n=4": "6560",
+      "n=5": "59048"
+    },
+    "bogomolny_poly2d_mixed_deriv_nonzero": true,
+    "cycle_rate_rings": {
+      "n=2": {
+        "mean_current": "1",
+        "short_time_var": "1",
+        "sigma_quad": "2"
+      },
+      "n=3": {
+        "mean_current": "2/3",
+        "short_time_var": "4/9",
+        "sigma_quad": "2"
+      },
+      "n=4": {
+        "mean_current": "1/2",
+        "short_time_var": "1/4",
+        "sigma_quad": "2"
+      },
+      "n=5": {
+        "mean_current": "2/5",
+        "short_time_var": "4/25",
+        "sigma_quad": "2"
+      }
+    },
+    "discrete_time_tur_lhs_upper": "96/125",
+    "discrete_time_tur_rhs_2mu2": "32/25",
+    "kolmogorov_converse_verified": true,
+    "log2_bracket": [
+      "842/1215",
+      "23581/34020"
+    ],
+    "log2_width": "1/6804",
+    "log3_bracket": [
+      "263/240",
+      "923/840"
+    ],
+    "log9_factorization_bracket": [
+      "11/6",
+      "8/3"
+    ],
+    "passed": true,
+    "tangent_algebra_gaps_checked": [
+      "1/3",
+      "5/2",
+      "-7/4"
+    ]
+  },
+  "gate_verification_scope": "in_script_live_lean",
+  "gates": {
+    "G1_PURE_INIT_LIVE_BUILD": true,
+    "G2_AXIOM_LEDGER_CONSTRUCTIVE": true,
+    "G3_MILESTONES_AND_TYPE_PINNING": true,
+    "G4_EXACT_FRACTION_ORACLE_PARITY": true,
+    "G5_R5_CONTROLS_AND_HYGIENE": true
+  },
+  "hygiene": {
+    "passed": true,
+    "source_files_scanned": 13
+  },
+  "lean_verification": {
+    "axiom_audit": {
+      "audited_decl_count": 506,
+      "axiom_decl_counts": {
+        "Quot.sound": 382,
+        "propext": 385
+      },
+      "axioms_observed": [
+        "Quot.sound",
+        "propext"
+      ],
+      "forbidden_axiom_count": 0,
+      "passed": true,
+      "zero_axiom_decl_count": 120
+    },
+    "axiom_verification_mode": "live_lean_4_36_0",
+    "decl_coverage": {
+      "exact_1to1_match": true,
+      "public_decl_count": 506,
+      "verify_decl_count": 506
+    },
+    "full_env_axiom_audit": {
+      "env_forbidden_consts": 0,
+      "env_milestone_kind_mismatches": 0,
+      "env_non_internal_consts": 736,
+      "env_propext_consts": 721,
+      "env_quot_consts": 708,
+      "env_total_consts": 1063,
+      "env_zero_axiom_consts": 341,
+      "passed": true
+    },
+    "gate_verification_scope": "in_script_live_lean",
+    "lake_build_rc": 0,
+    "lake_build_zero_warnings": true,
+    "lean_file_hashes": {
+      "PhysicsPack.lean": {
+        "bytes": 333,
+        "lines": 13,
+        "sha256": "070a6c27e04c806a603f7a773c460f795978fe0eb81dc5eef47d244384500c94"
+      },
+      "PhysicsPack/Bogomolny.lean": {
+        "bytes": 65629,
+        "lines": 1306,
+        "sha256": "57cdf7ebeb22626c8f1f577dcf9451a90fa104e24b74a5338f2f2768d2037805"
+      },
+      "PhysicsPack/CycleRate.lean": {
+        "bytes": 35232,
+        "lines": 676,
+        "sha256": "79512092303e9f5ae07e7860ba517ce986fbbf4f77c2c22601fabbcf76d195c6"
+      },
+      "PhysicsPack/LogBounds.lean": {
+        "bytes": 217879,
+        "lines": 3752,
+        "sha256": "052611ebf5f080c877558395268fc8937b5bece7bfb358639abd452abc22a562"
+      },
+      "PhysicsPack/RatQ.lean": {
+        "bytes": 62174,
+        "lines": 1579,
+        "sha256": "d806a33e7eb7408abc70c9a58de024f9dede8d0bb61044a5edb5648912ae661b"
+      },
+      "PhysicsPack/TangentAlgebra.lean": {
+        "bytes": 40711,
+        "lines": 894,
+        "sha256": "591fa867b0a4477b06a6593e508df046e92c38c59d7479d5163834d1d6d6ec22"
+      },
+      "VerifyAxioms.lean": {
+        "bytes": 25667,
+        "lines": 530,
+        "sha256": "c4186ac2000668f0bf2bfe715b8f5b0ded58aa7ec00f837bcf7da9a35f7417b7"
+      },
+      "lake-manifest.json": {
+        "bytes": 143,
+        "lines": 6,
+        "sha256": "fbd1e1e2c230cfdea8a9d088a55c79cff80e52b3a2e5c402de63e432c56782ec"
+      },
+      "lakefile.toml": {
+        "bytes": 148,
+        "lines": 7,
+        "sha256": "80646970aa32356d024bfd0079a782405e254dfef33fb9c4551dffd248b2a64e"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "lines": 1,
+        "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      }
+    },
+    "milestone_coverage": {
+      "Bogomolny": {
+        "all_present": true,
+        "present_count": 17,
+        "required_count": 17
+      },
+      "CycleRate": {
+        "all_present": true,
+        "present_count": 13,
+        "required_count": 13
+      },
+      "LogBounds": {
+        "all_present": true,
+        "present_count": 32,
+        "required_count": 32
+      },
+      "TangentAlgebra": {
+        "all_present": true,
+        "present_count": 23,
+        "required_count": 23
+      }
+    },
+    "milestone_type_pinning": {
+      "passed": true,
+      "pinned_decls": [
+        "PhysicsPack.TangentAlgebra.jacobi_identity",
+        "PhysicsPack.TangentAlgebra.kato_generator_comm",
+        "PhysicsPack.TangentAlgebra.kato_adiabatic_sylvester",
+        "PhysicsPack.TangentAlgebra.matTrace_orth_invariance",
+        "PhysicsPack.TangentAlgebra.proj_n1_trivial",
+        "PhysicsPack.Bogomolny.bpsSoliton_saturates",
+        "PhysicsPack.Bogomolny.abelian_higgs_bogomolny_identity",
+        "PhysicsPack.Bogomolny.poly2DerivRing",
+        "PhysicsPack.Bogomolny.witness_abelian_higgs_nontrivial",
+        "PhysicsPack.LogBounds.canonicalLogModel",
+        "PhysicsPack.LogBounds.logModel_atanh_enclosure",
+        "PhysicsPack.LogBounds.logModel_pinsker_kl_pointwise",
+        "PhysicsPack.LogBounds.gibbs_ineq_logModel",
+        "PhysicsPack.LogBounds.pinsker_kl_bound_and_strict_gibbs",
+        "PhysicsPack.LogBounds.jeffreys_pinsker_bound",
+        "PhysicsPack.LogBounds.logModel_log3_and_log9_factorization",
+        "PhysicsPack.LogBounds.cert_log2_rational_bracket",
+        "PhysicsPack.LogBounds.cert_bernoulli_pinsker_witness",
+        "PhysicsPack.CycleRate.continuous_time_log_tur",
+        "PhysicsPack.CycleRate.ring_stationary_unique",
+        "PhysicsPack.CycleRate.kolmogorov_cycle_criterion_iff",
+        "PhysicsPack.CycleRate.discrete_time_factor2_tur_obstruction"
+      ],
+      "pinned_signature_count": 22
+    },
+    "module_decl_counts": {
+      "PhysicsPack.lean": 0,
+      "PhysicsPack/Bogomolny.lean": 62,
+      "PhysicsPack/CycleRate.lean": 33,
+      "PhysicsPack/LogBounds.lean": 99,
+      "PhysicsPack/RatQ.lean": 217,
+      "PhysicsPack/TangentAlgebra.lean": 95
+    },
+    "packages_count": 0,
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "verify_axioms_rc": 0,
+    "verify_axioms_stderr_empty": true
+  },
+  "overall_pass": true,
+  "pack": "pure-init-physics-pack",
+  "package": "PhysicsPack",
+  "payload_sha256": "5f7aa1d08c5be1a44179d87b86c33302bb55ee9c8c63b4654119608fc0c61eec",
+  "r5_controls": {
+    "controls": {
+      "R5_01_FORBIDDEN_CLASSICAL_CHOICE": {
+        "expected_code": "FORBIDDEN_AXIOM",
+        "observed_code": "FORBIDDEN_AXIOM",
+        "passed": true
+      },
+      "R5_02_FORBIDDEN_SORRY_AND_REDUCE_BOOL": {
+        "expected_code": "FORBIDDEN_AXIOM",
+        "observed_code": "FORBIDDEN_AXIOM",
+        "passed": true
+      },
+      "R5_03_MISSING_DECL_IN_VERIFY_AXIOMS": {
+        "expected_code": "DECL_COVERAGE_MISMATCH",
+        "observed_code": "DECL_COVERAGE_MISMATCH",
+        "passed": true
+      },
+      "R5_04_DUPLICATE_DECL_IN_VERIFY_AXIOMS": {
+        "expected_code": "DECL_COVERAGE_MISMATCH",
+        "observed_code": "DECL_COVERAGE_MISMATCH",
+        "passed": true
+      },
+      "R5_05_NONEMPTY_LAKE_MANIFEST_PACKAGES": {
+        "expected_code": "NONEMPTY_PACKAGES",
+        "observed_code": "NONEMPTY_PACKAGES",
+        "passed": true
+      },
+      "R5_06_FORBIDDEN_LAKEFILE_REQUIRE": {
+        "expected_code": "LAKEFILE_SCHEMA_ERROR",
+        "observed_code": "LAKEFILE_SCHEMA_ERROR",
+        "passed": true
+      },
+      "R5_07B_FORBIDDEN_NON_INIT_IMPORT": {
+        "expected_code": "FORBIDDEN_IMPORT",
+        "observed_code": "FORBIDDEN_IMPORT",
+        "passed": true
+      },
+      "R5_07_FORBIDDEN_LEAN_SYNTAX_AND_IMPORT": {
+        "expected_code": "FORBIDDEN_LEAN_SYNTAX",
+        "observed_code": "FORBIDDEN_LEAN_SYNTAX",
+        "passed": true
+      },
+      "R5_08B_STRICT_JSON_UNDERFLOW_AND_NEG_ZERO": {
+        "expected_code": "STRICT_JSON_ERROR",
+        "observed_code": "STRICT_JSON_ERROR",
+        "passed": true
+      },
+      "R5_08_STRICT_JSON_DUP_KEY": {
+        "expected_code": "STRICT_JSON_ERROR",
+        "observed_code": "STRICT_JSON_ERROR",
+        "passed": true
+      },
+      "R5_09_SYMLINK_NOFOLLOW_REJECTION": {
+        "expected_code": "SYMLINK_REJECTED",
+        "observed_code": "SYMLINK_REJECTED",
+        "passed": true
+      },
+      "R5_10_VERDICT_TAMPER_DETECTION": {
+        "expected_code": "VERDICT_DRIFT",
+        "observed_code": "VERDICT_DRIFT",
+        "passed": true
+      },
+      "R5_11_LIVE_LEAN_REJECTS_FALSE_PROOF": {
+        "expected_code": "LIVE_LEAN_NONZERO_RC",
+        "observed_code": "RC_1",
+        "passed": true
+      },
+      "R5_12_DISCRETE_TIME_TUR_OBSTRUCTION": {
+        "expected_code": "DISCRETE_TUR_FACTOR2_VIOLATED",
+        "observed_code": "DISCRETE_TUR_FACTOR2_VIOLATED",
+        "passed": true
+      },
+      "R5_13_NON_STATIONARY_RING_REJECTED": {
+        "expected_code": "RING_NON_STATIONARY",
+        "observed_code": "RING_NON_STATIONARY",
+        "passed": true
+      },
+      "R5_14_NON_BPS_BOGOMOLNY_EXCESS": {
+        "expected_code": "BOGOMOLNY_NOT_SATURATED",
+        "observed_code": "BOGOMOLNY_NOT_SATURATED",
+        "passed": true
+      },
+      "R5_15_INDENTED_CLASSICAL_EM_BYPASS": {
+        "expected_code": "FORBIDDEN_LEAN_SYNTAX",
+        "observed_code": "FORBIDDEN_LEAN_SYNTAX",
+        "passed": true
+      },
+      "R5_16_INTERPOLATED_STRING_SORRY_BYPASS": {
+        "expected_code": "FORBIDDEN_LEAN_SYNTAX",
+        "observed_code": "FORBIDDEN_LEAN_SYNTAX",
+        "passed": true
+      },
+      "R5_17_VARIABLE_INSTANCE_AND_ROOT_DECL": {
+        "expected_code": "DECL_COVERAGE_MISMATCH",
+        "observed_code": "DECL_COVERAGE_MISMATCH",
+        "passed": true
+      },
+      "R5_18_MILESTONE_TYPE_TAMPER_REJECTED": {
+        "expected_code": "LIVE_LEAN_TYPE_NONZERO_RC",
+        "observed_code": "RC_1",
+        "passed": true
+      },
+      "R5_19_MODIFIED_MIDFILE_MULTI_IMPORT": {
+        "expected_code": "FORBIDDEN_IMPORT",
+        "observed_code": "FORBIDDEN_IMPORT",
+        "passed": true
+      },
+      "R5_20_STANDALONE_WARNING_AND_ENV_FORBIDDEN": {
+        "expected_code": "FORBIDDEN_AXIOM",
+        "observed_code": "FORBIDDEN_AXIOM",
+        "passed": true
+      }
+    },
+    "passed": true,
+    "passed_controls": 22,
+    "total_controls": 22
+  },
+  "schema": "pure_init_physics_pack_verdict.v1",
+  "status": "PASS",
+  "verifier_script_sha256": "bbc1d481f9aefe38b9f7b8b1414de27c60114f2595ec8d470bd55bc280d16584"
+}

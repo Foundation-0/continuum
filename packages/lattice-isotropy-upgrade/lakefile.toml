@@ -1,0 +1,21 @@
+name = "LatticeIsotropyUpgrade"
+version = "0.1.0"
+defaultTargets = ["LatticeIsotropy", "SchurLatticeUpgrade"]
+
+[[lean_lib]]
+name = "TrigCReal"
+srcDir = "deps/trig-creal"
+globs = ["TrigCReal", "TrigCReal.*"]
+
+[[lean_lib]]
+name = "SchurSteklov"
+srcDir = "deps/schur-steklov-galois"
+globs = ["SchurSteklov", "SchurSteklov.*"]
+
+[[lean_lib]]
+name = "LatticeIsotropy"
+globs = ["LatticeIsotropy", "LatticeIsotropy.*"]
+
+[[lean_lib]]
+name = "SchurLatticeUpgrade"
+globs = ["SchurLatticeUpgrade", "SchurLatticeUpgrade.*"]
