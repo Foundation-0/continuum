@@ -2,9 +2,12 @@
 
 The replica hashes in verification.log record one environment's output
 bytes. Binary64 LAPACK and ufunc results can differ in the last ulp on
-other hardware, so the counts are the portable check: this script
-extracts every count SUMMARY.json records from the RESULTS.json written
-by run_all.py and fails on any difference.
+other hardware, and the counts move with them: two CI runs of the same
+code disagreed on 266 of 462 count comparisons. This script extracts
+every count SUMMARY.json records from the RESULTS.json written by
+run_all.py and reports any difference. It exits non-zero on a
+difference, so it can gate a run in a known environment. CI runs it
+for the report only.
 """
 import json
 import sys
