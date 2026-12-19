@@ -1,0 +1,36 @@
+{
+  "checks": 1763,
+  "counts": {
+    "cauchy_binet": 32,
+    "closed_pf": 8,
+    "exclude": 8,
+    "full_rank": 10,
+    "gr24": 5,
+    "gr47": 525,
+    "gram_trace": 35,
+    "hodge": 416,
+    "kernel": 32,
+    "obstruction": 1,
+    "pf2": 8,
+    "pf4": 8,
+    "pf6": 8,
+    "planar_order": 32,
+    "signed_order": 32,
+    "singular": 1,
+    "sos": 35,
+    "strict": 1,
+    "tight": 1,
+    "tight_iff": 35,
+    "wrong_sign_detected": 530
+  },
+  "failures": 0,
+  "obstruction": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "strict_gap": 9
+}
