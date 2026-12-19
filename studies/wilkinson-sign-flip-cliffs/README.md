@@ -13,5 +13,6 @@ The universal linear sign-flip-width law is falsified where it was tested hardes
 
 - `FINDINGS.md` — full write-up with the first-order scales and the fold analysis.
 - `run_all.py`, `common.py`, `ieee_data.py`, `exp1_ieee_powerflow.py`, `exp2_kuramoto_hessian.py`, `exp3_orbital_lapack.py` — exact experiment scripts.
-- `verification.log` — 12 replica hashes from three runs (`-I`, `-I -O`, `-I -W error`) per experiment, byte-identical per experiment. Only these hashes are portable; the `RESULTS.json` hash and peak memory depend on the environment.
+- `verification.log` — 12 replica hashes from three runs (`-I`, `-I -O`, `-I -W error`) per experiment, byte-identical per experiment in the environment that recorded them. The experiment hashes are not portable: binary64 LAPACK and ufunc results can differ in the last ulp on other hardware. CI keeps the three-mode equality check and the `test` replica hash, and gates on the counts instead.
+- `check_counts.py` — recomputes every count in `SUMMARY.json` from a `RESULTS.json` run and fails on any difference. CI runs it and uploads `RESULTS.json` as an artifact.
 - `SUMMARY.json` — compact headline metrics extracted from the full results (the raw multi-megabyte payload is deliberately not committed).
