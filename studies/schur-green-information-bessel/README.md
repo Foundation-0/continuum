@@ -43,6 +43,11 @@ $K_4$ budget depends on the presentation, that a Gram matrix of
 nonnegative features can violate the conductance signs, and that squared
 shortest-path distances can fail negative type.
 
+The tripod obstruction and the bordered Gram test also appear in the
+[brownian tap study](../brownian-tap-schur-tripod/), where the bordered
+test is `Clock.bordered_psd_iff`. The two studies cross-reference each
+other and neither imports the other.
+
 The default build prints the axiom dependencies of every theorem through
 `VerifyAxioms.lean`. Running the verifier under `python3 -I -B`,
 `python3 -I -O -B`, and `python3 -I -B -W error` all exit 0 and print

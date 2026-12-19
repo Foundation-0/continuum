@@ -239,8 +239,10 @@ theorem solve {G : Matrix U U ℝ} (hg : G.PosDef) (v : U → ℝ) :
     G *ᵥ G⁻¹ *ᵥ v = v := by
   rw [mulVec_mulVec, mul_nonsing_inv G ((isUnit_iff_isUnit_det G).mp hg.isUnit), one_mulVec]
 
-/-- Equation (7), in the Gram norm on coefficients. The two embeddings
-specify T inside U inside the original family N. -/
+/-- Nested loss: restricting the marked family from U to T increases the
+slack by the Gram energy of the displacement between the two minimisers,
+in the Gram norm on coefficients. The two embeddings specify T inside U
+inside the original family N. -/
 theorem nested_loss (u : U ↪ N) (j : T ↪ U) {G : Matrix N N ℝ} (hg : G.PosDef)
     {v : N → ℝ} {H : ℝ} (hm : (border G v H).PosSemidef) :
     let B := G.submatrix u u
