@@ -9,8 +9,8 @@ plainly: this file certifies only the arithmetic of the stated
 coefficients and counts.  It does not formalise the icosians, the
 spherical design, the stationarity law or the holonomy; those are
 checked geometrically in the companion `verify.py` in exact `Q(√5)`
-arithmetic.  Twenty of the 27 theorems are `by decide` on small integer
-literals; the rest are algebraic rearrangement.  No placeholders, no
+arithmetic.  Of the 27 theorems, 18 are `by decide` on small integer
+literals, 6 are `by rfl`, and 3 are tactic proofs.  No placeholders, no
 native code generation, and no axioms beyond
 `[propext, Classical.choice, Quot.sound]` (most theorems use none).
 

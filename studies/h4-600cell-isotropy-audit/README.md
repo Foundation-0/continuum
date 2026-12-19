@@ -18,8 +18,9 @@ What each part checks, stated plainly:
   beta values cancel at the quoted weights, the cut-count witness, the
   record count 775,200, the deficit identities, and the dimension list
   arithmetic. It does not formalise the icosians, the design, the
-  stationarity law or the holonomy. Twenty of its 27 theorems are
-  `by decide` on small integer literals. No `sorry`, no
+  stationarity law or the holonomy. Of its 27 theorems, 18 are
+  `by decide` on small integer literals, 6 are `by rfl`, and 3 are
+  tactic proofs. No `sorry`, no
   `native_decide`, and CI requires every theorem to report only axioms
   from `[propext, Classical.choice, Quot.sound]`.
 
@@ -32,7 +33,10 @@ equalities through degree 10 and fails at degree 12: a spherical 11-design, not 
 
 Projected to 3D, the hop vectors fall into shells of 12 ports, 30 seams and 20 faces. Each
 orbit individually is only a 5-design; the degree-6 remainder is a single harmonic I₆ taking
-the exact values β_port = 64/175, β_seam = −2/7, β_face = −64/189. Weighted mixes cancel it:
+the exact values β_port = 64/175, β_seam = −2/7, β_face = −64/189. Weighted mixes cancel it. The weights are per point: each point in an
+orbit carries the stated weight, so the orbit totals differ by the
+orbit sizes (12, 30, 20). Read as per-orbit totals, none of the three
+mixes cancels:
 
 | mix | weights | cancels | design strength |
 |-----|---------|---------|-----------------|
@@ -70,9 +74,12 @@ configurations (0,1,1,1) and (1,1,1,1) differ by one cut, giving
 The openness term K is cut-blind: it depends only on region volume, not on where the cut
 falls, so the entire variation lives in S. The discrete area deficit on the seam net is
 linear in the radius (A_flat − A_cone = r per enclosed π/3 defect), not cubic as smooth
-curvature would give. The geometric statement behind the deficit is
-checked in `verify.py`, and part of it only with `--oph-repo`; the Lean
-file checks the arithmetic identities (5r)² = 5(5r²) and 6r − 5r = r.
+curvature would give. The geometric checks behind the deficit
+(1D.15 to 1D.17 in `verify.py`: corner-disc geometry, A² = (6 − n5)V,
+and the linear-in-radius deficit) run only with `--oph-repo`. A
+standalone run does not check them at all; it reports them as skipped.
+The Lean file checks only the arithmetic identities (5r)² = 5(5r²) and
+6r − 5r = r.
 
 ## 3. Global gauge-group holonomy
 
@@ -100,5 +107,10 @@ SHA-256 across all three). Six upstream-carrier checks are skipped without `--op
 `CERT.json` is the standalone certificate, so the replay can be compared
 byte for byte. CI runs the build, the axiom audit, `leanchecker --fresh`
 and the three interpreter modes on every change to this directory.
+
+`packages/lattice-isotropy-upgrade` in this repository formalises the
+same 120 icosians in pure-Init Lean (design degrees 1 to 4). It is the
+natural base if the B₆ moments are ever formalised from orbit
+coordinates.
 
 Licence: MIT for code, CC BY 4.0 for prose.

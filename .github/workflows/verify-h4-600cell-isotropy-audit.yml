@@ -72,22 +72,23 @@ jobs:
           if grep -i 'warning:' "${RUNNER_TEMP}/build.log"; then exit 1; fi
           lake env lean VerifyAxioms.lean > "${RUNNER_TEMP}/axioms.log"
           cat "${RUNNER_TEMP}/axioms.log"
-          python3 -I -B - "${RUNNER_TEMP}/axioms.log" <<'PYEOF'
+          python3 -I -B - "${RUNNER_TEMP}/axioms.log" H4IsotropyCert.lean <<'PYEOF'
           import re, sys
           lines = [l for l in open(sys.argv[1]).read().splitlines() if l.strip()]
+          theorems = re.findall(r"^theorem (\S+)", open(sys.argv[2]).read(), re.M)
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          if len(lines) != 27:
-              raise SystemExit(f"expected 27 axiom lines, got {len(lines)}")
+          audited = []
           for line in lines:
-              if "does not depend on any axioms" in line:
-                  continue
-              m = re.search(r"depends on axioms: \[(.*)\]$", line)
+              m = re.match(r"'(?:H4IsotropyCert\.)?(\S+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])$", line)
               if not m:
                   raise SystemExit(f"unparsed axiom line: {line}")
-              axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              audited.append(m.group(1))
+              axioms = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
               if not axioms <= allowed:
                   raise SystemExit(f"axioms outside the expected set: {line}")
-          print("27 theorems within [propext, Classical.choice, Quot.sound]")
+          if sorted(audited) != sorted(theorems):
+              raise SystemExit(f"axiom audit names {sorted(audited)} != theorems {sorted(theorems)}")
+          print(f"{len(theorems)} theorems within [propext, Classical.choice, Quot.sound]")
           PYEOF
           lake env leanchecker --fresh H4IsotropyCert
           sha256sum -c SHA256SUMS
