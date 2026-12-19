@@ -1,0 +1,103 @@
+name: Verify continuum-core (Pure-Init Lean 4.36.0 + exact-Q oracle)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/continuum-core/**"
+      - ".github/workflows/verify-continuum-core.yml"
+  pull_request:
+    paths:
+      - "packages/continuum-core/**"
+      - ".github/workflows/verify-continuum-core.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lean 4.36.0 lake build + VerifyAxioms + 3-mode Python parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify binary
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          LEAN_BIN_SHA256: "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$LEAN_BIN_SHA256" "$LEAN_DIR/bin/lean" | sha256sum -c -
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0,"
+
+      - name: Build and audit axioms
+        working-directory: packages/continuum-core/core
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          LEAN_NUM_THREADS: "2"
+        run: |
+          set -euo pipefail
+          # Build in a copy: the verifier below requires core/ to stay free of .lake/.
+          d="$RUNNER_TEMP/lean-build"
+          rm -rf "$d"
+          cp -a . "$d"
+          cd "$d"
+          lake build
+          lake env lean -j2 -DwarningAsError=true VerifyAxioms.lean | tee "$RUNNER_TEMP/axioms.out"
+          test -s "$RUNNER_TEMP/axioms.out"
+          # Every declaration may depend on at most [propext, Quot.sound].
+          if grep -E "Classical\.choice|sorryAx|ofReduceBool|trustCompiler" "$RUNNER_TEMP/axioms.out"; then
+            echo "VerifyAxioms.lean reported a forbidden axiom" >&2
+            exit 1
+          fi
+
+      - name: Exact-Q oracle and gate suite in three isolated modes
+        working-directory: packages/continuum-core/core
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          trap 'rm -rf "${d:?}"' EXIT
+          python3 -I -B verify_continuum_core.py > "$d/verify-a.txt"
+          python3 -I -O -B verify_continuum_core.py > "$d/verify-b.txt"
+          python3 -I -B -W error verify_continuum_core.py > "$d/verify-c.txt"
+          cmp "$d/verify-a.txt" "$d/verify-b.txt"
+          cmp "$d/verify-a.txt" "$d/verify-c.txt"
+          python3 -I -B test_continuum_core_gate.py > "$d/gate-a.txt"
+          python3 -I -O -B test_continuum_core_gate.py > "$d/gate-b.txt"
+          python3 -I -B -W error test_continuum_core_gate.py > "$d/gate-c.txt"
+          cmp "$d/gate-a.txt" "$d/gate-b.txt"
+          cmp "$d/gate-a.txt" "$d/gate-c.txt"
+          cat "$d/verify-a.txt" "$d/gate-a.txt"
+          test -z "$(find . -name __pycache__)"
