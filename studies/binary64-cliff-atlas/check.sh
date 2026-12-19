@@ -135,10 +135,11 @@ done
 
 if [ "$RUN_SCIPY" -eq 1 ]; then
   echo "[OPTIONAL --scipy] Running live NumPy/SciPy float64 differential sweep..."
-  "${SCIPY_PYTHON:-python3}" -I -B compare_scipy_float64.py > "$tmp_dir/scipy_live.json"
-  python3 -I -B - "$tmp_dir/scipy_live.json" << 'PY'
+  "${SCIPY_PYTHON:-python3}" -I -B compare_scipy_float64.py --write "$tmp_dir/scipy_report.json" > "$tmp_dir/scipy_live.json"
+  python3 -I -B - "$tmp_dir/scipy_live.json" "$tmp_dir/scipy_report.json" << 'PY'
 import json, sys
 rep = json.load(open(sys.argv[1], encoding="utf-8"))
+full = json.load(open(sys.argv[2], encoding="utf-8"))
 if rep.get("status") != "PASS":
     raise SystemExit(f"Expected PASS status, got {rep.get('status')}")
 if rep["total_cases"] != 154:
@@ -154,7 +155,7 @@ rate = s["D_PLANTED_COMBINED"]["any_solver_flip_rate"]
 if rate < 0.05:
     raise SystemExit(f"Planted flip rate below 5% gate: {rate}")
 # Kernel-robust hero claims: these held on SkylakeX, Haswell and Prescott.
-by_id = {c["id"]: c for c in rep["cases"]}
+by_id = {c["id"]: c for c in full["cases"]}
 def need(cid, **kw):
     c = by_id.get(cid)
     if c is None:
@@ -165,6 +166,7 @@ def need(cid, **kw):
 for cid in ("C01_triple_false_spd_19_1024", "C02_triple_false_spd_19_32768",
             "C04_triple_false_alarm_spd_3_1024"):
     need(cid, unanimous_flip=True)
+need("C03_cholesky_false_spd_7_2p26", chol_flip=True)
 need("C08_kkt_4x4_saddle_inertia_flip", evd_flip=True, evr_flip=True)
 need("C09_kkt_5x5_b2_pivot_inertia_flip", evd_flip=True, evr_flip=True)
 need("C10_dgesv_linear_solve_sign_flip", scipy_flip=True)
@@ -200,8 +202,8 @@ if [ "$RUN_LEAN" -eq 1 ]; then
     exit 1
   fi
   thm_count="$(grep -c "Binary64CliffAtlas\." "$tmp_dir/audit.out")"
-  if [ "$thm_count" -ne 25 ]; then
-    echo "FAIL: expected 25 audited theorems, found $thm_count" >&2
+  if [ "$thm_count" -ne 26 ]; then
+    echo "FAIL: expected 26 audited theorems, found $thm_count" >&2
     exit 1
   fi
   if command -v leanchecker >/dev/null 2>&1; then
@@ -213,7 +215,7 @@ if [ "$RUN_LEAN" -eq 1 ]; then
     exit 1
   fi
   rm -rf .lake
-  echo "LEAN_4_36_0_LIVE_CHECK: PASS (25/25 theorems, axioms subset {propext}, leanchecker --fresh RC=0)"
+  echo "LEAN_4_36_0_LIVE_CHECK: PASS (26/26 theorems, axioms subset {propext}, leanchecker --fresh RC=0)"
 fi
 
 echo "ALL CHECKS PASSED."

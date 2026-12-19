@@ -578,17 +578,11 @@ def main() -> int:
     }
 
     if "--write" in sys.argv:
-        out_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        idx = sys.argv.index("--write")
+        target = pathlib.Path(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else out_path
+        target.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    # Compact machine-readable stdout summary
-    print(json.dumps({
-        "status": "PASS",
-        "total_cases": report["total_cases"],
-        "bin64_exact_verified": bin64_verified,
-        "summary_by_domain": report["summary_by_domain"],
-    }, sort_keys=True, separators=(",", ":")))
-
-    # Enforce calibration gates (no bare assert)
+    # Enforce calibration gates (no bare assert) before reporting PASS
     if bin64_verified != len(cases):
         raise SystemExit("Input rounding detected on binary64-exact case")
     if d_control["any_solver"]["total_flips"] != 0:
@@ -597,6 +591,14 @@ def main() -> int:
         raise SystemExit("Unexpected flip on DC M-matrix controls")
     if report["summary_by_domain"]["D_PLANTED_COMBINED"]["evd_flip_rate"] < 0.05:
         raise SystemExit("Planted flip rate below 5% threshold")
+
+    # Compact machine-readable stdout summary, printed only after the gates pass
+    print(json.dumps({
+        "status": "PASS",
+        "total_cases": report["total_cases"],
+        "bin64_exact_verified": bin64_verified,
+        "summary_by_domain": report["summary_by_domain"],
+    }, sort_keys=True, separators=(",", ":")))
     return 0
 
 

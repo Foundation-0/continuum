@@ -1,5 +1,6 @@
 import Binary64CliffAtlas
 
+#print axioms Binary64CliffAtlas.int_lt_or_ge
 #print axioms Binary64CliffAtlas.int_sq_nonneg
 #print axioms Binary64CliffAtlas.int_sq_pos_of_ne_zero
 #print axioms Binary64CliffAtlas.schur3_sos_identity
