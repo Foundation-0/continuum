@@ -79,7 +79,7 @@ jobs:
             test "$BYTES" -eq 0
           done
 
-      - name: Verify zero CRLF, zero symlinks, zero non-regular files, and zero bytecode artifacts recursively
+      - name: Verify LF-only text and reject symlinks, non-regular files, oversized files, and bytecode
         shell: bash
         run: |
           set -euo pipefail
@@ -125,6 +125,14 @@ jobs:
                   continue
               if not stat.S_ISREG(mode):
                   raise SystemExit(f"Non-regular file forbidden: {p}")
-              if b"\r" in read_regular_capped(p):
-                  raise SystemExit(f"CRLF detected in {p}")
+              data = read_regular_capped(p)
+              # Vendored WOFF2 files are binary; a carriage-return byte is not a line ending.
+              # Keep this exception scoped to font assets and require a WOFF2 header.
+              if p.parent == Path("site/assets/fonts") and p.suffix == ".woff2":
+                  if (len(data) < 48 or data[:4] != b"wOF2"
+                          or int.from_bytes(data[8:12], "big") != len(data)):
+                      raise SystemExit(f"Invalid WOFF2 header: {p}")
+                  continue
+              if b"\r" in data:
+                  raise SystemExit(f"Carriage return detected in {p}")
           '
