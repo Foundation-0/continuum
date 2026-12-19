@@ -1,0 +1,90 @@
+name: Verify PhysicsPack (Pure-Init Lean 4.36.0)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/pure-init-physics-pack/**"
+      - ".github/workflows/verify-wave-c2-physics-pack.yml"
+  pull_request:
+    paths:
+      - "packages/pure-init-physics-pack/**"
+      - ".github/workflows/verify-wave-c2-physics-pack.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lean436-and-3mode-python:
+    name: Lean 4.36.0 Pure-Init + 3x Isolated Python Parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0"
+
+      - name: Verify packages/pure-init-physics-pack (3x -I live Lean 4.36.0 + 22 R5 controls)
+        working-directory: packages/pure-init-physics-pack
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP_DIR=$(mktemp -d)
+          trap 'rm -f "$TMP_DIR/r1.json" "$TMP_DIR/r2.json" "$TMP_DIR/r3.json"; rmdir "$TMP_DIR"' EXIT
+          python3 -I -B verify_physics_theorems.py --check --test > "$TMP_DIR/r1.json"
+          python3 -I -O -B verify_physics_theorems.py --check --test > "$TMP_DIR/r2.json"
+          python3 -I -B -W error verify_physics_theorems.py --check --test > "$TMP_DIR/r3.json"
+          cmp -s "$TMP_DIR/r1.json" "$TMP_DIR/r2.json"
+          cmp -s "$TMP_DIR/r2.json" "$TMP_DIR/r3.json"
+          cat "$TMP_DIR/r1.json"
+
+      - name: Verify zero leftover .lake or __pycache__ directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find packages/pure-init-physics-pack -type d \( -name .lake -o -name __pycache__ \))"
