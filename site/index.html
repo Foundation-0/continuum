@@ -7,10 +7,12 @@
   <meta name="description" content="A theory of reality as transformations within a single continuum, presented as one: a single page on a single medium where you can twist the probe, couple it to the slits, coarse-grain the field, and watch what survives.">
   <meta name="theme-color" content="#070f19">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070f19'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%234be4e5' stroke-width='2'/%3E%3Cpath d='M5 16C8.7 7.8 12.3 7.8 16 16s7.3 8.2 11 0' fill='none' stroke='%23ff9086' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/continuum.css">
   <link rel="stylesheet" href="../css/reading-weave.css">
   <link rel="stylesheet" href="../css/condense.css">
+  <link rel="stylesheet" href="assets/continuum.css">
   <script src="assets/theme.js"></script>
   <script type="module" src="assets/loom.js"></script>
   <script type="module" src="assets/continuum.js"></script>
@@ -32,19 +34,24 @@
   <main id="main">
     <article class="article paper" id="paper">
       <header class="opening genesis">
+        <div class="kicker" data-eido-skip><span>Foundation-0</span><span>A research program</span><span>One page · one medium</span></div>
         <h1>Continuum</h1>
         <p class="lede">Reality as transformations within a single continuum. What is real is not the sample caught in the net, but the invariant that survives every change of net.</p>
         <p class="numbers" id="medium-eq" data-eido-skip>y(x, t) = Σ aₙ · sin(nπx / W) · cos(2π·n·f₁·t + n·φᵢ)</p>
+        <div class="spectrum" role="img" aria-label="The visible solar spectrum from 380 to 780 nanometres, crossed by dark Fraunhofer absorption lines." data-eido-skip>
+          <div class="band"><i style="--x:3.35%;--w:1.5px"></i><i style="--x:4.2%;--w:1.5px" data-l="H K"></i><i style="--x:12.7%;--w:1.5px" data-l="G"></i><i style="--x:26.5%;--w:2px" data-l="F"></i><i style="--x:34.3%;--w:1px"></i><i style="--x:36.75%;--w:1.5px" data-l="E"></i><i style="--x:52.3%;--w:3px" data-l="D"></i><i style="--x:69.1%;--w:2px" data-l="C"></i><i style="--x:76.7%;--w:1.5px" data-l="B"></i><i style="--x:94.85%;--w:2px" data-l="A"></i></div>
+          <div class="axis" aria-hidden="true"><span>380 nm</span><span>Fraunhofer lines · same gaps, any spectrograph</span><span>780 nm</span></div>
+        </div>
         <p class="quiet">This page is one document on one medium: the threads behind the text are the sum above, computed while you read, on a clock that runs for your whole visit. There are no other pages to load. The argument below is that slicing a continuum into labelled fragments is where our theories fracture, so this site does as little slicing as a page can: one flow, places along it, and instruments that let you change the net and watch what does not move.</p>
       </header>
 
-      <section id="thesis">
+      <section id="thesis" data-plate="Invariance">
         <h2>1 · What survives every change of net</h2>
         <p>Every instrument and every formal language makes the same quiet assumption: the world is things, at points, ticking along an external clock. We cut a seamless, wavelike continuum with grids we invented, name the fragments with nouns, and then wonder why our deepest theories break at the seams between the names.</p>
         <p>The mismatch is structural, not a matter of better instruments. Any symbol system is countably infinite, ℵ<sub>0</sub> strings over a finite alphabet. The continuum is uncountable, 𝔠. Almost all of it falls between our symbols permanently, whatever resolution we choose. Raising the resolution only changes which part we miss.</p>
         <p>The way out is not to give up rigour. It is to change what counts as knowledge: not the reading of one net, but whatever stays fixed under every change of net. Twist the probe, resample, recoordinatise, change basis, zoom out. What moves belongs to the apparatus. What stands still has a claim to be real. The rest of this page builds that one idea four ways, then asks what would prove it wrong.</p>
         <p>Start with your own apparatus. The triangle is a point in a continuous space of styles: its three weights always sum to one, and hue is their circular mean, so the two red presets never blend into cyan. Drag it and this page changes colour, spacing and rounding. Every number printed below stays exactly where it was. That separation, a frame you can twist over content that does not follow it, is the thesis in miniature.</p>
-        <figure class="movement">
+        <figure class="movement" data-instrument="Style simplex · frame mixer">
           <div class="mixer">
             <div id="frame-pad" aria-label="Style point"></div>
             <div>
@@ -55,7 +62,7 @@
         </figure>
       </section>
 
-      <section id="frame">
+      <section id="frame" data-plate="The observer quotient">
         <h2>2 · Dissolving the frame</h2>
         <p>Four inherited habits have to be replaced at the root before the invariant idea can do any work. Each replacement is standard mathematics, read in a particular direction.</p>
         <ol>
@@ -65,7 +72,7 @@
           <li><strong>Unify the senses as one bundle.</strong> Vision, sound, pressure, magnetism and heat are separate only to our organs. As local sections of one bundle, their failure to glue across overlapping patches is not noise but curvature and cohomological obstruction. A pattern, on this reading, is a hole, a holonomy or a persistent class that refuses to contract when the data is stretched or resampled.</li>
         </ol>
         <p>The third habit is the one you can test with your hands. Four points sit on a line. The sliders apply a projective probe, φ(x) = (αx + β)/(γx + 1), the same family of maps a lens, a perspective or a change of observer applies. Every coordinate moves. The cross-ratio (A, B; C, D) underneath does not, because cross-ratios are exactly what projective maps preserve. The synthesis instruments in the atlas use the same invariance with exact rational arithmetic, where two cross-ratios, 9/7 and 27/19, cancel two unknown observer parameters identically.</p>
-        <figure class="movement">
+        <figure class="movement" data-instrument="Projective probe · cross-ratio">
           <canvas class="stage short" id="quotient-stage" role="img" aria-label="Four points on a line and their images under the projective probe set below. The same numbers follow as text."></canvas>
           <div class="controls" data-eido-skip>
             <div class="field"><label for="probe-alpha">Stretch α</label><input id="probe-alpha" type="range" min="0.2" max="3" step="0.01" value="1.6"><output id="probe-alpha-out" for="probe-alpha">1.60</output></div>
@@ -77,7 +84,7 @@
         <p>Notice what kind of fact survives: not a position, not a length, but a relation among four things at once. That is the shape the thesis predicts real facts will have. A quantity that depends on one probe setting is a property of the probe. A relation that every probe in the group preserves is the closest a finite observer gets to the continuum itself.</p>
       </section>
 
-      <section id="grammar">
+      <section id="grammar" data-plate="Generative grammar">
         <h2>3 · The generative grammar</h2>
         <p>Strip the labels, grids and single-sense silos away, and raw streams from unrelated domains keep showing the same four transformations. The thesis reads them as a grammar: the small set of moves by which a continuum makes structure, repeated everywhere because they are moves of the medium, not of any one material.</p>
         <ol>
@@ -87,7 +94,7 @@
           <li><strong>Duality and emergent space.</strong> Unrelated descriptions turn out to be exact translations: adjunctions L ⊣ R, dualities τ ↦ −1/τ, waves against frequencies. In holographic systems distance itself is built from correlation, S = Area/4G. Space is not a container holding correlated fields. Space is the shape of their correlation.</li>
         </ol>
         <p>The first move, selection by cancellation, is where observation enters, and the double slit is its cleanest stage. Couple a probe to the slits with strength γ and the fringes fade by an exact rule, V = (1 − γ²)/(1 + γ²), while which-way knowledge grows as D = 2γ/(1 + γ²), with V² + D² = 1 for a pure probe. Try it. Then open a third slit. Sorkin's combination I<sub>ABC</sub> = P<sub>ABC</sub> − P<sub>AB</sub> − P<sub>AC</sub> − P<sub>BC</sub> + P<sub>A</sub> + P<sub>B</sub> + P<sub>C</sub> is zero for any linear theory with the Born rule, however strong the probe. It can only become nonzero two ways, and the instrument separates them by turning up the source: looped slit-to-slit coupling keeps κ<sub>3</sub> fixed as intensity λ grows, while a quartic Kerr term makes the raw signal grow as λ<sup>4</sup>.</p>
-        <figure class="movement">
+        <figure class="movement" data-instrument="Slit array · Sorkin test">
           <canvas class="stage" id="slit-stage" role="img" aria-label="Slit intensity pattern for the regime chosen below, with the Sorkin combination where it applies. The same numbers follow as text."></canvas>
           <div class="controls" data-eido-skip>
             <button class="chip" type="button" data-slit-mode="two" aria-pressed="true">Two slits + probe</button>
@@ -109,11 +116,11 @@
         <p>This figure is floating-point illustration in your browser. The claims it draws were checked in exact rational arithmetic, with no floats in any theorem or check, in the double-slit instrument listed in the atlas. Where the two disagree, the exact instrument is the authority and this page is the picture. The record section grades every claim on the page the same way.</p>
       </section>
 
-      <section id="scale">
+      <section id="scale" data-plate="Renormalisation">
         <h2>4 · The vertical axis</h2>
         <p>The four moves do not happen once, on one floor. They repeat across size, across self-similar structure, and across levels of abstraction. When invariance holds only at discrete magnifications λ<sup>n</sup>, power laws pick up a log-periodic heartbeat and their exponents go complex. Fractals stop being curiosities and become what recursive contraction naturally settles into, described not by one dimension but by a whole spectrum of them.</p>
         <p>That raises a testable question: when is a level of description real, rather than a convenient summary? Take a fine state space with dynamics T, a coarse-graining π onto a coarser one, and candidate coarse dynamics T′. Measure the failure to commute, δ<sub>emg</sub> = ‖π∘T − T′∘π‖. A level earns its reality when that defect falls to zero while the coarse dynamics still predict and compress. A wave, a cell, an economy: each is a place where the diagram nearly commutes.</p>
-        <figure class="movement">
+        <figure class="movement" data-instrument="Block coarse-graining · δ_emg">
           <canvas class="stage square" id="scale-stage" role="img" aria-label="The fixed field after block averaging at the block size chosen below. The defect and mode numbers follow as text."></canvas>
           <div class="controls" data-eido-skip>
             <span>Block b</span>
@@ -130,7 +137,7 @@
         <p>The field above is fixed: two long waves, one local bump, one short wave and a checkerboard at the finest scale. Average it in blocks and the short wave and the checkerboard die exactly as the sinc factors in the repository tests predict, while the long wave survives. The defect tells the subtler story. Reusing the fine diffusion step unchanged at coarse scale fails badly, past 0.9 at b = 12. Renormalise the step to ν/b², the right macro dynamics for the same physics, and the defect collapses below 0.05. Commutation is not a gift of coarse-graining. It is a test a proposed level can pass or fail, and the original slogan, that emergence simply is commutation, did fail it as a monolith: the exact instruments split it by semiring, with cases where the linear defect vanishes and the tropical one does not, and the reverse.</p>
       </section>
 
-      <section id="atlas">
+      <section id="atlas" data-plate="Taxonomy">
         <h2>5 · A periodic table of invariants</h2>
         <p>If relations are what survive, knowledge should be organised by shared mathematical shape, not by which organ or discipline noticed it first. The sessions behind this repository produced a first taxonomy that way: ten sensor channels read without labels, each reduced to the sculpture its mathematics makes. Treat it as a map of where to look, not as measurement. The forms were written in exploratory sessions, and the audit that later tested the session code found its raw detectors easy to fool. The table keeps the taxonomy and drops any claim that the numbers in it were measured here.</p>
         <table class="wide">
@@ -149,7 +156,7 @@
           </tbody>
         </table>
         <p>What the repository can stand behind today is narrower and stronger: seven runnable instruments, six of them built on exact rational arithmetic, each independently audited, each with stated falsification criteria. Below they are drawn as a field where cell area is file size in bytes and nothing else, because a picture should encode only quantities it can name. Threads join each family: exact, and the one sampled instrument with its null controls.</p>
-        <figure class="movement">
+        <figure class="movement" data-instrument="Instrument field · area ∝ bytes">
           <canvas class="stage" id="atlas-stage" role="img" aria-label="Value field of the seven audited instruments. Cell area is file size in bytes. The same instruments follow as text links."></canvas>
           <p class="numbers" id="atlas-readout" aria-live="polite" data-eido-skip>Press a cell. The same instruments are listed as links below.</p>
         </figure>
@@ -166,7 +173,7 @@
         <p>Each instrument runs on the Python standard library alone and prints a verdict you can reproduce byte for byte.</p>
       </section>
 
-      <section id="record">
+      <section id="record" data-plate="Audit">
         <h2>6 · What is proven, what is proposed</h2>
         <p>A page about invariants should say plainly which of its own sentences would survive an audit. The grades below were read from the repository on 22 November 2026. Exact means checked in rational arithmetic with an independent verifier. Sampled means measured on stated cases with null controls. Proposed means argued, not yet tested. Falsified means tested and found wrong as stated, with the repair named where one exists.</p>
         <table class="wide">
@@ -185,7 +192,7 @@
         <p>One more separation matters. The framework being proposed does not make the verified instruments evidence for the whole framework. They verify particular bridges, a peeling tower here, a rank collapse there, a regime split at the slits. A bridge is not the continent. The honest summary is that a few planks have been load-tested, several have snapped and been replaced, and the crossing as a whole is still an open program.</p>
       </section>
 
-      <section id="program">
+      <section id="program" data-plate="Program">
         <h2>7 · The program ahead</h2>
         <p>For anyone who wants to push perception closer to the continuum, the framework ends in four working instructions. None of them needs new physics. All of them can start with instruments that exist.</p>
         <ol>
@@ -200,6 +207,11 @@
       </section>
     </article>
   </main>
+  <aside class="portrait" aria-hidden="true">
+    <p class="portrait-head">Margin · homotopy of the page</p>
+    <canvas id="portrait-stage"></canvas>
+    <p class="numbers" id="portrait-numbers"></p>
+  </aside>
   <footer class="coda">
     <span>Continuum: theory of reality as transformations within a single continuum. <a href="https://github.com/Foundation-0/continuum">Foundation-0/continuum</a>.</span>
     <span>Interface by <a href="https://github.com/Moissanite-Labs/weft-eido">Eido</a> (Apache-2.0) · claims graded in the <a href="#record">record</a></span>

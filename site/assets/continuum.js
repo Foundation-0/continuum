@@ -22,7 +22,8 @@ import { mountSimplexPad } from "../../src/simplex-pad.js";
 import { layoutCells, layerThreads, hitTest } from "../../src/cell-layout.js";
 import { setupReadingWeave } from "../../src/reading-weave.js";
 import { loadCondensed, setupCondense } from "../../src/condense.js";
-import { scene, setHue, mediumState, onFrame, reduced } from "./loom.js";
+import { scene, setHue, mediumState, onFrame, onPalette, reduced } from "./loom.js";
+import { threadDisplacement } from "./loom-core.js";
 import {
   PROBE_POINTS, crossRatio, mobius,
   visibility, sorkin, twoSlitIntensity, screenU, SLITS,
@@ -31,6 +32,9 @@ import {
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const MONO = '"JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace';
+const scenes = [];
+const track = (handle) => { scenes.push(handle); return handle; };
 const fmt = (v, d = 4) => (Math.abs(v) !== 0 && Math.abs(v) < 1e-3 ? v.toExponential(2) : v.toFixed(d));
 
 /* ---------- The medium, written out ---------- */
@@ -104,42 +108,59 @@ function paintQuotient() {
 function initQuotient() {
   const canvas = $("#quotient-stage");
   if (!canvas) return;
-  const handle = scene(canvas, {
-    frame(ctx, { w, h, pal }) {
+  const handle = track(scene(canvas, {
+    frame(ctx, { w, h, pal, t }) {
       ctx.clearRect(0, 0, w, h);
       const ys = PROBE_POINTS.map((x) => mobius(x, probe));
-      const lanes = [
-        { pts: [...PROBE_POINTS], y: h * 0.3, label: "x" },
-        { pts: ys, y: h * 0.72, label: "φ(x)" },
-      ];
-      ctx.font = "12px ui-monospace, monospace";
-      for (const lane of lanes) {
-        const lo = Math.min(...lane.pts);
-        const hi = Math.max(...lane.pts);
-        const X = (v) => (w * 0.08) + ((v - lo) / (hi - lo || 1)) * w * 0.84;
+      const y0 = h * 0.28, y1 = h * 0.74;
+      const L = w * 0.06, R = w * 0.94;
+      const span = (pts) => { const lo = Math.min(...pts), hi = Math.max(...pts); return (v) => L + 0.04 * (R - L) + ((v - lo) / (hi - lo || 1)) * 0.92 * (R - L); };
+      const X0 = span(PROBE_POINTS), X1 = span(ys);
+      const grow = reduced() ? 1 : Math.min(1, t / 1.1);
+      // Two rulers: the line as given, and the line through the probe.
+      for (const [y, label] of [[y0, "x · as given"], [y1, "φ(x) · through the probe"]]) {
         ctx.strokeStyle = pal.line;
         ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(w * 0.04, lane.y); ctx.lineTo(w * 0.96, lane.y); ctx.stroke();
-        ctx.fillStyle = pal.ink2 || pal.ink;
-        ctx.fillText(lane.label, w * 0.04, lane.y - 14);
-        lane.pts.forEach((v, i) => {
-          ctx.fillStyle = pal.voice(i, 1);
-          ctx.beginPath(); ctx.arc(X(v), lane.y, 6, 0, Math.PI * 2); ctx.fill();
-          ctx.fillText("ABCD"[i], X(v) - 4, lane.y + 24);
-        });
+        ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+        for (let k = 0; k <= 40; k += 1) {
+          const x = L + (k / 40) * (R - L);
+          const tall = k % 10 === 0 ? 7 : k % 5 === 0 ? 4.5 : 2.5;
+          ctx.beginPath(); ctx.moveTo(x, y - tall); ctx.lineTo(x, y + tall); ctx.stroke();
+        }
+        ctx.font = `500 10px ${MONO}`;
+        ctx.fillStyle = pal.muted;
+        ctx.fillText(label.toUpperCase(), L, y - 16);
       }
       // Threads joining each point to its image: what the probe does.
-      const lo0 = Math.min(...PROBE_POINTS), hi0 = Math.max(...PROBE_POINTS);
-      const lo1 = Math.min(...ys), hi1 = Math.max(...ys);
-      const X0 = (v) => w * 0.08 + ((v - lo0) / (hi0 - lo0)) * w * 0.84;
-      const X1 = (v) => w * 0.08 + ((v - lo1) / (hi1 - lo1 || 1)) * w * 0.84;
-      ctx.lineWidth = 1;
       PROBE_POINTS.forEach((x, i) => {
-        ctx.strokeStyle = pal.voice(i, 0.35);
-        ctx.beginPath(); ctx.moveTo(X0(x), h * 0.3 + 8); ctx.lineTo(X1(ys[i]), h * 0.72 - 8); ctx.stroke();
+        const g = ctx.createLinearGradient(0, y0, 0, y1);
+        g.addColorStop(0, pal.voice(i, 0.6));
+        g.addColorStop(1, pal.voice(i, 0.15));
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(X0(x), y0 + 9);
+        ctx.bezierCurveTo(X0(x), (y0 + y1) / 2, X1(ys[i]), (y0 + y1) / 2, X0(x) + (X1(ys[i]) - X0(x)) * grow, y0 + 9 + (y1 - y0 - 18) * grow);
+        ctx.stroke();
       });
+      ctx.font = `600 11px ${MONO}`;
+      for (const [pts, X, y] of [[PROBE_POINTS, X0, y0], [ys, X1, y1]]) {
+        pts.forEach((v, i) => {
+          const x = X(v);
+          ctx.save();
+          ctx.shadowColor = pal.voice(i, 0.9);
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = pal.voice(i, 1);
+          ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          ctx.strokeStyle = pal.voice(i, 0.45);
+          ctx.beginPath(); ctx.arc(x, y, 8.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = pal.ink2 || pal.ink;
+          ctx.fillText("ABCD"[i], x - 3.5, y + 24);
+        });
+      }
     },
-  });
+  }));
   const bind = (id, key) => {
     const input = $(id);
     if (!input) return;
@@ -192,41 +213,64 @@ function paintSlits() {
 function initSlits() {
   const canvas = $("#slit-stage");
   if (!canvas) return;
-  const handle = scene(canvas, {
-    frame(ctx, { w, h, pal }) {
+  const handle = track(scene(canvas, {
+    frame(ctx, { w, h, pal, t }) {
       ctx.clearRect(0, 0, w, h);
       const { P, I3 } = slitCurves();
       const maxP = Math.max(...P, 1e-9);
+      const base = h * 0.9;
       const X = (i) => (i / (SLITS.N - 1)) * w;
-      const Y = (v) => h * 0.92 - (v / maxP) * h * 0.8;
+      const Y = (v) => base - (v / maxP) * h * 0.74;
+      // Screen coordinate rule.
       ctx.strokeStyle = pal.line;
       ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(0, h * 0.92); ctx.lineTo(w, h * 0.92); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, base); ctx.lineTo(w, base); ctx.stroke();
+      for (let k = 0; k <= 48; k += 1) {
+        const x = (k / 48) * w;
+        const tall = k % 12 === 0 ? 7 : k % 4 === 0 ? 4 : 2;
+        ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, base + tall); ctx.stroke();
+      }
+      // The pattern arrives from the centre outward, like light reaching a plate.
+      const reach = reduced() ? 1 : Math.min(1, t / 1.6);
+      const mid = (SLITS.N - 1) / 2;
+      const i0 = Math.floor(mid - reach * mid), i1 = Math.ceil(mid + reach * mid);
+      const path = new Path2D();
+      for (let i = i0; i <= i1; i += 1) { const x = X(i), y = Y(P[i]); if (i === i0) path.moveTo(x, y); else path.lineTo(x, y); }
+      const fill = new Path2D(path);
+      fill.lineTo(X(i1), base); fill.lineTo(X(i0), base); fill.closePath();
+      const g = ctx.createLinearGradient(0, base - h * 0.74, 0, base);
+      g.addColorStop(0, pal.crest(0.32));
+      g.addColorStop(1, pal.crest(0));
+      ctx.fillStyle = g;
+      ctx.fill(fill);
+      ctx.save();
+      ctx.shadowColor = pal.crest(0.8);
+      ctx.shadowBlur = 10;
       ctx.strokeStyle = pal.crest(0.95);
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      for (let i = 0; i < SLITS.N; i += 1) { const x = X(i), y = Y(P[i]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-      ctx.stroke();
+      ctx.lineWidth = 1.6;
+      ctx.stroke(path);
+      ctx.restore();
       if (I3) {
         const maxI = Math.max(...[...I3].map(Math.abs), 1e-12);
-        const mid = h * 0.92;
         ctx.strokeStyle = pal.trough(0.9);
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 3]);
         ctx.beginPath();
-        for (let i = 0; i < SLITS.N; i += 1) {
+        for (let i = i0; i <= i1; i += 1) {
           const x = X(i);
-          const y = mid - (I3[i] / maxI) * h * 0.22;
-          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          const y = base - (I3[i] / maxI) * h * 0.22;
+          if (i === i0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
+        ctx.setLineDash([]);
       }
-      ctx.font = "12px ui-monospace, monospace";
-      ctx.fillStyle = pal.ink2 || pal.ink;
-      ctx.fillText(slitState.mode === "two" ? "P(u) two slits" : "P_ABC(u)", 8, 18);
-      if (I3) ctx.fillText("I_ABC(u), scaled to fit", 8, 36);
+      ctx.font = `500 10px ${MONO}`;
+      ctx.fillStyle = pal.crest(1);
+      ctx.fillText(slitState.mode === "two" ? "— P(u) · TWO SLITS" : "— P_ABC(u)", 8, 16);
+      if (I3) { ctx.fillStyle = pal.trough(1); ctx.fillText("- - I_ABC(u) · SCALED TO FIT", 8, 32); }
       void screenU;
     },
-  });
+  }));
   const refresh = () => { paintSlits(); handle.invalidate(); };
   $$("[data-slit-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -274,7 +318,7 @@ function paintScale() {
 function initScale() {
   const canvas = $("#scale-stage");
   if (!canvas) return;
-  const handle = scene(canvas, {
+  const handle = track(scene(canvas, {
     frame(ctx, { w, h, pal }) {
       ctx.clearRect(0, 0, w, h);
       const e = emergence(scaleState.b);
@@ -294,8 +338,16 @@ function initScale() {
           ctx.fillRect(ox + j * cell + 0.5, oy + i * cell + 0.5, cell - 1, cell - 1);
         }
       }
+      ctx.strokeStyle = pal.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(ox - 4.5, oy - 4.5, side + 9, side + 9);
+      for (let k = 0; k <= m; k += 1) {
+        const p = ox + k * cell;
+        ctx.beginPath(); ctx.moveTo(p, oy - 4.5); ctx.lineTo(p, oy - 9); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox - 4.5, oy + k * cell); ctx.lineTo(ox - 9, oy + k * cell); ctx.stroke();
+      }
     },
-  });
+  }));
   $$("[data-block]").forEach((btn) => {
     btn.addEventListener("click", () => {
       scaleState.b = Number(btn.dataset.block);
@@ -337,33 +389,41 @@ function paintAtlasReadout() {
 function initAtlas() {
   const canvas = $("#atlas-stage");
   if (!canvas) return;
-  const handle = scene(canvas, {
+  const handle = track(scene(canvas, {
     frame(ctx, { w, h, pal }) {
       ctx.clearRect(0, 0, w, h);
       const items = INSTRUMENTS.map((it) => ({ weight: it.bytes, labelLength: it.name.length }));
       const layout = layoutCells(items, { width: w, height: h });
       atlasState.layout = layout;
       const threads = layerThreads(layout.cells, INSTRUMENTS.map((it) => it.family));
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
       for (const e of threads) {
         const A = layout.cells[e.a];
         const B = layout.cells[e.b];
         ctx.strokeStyle = pal.voice(INSTRUMENTS[e.a].family === "exact" ? 0 : 1, 0.45);
         ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
       }
-      ctx.font = "11px ui-monospace, monospace";
+      ctx.setLineDash([]);
+      ctx.font = `500 11px ${MONO}`;
       layout.cells.forEach((c, i) => {
         const it = INSTRUMENTS[i];
+        const v = it.family === "exact" ? 0 : 1;
+        ctx.fillStyle = pal.voice(v, i === atlasState.hit ? 0.2 : 0.07);
+        ctx.fillRect(c.x - c.half, c.y - c.half, c.side, c.side);
+        ctx.save();
+        if (i === atlasState.hit) { ctx.shadowColor = pal.voice(v, 0.9); ctx.shadowBlur = 16; }
         ctx.strokeStyle = pal.voice(it.family === "exact" ? 0 : 1, i === atlasState.hit ? 1 : 0.8);
         ctx.lineWidth = i === atlasState.hit ? 2.5 : 1.4;
         ctx.strokeRect(c.x - c.half, c.y - c.half, c.side, c.side);
+        ctx.restore();
         ctx.fillStyle = pal.ink2 || pal.ink;
         ctx.textAlign = "center";
         ctx.fillText(it.name, c.x, c.y + c.half + 14, Math.max(c.labelW, c.side));
         ctx.textAlign = "start";
       });
     },
-  });
+  }));
   canvas.addEventListener("pointerdown", (ev) => {
     if (!atlasState.layout) return;
     const r = canvas.getBoundingClientRect();
@@ -374,30 +434,238 @@ function initAtlas() {
   paintAtlasReadout();
 }
 
+/* ---------- The title is a thread of the medium ---------- */
+
+// Each letter of the title samples the same standing wave the medium draws
+// behind the page, y(x, t) at thread 0, and wears it as font weight on the
+// variable serif. The word never changes; only its weight field moves, on
+// the medium's own clock (one breath is about half a minute).
+const titleState = { spans: [] };
+
+function initTitle() {
+  const h1 = $(".opening h1");
+  if (!h1 || h1.dataset.split) return;
+  const word = h1.textContent.trim();
+  h1.dataset.split = "1";
+  h1.setAttribute("aria-label", word);
+  h1.textContent = "";
+  for (const ch of word) {
+    const span = document.createElement("span");
+    span.className = "glyph";
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = ch;
+    h1.append(span);
+    titleState.spans.push(span);
+  }
+  paintTitle();
+}
+
+function paintTitle() {
+  const n = titleState.spans.length;
+  if (!n) return;
+  const m = mediumState();
+  const norm = m.amps.reduce((a, b) => a + Math.abs(b), 0) || 1;
+  titleState.spans.forEach((span, i) => {
+    const y = threadDisplacement((i + 0.5) / n, 0, m.t, m.amps) / norm;
+    span.style.fontWeight = String(Math.round(400 + 260 * y));
+  });
+}
+
+/* ---------- Margin: a homotopy of the page ---------- */
+
+// A closed curve z(θ) = Σ cₖ e^{ikθ} that deforms continuously as you read,
+// from each section's form into the next. Every form keeps c₁ = 1 and
+// Σ_{k≠1} |cₖ| < 1, and blends are convex, so by Rouché the curve can never
+// cross the dashed disc around the origin: its winding number is pinned at
+// 1 while length and area move. The readout measures w from the drawn
+// points; it does not assert it.
+const FORMS = {
+  thesis: { 1: [1, 0] },
+  frame: { 1: [1, 0], [-1]: [0.42, 0] },
+  grammar: { 1: [1, 0], [-5]: [0.22, 0], 7: [0.08, 0] },
+  scale: { 1: [1, 0], [-2]: [0.18, 0], 4: [0.09, 0], [-5]: [0.06, 0], 7: [0.045, 0], [-8]: [0.035, 0] },
+  atlas: { 1: [1, 0], [-3]: [0.12, 0], 5: [0.045, 0], [-7]: [0.022, 0] },
+  record: { 1: [1, 0], [-2]: [0.25, 0], 4: [-0.06, 0] },
+  program: { 1: [1, 0], 2: [0.36, 0], 3: [0.12, 0], [-1]: [0.12, 0] },
+};
+const K = [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+const portrait = { s: 0, sections: [] };
+
+export function blendForms(a, b, u) {
+  return K.map((k) => {
+    const p = a[k] || [0, 0], q = b[k] || [0, 0];
+    return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+  });
+}
+
+/** Sample the curve; returns points plus measured winding, length and area. */
+export function traceCurve(coeffs, drift, n = 480) {
+  const pts = [];
+  for (let j = 0; j < n; j += 1) {
+    const th = (j / n) * Math.PI * 2;
+    let x = 0, y = 0;
+    K.forEach((k, idx) => {
+      const [re, im] = coeffs[idx];
+      if (!re && !im) return;
+      const a = k * th + (k - 1) * drift;
+      x += re * Math.cos(a) - im * Math.sin(a);
+      y += re * Math.sin(a) + im * Math.cos(a);
+    });
+    pts.push([x, y]);
+  }
+  let turn = 0, len = 0, area = 0;
+  for (let j = 0; j < n; j += 1) {
+    const [x0, y0] = pts[j], [x1, y1] = pts[(j + 1) % n];
+    let d = Math.atan2(y1, x1) - Math.atan2(y0, x0);
+    if (d > Math.PI) d -= Math.PI * 2;
+    if (d < -Math.PI) d += Math.PI * 2;
+    turn += d;
+    len += Math.hypot(x1 - x0, y1 - y0);
+    area += (x0 * y1 - x1 * y0) / 2;
+  }
+  const rest = coeffs.reduce((acc, [re, im], idx) => (K[idx] === 1 ? acc : acc + Math.hypot(re, im)), 0);
+  return { pts, winding: turn / (Math.PI * 2), length: len, area, rest };
+}
+
+function readPosition() {
+  const secs = portrait.sections;
+  if (!secs.length) return;
+  const probe = window.scrollY + window.innerHeight * 0.4;
+  let i = 0;
+  while (i + 1 < secs.length && secs[i + 1].el.offsetTop <= probe) i += 1;
+  const top = secs[i].el.offsetTop;
+  const next = secs[i + 1] ? secs[i + 1].el.offsetTop : top + secs[i].el.offsetHeight;
+  const frac = Math.min(1, Math.max(0, (probe - top) / Math.max(1, next - top)));
+  // Hold each section's own form while it is read; deform toward the next near its end.
+  const u = Math.min(1, Math.max(0, (frac - 0.55) / 0.45));
+  portrait.s = probe < top ? 0 : i + u * u * (3 - 2 * u);
+}
+
+function initPortrait() {
+  const canvas = $("#portrait-stage");
+  const out = $("#portrait-numbers");
+  if (!canvas) return;
+  portrait.sections = $$("#paper > section").map((el) => ({ el, id: el.id, name: el.dataset.plate || el.id }));
+  if (!portrait.sections.length) return;
+  let lastText = 0;
+  const handle = track(scene(canvas, {
+    frame(ctx, { w, h, pal, t }) {
+      ctx.clearRect(0, 0, w, h);
+      const secs = portrait.sections;
+      const i = Math.min(secs.length - 1, Math.floor(portrait.s));
+      const j = Math.min(secs.length - 1, i + 1);
+      const u = portrait.s - i;
+      const coeffs = blendForms(FORMS[secs[i].id] || FORMS.thesis, FORMS[secs[j].id] || FORMS.thesis, u);
+      const still = reduced();
+      const drift = still ? 0 : t * 0.07;
+      const c = traceCurve(coeffs, drift);
+      const R = Math.min(w, h) * 0.46 / (1 + c.rest);
+      const cx = w / 2, cy = h / 2;
+      // Crosshair and the forbidden disc |z| < 1 − Σ|cₖ|.
+      ctx.strokeStyle = pal.line;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8); ctx.stroke();
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.arc(cx, cy, Math.max(2, (1 - c.rest) * R), 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      // The curve.
+      ctx.save();
+      ctx.shadowColor = pal.crest(0.7);
+      ctx.shadowBlur = 10;
+      ctx.strokeStyle = pal.crest(0.95);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      c.pts.forEach(([x, y], k) => { const X = cx + x * R, Y = cy - y * R; if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+      // Epicycles: the Fourier chain that draws the tracer point.
+      const th = still ? 0.6 : (t * 0.35) % (Math.PI * 2);
+      let x = 0, y = 0;
+      const order = K.map((k, idx) => [k, coeffs[idx]]).filter(([, [re, im]]) => re || im)
+        .sort((a, b) => Math.hypot(...b[1]) - Math.hypot(...a[1]));
+      ctx.lineWidth = 0.8;
+      for (const [k, [re, im]] of order) {
+        const r = Math.hypot(re, im);
+        if (r < 1e-3) continue;
+        ctx.strokeStyle = pal.voice(2, 0.28);
+        ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, r * R, 0, Math.PI * 2); ctx.stroke();
+        const a = k * th + (k - 1) * drift;
+        const nx = x + re * Math.cos(a) - im * Math.sin(a);
+        const ny = y + re * Math.sin(a) + im * Math.cos(a);
+        ctx.strokeStyle = pal.voice(2, 0.55);
+        ctx.beginPath(); ctx.moveTo(cx + x * R, cy - y * R); ctx.lineTo(cx + nx * R, cy - ny * R); ctx.stroke();
+        x = nx; y = ny;
+      }
+      ctx.fillStyle = pal.voice(1, 1);
+      ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, 3, 0, Math.PI * 2); ctx.fill();
+      const now = performance.now();
+      if (out && (still || now - lastText > 120)) {
+        lastText = now;
+        const from = `§${String(i + 1).padStart(2, "0")} ${secs[i].name}`;
+        const to = j !== i && u > 0.005 ? `→ §${String(j + 1).padStart(2, "0")}` : "";
+        out.textContent =
+          `${from} ${to}\n` +
+          `winding  w = ${c.winding.toFixed(3)}   fixed\n` +
+          `length   L = ${c.length.toFixed(3)}   moves\n` +
+          `area     A = ${c.area.toFixed(3)}   moves\n` +
+          `Σ|cₖ|/|c₁| = ${c.rest.toFixed(3)} < 1`;
+      }
+    },
+  }));
+  const update = () => { readPosition(); handle.invalidate(); };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
 /* ---------- Reading: the article answers how it is read (Eido D6) ---------- */
+
+// Condensing is opt-in here. Eido starts it live, rewriting unread prose
+// as soon as it senses skimming; on a research page that is the reader's
+// call, so a first visit starts with it off and the panel docked. One
+// press on the dock and a level turns it on; the choice is then kept.
+const CONDENSE_KEY = "continuum-condense";
+
+function condenseOptIn() {
+  try {
+    if (new URLSearchParams(location.search).has("condense")) return;
+    if (localStorage.getItem(`${CONDENSE_KEY}-seen`)) return;
+    localStorage.setItem(`${CONDENSE_KEY}-seen`, "1");
+    localStorage.setItem(`${CONDENSE_KEY}-off`, "1");
+    localStorage.setItem(`${CONDENSE_KEY}-min`, "1");
+  } catch { /* storage unavailable: Eido's defaults apply */ }
+}
 
 function initReading() {
   loadCondensed("condensed.json").then((data) => {
-    if (!data) return setupReadingWeave();
+    if (!data) return setupReadingWeave({ motion: false, panel: false });
+    condenseOptIn();
     const reading = setupReadingWeave({ motion: false, panel: false });
-    if (reading) setupCondense(data, reading, { noun: "page" });
+    if (reading) setupCondense(data, reading, { noun: "page", storage: CONDENSE_KEY });
     return undefined;
-  }).catch(() => setupReadingWeave());
+  }).catch(() => setupReadingWeave({ motion: false, panel: false }));
 }
 
 /* ---------- Boot ---------- */
 
+initTitle();
 initFrame();
 initQuotient();
 initSlits();
 initScale();
 initAtlas();
+initPortrait();
 initReading();
 paintMedium();
+// Canvases drew with fallback fonts if the vendored ones were still loading.
+document.fonts?.ready.then(() => scenes.forEach((h) => h.invalidate()));
+onPalette(() => scenes.forEach((h) => h.invalidate()));
 if (!reduced()) {
   let lastPaint = 0;
   onFrame((now) => {
     if (now - lastPaint > 500) { lastPaint = now; paintMedium(); }
+    paintTitle();
   });
 }
 
