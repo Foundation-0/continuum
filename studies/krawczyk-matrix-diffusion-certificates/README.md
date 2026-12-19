@@ -1,0 +1,49 @@
+# Interval Krawczyk & Matrix Cross-Diffusion Certificates
+
+Self-contained, CPU-only study (`studies/krawczyk-matrix-diffusion-certificates/`) providing exact rational arithmetic certificates for two distinct continuity results: interval Krawczyk interior-inclusion proofs for nonlinear transport and fold systems, and a complete Routh–Hurwitz dispersion analysis for two-channel reaction–diffusion Turing instability.
+
+All arithmetic uses Python `fractions.Fraction` over $\mathbb{Q}$; no floats appear anywhere. Both verifiers contain zero AST `Assert` nodes — every check runs through an explicit `require` that raises `ArithmeticError` on failure and increments a counter, so the final check count is printed and auditable.
+
+## Certificate A: Interval Krawczyk Interior Inclusions
+
+[`verify_krawczyk_interior_certificates.py`](verify_krawczyk_interior_certificates.py) — 180 exact checks.
+
+A frozen finite-volume modal pencil in physical units is replayed with exact interval arithmetic. The original full-domain safety claim fails at the raw step size $h = 3/4$; the repaired step $h = 64/231$ certifies $\rho < 31/32$ across both entire closed domains. The verifier proves:
+
+- **Seven-dimensional interior pockets.** For two peak centres on grids $n \in \{16, 32, 64\}$, a full seven-parameter tick neighbourhood (five rates plus two spatial coordinates) is certified to lie strictly inside the unstable region, using endpoint eigenvalue monotonicity rather than dependency-inflated determinant intervals.
+- **Flip boundary transversality.** On each peak's centre-line, the boundary where $p(-1) = 0$ is localised by bracket search and certified by a Krawczyk step; the transversal derivative is strictly positive, confirming an interior flip.
+- **Fold loads.** The nonlinear flux $q(g) = g\left(1 + \frac{25}{3(1+g^2)}\right)$ has critical loads $S = 16/3$ (lower fold, a double root at $g=2$) and $S = 7\sqrt{7/3}/2$ (upper fold). Augmented systems pairing $q(g) - S = 0$ with $q'(g) = 0$ are certified at both folds, including a clipped-branch variant with a generalised segment Jacobian split at $g=2$. A singular fixed-load profile persists at the fold — the Krawczyk operator correctly returns "singular preconditioner" rather than promoting it to a certificate.
+- **PT-symmetric dimer.** Exact Hermite sign on discrete grids, a negative rectangle enclosure, a certified circle-section root, and an augmented exceptional-point (EP2) system with contraction norm $8/65$.
+- **Rejection controls.** Boundary contact, singular preconditioners, off-centre folds, and large boxes all correctly return "inconclusive" or "singular preconditioner" — the verifier cannot be fooled into certifying a non-contractive or non-inclusive image.
+
+## Certificate B: Matrix & Cross-Diffusion Turing Instability
+
+[`verify_matrix_cross_diffusion_turing.py`](verify_matrix_cross_diffusion_turing.py) — 5,647 exact checks.
+
+For a real $2\times 2$ reaction matrix $J$ with $\operatorname{tr}(J) < 0$ and $\det(J) > 0$, and diffusion $D$ with $\operatorname{tr}(D) > 0$ and $\det(D) > 0$, write $\det(J - qD) = Aq^2 - Bq + C$. Since $\operatorname{tr}(J - qD) < 0$ for all $q \ge 0$, a strictly growing real mode exists for some $q > 0$ exactly when $B > 0$ and $B^2 > 4AC$; the unstable band is $\left(\frac{B - \sqrt{B^2-4AC}}{2A}, \frac{B + \sqrt{B^2-4AC}}{2A}\right)$. Equality is marginal, not strict growth. The verifier proves:
+
+- **Sharp diagonal threshold.** For diagonal $D = \operatorname{diag}(d_1, d_2)$ with $J_{11} = a > 0$, $J_{22} < 0$, the sharp threshold for $\rho = d_2/d_1$ is $\rho_* = \left(\sqrt{\det J} + \sqrt{-J_{12}J_{21}}\right)^2 / a^2$. For the tested $J = \begin{pmatrix} 2 & 1 \\ -7 & -3 \end{pmatrix}$ this expands to $2 + \sqrt{7}/2$, bracketed in $(33/10, 10/3)$ by sign-guarded rational inequalities that never take a square root. A separate rational equality case $J = \begin{pmatrix} 1 & 1 \\ -4 & -3 \end{pmatrix}$, $D = \operatorname{diag}(1, 9)$ gives $\rho_* = 9$ exactly, where the band collapses to a single marginal point. 2,595 exact ratio cases cross-check three independent formulations of the threshold.
+- **Equal-diagonal cross-diffusion.** Symmetric ($D_{12} = D_{21} = 1/2$) and skew ($D_{12} = -D_{21} = 1/2$) cross-diffusion matrices with unit diagonal both exhibit Turing instability bands, certified by the full Hurwitz mode oracle. A weak symmetric perturbation ($D_{12} = D_{21} = 1/10$) that does not commute with $J$ is correctly rejected — noncommutation alone is insufficient.
+- **General-$n$ Hurwitz oracle.** A Faddeev–LeVerrier characteristic polynomial over $\mathbb{Q}$ feeds an exact Routh–Hurwitz test extended to singular and imaginary-axis cases via an infinitesimal $\epsilon$-shift. The $n=3$ (stationary crossing plus decaying channel) and $n=4$ (genuine oscillatory instability from complexification) cases are classified at every sample mode, and symbolic-in-$q$ Hurwitz band polynomials interpolated at integer nodes agree with direct classification at every test point. The oscillatory $n=4$ case kills a trace/determinant false-safe: both $\operatorname{tr} < 0$ and $\det > 0$ hold while a complex conjugate pair has strictly positive real part.
+- **Negative controls.** Scalar equal diffusion (always stable), degenerate diffusion (half-line band), anti-diffusion (positive trace grows despite positive determinant), reversed diffusion ordering (negative $B$ rejects), and degenerate Hurwitz polynomials (repeated, zero, and pure-imaginary roots) are all classified correctly.
+
+## Reproduction
+
+```bash
+cd studies/krawczyk-matrix-diffusion-certificates
+for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+  python3 ${flags} verify_krawczyk_interior_certificates.py
+  python3 ${flags} verify_matrix_cross_diffusion_turing.py
+done
+```
+
+All three flag configurations exit $0$ with byte-identical stdout for each script.
+
+SHA-256:
+
+- `verify_krawczyk_interior_certificates.py`: `f370e9889c44ed18a6ef87f175f84587ca5c12d087b2df8a71906dabfcdb7e23`
+- `verify_matrix_cross_diffusion_turing.py`: `fd127d4bb9d772d455ff8d91170d32f337c33845718d8a566644885346ef2942`
+
+## Scope
+
+These are computational certificates for the specific models, parameters, and boxes encoded in the verifiers. They are not unrestricted global theorems. Certificate A applies to the frozen finite-volume pencil and flux law as stated; Certificate B applies to the $2\times 2$ and block-structured $n \in \{3,4\}$ systems tested. Spatial boundary conditions restrict which discrete $q$ values are physically available; the verifiers classify all $q \ge 0$ and leave mode availability to the practitioner.
