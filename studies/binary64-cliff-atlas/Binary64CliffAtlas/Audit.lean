@@ -1,0 +1,28 @@
+import Binary64CliffAtlas
+
+#print axioms Binary64CliffAtlas.int_lt_or_ge
+#print axioms Binary64CliffAtlas.int_sq_nonneg
+#print axioms Binary64CliffAtlas.int_sq_pos_of_ne_zero
+#print axioms Binary64CliffAtlas.schur3_sos_identity
+#print axioms Binary64CliffAtlas.schur3_strict_spd_of_pos
+#print axioms Binary64CliffAtlas.schur3_eval_witness
+#print axioms Binary64CliffAtlas.schur3_neg_witness_of_neg
+#print axioms Binary64CliffAtlas.schur3_spd_iff
+#print axioms Binary64CliffAtlas.kkt4_nullspace_indef_of_schur_neg
+#print axioms Binary64CliffAtlas.hyperbolic_2x2_indefinite
+#print axioms Binary64CliffAtlas.solve3_exact_rows_and_sign_neg
+#print axioms Binary64CliffAtlas.dc_laplacian_psd
+#print axioms Binary64CliffAtlas.dc_laplacian_strict_pos_of_active_edge
+#print axioms Binary64CliffAtlas.acpf_2bus_past_nose_no_rational_root
+#print axioms Binary64CliffAtlas.affine_box_strict_pos
+#print axioms Binary64CliffAtlas.orbital_interior_breach_certified
+#print axioms Binary64CliffAtlas.witness_C01_triple_false_spd_indef
+#print axioms Binary64CliffAtlas.witness_C04_triple_false_alarm_strict_spd
+#print axioms Binary64CliffAtlas.witness_C08_kkt_nullspace_indef
+#print axioms Binary64CliffAtlas.witness_C09_b2_hyperbolic_block
+#print axioms Binary64CliffAtlas.witness_C10_linear_solve_sign_neg
+#print axioms Binary64CliffAtlas.witness_A11_past_nose_no_rational_solution
+#print axioms Binary64CliffAtlas.witness_A09_kuramoto_5bus_indef
+#print axioms Binary64CliffAtlas.witness_A04_ieee14_kuramoto_indef
+#print axioms Binary64CliffAtlas.witness_B01_leo_interior_breach
+#print axioms Binary64CliffAtlas.witness_B03_leo_mahalanobis_breach

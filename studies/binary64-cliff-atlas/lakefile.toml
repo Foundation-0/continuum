@@ -1,0 +1,7 @@
+name = "Binary64CliffAtlas"
+version = "0.1.0"
+defaultTargets = ["Binary64CliffAtlas"]
+
+[[lean_lib]]
+name = "Binary64CliffAtlas"
+globs = ["Binary64CliffAtlas.*"]
