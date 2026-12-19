@@ -43,8 +43,8 @@ jobs:
             <meta charset="utf-8">
             <meta name="color-scheme" content="dark light">
             <meta http-equiv="refresh" content="0; url=site/">
-            <link rel="canonical" href="https://continuum.fdn0.org/">
-            <meta property="og:url" content="https://continuum.fdn0.org/">
+            <link rel="canonical" href="https://continuum.fdn0.org/site/">
+            <meta property="og:url" content="https://continuum.fdn0.org/site/">
             <title>Continuum</title>
             <style>html{background:#070f19;color:#eef4fc;font:1rem system-ui,sans-serif}@media (prefers-color-scheme:light){html{background:#faf5eb;color:#102135}}body{margin:0;min-height:100vh;display:grid;place-items:center}a{color:inherit}</style>
           </head>
