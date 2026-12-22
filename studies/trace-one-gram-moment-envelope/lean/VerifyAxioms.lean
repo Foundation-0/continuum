@@ -1,0 +1,24 @@
+-- SPDX-License-Identifier: Apache-2.0
+import TraceOneGram
+#print axioms TraceOneGram.sq_lt_sq_of_lt
+#print axioms TraceOneGram.sq_nonneg'
+#print axioms TraceOneGram.abs_le_of_sq_le
+#print axioms TraceOneGram.eq_of_sq_eq
+#print axioms TraceOneGram.det_identity
+#print axioms TraceOneGram.det_identity_trace_one
+#print axioms TraceOneGram.detK_eq_zero_iff
+#print axioms TraceOneGram.segment_det_zero
+#print axioms TraceOneGram.two_qq_eq
+#print axioms TraceOneGram.qq_nonneg
+#print axioms TraceOneGram.three_e2_le
+#print axioms TraceOneGram.one_sub_three_e2
+#print axioms TraceOneGram.three_e2_le_one
+#print axioms TraceOneGram.disc_identity
+#print axioms TraceOneGram.detK_sq_le
+#print axioms TraceOneGram.detK_abs_le
+#print axioms TraceOneGram.envelope
+#print axioms TraceOneGram.envelope_trace_one
+#print axioms TraceOneGram.e3_nonneg
+#print axioms TraceOneGram.envelope_tight_iff
+#print axioms TraceOneGram.branch_upper
+#print axioms TraceOneGram.branch_lower
