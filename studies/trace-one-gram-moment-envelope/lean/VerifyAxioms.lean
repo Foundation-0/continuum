@@ -1,5 +1,7 @@
 -- SPDX-License-Identifier: Apache-2.0
 import TraceOneGram
+
+-- Envelope
 #print axioms TraceOneGram.sq_lt_sq_of_lt
 #print axioms TraceOneGram.sq_nonneg'
 #print axioms TraceOneGram.abs_le_of_sq_le
@@ -22,3 +24,93 @@ import TraceOneGram
 #print axioms TraceOneGram.envelope_tight_iff
 #print axioms TraceOneGram.branch_upper
 #print axioms TraceOneGram.branch_lower
+
+-- Tusi4DSimplex
+#print axioms TraceOneGram.tusi4d_weighted_sos_identity
+#print axioms TraceOneGram.tusi4d_weights_nonneg
+#print axioms TraceOneGram.tusi4d_simplex_nonneg
+#print axioms TraceOneGram.tusi4d_simplex_eq_iff
+#print axioms TraceOneGram.centered_elementary_translation_int
+#print axioms TraceOneGram.quartic_disc_eq_vandermonde_sq
+#print axioms TraceOneGram.centered_quartic_disc
+#print axioms TraceOneGram.stratum_discriminant_cubics
+#print axioms TraceOneGram.stratum_centered_moments
+#print axioms TraceOneGram.stratum_axial_squares
+#print axioms TraceOneGram.stratum_2plus2_identity
+#print axioms TraceOneGram.stratum_3plus1_identity
+#print axioms TraceOneGram.stratum_3plus1_reversed
+#print axioms TraceOneGram.stratum_collision_iff_apex
+
+-- Arithmetic
+#print axioms TraceOneGram.Arith.nat_add_mul_af
+#print axioms TraceOneGram.Arith.nat_mul_assoc_af
+#print axioms TraceOneGram.Arith.zdiff_pos
+#print axioms TraceOneGram.Arith.zdiff_succ_succ
+#print axioms TraceOneGram.Arith.zdiff_add_add
+#print axioms TraceOneGram.Arith.zdiff_pos_shift
+#print axioms TraceOneGram.Arith.zdiff_neg_shift
+#print axioms TraceOneGram.Arith.zdiff_self_zero
+#print axioms TraceOneGram.Arith.nat_exists_add_of_le
+#print axioms TraceOneGram.Arith.zdiff_decomp
+#print axioms TraceOneGram.Arith.zdiff_eq_of_cross
+#print axioms TraceOneGram.Arith.int_as_zdiff
+#print axioms TraceOneGram.Arith.nat_four_swap
+#print axioms TraceOneGram.Arith.zdiff_add
+#print axioms TraceOneGram.Arith.zdiff_neg
+#print axioms TraceOneGram.Arith.zdiff_mul
+#print axioms TraceOneGram.Arith.iadd_comm
+#print axioms TraceOneGram.Arith.iadd_assoc
+#print axioms TraceOneGram.Arith.iadd_four_swap
+#print axioms TraceOneGram.Arith.iadd_zero
+#print axioms TraceOneGram.Arith.izero_add
+#print axioms TraceOneGram.Arith.iadd_neg_right
+#print axioms TraceOneGram.Arith.iadd_neg_left
+#print axioms TraceOneGram.Arith.ineg_neg
+#print axioms TraceOneGram.Arith.isub_eq
+#print axioms TraceOneGram.Arith.imul_comm
+#print axioms TraceOneGram.Arith.imul_assoc
+#print axioms TraceOneGram.Arith.imul_add
+#print axioms TraceOneGram.Arith.iadd_mul
+#print axioms TraceOneGram.Arith.imul_zero
+#print axioms TraceOneGram.Arith.izero_mul
+#print axioms TraceOneGram.Arith.imul_one
+#print axioms TraceOneGram.Arith.ione_mul
+#print axioms TraceOneGram.Arith.ineg_mul
+#print axioms TraceOneGram.Arith.imul_neg
+#print axioms TraceOneGram.Arith.imul_sub
+#print axioms TraceOneGram.Arith.itwo_mul
+#print axioms TraceOneGram.Arith.izdiff_le_iff_nonneg
+#print axioms TraceOneGram.Arith.iadd_le_iadd_af
+#print axioms TraceOneGram.Arith.imul_nonneg_af
+#print axioms TraceOneGram.Arith.isq_nonneg_af
+#print axioms TraceOneGram.Arith.square
+#print axioms TraceOneGram.Arith.nnAdd
+#print axioms TraceOneGram.Arith.nnSquare
+#print axioms TraceOneGram.Arith.zeroParts
+#print axioms TraceOneGram.Arith.squareZero
+#print axioms TraceOneGram.Arith.cancelPositive
+#print axioms TraceOneGram.Arith.cube
+#print axioms TraceOneGram.Arith.fourth
+#print axioms TraceOneGram.Arith.subZero
+#print axioms TraceOneGram.Arith.mulZero
+#print axioms TraceOneGram.Arith.cancel
+#print axioms TraceOneGram.Arith.subNN
+#print axioms TraceOneGram.Arith.leOfSub
+#print axioms TraceOneGram.Arith.strip
+
+-- Polynomial
+#print axioms TraceOneGram.Poly.evalPlus
+#print axioms TraceOneGram.Poly.evalScale
+#print axioms TraceOneGram.Poly.evalTimes
+#print axioms TraceOneGram.Poly.evalZero
+#print axioms TraceOneGram.Poly.lift
+#print axioms TraceOneGram.Poly.here
+#print axioms TraceOneGram.Poly.num
+#print axioms TraceOneGram.Poly.add
+#print axioms TraceOneGram.Poly.mul
+#print axioms TraceOneGram.Poly.neg
+#print axioms TraceOneGram.Poly.sub
+#print axioms TraceOneGram.Poly.sq
+#print axioms TraceOneGram.Poly.cb
+#print axioms TraceOneGram.Poly.bi
+#print axioms TraceOneGram.Poly.certify

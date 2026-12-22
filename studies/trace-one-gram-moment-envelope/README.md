@@ -15,13 +15,26 @@ For a three-dimensional equilibrium problem with unit directions `u_i` and weigh
 
 The envelope boundaries are the double-eigenvalue spectra, and `1 - 3r^2 -+ 2r^3` factor as `(1 +- 2r)(1 -+ r)^2`, so the lower curve meets `F = 0` at `E = 1/4`.
 
+## Four-variable product margin
+
+[`Tusi4DSimplex.lean`](lean/TraceOneGram/Tusi4DSimplex.lean) expresses `S^4 - 256abcd` as a weighted sum of three squares, where `S = a+b+c+d`. For nonnegative integers the margin is nonnegative and vanishes exactly when all four entries coincide, including at zero trace.
+
+Centering each entry as `x = 4a - S` gives invariants `(Q2, D3, H4) = (-e2(x), e3(x), e4(x))`. The module proves the elementary translation formulas and identifies the quartic discriminant with the squared Vandermonde. As a cubic in `H4`, that discriminant has discriminant `65536 D3^2 (8 Q2^3 - 27 D3^2)^3`.
+
+| Entries | Product margin relative to `m^4` | `(Q2, D3, H4)` |
+| :--- | :--- | :--- |
+| Two each of `m+t` and `m-t` | `t^2 (2m^2 - t^2)` | `(32t^2, 0, 256t^4)` |
+| Three `m-t` and one `m+3t` | `t^2 (6m^2 - 8mt + 3t^2)` | `(96t^2, 512t^3, -768t^4)` |
+
+The proofs cover both triple-root orientations. The quartic discriminant vanishes on both strata. Their centered invariants coincide only when both parameters vanish.
+
 ## Contents
 
 | File | Role |
 | :--- | :--- |
 | `REPORT.md` | Statements, proofs in outline, tables, and an explicit list of what is and is not verified |
 | `verify_trace_one_gram_envelope.py` | Exact-rational verifier (standard library only, no floats, no bare `assert`) |
-| `lean/` | Pure-`Init` Lean 4.36.0 package `TraceOneGram`: integer identities behind the envelope |
+| `lean/` | Pure-`Init` Lean 4.36.0 proofs of the envelope and the four-variable product bound |
 
 ## Reproducing locally
 
@@ -30,9 +43,12 @@ python3 -I -B verify_trace_one_gram_envelope.py
 python3 -I -O -B verify_trace_one_gram_envelope.py
 python3 -I -B -W error verify_trace_one_gram_envelope.py
 cd lean && lake build && lake env lean VerifyAxioms.lean
+export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+leanchecker --fresh TraceOneGram
+leanchecker --fresh TraceOneGram.Tusi4DSimplex
 ```
 
-The three Python invocations print byte-identical output ending in `all 52 checks passed`.
+The three Python invocations print byte-identical output ending in `all 52 checks passed`. The Lean audit reports no axiom dependencies for any theorem, including the integer arithmetic and polynomial checker lemmas.
 
 ## Scope
 
