@@ -1,0 +1,8 @@
+name = "IndustrialOperators"
+version = "0.1.0"
+defaultTargets = ["IndustrialOperators"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "IndustrialOperators"
+globs = ["IndustrialOperators", "IndustrialOperators.*"]
