@@ -1,0 +1,41 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ce55ca7f5f68baa89082f7cb3780b46f50bd413123cc1a270e94d80c02928372  PhiKeystone.lean
+lean -o <temporary>/PhiKeystone.olean PhiKeystone.lean
+'PhiKeystone.golden' does not depend on any axioms
+'PhiKeystone.unit' does not depend on any axioms
+'PhiKeystone.norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.invStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.bergman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.fib_step' does not depend on any axioms
+'PhiKeystone.lucas_fib' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.swapF' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.fib_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.trace_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.pow_coeff' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.trace_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.convergents' depends on axioms: [propext]
+'PhiKeystone.cassini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.error_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.hurwitz_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.range' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.zeck_unique' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.zeck_exists' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.pad' does not depend on any axioms
+'PhiKeystone.zeck_up_to_zeros' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.chain_length' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.no_inverse' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.no_carry' depends on axioms: [propext]
+'PhiKeystone.transcendental_pi' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.cycle_constant' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.fib_positive' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.zeck_all' depends on axioms: [propext, Quot.sound]
+'PhiKeystone.norm_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.integral_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhiKeystone.not_polynomial_reciprocal' depends on axioms: [propext, Quot.sound]
+lean exit 0
+$HOME/.local/bin/leanchecker --fresh --verbose PhiKeystone
+replaying PhiKeystone with --fresh
+leanchecker exit 0

@@ -1,0 +1,7 @@
+Python 3.14.8
+3a45c4266e7d2bbeac9abbe0e409cad8b36349dd9e40a1671f82a3b3c3450391  base
+3a45c4266e7d2bbeac9abbe0e409cad8b36349dd9e40a1671f82a3b3c3450391  opt
+3a45c4266e7d2bbeac9abbe0e409cad8b36349dd9e40a1671f82a3b3c3450391  warn
+3a45c4266e7d2bbeac9abbe0e409cad8b36349dd9e40a1671f82a3b3c3450391  both
+PASS receipt.json
+PASS same-size modified receipt rejected
