@@ -146,7 +146,7 @@ For time-independent A_t(r), (†) gives (P A_t′)′ = (ℓ−1)(ℓ+2) S̃ A_
 ### The logarithmic wall in numbers
 
 - T′/h′ = 1 − 3y with y = 2βM/r³, so the bad region is y > 1/3 (CHECKED).
-- An inner horizon has y₋ > 0.763, so it always lies inside the bad region.
+- An inner horizon has y₋ > 0.762, so it always lies inside the bad region.
 - Black holes exist for M > 0.978√β. For M < 1.104√β the bad region reaches outside the event horizon.
 - For M = 1, β = 0.5, modes entering just inside y = 1/3 have grown by factors 10^5.2, 10^10.0, 10^19.3 for ℓ = 5, 10, 20 by the time they are 2% outside the inner horizon. In general relativity they do not grow over the same range (CHECKED).
 - With crossing dust 𝒢^{ab} has 𝒢^{uu}𝒢^{vv}/(𝒢^{uv})² = 4β²a²LK/(p²r⁴(3y−1)²), which grows like v^{P−2} (HAND, from an identity that is CHECKED). Wherever K > 0 and P > 2 it exceeds 1 at late times, and the equation becomes elliptic in (u, v) for every ℓ ≥ 2, not only for large ℓ.

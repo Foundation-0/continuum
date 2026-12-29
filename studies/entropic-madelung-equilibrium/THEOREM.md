@@ -31,7 +31,7 @@ The transcript needs these corrections before anything can be derived from it. T
 | Λ varied freely | This would impose √−g = 0. Λ is held fixed here. |
 | Bohm term with coefficient ½ "+ O(∇𝒢)" | The density equation is H^{μν}∇_μθ∇_νθ/ħ² + m² Tr H − ρ^{−1/2}∇_μ(H^{μν}∇_ν√ρ) = 0. The coefficient is 1 and there is no remainder. |
 | "Exact Klein–Gordon" limit with mass m | The mass term is traced over four dimensions, so the limit has mass 2m. |
-| `det G̃ > 0` as the domain of the logarithm | Not sufficient: diag(−1,−1,1,1) has determinant 1. The condition is that the spectrum of W avoids (−∞, 0]. |
+| `det G̃ > 0` as the domain of the logarithm | Not sufficient: diag(−1,−1,1,1) has determinant 1. The logarithm in the action is the principal one, and its condition is that the spectrum of W avoids (−∞, 0]. (This matrix does have other real logarithms, for example π(0, 1; −1, 0) on the negative block, but not the principal one.) |
 | κ₋ = 0 from a double root of Δ | A root of multiplicity at least 3 is needed (§2). |
 
 ## 1. The embedding theorem
@@ -198,6 +198,8 @@ arXiv could not be reached from the environment where this was written. The work
 
 - G. Bianconi, *Gravity from entropy*, [arXiv:2408.14391](https://arxiv.org/abs/2408.14391); *Λ-Gravity from Entropy*, [arXiv:2610.34496](https://arxiv.org/abs/2610.34496)
 - D. S. Pereira, *Vacuum Gravity from Entropy: Stability, Spectra, and Exact Waves*, [arXiv:2607.18518](https://arxiv.org/abs/2607.18518)
+- K. S. Stelle, *Renormalization of higher-derivative quantum gravity*, Phys. Rev. D 16, 953 (1977), and *Classical gravity with higher derivatives*, Gen. Relativ. Gravit. 9, 353 (1978): the classic source for massive spin-2 and scalar modes like those of §5
+- H. Gohar, *Gravity from generalized entropy*, [arXiv:2610.19106](https://arxiv.org/abs/2610.19106). Suggested by Ahrazzle; only the title was seen here
 - *Spherically symmetric black holes in Gravity from Entropy and spontaneous emission*, [arXiv:2602.13694](https://arxiv.org/abs/2602.13694). It reports r⁻⁴ corrections to Schwarzschild in the full theory, which is consistent with Corollary 1.2 being specific to the 4×4 action.
 - J. Luk, *Weak null singularities in general relativity*, [arXiv:1311.4970](https://arxiv.org/abs/1311.4970); J. Luk and J. Sbierski, [arXiv:2604.04877](https://arxiv.org/abs/2604.04877)
 - R. Carballo-Rubio et al., *Regular black holes without mass inflation instability*, [arXiv:2205.13556](https://arxiv.org/abs/2205.13556); E. Franzin et al., *Stable Rotating Regular Black Holes*, [arXiv:2207.08864](https://arxiv.org/abs/2207.08864)

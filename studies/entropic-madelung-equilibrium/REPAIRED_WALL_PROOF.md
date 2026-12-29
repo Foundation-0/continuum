@@ -19,7 +19,7 @@ Identities used below (✓):
     ∂F/∂M = 2W/r,      g = (r/β)(2 − 2e^{−y} − 3y e^{−y}),
     F_v = −gF/2a + 2WLa/r,      (F/a)_u = −g p/a.               (4)
 
-The bracket in g is increasing for y > 1/3 and has its only positive zero at y ≈ 0.763.
+The bracket in g is increasing for y > 1/3 and has its only positive zero at y ≈ 0.7627.
 
 ## Hypotheses
 

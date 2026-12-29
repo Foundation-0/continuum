@@ -1,6 +1,6 @@
 # A wall on the clock instead of on the curvature (working draft)
 
-**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py) unless another script is named. Units G = c = 1.
+**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), and [`verify_clock_spin.py`](verify_clock_spin.py) in section 6. Units G = c = 1.
 
 ## The question
 
@@ -12,14 +12,15 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 
 - **A charged black hole gets a regular interior.** There is no inner horizon and no singularity: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED).
 - **The waves are healthy.** Inside there are the two waves of gravity and the two of light, no ghost, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time.
+- **Spin does the same job as charge.** In five dimensions, where a black hole with two equal spins can be treated exactly, any spin at all gives a regular interior (Theorem 5, PROVED). In four dimensions I have only an estimate, which points the same way.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
 
 **What it does not do.** These limits are as important as the result.
 
 1. **It is not a prediction from outside.** In this theory the time slices of an outside observer pile up at a surface between the horizons and stop there. The interior described here is an extension beyond that surface. It is a natural one, but the theory does not force it.
-2. **A black hole with exactly zero charge still ends in a singularity** (Theorem 3).
-3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 6).
-4. **Rotation inside is not solved.** Only the outside of a rotating black hole is covered.
+2. **A black hole with no charge and no spin still ends in a singularity** (Theorem 3).
+3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 7).
+4. **Rotation inside is not solved in four dimensions**, and in five the waves have not been checked.
 5. The clock picks out a preferred time inside the black hole.
 
 ## 1. Health allows only one horizon
@@ -117,7 +118,36 @@ All four waves move at the speed of light at high frequency (CHECKED: the error 
 
 So long twist waves are amplified, by up to 230 in these runs. The growth levels off for longer waves. It is not a uniform bound: it depends on Q and E_c. A disturbance must be small enough to start with for the linear treatment to hold.
 
-## 6. The quantum energy of empty space
+## 6. Spin
+
+A rotating interior in four dimensions depends on the angle, so the equations of section 3 do not apply. In **five** dimensions there is an exact shortcut. If the two spins are equal, the interior is the same at every point of the sphere:
+
+    ds² = −dt² + a² dz² + (r²/4)(σ₁² + σ₂²) + (b²/4)(σ₃ + w dz)²,
+
+with σ₁, σ₂, σ₃ the standard frame on the 3-sphere and w(t) the frame dragging. The clock wall becomes K = −(2/3)E′, E = E_c sin²(cφ), c² = 3/(4E_c). With Σ² the shear of the three stretching rates and J the conserved spin, the action gives (CHECKED)
+
+    Σ² + 2J²/(r⁴b⁴) − 8/r² + 2b²/r⁴ = E(φ),        φ̇ = E/3 + Σ² + 2J²/(r⁴b⁴).
+
+The clock again never runs backwards. For E = (3/4)φ² the known spinning black hole of Myers and Perry solves these equations exactly (CHECKED). In general relativity it has an inner horizon.
+
+**Theorem 5 (PROVED).** Let J ≠ 0. Every solution exists for all later times, the curvature stays below a fixed bound, there is no inner horizon, and
+
+    r² ≥ (√(16 + 2E_c |J|^{2/3}) − 4)/E_c > 0.
+
+*Proof.* Put X = E_c + 8/r². The constraint gives Σ² + 2J²/(r⁴b⁴) + 2b²/r⁴ ≤ X, and all three terms are non-negative, so each is at most X. From the last, b⁴ ≤ X²r⁸/4. Put into the second, X³r¹² ≥ 8J², so E_c r⁴ + 8r² ≥ 2|J|^{2/3}, which is the bound. Then X is bounded, and with it every rate and φ̇, so a, r and b stay finite and positive for any finite time. The curvature is built from these rates, their first derivatives, 1/r², b²/r⁴ and the frame dragging J/(r²b²), all bounded. ∎
+
+| J | E_c | Ends at t | Smallest r | Floor | Outcome (M = 1, COMPUTED) |
+|---|---|---|---|---|---|
+| 2 | 30 | not by 40 | 0.664 | 0.467 | regular |
+| 0.4 | 1000 | not by 40 | 0.234 | 0.171 | regular |
+| 0.04 | 1000 | not by 40 | 0.196 | 0.109 | regular |
+| 0 | 1000 | 0.885 | 0 | none | singular |
+
+**In four dimensions (HAND, an estimate).** To second order in spin, the frame dragging has shear energy 12J²/r⁶ when averaged over the sphere (CHECKED). That grows faster than the 1/r² of the sphere's curvature, just as charge does, so it should stop the collapse as well. But the average leaves out the dependence on angle, and near the bounce the spin terms are no longer small. So this is a reason to expect the same result, not a derivation.
+
+The waves of the spinning interior were not studied. The uncharged spinning case matters most for nature, since real black holes spin and are nearly neutral.
+
+## 7. The quantum energy of empty space
 
 [TORSION.md](TORSION.md) named this as the next candidate. It does not protect the inner horizon.
 
@@ -128,7 +158,7 @@ So long twist waves are amplified, by up to 230 in these runs. The growth levels
 
 In the clock-wall interior, a steady **negative** stream is the one thing found that destroys the charged solution. Whether the quantum energy there is steady and negative after the bounce is OPEN, and it is the most important open question.
 
-## 7. Where the search stands
+## 8. Where the search stands
 
 | Candidate | Outcome |
 |---|---|
@@ -137,17 +167,17 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 | Softer wall | keeps the waves, leaves the singularity (PR #104) |
 | Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
 | Torsion | acts too weakly on the mass ([TORSION.md](TORSION.md)) |
-| Quantum energy of empty space | moves the singularity, does not remove it (section 6) |
-| **Clock wall** | **regular and healthy with charge; an extension, not a prediction; fails without charge or with steady negative energy** |
+| Quantum energy of empty space | moves the singularity, does not remove it (section 7) |
+| **Clock wall** | **regular and healthy with charge; regular with spin in five dimensions; an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
 
 **Next steps**, in order of importance:
 
 1. The quantum energy in the bouncing interior: its sign and whether it is steady.
-2. Rotation. Spin should add an energy that grows even faster than charge does as r shrinks, so it may supply its own floor (HAND, a guess). That would cover real black holes, which are nearly neutral but spin.
+2. Rotation in four dimensions, and the waves of the spinning interior in five.
 3. What fixes the extension beyond the last outside slice.
 4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 
-**What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min; or an error in the second-order action that passes both symmetry tests.
+**What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min, or of section 6 with J ≠ 0 below its floor; or an error in the second-order action that passes both symmetry tests.
 
 ## Prior work
 
@@ -158,10 +188,13 @@ From searches on 2026-12-29, read through summaries only:
 - De Felice, Maeda, Mukohyama and Pookkillath, [2211.14760](https://arxiv.org/abs/2211.14760), and Jalali, Martens and Mukohyama, [2306.10672](https://arxiv.org/abs/2306.10672): collapse in this family of theories. Their slices stop inside the horizon, which the first of them reads as a sign that the theory needs completing there. This is limit 1 above.
 - [2312.11450](https://arxiv.org/abs/2312.11450): in loop quantum gravity the inner horizon of a charged black hole is replaced by a transition surface. A similar picture from a different theory.
 
-I did not find Theorem 2 or the wave action of section 5 in these searches.
+The equal-spin shortcut in five dimensions is a standard tool, used for example in [1605.08901](https://arxiv.org/abs/1605.08901).
+
+I did not find Theorem 2, Theorem 5 or the wave action of section 5 in these searches.
 
 ## Reproduction
 
 ```bash
 python3 -I -B verify_clock_wall.py     # sympy, mpmath and numpy; about 35 s on 4 cores
+python3 -I -B verify_clock_spin.py     # sympy and numpy; about 4 s
 ```
