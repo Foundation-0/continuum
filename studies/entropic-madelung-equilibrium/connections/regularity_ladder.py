@@ -1,4 +1,4 @@
-"""Two tests of the saturation criterion of PR #102 on inputs that PR did not try (numpy, about 2 min on 4 cores).
+"""Three tests of the saturation criterion of PR #102 on inputs that PR did not try (numpy, about 2 min on 4 cores).
 
 Field equation h(psi) = H with H = 2M/r^3, written through the saturation curve psi(H) and the
 coupling w = d psi/dH = 1/h'. The integration scheme is the one of inner_horizon.py in PR #102
@@ -14,6 +14,12 @@ Test 2, exponential tails. Logarithmic wall with L = L0 exp(-gamma v), gamma = g
       g > 1:  M stays bounded,       W -> const,                      d ln R_VV/dv -> (2 - g) kappa
     So R_VV stays bounded for g < c/(1 + c), about 1/2, and for g > 2, and diverges in between.
 
+Test 3, soft walls. Coupling w = (1 + beta H)^-sigma with sigma < 1, so the curvature is not bounded,
+with charge so that an inner horizon exists (H = 2M/r^3 - Q^2/r^4, as in the general relativity run
+of PR #102) and L = v^-P. sigma <= 1/3 is the condition T' >= 0 of ROTATION.md in PR #102, which is
+stated there for uncharged black holes; the column below applies it to the wall function only.
+    Prediction: M ~ v^(1/sigma) and R_VV ~ v^(P + (2 - 3 sigma)/sigma). sigma -> 0 is general relativity.
+
     python3 -I -B regularity_ladder.py
 """
 import sys
@@ -23,10 +29,16 @@ import numpy as np
 
 MASS, BETA, FLUX_OUT = 1.0, 0.5, 0.05
 V_START, P_START = 12.0, 0.02
+SOFT_BETA, SOFT_CHARGE2, SOFT_P_START = 0.1, 0.9, 0.005
 
 
 def geometry(kind, r, m):
     """Return F = r^2 psi - 1, f_r at fixed M, and w = d psi/dH."""
+    if isinstance(kind, tuple):  # ("soft", sigma)
+        sigma = kind[1]
+        s = 1 + SOFT_BETA * (2 * m / r**3 - SOFT_CHARGE2 / r**4)
+        psi, w = (s ** (1 - sigma) - 1) / (SOFT_BETA * (1 - sigma)), s**-sigma
+        return r**2 * psi - 1, -2 * r * psi + w * (6 * m / r**2 - 4 * SOFT_CHARGE2 / r**3), w
     y = 2 * m / r**3
     if kind == "log":
         psi, w = -np.expm1(-BETA * y) / BETA, np.exp(-BETA * y)
@@ -37,7 +49,7 @@ def geometry(kind, r, m):
 
 
 def inner_horizon(kind):
-    grid = np.linspace(0.05, 2, 200001)
+    grid = np.linspace(0.2 if isinstance(kind, tuple) else 0.05, 2, 200001)
     f = geometry(kind, grid, np.full_like(grid, MASS))[0]
     lo, hi = next((grid[i], grid[i + 1]) for i in range(len(f) - 1) if f[i] < 0 <= f[i + 1])
     for _ in range(80):
@@ -51,6 +63,7 @@ def run(task):
     kind, law, param, dv, v_end = task
     np.seterr(all="ignore")
     r_minus, kappa, w_minus = inner_horizon(kind)
+    p_start = SOFT_P_START if isinstance(kind, tuple) else P_START
     if law == "power":
         ingoing = lambda v: v**-param
         first = lambda v: MASS - v ** (1 - param) / (param - 1)
@@ -79,10 +92,10 @@ def run(task):
         out[2:] = g[1] + np.cumsum((g[1:-1] + g[2:]) / 2) * dx
         return out
 
-    r, lnp = r0 - P_START * np.exp(x), np.full_like(x, np.log(P_START))
+    r, lnp = r0 - p_start * np.exp(x), np.full_like(x, np.log(p_start))
     m = np.full_like(x, first(V_START))
     for _ in range(300):
-        new = first(V_START) + integrate(FLUX_OUT * geometry(kind, r, m)[0] * np.exp(x) / (2 * P_START))
+        new = first(V_START) + integrate(FLUX_OUT * geometry(kind, r, m)[0] * np.exp(x) / (2 * p_start))
         done = np.max(np.abs(new - m)) < 1e-15
         m = new
         if done:
@@ -121,6 +134,8 @@ def main():
     power = 4.0
     tasks = [(n, "power", power, 0.1, 1200.0) for n in (1, 2, 3, 4)]
     tasks += [("log", "exp", g, 0.04, 200.0) for g in (0.2, 0.35, 0.5, 0.65, 0.8, 1.5, 2.5)]
+    sigmas = (0.25, 1 / 3, 0.5, 2 / 3)
+    tasks += [(("soft", sigma), "power", power, 0.05, 600.0) for sigma in sigmas]
     with ProcessPoolExecutor() as pool:
         results = list(pool.map(run, tasks))
     ok = True
@@ -138,7 +153,7 @@ def main():
 
     print("\nTest 2: logarithmic wall, L = 0.05 exp(-g kappa v). Rates in units of kappa.")
     print(f"{'g':>5} {'M_v/mu0':>9} {'pred.':>7} {'dlnW/dv':>9} {'pred.':>8} {'dlnR_VV/dv':>11} {'pred.':>8}  R_VV")
-    for kind, law, g, r_minus, kappa, mu0, rows in results[4:]:
+    for kind, law, g, r_minus, kappa, mu0, rows in results[4:11]:
         a, b = rows[-2], rows[-1]
         c = (r_minus / b[3]) ** 3
         w_rate = (b[5] - a[5]) / (b[0] - a[0]) / kappa
@@ -152,6 +167,21 @@ def main():
         ok &= abs(w_rate - pred[1]) < 2e-3 and abs(t_rate - pred[2]) < 2e-3 and all(row[6] < 2e-2 for row in rows)
         verdict = "bounded" if t_rate < 0 else "diverges"
         print(f"{g:>5.2f} {b[2] / mu0:>9.4f} {pred[0]:>7.4f} {w_rate:>9.4f} {pred[1]:>8.4f} {t_rate:>11.4f} {pred[2]:>8.4f}  {verdict}")
+
+    print(f"\nTest 3: soft walls w = (1 + beta H)^-sigma with charge, L = v^-{power:g}. Local exponents on the last ray.")
+    print(f"{'sigma':>6} {"T' >= 0":>12} {'M: pred.':>9}   measured up to v = 600{'':>12} {'R_VV: pred.':>12}   measured")
+    for kind, law, param, r_minus, kappa, mu0, rows in results[11:]:
+        sigma, late = kind[1], rows[3:]
+        mass = [np.log(b[1] / a[1]) / np.log(b[0] / a[0]) for a, b in zip(late, late[1:])]
+        tidal = [(b[4] - a[4]) / np.log(b[0] / a[0]) for a, b in zip(late, late[1:])]
+        targets = (1 / sigma, power + (2 - 3 * sigma) / sigma)
+        health = "yes" if sigma <= 1 / 3 + 1e-12 else "no"
+        print(f"{sigma:>6.3f} {health:>12} {targets[0]:>9.2f}   " + ", ".join(f"{x:.3f}" for x in mass)
+              + f" {targets[1]:>12.2f}   " + ", ".join(f"{x:.3f}" for x in tidal))
+        # the approach is from above, with a power-law correction
+        for found, target in zip((mass, tidal), targets):
+            ok &= all(target < y < x for x, y in zip(found, found[1:])) and found[-1] < target + 0.25
+        ok &= all(row[6] < 2e-2 for row in rows)
 
     print("\nPASS" if ok else "\nFAIL")
     return 0 if ok else 1

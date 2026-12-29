@@ -1,4 +1,4 @@
-"""Symbolic checks for CONNECTIONS.md (sympy 1.14.0, about 10 s).
+"""Symbolic checks for CONNECTIONS.md (sympy 1.14.0, about 15 s).
 
 Each check is an identity or an exact inequality used in the bridges of CONNECTIONS.md.
 The proofs and the readings of the literature are not machine-checked.
@@ -226,6 +226,95 @@ check("B8   1 - rho0^3/(r - i a cos(theta))^3 has no zero with r > 0 and cos(the
       sp.expand(im3 - aa * cth * (aa**2 * cth**2 - 3 * r**2)) == 0
       and sp.simplify(re3.subs(cth, sp.sqrt(3) * r / aa) + 8 * r**3) == 0
       and sp.simplify(z3.subs(cth, 0) - r**3) == 0)
+
+# ---------------------------------------------------------------------------------------
+# B9. One exponent: sigma(H) = -d ln w/d ln H controls the waves, the curvature and the horizon.
+# ---------------------------------------------------------------------------------------
+Hs, nn, sg = sp.symbols("H n sigma", positive=True)
+
+
+def local_exponent(w_of_h):
+    return sp.simplify(-Hs * sp.diff(w_of_h, Hs) / w_of_h)
+
+
+# T = r h'(psi) with h' = 1/w and H = 2M/r^3, so d ln T/d ln r = 1 - 3 sigma(H)  (ROTATION.md, Theorem 3.3)
+rr, MM = sp.symbols("r M", positive=True)
+w_gen = sp.Function("w")
+T = rr / w_gen(2 * MM / rr**3)
+dlnT = sp.simplify((rr * sp.diff(T, rr) / T).doit().subs(MM, Hs * rr**3 / 2))
+sigma_gen = -Hs * sp.Derivative(w_gen(Hs), Hs) / w_gen(Hs)
+check("B9a  d ln T/d ln r = 1 - 3 sigma(H): the twist modes of PR #102 are healthy exactly where sigma <= 1/3",
+      sp.simplify(dlnT - (1 - 3 * sigma_gen)).doit() == 0)
+s_log = local_exponent(sp.exp(-beta * Hs))
+s_alg = local_exponent((1 + (beta * Hs)**nn) ** (-(1 + 1 / nn)))
+s_soft = local_exponent((1 + beta * Hs) ** (-sg))
+check("B9b  sigma = beta H (logarithm), (n+1)(beta H)^n/(1 + (beta H)^n) (algebraic), sigma beta H/(1 + beta H) (soft)",
+      sp.simplify(s_log - beta * Hs) == 0
+      and sp.simplify(s_alg - (nn + 1) * (beta * Hs)**nn / (1 + (beta * Hs)**nn)) == 0
+      and sp.simplify(s_soft - sg * beta * Hs / (1 + beta * Hs)) == 0)
+check("B9c  limits at large H: infinity, n + 1, sigma. Soft walls with sigma <= 1/3 never leave the healthy range",
+      sp.limit(s_log, Hs, sp.oo) == sp.oo and sp.limit(s_alg, Hs, sp.oo) == nn + 1 and sp.limit(s_soft, Hs, sp.oo) == sg)
+# soft wall at large mass: F ~ r^2 psi with psi ~ (beta H)^(1-sigma)/(beta(1-sigma)), so M_v = C M^(1-sigma)
+vv, CC = sp.symbols("v C", positive=True)
+m_sol = (sg * CC * vv) ** (1 / sg)
+check("B9d  M_v = C M^(1 - sigma) has the solution M = (sigma C v)^(1/sigma): power-law mass inflation",
+      sp.simplify(sp.diff(m_sol, vv) / (CC * m_sol ** (1 - sg)) - 1) == 0)
+
+# ---------------------------------------------------------------------------------------
+# B10. The coarse-graining error depends only on the one-step refinement (physics0 #25, Theorem 2.1).
+# ---------------------------------------------------------------------------------------
+import math
+import random
+from fractions import Fraction
+
+rng = random.Random(7)
+fine, ratios = True, []
+for _ in range(300):
+    size, blocks = rng.choice([6, 8, 9, 12]), rng.choice([2, 3])
+    label = [i % blocks for i in range(size)]
+    rng.shuffle(label)
+    perm = list(range(size))
+    rng.shuffle(perm)
+    weights = [Fraction(rng.randint(0, 9)) for _ in range(size)]
+    if not sum(weights):
+        continue
+    law = [x / sum(weights) for x in weights]
+
+    def average(cells):
+        total, count = {}, {}
+        for i in range(size):
+            total[cells[i]] = total.get(cells[i], 0) + law[i]
+            count[cells[i]] = count.get(cells[i], 0) + 1
+        return [total[cells[i]] / count[cells[i]] for i in range(size)]
+
+    def push(m):  # pi Phi m: block masses after one step
+        out = [Fraction(0)] * blocks
+        for i in range(size):
+            out[label[perm[i]]] += m[i]
+        return out
+
+    def kl(a, b):
+        return sum(float(x) * math.log(float(x) / float(y)) for x, y in zip(a, b) if x > 0)
+
+    coarse = average(label)
+    joined = average([(label[i], label[perm[i]]) for i in range(size)])  # cells of P v Phi^-1 P
+    defect = [x - y for x, y in zip(push(law), push(coarse))]
+    fine &= defect == [x - y for x, y in zip(push(joined), push(coarse))]          # exact
+    fine &= sum(abs(x) for x in defect) <= sum(abs(x - y) for x, y in zip(joined, coarse))  # exact
+    d_full, d_join = kl(law, coarse), kl(joined, coarse)
+    fine &= abs(d_full - d_join - kl(law, joined)) < 1e-12
+    fine &= float(sum(abs(x) for x in defect)) <= math.sqrt(2 * d_join) + 1e-12
+    if d_full > 1e-9:
+        ratios.append(d_join / d_full)
+check(f"B10a R mu = pi Phi (Pi_join mu - Pi mu), so ||R mu||_1 <= sqrt(2 D(Pi_join mu || Pi mu)) <= sqrt(2 D(mu || Pi mu))"
+      f"  [{len(ratios)} random cases; mean D_join/D_full = {sum(ratios) / len(ratios):.2f}]", fine and len(ratios) > 250)
+# H(Pi mu) - H(mu) is D(mu || Pi mu), not D(Phi mu || Pi mu): point mass, blocks {0,1},{2,3}, Phi swaps 0 and 2
+half = sp.Rational(1, 2)
+point, averaged, moved = [1, 0, 0, 0], [half, half, 0, 0], [0, 0, 1, 0]
+gain = -sum(x * sp.log(x) for x in averaged if x) + sum(x * sp.log(x) for x in point if x)
+check("B10b counterexample to the form 'H(Pi mu) - H(mu) = D(Phi mu || Pi mu)': the left side is ln 2, and the right "
+      "side is infinite because Phi mu has mass where Pi mu has none",
+      sp.simplify(gain - sp.log(2)) == 0 and any(m > 0 and q == 0 for m, q in zip(moved, averaged)))
 
 print(f"\n{sum(RESULTS)}/{len(RESULTS)} checks passed")
 sys.exit(0 if all(RESULTS) else 1)

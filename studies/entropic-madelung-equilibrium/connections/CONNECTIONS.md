@@ -1,54 +1,73 @@
 # Where the entropic Madelung packages touch open problems
 
-**Status:** working notes, 2026-12-29. Not peer reviewed. No novelty is claimed.
+**Status:** working draft, 2026-12-29, second pass. Not peer reviewed. No novelty is claimed.
 
-These notes work through PR #101 (the transcript, at `5cc964c`), PR #102 (the refutation and the repaired wall, at `f50f816`) and PR #103 (the obstruction set and the finite-resolution identities, at `24ac825`). The question is which of their ideas connect to live questions in neighbouring fields, and whether any of them moves such a question. Eight bridges were tested by calculation. Each claim carries a label.
+These notes work through the five open packages on the entropic Madelung question and ask which of their ideas connect to live questions in neighbouring fields, and whether any of them moves such a question.
 
-- **CHECKED**: confirmed by [`check_connections.py`](check_connections.py) (sympy, 19 checks).
+| Package | Read at | Contents |
+|---|---|---|
+| continuum #101 | `5cc964c` | the transcript and the research target |
+| continuum #102 | `4c5270b` | refutation of the original wall, the repaired wall, rotation |
+| continuum #103 | `3593c98` | obstruction set, finite-resolution identities, Lean blueprint |
+| gravity #41 | `7939ac9` | vacuum stability and Kerr obstructions |
+| physics0 #25 | `518cbb8` | finite-resolution identities |
+
+Each claim carries a label.
+
+- **CHECKED**: confirmed by [`check_connections.py`](check_connections.py) (sympy, 25 checks).
 - **COMPUTED**: numerical, reproducible with [`regularity_ladder.py`](regularity_ladder.py).
 - **HAND**: derived by hand here, not machine-checked.
-- **KNOWN**: in the literature. See the caveat on sources in section 8.
+- **KNOWN**: in the literature. See the caveat on sources in section 9.
 - **OPEN**: a question, or a reading that has not been tested.
 
 ## 0. Summary
 
-| Idea in the PRs | Field it belongs to | What the calculations here add |
+| Idea in the packages | Field it belongs to | What the calculations here add |
 |---|---|---|
-| Repaired logarithmic wall (#102) | Regular black holes from pure gravity; strong cosmic censorship | The coupling switches off at exactly the blueshift rate. The smoothness criterion is confirmed on three further walls. With exponential tails, tested at seven decay rates, there is a threshold near γ = κ₋/2 (section 1) |
-| Repaired wall against Bianconi's operator (#102, #103) | Gravity from Entropy | The wall variable ψ is an eigenvalue of the Riemann block. The repaired solution lies inside the full 2-form domain. With rotation the wall shrinks from a sphere to a ring (section 2) |
-| Growing vacuum mode (#102 section 5, #103 section 1.5) | Quadratic gravity, Born–Infeld gravity | No positive block weights remove it. The scalar block alone is a healthy f(R) model. The Palatini form is healthy but equal to general relativity (section 3) |
-| De Sitter core from the logarithm (transcript) | Non-perturbative vacua | A second de Sitter vacuum exists at βλ = 0.7153. It is the top of a hill, not a core (section 3.3) |
-| Divergence against Einstein–Hilbert (#103, 1.3 and 1.4) | Entanglement and gravity | Same split as the first law of entanglement. In Lorentzian signature the divergence is not even bounded below (section 4) |
-| Finite-resolution identities (#103 Part 3) | Statistical mechanics, quantum information, model reduction | Mapping only; these are classical cases of known identities (section 5) |
-| Vortex theorems (#102 Theorem 3, #103 2.1 and 3.5) | Hairy black holes, foundations of quantum hydrodynamics | Mapping only; both match known results (section 6) |
+| Repaired logarithmic wall (#102) | Regular black holes from pure gravity; strong cosmic censorship | The coupling switches off at exactly the blueshift rate. The smoothness criterion is confirmed on three further walls. With exponential tails there is a threshold near γ = κ₋/2 (sections 2.2 to 2.4) |
+| The wall breaks the waves (#102, `ROTATION.md`) | Stability of regular black holes | One exponent σ orders all the results. Walls that keep the waves healthy still have mass inflation, at the rate v^{1/σ}, confirmed numerically (section 2.5) |
+| Repaired wall against Bianconi's operator | Gravity from Entropy | The wall variable ψ is an eigenvalue of the Riemann block. The repaired solution lies inside the full 2-form domain. With rotation the wall shrinks from a sphere to a ring (section 3) |
+| Growing vacuum mode (#102, #103, gravity #41) | Quadratic gravity, Born–Infeld gravity | Third independent confirmation of the weight formula. The scalar block alone is a healthy f(R) model. The Palatini form is healthy but equal to general relativity (section 4) |
+| De Sitter core from the logarithm (transcript) | Non-perturbative vacua | Λ(λ) is two-to-one. A second de Sitter vacuum exists at βλ = 0.7153. It is the top of a hill, not a core (section 4.3) |
+| Divergence against Einstein–Hilbert (#103, gravity #41) | Entanglement and gravity | Same split as the first law of entanglement. In Lorentzian signature the divergence is not bounded below (section 5) |
+| Coarse-graining error bound (#103, physics0 #25) | Model reduction, Mori–Zwanzig closures | The error depends only on the one-step refinement of the partition, which gives a strictly better bound (section 6) |
+| Vortex theorems | Hairy black holes, quantum hydrodynamics | Mapping only; both match known results (section 7) |
 
-The strongest link is the first. Whether inner horizons are stable in quasi-topological gravity is an open question in the 2026 literature, and the thin-shell method used to study it is disputed. #102's continuous-flux system addresses that question directly, and the tests below support its criterion beyond the cases it was derived for.
+The strongest link is still the first, now with #102's own qualification. Whether inner horizons are stable in quasi-topological gravity is open in the 2026 literature. #102 answers it in spherical symmetry and then shows that the answer does not survive non-spherical modes in Lovelock-type theories. Section 2.5 puts both halves on one axis.
 
-## 1. Inner horizons of regular black holes
+## 1. Notes for the other packages
 
-### 1.1 Where the repaired wall sits (KNOWN)
+Things found while reading that the authors may want to act on.
 
-Field equations of the form h(ψ) = 2M/r³ come from quasi-topological gravity: Bueno, Cano and Hennigar in D ≥ 5, and four-dimensional non-polynomial versions by Bueno, Cano, Hennigar and Murcia and by Borissova and Carballo-Rubio. The reduction to a two-dimensional Horndeski theory that #102 uses is theirs. The same function h gives a generalised Friedmann equation, studied by Borissova and Magueijo, which matches row 10 of #102's table.
+1. **physics0 #25, `REPORT.md` Theorem 1.1** is misstated. It reads H(Πμ) − H(μ) = D(Φμ‖Πμ), with equality when Φμ = Πμ. The identity is H(Πμ) − H(μ) = D(μ‖Πμ), with equality when μ = Πμ. The PR description has the correct form with Φ on both sides. Counterexample to the printed form (CHECKED): a point mass, two blocks of two, Φ moving the point to the other block. The left side is ln 2 and the right side is infinite.
+2. **gravity #41, `REPORT.md` section 1** says "the extra Tr X is twice the relative entropy of the Gaussian". The quantity with that property is the whole printed on-shell value, Tr X − Tr ln(I + X). Tr X alone has no sign. #103 Theorem 1.3 states it correctly.
+3. **Driven ring.** #103 section 3.3 gives the current as 0 or 1/3, and physics0 #25 section 5 gives 0 or 1/9. The flows are 2/9 and 1/9 per edge, so 1/9 is the net current per edge and 1/3 is the sum over the three edges. One convention should be stated.
+4. **Kerr on the 2-form block** (#103 section 1.13, gravity #41 section 4). Both say positivity "already fails" because the eigenvalues are not real. See section 3: the right condition is that no eigenvalue lies on (−∞, 0], and Kerr meets it except on surfaces of measure zero. This is separate from the normalisation point orda-aska raised.
+5. **#102 `ROTATION.md`, Theorems 3.1 and 3.3.** I went through both proofs by hand and found no error. Section 2.5 restates 3.3 as σ ≤ 1/3 and confirms the identity d ln T/d ln r = 1 − 3σ for a general wall (CHECKED).
+6. **#102 `inner_horizon.py`.** The ray it reports starts below r₋, where F < 0 (r = 0.7188 against r₋ = 0.7387 in the logarithmic run). It becomes trapped once the growing mass moves the inner apparent horizon inward towards √β. So the numerics cover rays outside the rectangle of the theorem, which assumes the region stays trapped. The agreement suggests that the theorem extends to them.
+7. **Missing citation.** #102 Theorem 3 and #103 Theorem 2.1 match Brihaye, Herdeiro and Radu on the interior of black holes with synchronised hair (section 7).
 
-Three facts from that literature frame #102's result.
+## 2. Inner horizons of regular black holes
 
-1. **The first horn of the transcript's fork is closed in this class.** Di Filippo, Kolář and Kubizňák build regular black holes with κ₋ = 0 in quasi-topological gravity, with a triple inner root as #102 Theorem 2 and #103 Theorem 1.11 require. They prove that this is possible only at special values of the mass, in every such theory. #102 Theorem 2(b) gives the reason in one line: a shift of the mass leaves the wall unchanged and makes the root simple.
+### 2.1 Where the repaired wall sits (KNOWN)
+
+Field equations of the form h(ψ) = 2M/r³ come from quasi-topological gravity: Bueno, Cano and Hennigar in D ≥ 5, and four-dimensional non-polynomial versions by Bueno, Cano, Hennigar and Murcia and by Borissova and Carballo-Rubio. The same function h gives a generalised Friedmann equation, studied by Borissova and Magueijo, which matches row 10 of #102's table.
+
+1. **The first horn of the transcript's fork is closed in this class.** Di Filippo, Kolář and Kubizňák build regular black holes with κ₋ = 0 in quasi-topological gravity, with a triple inner root. They prove that this is possible only at special values of the mass, in every such theory. #102 Theorem 2(b) gives the reason in one line: a shift of the mass leaves the wall unchanged and makes the root simple.
 2. **The second horn is open.** Frolov and Zelnikov study mass inflation in these black holes with colliding thin null shells. Di Filippo, Kubizňák and Srinivasan argue that such shells do not exist in these theories and conclude that the stability of the inner horizon is unresolved.
-3. Bonanno, Khosravi and Saueressig note that a tamed inner horizon violates strong cosmic censorship, so the spacetime may not be globally hyperbolic. Section 1.5 returns to this.
+3. Bonanno, Khosravi and Saueressig note that a tamed inner horizon violates strong cosmic censorship. Section 2.6 returns to this.
 
-### 1.2 The coupling switches off at the blueshift rate (HAND, CHECKED, COMPUTED)
+### 2.2 The coupling switches off at the blueshift rate (HAND, CHECKED, COMPUTED)
 
-Write the wall through its saturation curve ψ(H), where H = 2M/r³ is the curvature general relativity would have. Then 1/h′ = dψ/dH =: w. For the logarithm, ψ = (1 − e^{−βH})/β and w = W = e^{−βH}.
+Write the wall through its saturation curve ψ(H), where H = 2M/r³ is the curvature general relativity would have. Then 1/h′ = dψ/dH =: w. For the logarithm, w = W = e^{−βH}.
 
 Along an outgoing ray, #102's limit for M_v and the horizon condition r₋²(1 − W₋) = β combine to
 
     d(βH)/dv → κ₋ (r₋/r_∞)³,     so     W ≈ exp[−κ₋ (r₋/r_∞)³ v].
 
-The gravitational coupling therefore decays at the rate at which the ingoing flux is blueshifted, up to the factor (r₋/r_∞)³ ≥ 1. This sharpens the bound W ≤ Ce^{−cv} in Step 6 of #102's proof. #102's own run confirms it: the measured rate of ln W between v = 202 and 240 is 0.885, against 0.886 predicted once the finite-time correction to M_v is included.
+The coupling decays at the rate at which the ingoing flux is blueshifted, up to the factor (r₋/r_∞)³ ≥ 1. This sharpens the bound W ≤ Ce^{−cv} in Step 6 of #102's proof. #102's own run confirms it: the measured rate of ln W between v = 202 and 240 is 0.885, against 0.886 predicted with the finite-time correction to M_v.
 
-For a general wall the statement is R_VV ∝ L a² ψ′(H(v)) with H growing linearly in v. **Smoothness is decided by how fast ψ(H) saturates.**
-
-### 1.3 A regularity ladder for algebraic walls (COMPUTED)
+### 2.3 A regularity ladder for algebraic walls (COMPUTED)
 
 Take ψ = H/(1 + (βH)ⁿ)^{1/n}, so that w ~ H^{−N} with N = n + 1. The case n = 1 is the Hayward-type function of #102. Its corollary predicts R_VV ~ v^{P−N} for ingoing flux L ~ v^{−P}. With P = 4 and β = 0.5:
 
@@ -59,32 +78,13 @@ Take ψ = H/(1 + (βH)ⁿ)^{1/n}, so that w ~ H^{−N} with N = n + 1. The case 
 | 3 | 4 | 0 | −0.22, −0.17, −0.14, −0.12, −0.11 |
 | 4 | 5 | −1 | −1.26, −1.21, −1.17, −1.15, −1.13 |
 
-All four approach the predicted value from below at the same slow rate, which #102 attributes to M = cv − O(ln v). Only n = 1 was tested before.
+All four approach the predicted value from below at the same slow rate. Only n = 1 was tested before.
 
-**Consequence (HAND).** By Step 4 of #102, the regular coordinate satisfies V_* − V ~ v^{1−P}. So
+**Consequence (HAND).** By Step 4 of #102, V_* − V ~ v^{1−P}. So R_VV ~ (V_* − V)^{−s} with s = (P − N)/(P − 1) < 1. The curvature diverges for P > N but is integrable, and the radius function is C¹ with Hölder exponent 1 − s.
 
-    R_VV ~ (V_* − V)^{−s},     s = (P − N)/(P − 1) < 1.
+### 2.4 Exponential tails: a threshold near γ = κ₋/2 (HAND, COMPUTED)
 
-The curvature diverges for P > N but is integrable. The radius function is then C¹ with Hölder exponent 1 − s. Compare the three cases.
-
-| Theory | Regularity of the metric at the Cauchy horizon |
-|---|---|
-| General relativity | continuous, Christoffel symbols not square-integrable |
-| Algebraic wall, P > N | C¹, curvature integrable, not C² |
-| Logarithmic wall | C^∞ (#102) |
-
-The general relativity row is the expected generic behaviour. Poisson and Israel take P = 12 for the quadrupole tail, so an algebraic wall with small N is in the middle row.
-
-### 1.4 Exponential tails: a threshold near γ = κ₋/2 (HAND, COMPUTED)
-
-Take L = L₀e^{−γv}. This violates hypothesis (B) of #102's theorem, so the following is a prediction from its formulas, not a consequence of the theorem. Repeating the derivation of (5) with this flux gives F₀ = 2W₋L/(r₋(κ − γ)) for γ < κ. Then, with c = (r₋/r_∞)³ and μ₀ the power-law limit of M_v:
-
-| Regime | Mass | ln W | ln R_VV |
-|---|---|---|---|
-| γ < κ | M_v → (1 − γ/κ) μ₀ | rate −(κ − γ)c | rate γ − (κ − γ)c |
-| γ > κ | bounded | constant | rate 2κ − γ |
-
-`regularity_ladder.py` confirms all three columns for γ/κ = 0.2, 0.35, 0.5, 0.65, 0.8, 1.5 and 2.5, to four digits.
+Take L = L₀e^{−γv}. This violates hypothesis (B) of #102's theorem, so the following is a prediction from its formulas. Repeating the derivation of (5) gives F₀ = 2W₋L/(r₋(κ − γ)) for γ < κ. With c = (r₋/r_∞)³ and μ₀ the power-law limit of M_v:
 
 | γ/κ | M_v/μ₀ | d ln W/dv ÷ κ | d ln R_VV/dv ÷ κ | Predicted | R_VV |
 |---|---|---|---|---|---|
@@ -94,24 +94,53 @@ Take L = L₀e^{−γv}. This violates hypothesis (B) of #102's theorem, so the 
 | 1.50 | 0 | 0 | +0.4999 | +0.5000 | diverges |
 | 2.50 | 0 | 0 | −0.5001 | −0.5000 | bounded |
 
-So the logarithmic wall leaves R_VV bounded for γ/κ < c/(1 + c), which is just above 1/2, and for γ/κ > 2. Between them it diverges. General relativity has only the upper window.
+The predictions are M_v → (1 − γ/κ)μ₀ and rates −(κ − γ)c for ln W and γ − (κ − γ)c for ln R_VV when γ < κ, and bounded mass with rate 2κ − γ when γ > κ. Seven decay rates agree to four digits.
 
-Exponential tails are what black holes in de Sitter space have, and there the ratio of the decay rate to κ₋ decides strong cosmic censorship (Cardoso and co-authors). The model here is asymptotically flat and the tail is put in by hand, so this is a pointer, not a result about de Sitter black holes.
+So the logarithmic wall leaves R_VV bounded for γ/κ < c/(1 + c), which is just above 1/2, and for γ/κ > 2. General relativity has only the upper window. Exponential tails are what black holes in de Sitter space have, and there the ratio of the decay rate to κ₋ decides strong cosmic censorship (Cardoso and co-authors). The model here is asymptotically flat and the tail is put in by hand, so this is a pointer, not a result about de Sitter black holes.
 
-**The pattern.** A wall has to saturate one class faster than the tail decays. Against power-law tails, algebraic saturation is marginal and the logarithm is smooth. Against exponential tails, the logarithm is marginal.
+### 2.5 One exponent, four thresholds (CHECKED, COMPUTED, HAND)
 
-### 1.5 What this means for determinism (OPEN)
+#102's `ROTATION.md` shows that the twist modes are healthy only where T = r h′ increases, and that any curvature-bounding wall violates this at large mass. Define the local saturation exponent
 
-In all of these theories the Cauchy horizon is more regular than in general relativity. For any bounded-curvature wall the metric is at least C¹, so the formulation of strong cosmic censorship due to Christodoulou, which asks that the metric not extend with square-integrable Christoffel symbols, fails on geometric grounds. In general relativity it is mass inflation that makes that formulation plausible.
+    σ(H) = −d ln w/d ln H.
 
-So #102's theorem trades a singularity for a loss of predictability, and its smooth extension is not unique. One feature of the model may restore a boundary: at the Cauchy horizon M → ∞ and w → 0, so the field equation degenerates and the dust energy diverges. Whether w = 0 is a regular surface or the edge of the theory is the question that decides how to read the result.
+Then d ln T/d ln r = 1 − 3σ(H) for any wall (CHECKED), so the condition of `ROTATION.md` is σ ≤ 1/3. Its Theorem 3.3 says that a bounded curvature needs σ > 1/3 at arbitrarily large H. In fact σ must exceed 1 on average there, since ψ = ∫w dH has to converge. The ladder of section 2.3 says that a C² horizon needs σ ≥ P. All the results sit on one axis.
 
-Two remarks for anyone testing #102's proof.
+| σ at large H | Twist modes (#102) | Curvature | Mass at the inner horizon | Metric at the Cauchy horizon |
+|---|---|---|---|---|
+| 0 (general relativity) | healthy | unbounded | exponential | continuous only |
+| 0 < σ ≤ 1/3 | healthy | unbounded | M ~ v^{1/σ} | continuous only |
+| 1/3 < σ < 1 | break | unbounded | M ~ v^{1/σ} | continuous only |
+| 1 < σ < P | break | bounded | linear | C¹, not C² |
+| σ ≥ P | break | bounded | linear | C¹ with R_VV bounded |
+| ∞ (logarithm) | break | bounded | linear | C^∞ |
 
-- The ray reported by `inner_horizon.py` starts below r₋, where F < 0 (r = 0.7188 against r₋ = 0.7387 in the logarithmic run). It becomes trapped once the growing mass moves the inner apparent horizon inward towards √β. The numerics therefore cover rays outside the rectangle of the theorem, which assumes the region stays trapped throughout. The agreement suggests that the theorem extends to them.
-- The rate in section 1.2 is an exact target for Step 6, in place of an unspecified constant c.
+**The second and third rows are new here.** For a soft wall w = (1 + βH)^{−σ} with σ < 1, #102's formula M_v = (L/F₀)Fe^I gives M_v ≈ CM^{1−σ}, because F ≈ r²ψ grows like M^{1−σ}. Hence
 
-## 2. The repaired wall and Bianconi's operator
+    M ~ v^{1/σ},     R_VV ~ v^{P + (2 − 3σ)/σ}.
+
+As σ → 0 the exponent diverges, which is the exponential law of general relativity. In the regular coordinate these give R_VV ~ (V_* − V)^{−s} with 1 ≤ s < 2, the same class as general relativity (HAND); that is the last column of the two rows. A soft wall needs charge to have an inner horizon, by Theorem 3.1 of `ROTATION.md`. With charge added as in #102's general relativity run, and P = 4:
+
+| σ | T′ ≥ 0 | Exponent of M: predicted | measured up to v = 600 | Exponent of R_VV: predicted | measured |
+|---|---|---|---|---|---|
+| 1/4 | yes | 4 | 4.28, 4.24, 4.21, 4.19, 4.17 | 9 | 9.41, 9.34, 9.30, 9.26, 9.24 |
+| 1/3 | yes | 3 | 3.27, 3.22, 3.19, 3.17, 3.15 | 7 | 7.33, 7.27, 7.23, 7.20, 7.18 |
+| 1/2 | no | 2 | 2.28, 2.23, 2.20, 2.17, 2.15 | 5 | 5.23, 5.18, 5.15, 5.13, 5.12 |
+| 2/3 | no | 1.5 | 1.83, 1.78, 1.74, 1.71, 1.69 | 4 | 4.18, 4.15, 4.12, 4.11, 4.10 |
+
+The excess over the prediction falls like a power of v (about v^{−0.8} for σ = 1/2).
+
+**What this adds to #102's negative result.** `ROTATION.md` shows that bounded curvature and healthy waves exclude each other. This table shows what the healthy side costs. The most a wave-healthy wall of this type can do is slow mass inflation from exponential to M ~ v³. The curvature still diverges, and the Cauchy horizon is no more regular than in general relativity. So in Lovelock-type theories there is no wall that both protects the inner horizon and keeps the waves, and the gap between the two requirements is the interval 1/3 < σ < P.
+
+Limits: the twist-mode condition is #102's and is stated there for uncharged black holes. The column T′ ≥ 0 applies it to the wall function only. With charge the twist modes couple to the Maxwell field, which is not analysed.
+
+### 2.6 What this means for determinism (OPEN)
+
+For any bounded-curvature wall the metric is at least C¹ at the Cauchy horizon. The formulation of strong cosmic censorship due to Christodoulou, which asks that the metric not extend with square-integrable Christoffel symbols, then fails on geometric grounds. In general relativity it is mass inflation that makes that formulation plausible.
+
+So #102's spherical theorem trades a singularity for a loss of predictability. `ROTATION.md` adds a second loss of predictability of a different kind, the ill-posed evolution of the ℓ ≥ 2 modes, which sets in earlier. One feature may still restore a boundary: at the Cauchy horizon M → ∞ and w → 0, so the field equation degenerates and the dust energy diverges. Whether w = 0 is a regular surface or the edge of the theory decides how to read the spherical result.
+
+## 3. The repaired wall and Bianconi's operator
 
 #102 presents the repaired wall as a different action from Gravity from Entropy. The two are closer than that.
 
@@ -121,130 +150,139 @@ Two remarks for anyone testing #102's proof.
 
 and the 2-form tangent to the spheres is an eigen-2-form of the curvature operator. The repaired wall W = 1 − βψ is that one eigenvalue of I − βRiem, in the pair-sum normalisation. In the double-sum normalisation of #103 section 1.5, replace β by 2β.
 
-**Where Schwarzschild leaves the domain (CHECKED).** The four distinct eigenvalues on a static metric are −f″/2, −f′/2r (twice) and (1 − f)/r². On Schwarzschild they are (2, −1, −1, 2)M/r³. So 1 − βK reaches zero at r³ = 2βM, the radius where the curvature becomes of order 1/β.
+**Where Schwarzschild leaves the domain (CHECKED).** The eigenvalues on a static metric are −f″/2, −f′/2r (twice) and (1 − f)/r². On Schwarzschild they are (2, −1, −1, 2)M/r³. So 1 − βK reaches zero at r³ = 2βM.
 
-**The repaired solution never leaves it (CHECKED).** On f = 1 − (r²/β)(1 − e^{−y}), with y = 2βM/r³, every eigenvalue has the form
+**The repaired solution never leaves it (CHECKED).** On f = 1 − (r²/β)(1 − e^{−y}), with y = 2βM/r³, every eigenvalue has the form βK = 1 − e^{−y}q(y) with q = 1 + 9y²/2, 1 + 3y/2, 1 + 3y/2 and 1. Each q is at least 1, so βK < 1 for every r > 0 in every sector. The wall eigenvalues 1 − βK lie in (0, 2.58]. The solution of the single-eigenvalue theory satisfies the wall of the whole Riemann block, although only one eigenvalue was imposed.
 
-    βK = 1 − e^{−y} q(y),     q = 1 + 9y²/2,   1 + 3y/2,   1 + 3y/2,   1.
+One test of this reading is available: #102 reports from arXiv:2602.13694 that the full theory corrects Schwarzschild at order r⁻⁴, and the repaired wall gives f = 1 − 2M/r + 2βM²/r⁴. Comparing the coefficients needs the paper's text.
 
-Each q is at least 1, so βK < 1 for every r > 0 and in every sector, with equality only at the centre. The wall eigenvalues 1 − βK lie in (0, 2.58]. So the solution of the single-eigenvalue theory satisfies the wall of the whole Riemann block, although only one eigenvalue was imposed.
-
-The quasi-topological theory can then be read as the second-order relative of the Riemann block: it keeps one eigenvalue and has no extra modes. This is a reading, not a derivation. One test is available: #102 reports from arXiv:2602.13694 that the full theory corrects Schwarzschild at order r⁻⁴, and the repaired wall gives f = 1 − 2M/r + 2βM²/r⁴. Comparing the two coefficients needs the paper's text.
-
-**With rotation the wall shrinks to a ring (CHECKED on the Kerr background).** On Kerr the eigenvalues are (2z, −z, −z) and conjugates with z = M/(r − ia cos ϑ)³ (#103, 1.13). The eigenvalue 1 − ρ₀³/(r − ia cos ϑ)³, with ρ₀³ = 2βM in the pair-sum normalisation, vanishes for r > 0 only at r = ρ₀ on the equator. For a = 0 the zero set is a sphere. For any a ≠ 0 it is a ring, and the eigenvalue winds once in the complex plane around it.
-
-Three consequences for a rotating version of the repaired wall, the item both PRs list as open:
+**With rotation the wall shrinks to a ring (CHECKED on the Kerr background).** On Kerr the eigenvalues are (2z, −z, −z) and conjugates with z = M/(r − ia cos ϑ)³. The eigenvalue 1 − ρ₀³/(r − ia cos ϑ)³, with ρ₀³ = 2βM in the pair-sum normalisation, vanishes for r > 0 only at r = ρ₀ on the equator. For a = 0 the zero set is a sphere. For any a ≠ 0 it is a ring, and the eigenvalue winds once in the complex plane around it.
 
 - A wall built from eigenvalues of the Riemann block encloses nothing once a ≠ 0. The determinant of the block is a product of conjugate pairs. It is never negative and vanishes only on rings.
-- #103 says positivity "already fails" on Kerr because the eigenvalues are not real. The domain condition stated in #102, that no eigenvalue lies on (−∞, 0], is the right one. Kerr meets it except on surfaces of measure zero: the equatorial disc r < ρ₀ for the first eigenvalue, and cones near the ring for the other pair (HAND). The trace of the logarithm is real and continuous across them.
-- A rotating wall needs a real invariant that sees the mass. Mass inflation shows up in the boost-invariant Coulomb part of the curvature, which is why ψ sees it although #102 Theorem 4 shows that Ricci eigenvalues miss the blueshift. The modulus of the complex Coulomb scalar is the natural candidate. Nothing here tests it.
+- The domain condition stated in #102, that no eigenvalue lies on (−∞, 0], is the right one. Kerr meets it except on surfaces of measure zero: the equatorial disc r < ρ₀ for the first eigenvalue, and cones near the ring for the other pair (HAND). The trace of the logarithm is real and continuous across them.
+- This complements `ROTATION.md`, and concerns a different object. There the first-order rotating metric is A = −aψ dt, the Newman–Janis form, built from the real function ψ that enters the field equation. Here the object is the curvature eigenvalue on which a wall would be imposed. It acquires an imaginary part already at first order in a, the gravitomagnetic part of the curvature, so the sphere becomes a ring as soon as a ≠ 0. A wall imposed on eigenvalues therefore fails for a reason independent of the wave cone, and at lower order in the spin.
 
-## 3. Can a logarithmic wall be both healthy and active?
+## 4. Can a logarithmic wall be both healthy and active?
 
-Both PRs find a growing spin-2 mode, and #103 asks whether other block weights would remove it.
+### 4.1 Block weights (CHECKED, KNOWN)
 
-### 3.1 No positive weights remove it (CHECKED)
-
-Give the scalar, Ricci and Riemann blocks weights w₀, w₁, w₂ and put A = w₀ + w₁ + w₂. About flat space
+With weights w₀, w₁, w₂ on the scalar, Ricci and Riemann blocks and A = w₀ + w₁ + w₂,
 
     m₂² = −2A / (β(w₁ + 4w₂)),     m₀² = A / (β(3w₀ + w₁ + w₂)).
 
-The weights (0,1,0) and (1,1,1) give the four masses of #103 Theorem 1.14, which agree with Pereira's. For non-negative weights the spin-2 mass squared is negative whenever that mode exists. It is absent only on w₁ + 4w₂ = 0, which for non-negative weights means w₁ = w₂ = 0.
+This is the formula #103 and gravity #41 now give, and they credit Pereira and Gohar for the statement that non-negative weights cannot remove the spin-2 mode. I derived it before reading their update, by the momentum-space Hessian in the gauge h₀μ = 0 with eight weight triples. It is a third independent confirmation and nothing more.
 
-This is the old problem of determinant actions in the metric formalism (Deser and Gibbons, for Born–Infeld gravity) and of quadratic gravity (Stelle).
-
-### 3.2 Three healthy alternatives (CHECKED, KNOWN)
+### 4.2 Three healthy alternatives (CHECKED, KNOWN)
 
 | Construction | Extra modes | Does the wall act in vacuum? |
 |---|---|---|
 | Metric formalism, Ricci or Riemann block | growing spin-2 mode | Ricci: not on the branch connected to general relativity (#102 Theorem 1, Corollary 1.2). Riemann: yes |
 | Scalar block alone: f(R) = −ln(1 − βR)/β | one scalar, m₀² = 1/(3β) > 0 | no, since R = 0 on Kerr |
 | Palatini form of the 4×4 model | none | no, anywhere |
-| Quasi-topological h(ψ) | none in the spherical sector | yes |
+| Lovelock-type h(ψ), including the Horndeski action of `ROTATION.md` | none in the spherical sector; twist modes break where σ > 1/3 | yes |
 
-*Scalar block.* On the domain βR < 1, f′ = 1/(1 − βR) > 0 and f″ > 0, which are the standard conditions for an f(R) model to have no ghost and no tachyon. The effective coupling is G/f′ = G(1 − βR), so gravity switches off linearly at the wall.
+*Scalar block.* gravity #41 notes that this is the only non-negative escape, at quadratic order. The full nonlinear statement is that on the domain βR < 1, f′ = 1/(1 − βR) > 0 and f″ > 0, the standard conditions for an f(R) model to have no ghost and no tachyon. The effective coupling is G/f′ = G(1 − βR).
 
 *Palatini form (HAND, CHECKED).* Let the connection be independent, as in Eddington-inspired Born–Infeld gravity. The connection is then the Levi-Civita connection of
 
     q = G̃ / √det(G̃g⁻¹),     G̃ = g + αM − βRic,
 
-so **the matter-induced metric of the transcript is the connection metric, up to a conformal factor**. For m = 0 the metric equation is X(I + X)⁻¹ = cI, which forces X = ξI with ξ constant. Then q is a constant multiple of g, and the equations are those of general relativity with a massless scalar and a cosmological constant. This holds for every solution. The Palatini form removes the growing mode and the mechanism together.
+so **the matter-induced metric of the transcript is the connection metric, up to a conformal factor**. For m = 0 the metric equation is X(I + X)⁻¹ = cI, which forces X = ξI with ξ constant. Then q is a constant multiple of g, and the equations are those of general relativity with a massless scalar and a cosmological constant, for every solution. The Palatini form removes the growing mode and the mechanism together.
 
-**In all four rows the effective coupling is the wall function itself.** It is H = (I + X)⁻¹ in the 4×4 model, 1/f′ = 1 − βR in the scalar block and 1/h′ = W in the repaired wall. A logarithmic action is a theory in which gravity switches off at a limiting curvature. That idea is due to Markov and Mukhanov, and the scale-dependent coupling of asymptotic safety is a current version of it.
+**In every row the effective coupling is the wall function itself.** It is H = (I + X)⁻¹ in the 4×4 model, 1/f′ = 1 − βR in the scalar block, 1/h′ = W in the repaired wall and 1/G₄ = W in the Horndeski action of `ROTATION.md`. A logarithmic action is a theory in which gravity switches off at a limiting curvature. That idea is due to Markov and Mukhanov, and the scale-dependent coupling of asymptotic safety is a current version of it.
 
-### 3.3 A second de Sitter vacuum, on top of a hill (CHECKED)
+### 4.3 A second de Sitter vacuum, on top of a hill (CHECKED)
 
-#103 Theorem 1.6 gives Λ as a function of λ on the branch Ric = λg. That function is not one-to-one. It rises to its maximum (2 ln 2 − 1)/β at βλ = 1/2 and falls to −∞ at the wall. For Λ = 0 there is a second vacuum,
+The function Λ(λ) of #103 Theorem 1.6 and gravity #41 Theorem 2.2 is not one-to-one. It rises to its maximum (2 ln 2 − 1)/β at βλ = 1/2 and falls to −∞ at the wall. For Λ = 0 there is a second vacuum,
 
     Ric = λ*g,     βλ* = 0.7153,     W = 0.2847 I.
 
-This answers part of the first open item of #102 section 7. The vacuum is not a power series in β, so Corollary 1.2 does not exclude it, and every Einstein space with this λ is an exact solution.
+It is not a power series in β, so #102 Corollary 1.2 does not exclude it, and every Einstein space with this λ is an exact solution. This answers part of the first open item of #102 `THEOREM.md` section 7.
 
 It does not give the de Sitter core the transcript wanted. Linearising the lapse constraint about de Sitter gives a scalar mode obeying δ̈ + 3Hδ̇ + m²δ = 0 with
 
     m² = (1 − 2βλ)/β   (Ricci block),     m² = (1 − 2βR)/(3β)   (scalar block).
 
-Both reduce to the flat-space scalar masses at zero curvature. Both vanish where the two vacua merge, and both are negative on the second vacuum. For the scalar block the second vacuum is exactly the maximum of the scalaron potential (e^χ − 1 − χ)e^{−2χ}/2β, which falls to zero on one side at flat space and on the other at the wall, χ → ∞. The spin-2 mode remains on this branch, with m₂² = −2(1 − βλ)/β (HAND).
+Both reduce to the flat-space scalar masses at zero curvature, vanish where the two vacua merge, and are negative on the second vacuum. For the scalar block the second vacuum is exactly the maximum of the scalaron potential (e^χ − 1 − χ)e^{−2χ}/2β, which falls to zero at flat space on one side and at the wall on the other. The spin-2 mode remains on this branch, with m₂² = −2(1 − βλ)/β (HAND).
 
-## 4. A divergence or an action
+gravity #41 lists the nonlinear endpoint of the tachyonic branch as not given. This does not supply it, since the hill is in the scalar sector, but it identifies the two states between which the scalar sector can roll.
 
-#103 proves that the transcript's printed action is, on shell, a true divergence, Tr Y − n − ln det Y, and that a divergence cannot begin with the Einstein–Hilbert term (Theorems 1.3 and 1.4).
+## 5. A divergence or an action
+
+#103 and gravity #41 show that the transcript's printed action is, on shell, a true divergence, Tr Y − n − ln det Y, and that a divergence cannot begin with the Einstein–Hilbert term.
 
 **The same split in the literature (KNOWN).** Jacobson's entanglement equilibrium, and the holographic derivations by Lashkari, Van Raamsdonk, Faulkner and co-authors, obtain the Einstein equation from the vanishing of the linear term of a relative entropy, the first law of entanglement. The quadratic remainder is Fisher information, which equals canonical energy. So the Einstein–Hilbert term is the linear term that a divergence must lack, and the divergence proper begins at ½Tr X².
 
-**What the printed action is (HAND).** To leading order ½Tr X² is the squared norm of the trace-reversed Einstein equations, X = (αM − βRic)g⁻¹, in the affine-invariant metric on symmetric matrices. Its zeros are exactly the solutions of general relativity with the scalar field. For m = 0 the same set is stationary for the repaired action, by #102 Theorem 1. The two readings share the sector X = 0 and differ everywhere else.
+**What the printed action is (HAND).** To leading order ½Tr X² is the squared norm of the trace-reversed Einstein equations in the affine-invariant metric on symmetric matrices. Its zeros are exactly the solutions of general relativity with the scalar field. For m = 0 the same set is stationary for the repaired action, by #102 Theorem 1. The two readings share the sector X = 0 and differ everywhere else.
 
-**In Lorentzian signature the divergence is not bounded below (CHECKED).** Along #103's determinant-one path of rotations, Tr Y − 2 − ln det Y = 2 cos p − 2 ≤ 0. The property that makes it a divergence, a minimum at Y = I, holds in Riemannian signature only. This joins Theorems 1.3 and 1.9 of #103: the equilibrium reading fails on signature even before dynamics is considered.
+**In Lorentzian signature the divergence is not bounded below (CHECKED).** Along the determinant-one path of rotations in #103 Theorem 1.9, Tr Y − 2 − ln det Y = 2 cos p − 2 ≤ 0. The property that makes it a divergence holds in Riemannian signature only.
 
-## 5. The finite-resolution identities
+## 6. The finite-resolution identities
 
-These results of #103 Part 3 are classical cases of identities in active use. The connections may help place the planned paper.
+### 6.1 A sharper error bound (HAND, CHECKED)
 
-| Result in #103 | Known as | Open question it touches |
+#103 section 3.1 and physics0 #25 Theorem 2.1 bound the one-step error of the coarse law by the hidden entropy,
+
+    ‖Rμ‖₁ ≤ √(2 D(μ‖Πμ)),     R = πΦ − Φ_macro π.
+
+physics0 #25 shows that the constant is sharp. The divergence can still be replaced by a smaller one. Let P be the partition and P ∨ Φ⁻¹P its one-step refinement, with cells B_i ∩ Φ⁻¹B_j, and let Π_∨ average over those cells. The block masses after one step depend on μ only through the masses of these cells, so
+
+    Rμ = πΦ(Π_∨μ − Πμ),     ‖Rμ‖₁ ≤ √(2 D(Π_∨μ‖Πμ)).
+
+By the chain rule (physics0 #25 Theorem 1.2), D(μ‖Πμ) = D(μ‖Π_∨μ) + D(Π_∨μ‖Πμ), so the new bound is never worse, and the part of the hidden entropy below the refinement does not count. On 300 random cases the two exact statements hold in rational arithmetic, and the refined divergence is on average 0.45 of the full one.
+
+Two consequences.
+
+- For a point mass, the full bound uses ln|block|. The refined one uses ln(|B_i|/|B_i ∩ Φ⁻¹B_j|), which is zero when the block maps into a single block. The coarse law is then exact although all the entropy is hidden.
+- Over t steps the error depends only on the refinement P ∨ Φ⁻¹P ∨ … ∨ Φ^{−t}P. These are the partitions whose entropy rate defines the Kolmogorov–Sinai entropy. So the growth of the coarse error is controlled by the same object as the dynamical entropy in section 6 of physics0 #25 (OPEN: the t-step statement is not checked here).
+
+This is the approximate form of strong lumpability for Markov chains, and it bears on the open problem of error bounds for Mori–Zwanzig closures in reduced models.
+
+### 6.2 Where the other identities sit (KNOWN)
+
+| Result | Known as | Open question it touches |
 |---|---|---|
-| 3.1: H(Πμ) − H(μ) = D(μ‖Πμ), and the chain rule | Observational entropy (Šafránek, Deutsch, Aguirre); relative entropy of coherence and of asymmetry, which are the quantum versions with Π a conditional expectation | Second-law statements for isolated quantum systems |
-| 3.1 bridge: coarse error ≤ √(2D) | Approximate lumpability of Markov chains; information closure | Error bounds for Mori–Zwanzig closures in reduced models; when a coarse description is autonomous |
-| 3.2: memory identity | Discrete-time Mori–Zwanzig, as in data-driven Koopman learning | The same |
-| 3.2: no arrow without an initial condition | Loschmidt and Zermelo; the Past Hypothesis | None new |
-| 3.3: gradient flows do not oscillate | GENERIC and metriplectic dynamics | Whether gravity can be an entropic force and conservative (Visser; Carney and co-authors) |
-| 3.4: squarefree flow | B-free systems (Sarnak, Peckner) | None new |
+| H(Πμ) − H(μ) = D(μ‖Πμ), and the chain rule | Observational entropy (Šafránek, Deutsch, Aguirre); relative entropy of coherence and of asymmetry, the quantum versions with Π a conditional expectation | Second-law statements for isolated quantum systems |
+| Memory identity | Discrete-time Mori–Zwanzig, as in data-driven Koopman learning | Closures for reduced models |
+| No arrow without an initial condition | Loschmidt and Zermelo; the Past Hypothesis | None new |
+| Gradient flows do not oscillate | GENERIC and metriplectic dynamics | Whether gravity can be an entropic force and conservative (Visser; Carney and co-authors) |
+| Squarefree flow | B-free systems (Sarnak, Peckner) | None new |
 | Double-slit routes | Sorkin's third-order interference and its tests | Signalling in nonlinear extensions |
 
-The bound in the second row is the item most likely to be useful outside this study. As stated, its cumulative form stops being informative once the hidden entropy is of order one. A sharper version would use only the part of μ − Πμ that the dynamics moves between blocks.
+The gradient-flow result bears on the transcript's starting point. An equilibrium principle with a positive operator cannot give orbits; the reversible part is an input. That is the content of the long-running objection to entropic gravity.
 
-Theorem 3.3 also bears on the transcript's starting point. An equilibrium principle with a positive operator cannot give orbits; the reversible part is an input. This is the content of the long-running objection to entropic gravity, and #103's result is a clean finite-dimensional form of it.
+## 7. The vortex theorems
 
-## 6. The vortex theorems
+- **#103 Theorem 3.5 and physics0 #25 Theorem 6.1 are Wallstrom's objection.** The Madelung equations hold for any winding, and integer circulation is a separate condition. Wallstrom raised this in 1994 against deriving the Schrödinger equation from hydrodynamic or stochastic mechanics, and it is still the standard test for such programmes.
+- **#102 Theorem 3 and #103 Theorem 2.1 match the interior of hairy black holes.** Brihaye, Herdeiro and Radu argue that Kerr black holes with synchronised hair have no regular inner horizon, for the reason given in both packages: synchronisation cannot hold at both horizons.
+- The Newtonian limit of the transcript's system is the Schrödinger–Poisson system of fuzzy dark matter, where quantised vortex lines with empty cores are studied (Hui and co-authors). That is where the vortex ideas have observational content.
 
-- **#103 Theorem 3.5 is Wallstrom's objection.** The Madelung equations hold for any winding, and integer circulation is a separate condition. Wallstrom raised this in 1994 against deriving the Schrödinger equation from hydrodynamic or stochastic mechanics, and it is still the standard test for such programmes. The half-integer solution in #103 is of the kind he used.
-- **#102 Theorem 3 and #103 Theorem 2.1 match the interior of hairy black holes.** Brihaye, Herdeiro and Radu argue that Kerr black holes with synchronised hair have no regular inner horizon, for the reason given in both PRs: synchronisation cannot hold at both horizons. Both PRs should cite it.
-- The Newtonian limit of the transcript's system is the Schrödinger–Poisson system of fuzzy dark matter, where quantised vortex lines with empty cores are studied (Hui and co-authors). That is where the vortex ideas have observational content. The black-hole interior is not.
+## 8. What to do next, in order of expected value
 
-## 7. What to do next, in order of expected value
+1. **Test (∗) of `ROTATION.md` in a non-polynomial four-dimensional theory.** Both negative results on rotation rest on the Lovelock-type form of the twist-mode action. If a non-polynomial theory has a different angular coupling, the interval 1/3 < σ < P of section 2.5 may close. This is the one place where the tamed inner horizon could still survive.
+2. **A scattering matter model in spherical symmetry.** The dust energy diverges at the Cauchy horizon while the geometry stays smooth. A scalar field in the same reduced system would show whether the decay of the coupling survives backscatter.
+3. **De Sitter version of section 2.4.** Add a cosmological constant to the repaired wall and compute the decay rate of perturbations and κ₋. This asks whether the bounded window γ/κ₋ < 1/2 is reached.
+4. **Extend #102's spherical theorem** to exponential tails, to soft walls (section 2.5) and to rays that start below r₋. The numerics say all three hold.
+5. **The t-step form of the refined bound** (section 6.1), and its quantum version with Π a conditional expectation.
+6. **The r⁻⁴ coefficient** against arXiv:2602.13694 (section 3).
 
-1. **De Sitter version of section 1.4.** Add a cosmological constant to the repaired wall and compute the decay rate of perturbations and κ₋ for the static solution. This asks whether the bounded window γ/κ₋ < 1/2 is reached, and connects the model to the existing literature on strong cosmic censorship.
-2. **A scattering matter model.** The dust energy diverges at the Cauchy horizon while the geometry stays smooth. A scalar field in the same reduced system would show whether the decay of the coupling survives backscatter.
-3. **Rotation through a real invariant** (section 2), tested first in the slow-rotation expansion of a four-dimensional non-polynomial theory. The ring result rules out eigenvalue walls.
-4. **The r⁻⁴ coefficient** against arXiv:2602.13694 (section 2).
-5. **Extend #102's theorem** to exponential tails and to rays that start below r₋ (sections 1.4 and 1.5). The numerics say both hold.
-6. **Sharpen the closure bound** of #103 section 3.1 (section 5).
-
-## 8. Reproduction, sources and limits
+## 9. Reproduction, sources and limits
 
 ```bash
 python3 -m pip install "sympy==1.14.0" numpy
-python3 -I -B check_connections.py      # about 10 s, 19 checks
-python3 -I -B regularity_ladder.py      # about 2 min on 4 cores
+python3 -I -B check_connections.py      # about 15 s, 25 checks
+python3 -I -B regularity_ladder.py      # about 2 min on 4 cores, three tests
 ```
 
-`regularity_ladder.py` uses the integration scheme of `inner_horizon.py` from PR #102 with a different wall function and flux law. The files here do not depend on the other two branches.
+`regularity_ladder.py` uses the integration scheme of `inner_horizon.py` from continuum #102 with other wall functions and flux laws. The files here do not depend on the other branches, and no path collides with them.
 
 **Limits.**
 
-- Sections 1.3 and 1.4 are numerical, at one value of β and one resolution, on the last outgoing ray. The Hölder statement in 1.3 and the reading in 1.5 are derived from #102's estimates and inherit their status.
-- Section 1.4 is outside the hypotheses of #102's theorem.
-- The spin-2 mass on the second vacuum (3.3) and the Palatini reduction for m ≠ 0 are not machine-checked. For m ≠ 0 the Palatini metric equation still forces X to be a multiple of the identity, now depending on the density, which suggests general relativity with a modified scalar potential.
-- The rotating statement in section 2 is about the Kerr background, which is not a solution of the three-block theory.
+- Sections 2.3 to 2.5 are numerical, at one set of parameters and one resolution, on the last outgoing ray. The Hölder statement in 2.3 and the reading in 2.6 are derived from #102's estimates and inherit their status.
+- Sections 2.4 and 2.5 are outside the hypotheses of #102's theorem. In 2.5 the charge is added by analogy with #102's general relativity run, assuming a minimally coupled Maxwell field.
+- The spin-2 mass on the second vacuum (4.3) and the Palatini reduction for m ≠ 0 are not machine-checked. For m ≠ 0 the Palatini metric equation still forces X to be a multiple of the identity, now depending on the density, which suggests general relativity with a modified scalar potential.
+- The rotating statement in section 3 is about the Kerr background, which is not a solution of the three-block theory.
+- The refined bound of section 6.1 is checked for one step.
 
 **Sources.** arXiv was not reachable from this environment. The first group was confirmed on 2026-12-29 through search summaries of abstracts. The second group is cited from memory and was not re-read. All of them need checking against the text before publication.
 
@@ -263,12 +301,15 @@ Confirmed through search summaries:
 - Brihaye, Herdeiro, Radu, *Inside black holes with synchronized hair*, [arXiv:1605.08901](https://arxiv.org/abs/1605.08901)
 - Cardoso et al., *Quasinormal modes and strong cosmic censorship*, [arXiv:1711.10502](https://arxiv.org/abs/1711.10502)
 
+Cited by the other packages and not checked here: Gohar, [arXiv:2610.19106](https://arxiv.org/abs/2610.19106); Fernandes, [arXiv:2504.07692](https://arxiv.org/abs/2504.07692); Takahashi and Soda, [arXiv:1008.1385](https://arxiv.org/abs/1008.1385); Peng, Tao, Zhu, Cai, [arXiv:2611.06460](https://arxiv.org/abs/2611.06460).
+
 From memory:
 
 - Deser and Gibbons (1998) on Born–Infeld–Einstein actions; Bañados and Ferreira (2010) on Eddington-inspired Born–Infeld gravity; Stelle (1977) on quadratic gravity
 - Markov and Mukhanov (1985) on a limiting curvature from a vanishing coupling
-- Poisson and Israel (1990) and Ori (1991) on mass inflation; Christodoulou's formulation of strong cosmic censorship; Dafermos, and Luk and Oh, on the spherical models
+- Poisson and Israel (1990) and Ori (1991) on mass inflation; Christodoulou's formulation of strong cosmic censorship
 - Jacobson (1995, 2015); Lashkari, McDermott, Van Raamsdonk (2013); Faulkner et al. (2013); Lashkari and Van Raamsdonk (2015)
 - Šafránek, Deutsch, Aguirre (2019) on observational entropy; Baumgratz, Cramer, Plenio (2014) on coherence
+- Kemeny and Snell on lumpable Markov chains
 - Grmela and Öttinger (1997) on GENERIC; Visser (2011) on conservative entropic forces; Carney et al. (2025) on entropic forces in quantum mechanics
 - Wallstrom (1994); Sorkin (1994); Hui et al. (2021) on vortices in light dark matter
