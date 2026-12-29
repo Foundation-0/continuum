@@ -1,4 +1,4 @@
-"""Four tests of the saturation criterion of PR #102 on inputs that PR did not try (numpy, about 2 min on 4 cores).
+"""Five tests of the saturation criterion of PR #102 on inputs that PR did not try (numpy, about 2 min on 4 cores).
 
 Field equation h(psi) = H with H = 2M/r^3, written through the saturation curve psi(H) and the
 coupling w = d psi/dH = 1/h'. The integration scheme is the one of inner_horizon.py in PR #102
@@ -24,6 +24,12 @@ which tends to sigma <= 1/3 as the mass grows. The column below evaluates it at 
 Test 4, cosmological constant. Logarithmic wall with H = 2M/r^3 + Lambda/3 and exponential tails, which
 is what a black hole in de Sitter space has. Lambda shifts H by a constant, so the predictions of
 Test 2 should hold unchanged, with kappa and r_- of the new static solution.
+
+Test 5, steady flux. Logarithmic wall with L constant in v, the limit g -> 0 of Test 2. A quantum flux
+that behaves like C/V^2 at the Cauchy horizon is constant in v, so this is a classical stand-in for it,
+for C > 0 only.
+    Prediction: M_v -> mu0 whatever L is, the blueshift factor a = dv/(2 dV) saturates at mu0/L,
+    and W and R_VV both decay at the rate c kappa.
 
     python3 -I -B regularity_ladder.py
 """
@@ -79,6 +85,9 @@ def run(task):
     if law == "power":
         ingoing = lambda v: v**-param
         first = lambda v: MASS - v ** (1 - param) / (param - 1)
+    elif law == "steady":
+        ingoing = lambda v: param + 0.0 * v
+        first = lambda v: MASS + param * (v - V_START)
     else:
         rate = param * kappa
         ingoing = lambda v: 0.05 * np.exp(-rate * v)
@@ -150,6 +159,7 @@ def main():
     tasks += [(("soft", sigma), "power", power, 0.05, 600.0) for sigma in sigmas]
     cosmological = 0.1
     tasks += [(("ds", cosmological), "exp", g, 0.04, 200.0) for g in (0.35, 0.65)]
+    tasks += [("log", "steady", flux, 0.04, 200.0) for flux in (1e-5, 1e-4)]
     with ProcessPoolExecutor() as pool:
         results = list(pool.map(run, tasks))
     ok = True
@@ -202,7 +212,7 @@ def main():
 
     print(f"\nTest 4: logarithmic wall with Lambda = {cosmological:g}, L = 0.05 exp(-g kappa v). Rates in units of kappa.")
     print(f"{'g':>5} {'r_-':>8} {'kappa':>8} {'M_v/mu0':>9} {'pred.':>7} {'dlnW/dv':>9} {'pred.':>8} {'dlnR_VV/dv':>11} {'pred.':>8}  R_VV")
-    for kind, law, g, r_minus, kappa, mu0, rows in results[15:]:
+    for kind, law, g, r_minus, kappa, mu0, rows in results[15:17]:
         a, b = rows[-2], rows[-1]
         c = (r_minus / b[3]) ** 3
         w_rate = (b[5] - a[5]) / (b[0] - a[0]) / kappa
@@ -213,6 +223,19 @@ def main():
         verdict = "bounded" if t_rate < 0 else "diverges"
         print(f"{g:>5.2f} {r_minus:>8.4f} {kappa:>8.4f} {b[2] / mu0:>9.4f} {pred[0]:>7.4f} {w_rate:>9.4f} {pred[1]:>8.4f} "
               f"{t_rate:>11.4f} {pred[2]:>8.4f}  {verdict}")
+
+    print("\nTest 5: logarithmic wall, steady flux L. Rates in units of kappa.")
+    print(f"{'L':>7} {'M_v/mu0':>9} {'pred.':>6} {'change of a':>12} {'dlnW/dv':>9} {'pred.':>8} {'dlnR_VV/dv':>11}")
+    for kind, law, flux, r_minus, kappa, mu0, rows in results[17:]:
+        a, b = rows[-2], rows[-1]
+        c = (r_minus / b[3]) ** 3
+        w_rate = (b[5] - a[5]) / (b[0] - a[0]) / kappa
+        t_rate = (b[4] - a[4]) / (b[0] - a[0]) / kappa
+        drift = b[2] / a[2] - 1  # a = M_v / L, so this is the change of the blueshift factor over the last interval
+        tolerance = 300 * flux  # the mass on the first ray grows by 188 L, which moves kappa and r_- a little
+        ok &= abs(b[2] / mu0 - 1) < tolerance and abs(drift) < tolerance / 5
+        ok &= abs(w_rate + c) < tolerance and abs(t_rate - w_rate) < 1e-3 and all(row[6] < 2e-2 for row in rows)
+        print(f"{flux:>7.0e} {b[2] / mu0:>9.4f} {1:>6.0f} {drift:>12.1e} {w_rate:>9.4f} {-c:>8.4f} {t_rate:>11.4f}")
 
     print("\nPASS" if ok else "\nFAIL")
     return 0 if ok else 1
