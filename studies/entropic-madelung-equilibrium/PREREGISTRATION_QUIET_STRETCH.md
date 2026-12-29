@@ -76,3 +76,11 @@ The third bounce. The contraction after phase 2 starts from a much larger interi
 - part D was false in most cases that reached phase 2.
 
 The questions, limits and predictions above stay as registered.
+
+### 2026-12-29T23:05Z: after the counting runs
+
+Results: [QUIET_STRETCH.md](QUIET_STRETCH.md). Three things differ from what is written above.
+
+- **A step limit.** Runs also stop after 108·(points)/(Courant number) steps. I did not declare this before the runs. It can only make a case count for less.
+- **A correction.** The entry above says that part B held wherever the trial runs could be trusted. That was wrong: I had compared values on single slices, not the largest values in between. In (0.5, 100) with ε = 10⁻² the trial runs already went above the earlier maximum.
+- **Sampling.** The largest values between phases 1 and 1.9 are now taken at every third step instead of every tenth, because the coarser grids missed a sharp peak by 2.4%. This changes no verdict.

@@ -13,7 +13,7 @@
 | **C.** The same through two bounces | false for some case with ε = 0.1 | **True** for all nine (COMPUTED). **My prediction was wrong** |
 | **D.** The twist levels off below half of the shear energy | false | **False**, as predicted. By phase 1.9 it has reached 0.70, 0.81 and 0.86 in three cases (COMPUTED) |
 
-**What this does not show.** The very large linear growth, 2.4·10⁵ for (0.9, 30), comes later than these runs end (section 4). It is a calculation for one family of deformations, not a proof. After the second bounce the waves become too sharp for my grids in eight of the nine cases, so what follows is open (section 4). And a bounded curvature on each slice does not remove the limits already known for this interior: without radiation it is still incomplete in the sense of Theorem 8.
+**What this does not show.** The very large linear growth, 2.4·10⁵ for (0.9, 30), comes later than these runs end (section 4). It is a calculation for one family of deformations, not a proof. After the second bounce the waves become too sharp for these grids in eight of the nine cases. A better method follows them much further: [QUIET_STRETCH.md](QUIET_STRETCH.md). And a bounded curvature on each slice does not remove the limits already known for this interior: without radiation it is still incomplete in the sense of Theorem 8.
 
 ## 1. Setup
 
@@ -89,7 +89,7 @@ A phase counts as reached if two runs with different grids agree to 5% and their
 | (0.5, 100) | 1.9999 | 1.999 | 1.997 |
 | (0.2, 300) | **2** (the end) | 1.9985 | 1.98 |
 
-This is closer to the end in phase than in time. In the one complete case, the last 0.0005 of phase takes 181 of the 209 units of proper time at the equator. The curvature is small there: |Ric₃| ≤ 0.15 since phase 1.999. In the case (0.2, 300) with ε = 10⁻², σ² near the poles was rising again, from 0.24 to 0.80, when resolution was lost. **Whether the curvature stays bounded in this stretch, and in a third bounce, is open.** A better method for this stretch is registered in [PREREGISTRATION_QUIET_STRETCH.md](PREREGISTRATION_QUIET_STRETCH.md).
+This is closer to the end in phase than in time. In the one complete case, the last 0.0005 of phase takes 181 of the 209 units of proper time at the equator. The curvature is small there: |Ric₃| ≤ 0.15 since phase 1.999. In the case (0.2, 300) with ε = 10⁻², σ² near the poles was rising again, from 0.24 to 0.80, when resolution was lost. **A better method now covers this stretch: [QUIET_STRETCH.md](QUIET_STRETCH.md).** The curvature does not run away there, as far as each case can be followed. The third bounce is open.
 
 ## 5. Checks
 

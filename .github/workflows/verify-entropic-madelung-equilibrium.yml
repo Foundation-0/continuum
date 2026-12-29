@@ -109,3 +109,7 @@ jobs:
       - name: Check that the charged interior survives a deformation
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_deformed_charge.py
+
+      - name: Check the quiet stretch after the second bounce
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_quiet_stretch.py
