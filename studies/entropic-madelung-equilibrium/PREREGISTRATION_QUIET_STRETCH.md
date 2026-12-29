@@ -50,4 +50,29 @@ The third bounce. The contraction after phase 2 starts from a much larger interi
 
 ## Changes
 
-None yet.
+### 2026-12-29T21:32Z: a different method, before the counting runs
+
+**What changed.** The full equations can be followed much further than I expected, so the approximation is not needed. The registered handover to general relativity, the conformal coordinates and the search for slices are dropped.
+
+- The full equations are solved on the same slices as in `verify_deformed_charge.py`, up to phase 2, with the wall in place.
+- Time is counted from phase 2, so that phases like 2 − 10⁻¹⁰ are exact in the computer.
+- The solver is new: 8th-order differences on equally spaced points, which the shift carries to where they are needed. Nothing is interpolated.
+- The shortest waves on the grid are filtered at every step.
+- **Smoothness at the poles is imposed** at every step in the first few points: no cone, and equal shear in all directions across the axis. This is not a correction by the constraints, but it is a correction, so I declare it.
+
+**Rules that replace the two handover phases.**
+
+- Each case is run on 400, 560 and 800 points, plus one run on 560 points with smaller time steps and a different rule for moving the points.
+- σ², |Ric₃|, the energy of light, the magnetic part and the twist share are compared slice by slice at phases 2 − 10⁻ᵏ and at the end. A phase counts as reached if, there and at all earlier phases of the list, the runs on 560 and 800 points agree to 5%, and so do the two runs on 560 points.
+- A case that does not reach phase 2 counts for parts B and C only up to the phase it reached, and not at all for part D.
+- For part A the comparison is with `verify_deformed_charge.py`, slice by slice at the phases listed in section 4 of `DEFORMED_CHARGE.md`.
+- An independent check: once the wall is negligible, W = α√η obeys the flat wave equation. This makes the largest value of W and its partner a constant, which no equation of the solver knows about. Its drift is reported.
+
+**What I have already seen.** Many trial runs of all nine cases while building the solver, so the counting runs confirm rather than test. In the trial runs:
+
+- five cases reached phase 2: the three with ε = 10⁻⁴, and (0.5, 100) and (0.2, 300) with ε = 10⁻². The case (0.9, 30) with ε = 10⁻² came to 2 − 10⁻¹⁸, and the three cases with ε = 0.1 stopped between 2 − 10⁻¹¹ and 2 − 10⁻¹⁶;
+- part B held wherever the runs could be trusted;
+- **part C held in all nine cases, so my prediction "false for some (0.2, 300)" looks wrong;**
+- part D was false in most cases that reached phase 2.
+
+The questions, limits and predictions above stay as registered.
