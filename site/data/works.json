@@ -3742,6 +3742,7 @@
    "ci": true,
    "limits": [
     "The Dirac no-hovering theorem ignores the wave's own gravity in the spinning case.",
+    "The no-hovering theorem needs a wave that is smooth at the horizon. For a hole spinning at the maximum rate, an audit found an exact steady state that is not smooth there.",
     "The torsion result covers round charged holes near the start of the inner horizon, with streams treated as averages.",
     "Nothing here derives the electron's mass, charge or spin.",
     "The proofs are written by hand and not peer reviewed. The main Dirac facts were already known."
@@ -3765,8 +3766,8 @@
    "title": "Limit the clock, and a charged black hole bounces inside",
    "formal": "A wall on the clock instead of on the curvature",
    "hook": "Every wall around the inner horizon failed. This one makes sure an inner horizon never forms, and its ripples stay healthy.",
-   "first": "Inside a black hole, space and time trade places. The centre is no longer a place you could avoid. It is a moment that is coming, and space around you narrows like a tunnel until it arrives. Earlier walls limited how sharply space can bend, and that made ripples explode. This study limits something else: how fast space may shrink from one tick of a clock to the next. Squeeze a charged black hole and its electric field stores more and more energy, faster than anything else in the balance. With the shrinking speed limited, that energy has nowhere to go, so the tunnel stops narrowing, bounces and opens again. The clock carries no waves of its own, so the only ripples are those of gravity and light, and they stay healthy through the bounce. Spin does the same job in a five-dimensional model that can be solved exactly. For real spinning black holes there is only an estimate so far.",
-   "result": "With charge Q and wall strength E_c, the width of space inside never drops below r_min, where r_min² = (√(1 + 2E_cQ²) − 1)/E_c, and curvature stays bounded. For mass 1, Q = 0.9 and E_c = 30 the smallest width is 0.618 against a floor of 0.449. With no charge and no spin the interior still ends in a singularity, at time 1.41 for E_c = 1000. All four waves have positive kinetic energy, and long twist waves grow by up to 230 times in the runs. A steady stream of negative energy destroys the solution.",
+   "first": "Inside a black hole, space and time trade places. The centre is no longer a place you could avoid. It is a moment that is coming, and space around you narrows like a tunnel until it arrives. Earlier walls limited how sharply space can bend, and that made ripples explode. This study limits something else: how fast space may shrink from one tick of a clock to the next. Squeeze a charged black hole and its electric field stores more and more energy, faster than anything else in the balance. With the shrinking speed limited, that energy has nowhere to go, so the tunnel stops narrowing, bounces and opens again. The clock carries no waves of its own, and at each moment the ripples obey the same rules as in Einstein's theory. Only the space they travel through moves differently. Earlier walls changed the ripples themselves, and that is what broke them. Spin does the same job as charge in a five-dimensional model that can be solved exactly. For real spinning black holes there is only an estimate so far.",
+   "result": "With charge Q and wall strength E_c, the width of space inside never drops below r_min, where r_min² = (√(1 + 2E_cQ²) − 1)/E_c, and curvature stays bounded. For mass 1, Q = 0.9 and E_c = 30 the smallest width is 0.618 against a floor of 0.449. With no charge and no spin the interior still ends in a singularity, at time 1.41 for E_c = 1000. All four waves have positive kinetic energy, and long twist waves grow by up to 230 times in the runs. In the five-dimensional spinning case one family of waves was followed through the bounce in nine runs and never doubled. A steady stream of negative energy destroys the solution.",
    "theorems": [
     {
      "name": "Health allows only one horizon (Theorem 1)",
@@ -3792,6 +3793,11 @@
      "name": "Spin does the same in five dimensions (Theorem 5)",
      "math": "J ≠ 0 ⇒ r² ≥ (√(16 + 2E_c|J|^{2/3}) − 4)/E_c > 0",
      "plain": "In a five-dimensional hole with two equal spins, any spin at all keeps the interior open."
+    },
+    {
+     "name": "Why the waves stay healthy (Theorem 6)",
+     "math": "second-order wave action (clock wall) = second-order wave action (general relativity), at the same state",
+     "plain": "In an interior that looks the same at every point, the wall changes how space moves but never how ripples move within it. This holds in any dimension, and with spin."
     }
    ],
    "grade": "measured",
@@ -3801,7 +3807,7 @@
    "limits": [
     "It is an extension, not a prediction. The theory's time slices stop at a surface inside the hole, and nothing in the theory forces what lies beyond it.",
     "A steady stream of negative energy destroys it in finite time, and quantum theory predicts energy of about that kind. This is the most important open question.",
-    "Spinning holes in four dimensions, the ones in nature, have only an estimate. In five dimensions the ripples were not checked.",
+    "Spinning holes in four dimensions, the ones in nature, have only an estimate, and the reason the waves stay healthy does not cover them. In five dimensions only one family of waves was followed in time.",
     "The clock singles out a preferred time inside the hole.",
     "The proofs are written by hand and not peer reviewed. Closely related work exists, and no novelty is claimed."
    ],
@@ -3823,7 +3829,7 @@
    "formal": "Finite resolution, equilibrium and their limits: exact identities and obstructions for an entropic Madelung action",
    "hook": "Blur a film and entropy appears. Run it backwards and entropy appears again. So where does time's arrow come from?",
    "first": "Shuffle a deck by a fixed rule and nothing is lost, since you can undo it. Now look only at how many red cards sit in each half. That blurred view does lose information, and the loss is a definite number, a kind of entropy. This work proves that the entropy gained by blurring equals exactly the information hidden by the blur. It also proves what such reasoning cannot supply. Running the shuffle backwards raises the blurred entropy just as well, so the direction of time must come from the starting state or from forgetting again after every step. A system that only rolls downhill cannot swing like a pendulum. Nor do the fluid equations explain why quantum whirlpools come in whole numbers. The same package checks the proposed gravity theory and finds that in it even flat, empty space is unstable, confirming a result others published first.",
-   "result": "The Lean package holds 315 theorems: 153 main results, 87 of them using no axioms, and 162 witness theorems. A separate exact script passes 110 of 110 checks and catches 21 of 21 planted errors. For the three-block entropic action the two extra vacuum modes have squared masses 3/(5β) and −6/(5β). Their signs are always opposite for non-negative weights with a Ricci or two-form part, so one of them always grows. It also holds an independent audit of the two neighbouring studies, written without sharing any code: of 24 claims, 17 were confirmed, 2 hold in part, 1 showed a mismatch and 4 were refuted.",
+   "result": "The Lean package holds 315 theorems: 153 main results, 87 of them using no axioms, and 162 witness theorems. A separate exact script passes 110 of 110 checks and catches 21 of 21 planted errors. For the three-block entropic action the two extra vacuum modes have squared masses 3/(5β) and −6/(5β). Their signs are always opposite for non-negative weights with a Ricci or two-form part, so one of them always grows. It also holds an independent audit of the two neighbouring studies, written without sharing any code: of 24 claims, 17 were confirmed, 2 hold in part, 1 showed a mismatch and 4 were refuted. A second audit, passing 86 of 86 checks, corrected a claim about steady energy at the inner horizon and found a sharper limit on how far a blurred prediction can drift.",
    "theorems": [
     {
      "name": "coarse_gap",
@@ -3854,6 +3860,11 @@
      "name": "culver_not_square",
      "math": "S·S ≠ diag(−1, −2) for every real 2×2 matrix S",
      "plain": "A positive determinant does not guarantee that a real logarithm exists."
+    },
+    {
+     "name": "One sharp bound over many steps (written proof, not in Lean)",
+     "math": "‖πΦᵀμ − Kᵀπμ‖₁ ≤ √(2 Σ_{t<T} m_t)",
+     "plain": "However many steps you take, a blurred prediction drifts no further than its one-step mismatches allow, and the constant cannot be improved."
     }
    ],
    "grade": "proved",
@@ -3886,7 +3897,7 @@
    "formal": "Connections: a saturation exponent for the wall, a sum rule, and a sharper coarse-graining bound",
    "hook": "Turn one knob. Below a third, waves behave but space tears. Above it, waves explode. There is no safe setting.",
    "first": "Think of a sponge soaking up water: quickly at first, then less and less. Suppose gravity did something similar: the more curvature there already is, the weaker its further pull. One number, called sigma, says how quickly the pull fades. Double the curvature and the pull drops by a factor of two to the power sigma. Sigma zero is Einstein's theory. This work places all the results of the neighbouring studies on that one dial. Up to one third, ripples in space stay healthy, but the mass at the inner horizon still runs away, at best as time cubed, and curvature still blows up. Above one third the ripples lose control. Only above one is the curvature capped. So no setting gives both good waves and a protected interior in this family of theories. A second part sharpens a rule about how much error blurring can cause.",
-   "result": "Healthy waves need σ ≤ 1/3, bounded curvature needs σ > 1, and for 0 < σ < 1 the inner mass grows as v^{1/σ}. Simulated exponents at v = 600 for σ = 1/4, 1/3, 1/2, 2/3 are 4.17, 3.15, 2.15 and 1.69, falling towards the predicted 4, 3, 2 and 1.5. The refined blurring bound uses on average 0.45 of the hidden information in 300 random cases. An independent audit repeated the runs at three resolutions and found the same trends. A steady trickle of energy, tested here, stops the blueshift from growing at all.",
+   "result": "Healthy waves need σ ≤ 1/3, bounded curvature needs σ > 1, and for 0 < σ < 1 the inner mass grows as v^{1/σ}. Simulated exponents at v = 600 for σ = 1/4, 1/3, 1/2, 2/3 are 4.17, 3.15, 2.15 and 1.69, falling towards the predicted 4, 3, 2 and 1.5. The refined blurring bound uses on average 0.45 of the hidden information in 300 random cases. An independent audit repeated the runs at three resolutions and found the same trends. A steady trickle of energy weakens the blueshift. A second audit found that it does not remove it: the inner horizon stays a finite distance away, and for some strengths the tides still grow.",
    "theorems": [
     {
      "name": "Wave condition on one dial",
@@ -3921,14 +3932,15 @@
    "limits": [
     "These simulations use one set of parameters, one resolution and the last outgoing ray. The independent audit in the neighbouring package covers more.",
     "The soft-wall runs lie outside the hypotheses of the proved theorem, and the charge there is added by analogy.",
-    "The steady trickle is a classical stand-in, not a quantum field, and only the positive sign was tested.",
+    "The steady trickle is a classical stand-in, not a quantum field. This work tested only positive energy. The audit in the neighbouring package ran negative energy and found a blow-up in finite time for the logarithmic wall.",
     "The ring statement is about the Kerr background, which does not solve the wall theory.",
     "Literature was read through summaries. No novelty is claimed."
    ],
    "falsified": [
     "A softer wall can keep the waves healthy and still protect the inner horizon (within this family of theories)",
     "An inner horizon with zero surface gravity escapes the wave problem (when twist modes have the stated form)",
-    "A soft wall needs electric charge to have an inner horizon (the audit gives an exact uncharged example at σ = 1/2)"
+    "A soft wall needs electric charge to have an inner horizon (the audit gives an exact uncharged example at σ = 1/2)",
+    "A steady trickle of positive energy pushes the inner horizon infinitely far away (refuted by the second audit)"
    ],
    "related": [
     "entropic-madelung-repaired-wall",
