@@ -23,7 +23,7 @@ jobs:
   verify-study:
     name: Symbolic Verification (Python ${{ matrix.python-version }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -105,3 +105,7 @@ jobs:
       - name: Check that spin is lost when two axes of the interior differ
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_unequal_axes.py
+
+      - name: Check that the charged interior survives a deformation
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_deformed_charge.py

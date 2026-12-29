@@ -18,7 +18,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 **Partly yes, and it is the first wall here whose non-spherical waves have no ghost.** Put the wall on the expansion rate of a clock that has no waves of its own.
 
 - **A charged black hole bounces.** There is no inner horizon, and no singularity on any slice: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED). What happens after infinitely many bounces is a separate matter (section 4).
-- **The waves have no ghost.** Inside there are the two waves of gravity and the two of light, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time. That is not yet stability: very long twist waves grow by large factors (section 5).
+- **The waves have no ghost.** Inside there are the two waves of gravity and the two of light, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time. That is not yet stability: very long twist waves grow by large factors (section 5). In nine runs of the full equations this growth deformed the charged interior strongly but did not break it, through two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md), COMPUTED).
 - **Spin does the same job as charge only under exact symmetry.** In five dimensions, a black hole with two equal spins can be treated exactly. Any spin then gives an interior that bounces, with bounded curvature on every slice (Theorem 5, PROVED). In the cases computed, a small deformation of the sphere destroys this (section 6). Charge is different: its flux is conserved whatever the shape, so the smallest cross-section it sets needs no symmetry at all (Theorem 10, PROVED, section 4). In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
 - **There is a simple reason why it works.** At any moment the waves obey the same action as in general relativity (Theorem 6, PROVED). The wall changes only how the interior as a whole moves. The curvature walls changed the waves themselves, and that is what broke them.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
@@ -211,7 +211,7 @@ So long twist waves are amplified, by up to 230 in these runs. **They do not fad
 
 (Corrected 2026-12-29T14:19Z. The first version of the last two rows had 4.2·10³ and 1.5·10⁵, from steps that were too coarse. The new values agree with separate code for k = 0 to 0.02%.)
 
-A wave of finite length did fade, but only after the third bounce. For k = 0 the growth had not stopped when the run ended. It is then proportional to t, so no single bound covers all wavelengths. A small long disturbance therefore leaves the range where this linear treatment holds. **What the full equations do then is open, also for the charged hole.**
+A wave of finite length did fade, but only after the third bounce. For k = 0 the growth had not stopped when the run ended. It is then proportional to t, so no single bound covers all wavelengths. A small long disturbance therefore leaves the range where this linear treatment holds. **What the full equations do then** has been computed for the charged interior with a twist that is the same all along z ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)). The twist comes to dominate between the bounces, the curvature stays bounded through two bounces in all nine cases, and each bounce undoes most of the deformation. There is no proof, and no result for later bounces.
 
 ## 6. Spin
 
@@ -314,7 +314,7 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 
 **Next steps**, in order of importance:
 
-1. Whether the charged interior survives a long, small deformation in the full equations. Its longest waves grow without a limit seen so far (section 5).
+1. A proof that the curvature of a deformed charged interior stays bounded, or a case where it does not. Nine cases survive two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)); the quiet stretch after the second is unresolved.
 2. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
 3. The back-reaction of the quanta that the bounce creates. How many there are is known for a scalar field ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)); what they do to the interior is not.
 4. Waves on the rotating interior in four dimensions, also without symmetry round the axis, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
