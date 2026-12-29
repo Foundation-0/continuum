@@ -94,7 +94,7 @@ Take ingoing flux L ≍ v^{−P} with P > 2, and any smooth outgoing flux K ≥ 
 
 ## Limits
 
-- Spherical symmetry only. Nothing here applies yet to Kerr, which was the transcript's actual question.
+- Spherical symmetry only. Nothing here applies yet to Kerr, which was the transcript's actual question. Work on spin is in [ROTATION.md](ROTATION.md).
 - κ₋ is not forced to zero.
 - **The energy flux of the dust still diverges at the Cauchy horizon.** The geometry stays smooth because the effective coupling falls faster than the flux grows. Classical dust is not a reliable description there.
 - The wall is reached at the Cauchy horizon (M → ∞, W → 0 at finite r). The de Sitter continuation solves the field equation only in that limiting sense, and other continuations are possible.
