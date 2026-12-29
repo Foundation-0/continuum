@@ -51,6 +51,10 @@ jobs:
             cmp "${RUNNER_TEMP}/cert.out" CERT.json
           done
 
+      - name: Check the repaired wall
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_wall.py
+
       - name: Run the inner-horizon comparison
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error inner_horizon.py

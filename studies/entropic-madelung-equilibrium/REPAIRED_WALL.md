@@ -2,11 +2,17 @@
 
 **Status:** work in progress, 2026-12-29. Each claim below carries its own label. Nothing here is peer reviewed.
 
-- **CHECKED**: verified by computer algebra.
+- **PROVED**: written proof in [REPAIRED_WALL_PROOF.md](REPAIRED_WALL_PROOF.md), not peer reviewed.
+- **CHECKED**: verified by computer algebra with [`verify_wall.py`](verify_wall.py).
 - **COMPUTED**: a numerical result, reproducible with [`inner_horizon.py`](inner_horizon.py).
 - **HAND**: derived by hand, not yet checked by machine.
-- **CONJECTURE**: a target, not a result.
 - **KNOWN**: already in the literature.
+
+## Main result
+
+In spherical symmetry, replacing the transcript's wall by the logarithm of the curvature of the round spheres gives a black hole whose inner horizon keeps κ₋ ≠ 0 but stays smooth when ingoing and outgoing null flux cross there. The mass grows linearly in time instead of exponentially, and the metric extends smoothly across the Cauchy horizon into de Sitter space of radius √β (PROVED under the hypotheses listed with the proof, and COMPUTED).
+
+This is the transcript's second option, a tamed attractor. It is obtained in a different action and without rotation, so it does not answer the original question about Kerr.
 
 ## Why a repair is needed
 
@@ -36,8 +42,8 @@ Theories with field equation h(ψ) = 2M/r³ for a chosen function h are KNOWN (t
 | 4 | The centre is de Sitter with radius √β (the three functions tend to −2, −2, 1) | CHECKED |
 | 5 | First law dM = T dS with M = −(r₊³/2β) ln(1 − β/r₊²) and S = πr₊² + πβ ln(r₊² − β) + const | CHECKED |
 | 6 | The effective coupling is 1/h′(ψ) = W, so gravity switches off exponentially at the wall | CHECKED |
-| 7 | A reduced 2D Horndeski action gives the null constraint `∂_v(e^{−2σ} r_v) = −4πL e^{−2σ}/(r h′)`. The vacuum side was compared at random points for h = ψ, ψ², ψ³ and ψⁿ at n = 7/2 | CHECKED (vacuum side) |
-| 8 | The same action gives `r_uv = −e^{2σ}(r/4h′)(3h − 2ψh′)`, compared in the same way | CHECKED |
+| 7 | The reduced 2D Horndeski action gives the two double-null equations used below: the null constraint (vacuum side) and the r_uv equation. The variation is exact for h = ψ, ψ², ψ³ and ψⁿ, and is compared at random points (n = 7/2 for the last) | CHECKED |
+| 8 | For any h, those equations are equivalent to the first-order system below | CHECKED |
 | 9 | If independent masses multiply W at fixed r, then h must be the logarithm | HAND |
 | 10 | Homogeneous cosmology: H² + k/a² = (1 − e^{−8πβρ/3})/β, so de Sitter at high density and GR at low density. Marginally bound dust never reaches R = 0 | HAND |
 
@@ -54,7 +60,7 @@ arXiv:2604.27980 argues that null thin shells do not exist in ordinary distribut
     ∂_v(e^{−2σ} r_v) = −L(v) e^{−2σ}/(r h′)
     ∂_u(e^{−2σ} r_u) = −K(u) e^{−2σ}/(r h′)
 
-The factor 4π is absorbed into the fluxes L and K. In the trapped region put p = −r_u, q = −r_v, F = −(∇r)² > 0 and a = F/2q. The whole system becomes (HAND)
+The factor 4π is absorbed into the fluxes L and K. In the trapped region put p = −r_u, q = −r_v, F = −(∇r)² > 0 and a = F/2q. The whole system becomes (CHECKED, for any h)
 
     M_v = L F/2q = L a,     M_u = K F/2p,     p_v = q_u = f_r pq/F,     (ln a)_u = K/(r p h′),
 
@@ -74,16 +80,25 @@ The prediction is M_v = F(r₋, M) · κr₋h′(r₋)/2 · (1 − P/κv + …) 
 
 Both bounded theories stop the exponential growth. **Only the logarithm also removes the null singularity in this comparison.** With the Hayward-type function the scalars stay bounded, but the curvature felt by an observer crossing the horizon still diverges.
 
-### Target theorem (CONJECTURE)
+### Theorem (PROVED)
 
-For the logarithmic wall with these fluxes, M grows linearly in v and the metric extends as a C^∞ metric across the Cauchy horizon, where it matches de Sitter space of radius √β to all orders in V. A proof is being written.
+Take ingoing flux L ≍ v^{−P} with P > 2, and any smooth outgoing flux K ≥ 0 that is present from the start. For the logarithmic wall, near the early part of the Cauchy horizon:
 
-**What would refute it:** exponential growth of M for some admissible continuous flux, or a derivative of the metric in V that fails to converge.
+1. M_v → (κr₋/2W₋)(r₋²/β − 1), where W₋ = 1/h′ at r₋. The limit is the same on every outgoing ray and does not depend on K.
+2. The spheres keep a finite radius, larger than √β.
+3. The metric extends as a C^∞ metric across the Cauchy horizon, and may be continued as de Sitter space of radius √β.
+
+**What singles out the logarithm.** The mass growth is linear for every bounded-curvature function h that meets the same conditions. Smoothness is decided by how fast the coupling 1/h′ switches off as M grows. If it falls only like M^{−N}, there is no C² extension once P > N. The Hayward-type function has N = 2, so it always fails. The logarithm gives e^{−2βM/r³}, which beats every power.
+
+**What would refute it:** an error in the proof, or a run of `inner_horizon.py` with an admissible flux that shows exponential growth or a diverging R_VV for the logarithm.
 
 ## Limits
 
 - Spherical symmetry only. Nothing here applies yet to Kerr, which was the transcript's actual question.
-- κ₋ is not forced to zero. This is the transcript's second option, a tamed attractor.
+- κ₋ is not forced to zero.
+- **The energy flux of the dust still diverges at the Cauchy horizon.** The geometry stays smooth because the effective coupling falls faster than the flux grows. Classical dust is not a reliable description there.
+- The wall is reached at the Cauchy horizon (M → ∞, W → 0 at finite r). The de Sitter continuation solves the field equation only in that limiting sense, and other continuations are possible.
+- The theorem covers outgoing rays close to the first one.
 - The fluxes are null dust that crosses without scattering. Scattering, and fields other than null dust, are not covered.
 - The Madelung or vortex sector plays no part yet.
 
