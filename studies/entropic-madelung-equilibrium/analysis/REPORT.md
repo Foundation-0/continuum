@@ -1,16 +1,18 @@
 # Finite resolution, equilibrium and their limits: exact identities and obstructions for an entropic Madelung action
 
-Work-in-progress draft for collaboration alongside #101 and #102. The mathematical claims below are staged with exact symbolic checks; the flat-space stability calculation in Section 1.5 is provisional and flagged for an independent cross-check.
+Work-in-progress draft for collaboration alongside #101 and #102. The mathematical claims below are staged with exact symbolic checks. Section 1.5 records an independent zero-shared-code confirmation and credits the published prior art.
 
 ## Labels and scope
 
 - **Proved**: a complete argument is given here.
-- **Checked**: also confirmed by `verify_entropic_madelung.py` (SymPy and exact rational arithmetic, no floating point).
-- **4x4 model**: the action in the source session, with `X = alpha M g^-1 - beta Ric g^-1`.
-- **Three-block theory**: the curvature operator `R + Ric + Riem` of Bianconi's Gravity from Entropy.
-- No novelty claim is made.
 
-- Most results are standard facts applied to this model.
+- **Checked**: also confirmed by `verify_entropic_madelung.py` (SymPy and exact rational arithmetic, no floating point) or by `verify_flat_space_instability.py` (exact `Fraction` arithmetic and Barnes-Rivers projectors).
+
+- **4x4 model**: the action in the source session, with `X = alpha M g^-1 - beta Ric g^-1`.
+
+- **Three-block theory**: the curvature operator `R + Ric + Riem` of Bianconi's Gravity from Entropy.
+
+- No novelty claim is made. Most results are standard facts applied to this model.
 
 ## Part 1. The three algebraic obstructions and their resolution
 
@@ -119,11 +121,9 @@ Every vacuum Einstein spacetime solves the 4x4 model with `H = I`, so the model 
 
 On a Kerr background, the curvature operator on 2-forms has eigenvalues `2z, -z, -z` and conjugates with `z = M/(r - i a cos theta)^3`, which are not real off the equator, so the positivity requirement already fails there.
 
-### 1.5 Linearized vacuum stability (provisional, under independent cross-check)
+### 1.5 Linearized vacuum stability, independent check and prior art
 
-**Status: WIP.** The linearized flat-space vacuum calculation below, for both the 4x4 model and the three-block vacuum action, is currently undergoing an independent zero-shared-code re-check and a literature and prior-art audit. Treat the numbers in this section as provisional until that check lands. No claim here is presented as settled.
-
-**Theorem 1.14 (proved within this analysis, checked; provisional pending cross-check).** Linearise about flat space with `phi = 0`.
+**Theorem 1.14 (checked by two independent scripts).** Linearise about flat space with `phi = 0`.
 
 | Model | Quadratic action | Spin-2 mode `m^2` | Scalar mode `m^2` |
 |---|---|---|---|
@@ -134,7 +134,24 @@ For either sign of `beta`, one mode has negative squared mass and grows at a rat
 
 For `R + b Ric^2`, the field equations give spin-2 mass `-1/b` and scalar mass `1/(2b)`. The check script varies the metric directly for all four values.
 
-Possible ways out: treat `beta` as a perturbative coupling and discard modes at scale `|beta|^-1/2`, or change the relative weights of the blocks so the `Ric^2` coefficient vanishes. The linear term `3 beta R` agrees with equation (45) of Gravity from Entropy, while that source leaves the stability question open.
+**Independent zero-shared-code check.** `verify_flat_space_instability.py` builds the Fourier Hessian directly on the ten covariant metric components using exact `Fraction` arithmetic. It verifies the gauge-invariant Barnes-Rivers `P_0, P_2` bilinear table at four momenta and 100 ordered basis pairs each, plus ranks `5 + 1` and four gauge directions.
+
+It also checks the Euler density cancellation and masses extracted from harmonic amplitudes. The script passes R4 3/3 with byte-identical stdout.
+
+**General 4D nonnegative-weight formula.** Let `(x, y, u)` weight the scalar, Ricci and two-form traces outside the logarithms, with `c = x + y + u`. Through quadratic order and after discarding the Euler density, the coefficients are `a = x - u` for `R^2` and `b = y + 4u` for `Ric^2`. The Barnes-Rivers poles are
+
+    m_0^2 = c / [beta (3a + b)] = c / [beta (3x + y + u)],
+    m_2^2 = -2c / [beta b] = -2c / [beta (y + 4u)].
+
+For `(1,1,1)` this gives `m_0^2 = 3/(5 beta)` and `m_2^2 = -6/(5 beta) = -2 m_0^2`. For `(0,1,0)` it gives `m_0^2 = 1/beta` and `m_2^2 = -2/beta`. Whenever `c > 0` and the weights are nonnegative with `b > 0`, both `3a + b = 3x + y + u > 0` and `b > 0`, so `m_0^2` and `m_2^2` have opposite signs. Signed Euler weights `(1,-4,1)` remove both poles at this order.
+
+**Prior art and attribution.** The pole structure of `R + a R^2 + b Ric^2` is classical: Barnes, Rivers, and Stelle (1977, 1978). The specific application to Bianconi's entropic action, including `m_0^2 = 3/(5 beta)` and `m_2^2 = -6/(5 beta)` and the nonnegative-weight sign obstruction, was published by Pereira (2026) and confirmed by Gohar (2026).
+
+Bianconi's original paper leaves the stability question open. No priority claim is made here; the scripts are independent exact-rational confirmations.
+
+Possible ways out: treat `beta` as a perturbative coupling and discard modes at scale `|beta|^-1/2`, or change the relative weights of the blocks so the `Ric^2` coefficient vanishes. The linear term `3 beta R` agrees with equation (45) of Gravity from Entropy.
+
+References: [Bianconi, Gravity from entropy](https://arxiv.org/abs/2408.14391); [Pereira, Vacuum Gravity from Entropy](https://arxiv.org/abs/2607.18518); [Gohar, Gravity from generalized entropy](https://arxiv.org/abs/2610.19106); [Stelle 1977](https://doi.org/10.1103/PhysRevD.16.953); [Stelle 1978](https://doi.org/10.1007/BF00760427).
 
 ## Part 2. The follow-up questions
 
@@ -247,7 +264,7 @@ Quantisation needs the statement that `d theta / 2 pi hbar` has integer periods,
 | Local `Lambda` variation | Prescription omitted | Volume as a divergence | Prescription fixes it | None needed | False bedrock |
 | `det > 0` as domain | Wrong object, `det g < 0` | Riemannian: enough on connected regions; Lorentzian: not | Fenchel dual finds the cone (1.8) | Determinant-1 path from `I` to `-I` (1.9) | Bedrock in Lorentzian signature |
 | `kappa_- = 0` forced | Double root contradicts the cited paper | Conformal factor and slow rotation | Impose it, then order at least 3 | Kerr is exact (1.13) | Refuted in the 4x4 model |
-| Growing vacuum mode | Two methods agree | Any sign of `beta` | `(g,H)` form has the same solutions | Opposite-sign masses (1.14), provisional | Bedrock unless `beta` is perturbative |
+| Growing vacuum mode | Two methods agree | Any sign of `beta` | `(g,H)` form has the same solutions | Opposite-sign masses (1.14), independently checked | Bedrock unless `beta` is perturbative |
 | Arrow of time | None | Changing `Pi` keeps the symmetry | Reversal gives the same curve | Theorem 3.2 | Bedrock: needs an initial condition or repeated forgetting |
 | Conservative forces | None | Indefinite `M` removes the obstruction | String and imaginary-time pictures | Theorem 3.3 for `M >= 0` | Bedrock for true gradient flows; `L` is an input |
 | Winding quantisation | None | Any real winding is stationary | Double cover gives half-integers | Theorem 3.5 | Bedrock: a condition on `phi`, not an equation |
@@ -274,7 +291,7 @@ Those are an initial condition, a skew operator and an integrality condition.
 | Self-adjoint `Y` | Definite form | Component of `{det>0}` at `I` is the positive cone | 1.9 |
 | Self-adjoint `Y` | Indefinite form | Determinant-1 path from `I` to `-I` | 1.9 |
 | `F(g) = -Tr ln(I - beta Ric)` | `Ric = lambda g`, `beta lambda < 1` | Stationary with constant `Lambda(lambda)`; `lambda = 0` gives `Lambda = 0` | 1.6 |
-| Same, about flat metric | `beta` nonzero | Extra modes with squared masses of opposite sign, provisional | 1.5 |
+| Same, about flat metric | `beta` nonzero | Extra modes with squared masses of opposite sign | 1.5 |
 | `Delta_0 + s Delta_2` | `Delta_0(r_0) = 0`, `Delta_0'(r_0)` nonzero | Root and slope expansion; slope stays nonzero | 1.10 |
 | Analytic `Delta`, `Delta(0) > 0`, zeros `r_- < r_+` | `r_+` simple | Order of `r_-` is odd | 1.11 |
 | Closed 1-form in a stationary action | Variations are exact | Periods are free | 3.5 |
@@ -294,9 +311,11 @@ No bridge from the matrix-log action to the `definition` current study or to the
 
 With SymPy 1.14.0: `python -I -B verify_entropic_madelung.py` gives `110/110` checks passed in each of `-I -B`, `-I -O -B`, and `-I -B -W error`, with byte-identical stdout. `python -I -B mutation_test_entropic_madelung.py verify_entropic_madelung.py` catches `21/21` planted errors.
 
-The check script uses exact symbolic and rational arithmetic, no floating point, and no bare asserts. It covers the algebraic identities, field equations in two symmetry classes, horizon expansions, Kerr curvature at rational points, and the finite-resolution identities.
+`verify_flat_space_instability.py` passes R4 3/3 with byte-identical stdout, using exact `Fraction` arithmetic on the ten covariant metric components.
 
-The proof steps that are not machine-checked are the variation identity, the induction, the WKB and flux steps, and the arguments in Section 1.5.
+The check scripts use exact symbolic and rational arithmetic, no floating point, and no bare asserts. They cover the algebraic identities, field equations in two symmetry classes, horizon expansions, Kerr curvature at rational points, the finite-resolution identities, and the Barnes-Rivers flat-space poles for general weights.
+
+The proof steps that are not machine-checked are the variation identity, the induction, the WKB and flux steps, and the general analytic continuation of the projector formulas beyond the four tested momenta.
 
 `LEAN4_BLUEPRINT.md` holds pure-`Init` statements, proofs and proof sketches. It is staged as specification only: zero Lean files are compiled in this draft commit, so no theorem there is reported as formally proved.
 
@@ -306,6 +325,6 @@ The proof steps that are not machine-checked are the variation identity, the ind
 
 - The vortex theorem is a test-field statement; no solution with `rho` nonzero and back-reaction is found or excluded.
 
-- The three-block results are the provisional linear stability of flat space and Kerr background facts; no rotating solution of that theory is studied.
+- The three-block results are the flat-space linear stability and Kerr background facts; no rotating solution of that theory is studied.
 
-- Gravity from Entropy, the regular black hole papers, Sarnak, and Peckner were read in the parts cited, not in full.
+- Gravity from Entropy, Pereira, Gohar, Stelle, Sarnak, and Peckner were read in the parts cited, not in full.

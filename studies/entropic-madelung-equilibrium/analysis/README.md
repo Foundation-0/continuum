@@ -4,17 +4,29 @@ This folder holds a standalone analysis of the entropic Madelung action discusse
 
 ## Scope of this draft
 
-The repaired auxiliary action yields all four field equations and an exact vacuum branch containing Kerr. Three algebraic obstructions block the claim that the logarithm wall removes rotating inner horizons: a leftover trace term in the printed action, the Lorentzian domain of the matrix logarithm, and the odd-order horizon root condition.
+The repaired auxiliary action replaces `(H-I)X` with `HX`, eliminating a leftover `Tr X` and yielding all four field equations plus an exact vacuum branch. For `Lambda = 0`, every Ricci-flat metric is an exact solution with `H = I`, so Kerr with `0 < a < M` solves the 4x4 model with `det Y = 1`, nonzero inner surface gravity, a ring singularity and closed timelike curves.
+
+Three further obstructions: `det > 0` is weaker than a real logarithm in Lorentzian signature, there is a determinant-1 path from `I` to `-I`; an inner root with a regular centre has odd order, so degeneracy needs order at least 3; and a stationary vortex synchronized with the outer horizon cannot remain regular at the inner horizon.
 
 The finite-resolution part proves exact entropy, memory, gradient-flow and winding identities. It separates what equilibrium determines from what needs an initial condition, a skew operator or an integrality condition.
 
+## Flat-space vacuum stability and attribution
+
+A zero-shared-code independent check of Section 1.5 of `REPORT.md` now passes with exact rational arithmetic on the ten covariant metric components and gauge-invariant Barnes-Rivers `P_0, P_2` projectors.
+
+The general 4D nonnegative-weight formula is `a = x - u`, `b = y + 4u`, `m_0^2 = c/(beta(3x+y+u))`, `m_2^2 = -2c/(beta(y+4u))` with `c = x + y + u`. For Bianconi's unweighted three-block action `(1,1,1)` this gives `m_0^2 = 3/(5 beta)` and `m_2^2 = -6/(5 beta) = -2 m_0^2`.
+
+The quadratic `R + a R^2 + b Ric^2` pole structure is classical, due to Stelle (1977, 1978) using Barnes and Rivers projectors. The specific Bianconi vacuum instability and the nonnegative-weight sign obstruction were published by Pereira (2026) and confirmed by Gohar (2026).
+
+We make no priority claim on that instability. Our `verify_flat_space_instability.py` is an independent exact-rational confirmation of those coefficients and of the general formula above.
+
 ## Verification receipts
 
-`verify_entropic_madelung.py` uses SymPy 1.14.0 and exact rational arithmetic, with no floating point and no bare asserts. It passes `110/110` checks in each of `-I -B`, `-I -O -B`, and `-I -B -W error`, with byte-identical output. `mutation_test_entropic_madelung.py` catches `21/21` planted errors. `SHA256SUMS` covers every file in this folder.
+`verify_entropic_madelung.py` uses SymPy 1.14.0 and exact rational arithmetic, with no floating point and no bare asserts. It passes `110/110` checks in each of `-I -B`, `-I -O -B`, and `-I -B -W error`, with byte-identical output. `mutation_test_entropic_madelung.py` catches `21/21` planted errors.
 
-## Provisional and uncompiled work
+`verify_flat_space_instability.py` uses exact `Fraction` arithmetic and passes R4 3/3 with byte-identical stdout. `SHA256SUMS` covers every other file in this folder.
 
-Section 1.5 of `REPORT.md` gives the linearized flat-space vacuum calculation for both the 4x4 model and the three-block vacuum action. That calculation is undergoing an independent zero-shared-code re-check and a literature and prior-art audit. Treat those stability results as provisional until the check lands.
+## Uncompiled work
 
 `LEAN4_BLUEPRINT.md` is staged as specification only. Zero Lean files are compiled in this commit, so no theorem there is reported as formally proved.
 
@@ -22,17 +34,19 @@ Section 1.5 of `REPORT.md` gives the linearized flat-space vacuum calculation fo
 
 | File | Purpose |
 |---|---|
-| `README.md` | Overview, verification receipts and honest WIP scope |
+| `README.md` | Overview, verification receipts and honest scope |
 | `REPORT.md` | Full mathematical analysis, obstructions, finite-resolution peel and typed bridges |
 | `LEAN4_BLUEPRINT.md` | Pure-`Init` Lean 4 statements, proofs and proof sketches, uncompiled |
 | `verify_entropic_madelung.py` | 110 exact symbolic checks, deterministic output |
+| `verify_flat_space_instability.py` | Independent exact-rational Barnes-Rivers stability check |
 | `mutation_test_entropic_madelung.py` | 21 planted-error mutation tests |
 | `SHA256SUMS` | Checksums of all files above |
 
-To reproduce, with SymPy 1.14.0 installed:
+To reproduce, with SymPy 1.14.0 and NumPy 2.5.5 installed:
 
 ```bash
 python3 -I -B verify_entropic_madelung.py
+python3 -I -B verify_flat_space_instability.py
 python3 -I -B mutation_test_entropic_madelung.py verify_entropic_madelung.py
 sha256sum -c SHA256SUMS
 ```
