@@ -4,6 +4,7 @@ import EntropicMadelung.AuxiliaryAction
 import EntropicMadelung.QuadraticInstability
 import EntropicMadelung.RotatingHorizon
 import EntropicMadelung.FiniteResolutionEquilibrium
+import EntropicMadelung.RefinedDefect
 import EntropicMadelung.Witness.Basic
 import EntropicMadelung.Witness.Order
 import EntropicMadelung.Witness.AuxiliaryAction
