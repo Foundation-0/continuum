@@ -1,6 +1,6 @@
 # A wall on the clock instead of on the curvature (working draft)
 
-**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), [`verify_clock_spin.py`](verify_clock_spin.py) in section 6 and [`verify_spin_waves.py`](verify_spin_waves.py) in section 7. Units G = c = 1.
+**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), [`verify_matter_clock.py`](verify_matter_clock.py) for Theorems 8 and 9, [`verify_clock_spin.py`](verify_clock_spin.py) in section 6 and [`verify_spin_waves.py`](verify_spin_waves.py) in section 7. Units G = c = 1.
 
 ## The question
 
@@ -8,11 +8,13 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 
 ## Result
 
+> **Correction, 2026-12-29.** Earlier versions called the charged interior "regular" without a limit. That is too strong. The curvature is bounded on every slice, but if the clock runs forever and there is no radiation, light rays and moving observers cross infinitely many bounces in a **finite** affine length, and the tidal forces they feel grow without limit (Theorem 8). By the usual definition that is a singularity. It is absent with steady radiation from both sides (Theorem 9), or if the clock stops after a whole number of turns ([MATTER_CLOCK.md](MATTER_CLOCK.md), Theorem 4).
+
 **Partly yes, and it is the first positive result here that survives non-spherical waves.** Put the wall on the expansion rate of a clock that has no waves of its own.
 
-- **A charged black hole gets a regular interior.** There is no inner horizon and no singularity: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED).
+- **A charged black hole bounces.** There is no inner horizon, and no singularity on any slice: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED). What happens after infinitely many bounces is a separate matter (section 4).
 - **The waves are healthy.** Inside there are the two waves of gravity and the two of light, no ghost, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time.
-- **Spin does the same job as charge.** In five dimensions, where a black hole with two equal spins can be treated exactly, any spin at all gives a regular interior (Theorem 5, PROVED). In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
+- **Spin does the same job as charge.** In five dimensions, where a black hole with two equal spins can be treated exactly, any spin at all gives an interior that bounces, with bounded curvature on every slice (Theorem 5, PROVED). In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
 - **There is a simple reason why it works.** At any moment the waves obey the same action as in general relativity (Theorem 6, PROVED). The wall changes only how the interior as a whole moves. The curvature walls changed the waves themselves, and that is what broke them.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
 
@@ -21,8 +23,9 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 1. **It is not a prediction from outside.** In this theory the time slices of an outside observer pile up at a surface between the horizons and stop there. The interior described here is an extension beyond that surface. It is a natural one, but the theory does not force it.
 2. **A black hole with no charge and no spin still ends in a singularity** (Theorem 3).
 3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 8).
-4. **Rotation inside is computed, not proved, in four dimensions**, for one bounce and without waves. In five, only one family of waves was followed through the bounce.
-5. The clock picks out a preferred time inside the black hole.
+4. **Endless bouncing without radiation is incomplete** (Theorem 8). For the spinning interior in five dimensions the computation shows the same. In four dimensions with rotation it has not been studied.
+5. **Rotation inside is computed, not proved, in four dimensions**, for one bounce and without waves. In five, only one family of waves was followed through the bounce.
+6. The clock picks out a preferred time inside the black hole. It is a field with negative energy and cannot be ordinary matter ([MATTER_CLOCK.md](MATTER_CLOCK.md)).
 
 ## 1. Health allows only one horizon
 
@@ -61,13 +64,13 @@ The last line is a sum of positive terms, so **the clock never stops**.
 
 The starting surface is the slice K = 0 between the horizons, at 2r² − 3Mr + Q² = 0. For Q = 0 that is r = 3M/2. The metric joins the ordinary black hole there with three continuous derivatives, since E differs from (2/3)φ² only at order φ⁴ (HAND). The acceleration of the clock slices jumps there.
 
-## 4. Charge makes the interior regular
+## 4. Charge makes the interior bounce
 
 **Theorem 2 (PROVED).** Let Q ≠ 0 and μ ≥ 0. Every solution exists for all later times, and
 
     r² ≥ r_min² = (√(1 + 2E_cQ²) − 1)/E_c > 0,        6s² ≤ E_c + 2/r_min².
 
-The curvature stays below a fixed bound. There is no inner horizon.
+The curvature seen by observers at rest in the slices stays below a fixed bound. There is no inner horizon.
 
 *Proof.* The constraint gives 2Q²/r⁴ ≤ E_c + 2/r², which is the bound on r. It also gives 6s² ≤ E_c + 2/r² and 2μ/(a²r²) ≤ E_c + 2/r². So K, s, φ̇ and the matter terms are bounded, and ln r, ln a and φ cannot run off in finite time. The curvature is built from K, s, 1/r², K̇ and ṡ, all bounded. A horizon would need a = 0. ∎
 
@@ -84,10 +87,48 @@ The curvature stays below a fixed bound. There is no inner horizon.
 | 0 | 1000 | 0 | 1.41 | 0 | none | singular after many bounces |
 | 0.9 | 30 | −0.01 | 3.97 | – | – | singular, negative energy |
 
+In this table and the one in section 6, "regular" means that the curvature on the slices stays bounded up to the end of the run.
+
 - **Why charge matters.** The electric field adds an energy that grows as 1/r⁴, faster than the 1/r² of the sphere's curvature. The clock wall caps the total, so r cannot shrink further. The tiniest charge is enough, but the floor is then tiny too: for Q² ≪ 1/E_c it is just r_min ≈ |Q|.
 - **Same statement as for particles.** A point charge needs its field cut off at some radius. The clock wall does that for the black hole, at a radius fixed by the charge.
 - The general floor on r holds for any extra homogeneous matter with non-negative energy density. The rest of the proof was done only for radiation along z.
-- Whether light rays run for infinitely long in the far future was not proved.
+- Whether light rays can run on forever is a separate question. Theorems 8 and 9 answer it.
+
+### After many bounces
+
+**Lemma (PROVED).** For Q ≠ 0 and μ ≥ 0 the clock passes every whole phase wφ = nπ, each in finite time.
+
+*Proof.* The constraint turns the clock equation into φ̇ = E + 1/r² + 3s². If φ stopped at a finite value, E would have to vanish there, so it would be a whole phase, approached from below. Let x be the distance to it and y = rx. For small x, |K| ≤ x and E ≥ x²/2, so
+
+    ẏ ≤ r(x²/3 + x|s| − 3s² − x²/2) − 1/r ≤ −1/r,
+
+because the bracket is never positive (CHECKED). Hence y does not grow, and then ṙ ≤ (2/3)y + 1/√3 is bounded, so r grows at most linearly in t. Then ∫dt/r diverges and y would become negative. ∎
+
+**Theorem 8 (PROVED).** Let Q ≠ 0 and μ = 0, and let the clock run forever. From some time on, r grows without limit and a shrinks to zero. Every light ray or freely falling body that moves along z reaches the end in **finite** affine length or proper time, and the curvature along its path is unbounded.
+
+*Proof.*
+
+1. *s changes sign at most once, from plus to minus.* At s = 0 the constraint gives 2Q²/r⁴ ≥ 2/r², so ṡ = (1/r² − 2Q²/r⁴)/3 < 0.
+2. *While r ≥ |Q|, r falls if s > 0 and rises if s < 0.* There 6s² ≥ E, and |K|/3 ≤ √(E/6) ≤ |s|. In each full turn ln r changes by at least a fixed amount. At every whole phase r ≥ |Q|, since E = 0.
+3. *s becomes negative.* If s stayed positive, then going back in time from any whole phase r would only be larger. So r would always be at least |Q| and would fall by a fixed factor in each of infinitely many turns, which is impossible.
+4. *Then r → ∞.* At the next whole phase r ≥ |Q|, and from then on r rises by a fixed factor in each turn. Also ȧ/a = K/3 + 2s ≤ −|s|, so a → 0.
+5. *The length is finite.* The field equations give (CHECKED)
+
+       (a r² s)˙ = (a/3)(1 − 2Q²/r²).
+
+   The left side is the rate of a quantity that stays negative. Once r ≥ 2|Q| the right side is at least a/6. So ∫a dt from then on is at most 6ar²|s|. For a light ray with momentum p along z, the affine length is at most ∫a dt/|p|, and the same bound holds for the proper time of a moving body.
+6. *The curvature.* Along a light ray in the z direction, G_kk = −(4/3) sin²(wφ) φ̇ p²/a². At each half phase φ̇ ≥ E_c, while a → 0. ∎
+
+Each turn adds one third of the length of the turn before (COMPUTED: 0.334 to 0.337). For Q = 0.9 and E_c = 30 the length converges to about 1.10 M, although infinite time passes for an observer at rest.
+
+**Theorem 9 (PROVED).** Let Q ≠ 0 and μ > 0. Then every light ray and every freely falling body runs on forever in the future. The interior is complete.
+
+*Proof.* The constraint gives 2μ/(a²r²) ≤ E_c + 2/r_min², so ar ≥ c₀ > 0. For a path with momentum p, angular momentum L and mass m, the energy measured in the slices is at most m + |p|/a + |L|/r ≤ Cr. Its affine length is therefore at least ∫dt/(Cr). After each whole phase let x be the distance from it, y = rx and dτ = dt/r. With E ≤ (2/3)x² one finds dy/dτ ≤ (5/3)y² + y/√3 + 2 < 5 while y ≤ 1. To reach the next whole phase y must grow from 0 to at least r_min π/w. So every turn adds at least min(1, r_min π/w)/5 to ∫dt/r, and by the lemma there are infinitely many turns. ∎
+
+- **So radiation, which destroys the inner horizon in general relativity, repairs the far end here.** Even μ = 10⁻⁴ does (COMPUTED: the affine length is still growing after eight turns).
+- This needs radiation that stays steady along z. A real tail fades, and that case is open.
+- The curvature felt along a path still grows with r in Theorem 9, but it takes infinitely long.
+- **In five dimensions with spin** and no radiation, the affine length also converges (COMPUTED: 0.382, 0.619, 0.630, 0.6304 at phases 0.5, 1.5, 2.5, 3.5 for J = 2, E_c = 30). So Theorem 5 needs the same correction as Theorem 2.
 
 ## 5. The waves are healthy
 
@@ -131,7 +172,7 @@ with σ₁, σ₂, σ₃ the standard frame on the 3-sphere and w(t) the frame d
 
 The clock again never runs backwards. For E = (3/4)φ² the known spinning black hole of Myers and Perry solves these equations exactly (CHECKED). In general relativity it has an inner horizon.
 
-**Theorem 5 (PROVED).** Let J ≠ 0. Every solution exists for all later times, the curvature stays below a fixed bound, there is no inner horizon, and
+**Theorem 5 (PROVED).** Let J ≠ 0. Every solution exists for all later times, the curvature seen by observers at rest in the slices stays below a fixed bound, there is no inner horizon, and
 
     r² ≥ (√(16 + 2E_c |J|^{2/3}) − 4)/E_c > 0.
 
@@ -199,13 +240,13 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 | Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
 | Torsion | acts too weakly on the mass ([TORSION.md](TORSION.md)) |
 | Quantum energy of empty space | moves the singularity, does not remove it (section 8) |
-| **Clock wall** | **regular and healthy with charge; regular with spin in five dimensions, with waves as in general relativity; regular with spin in four dimensions for one bounce (computed); an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
+| **Clock wall** | **bounded curvature on every slice and healthy with charge, but complete only with steady radiation or if the clock stops; the same bound with spin in five dimensions, with waves as in general relativity; regular with spin in four dimensions for one bounce (computed); an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
 
 **Next steps**, in order of importance:
 
-1. The quantum energy in the bouncing interior: its sign and whether it is steady.
-2. Waves on the rotating interior in four dimensions, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
-3. What fixes the extension beyond the last outside slice.
+1. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
+2. The quantum energy in the bouncing interior: its sign and whether it is steady.
+3. Waves on the rotating interior in four dimensions, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
 4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 
 **What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min, or of section 6 with J ≠ 0 below its floor; an error in the second-order action that passes both symmetry tests; or a homogeneous interior where the wave action differs from that of general relativity at the same state.
@@ -229,4 +270,5 @@ I did not find Theorem 2, Theorem 5 or the wave action of section 5 in these sea
 python3 -I -B verify_clock_wall.py     # sympy, mpmath and numpy; about 35 s on 4 cores
 python3 -I -B verify_clock_spin.py     # sympy and numpy; about 4 s
 python3 -I -B verify_spin_waves.py     # numpy; about 3 s
+python3 -I -B verify_matter_clock.py   # sympy and numpy; about 20 s
 ```

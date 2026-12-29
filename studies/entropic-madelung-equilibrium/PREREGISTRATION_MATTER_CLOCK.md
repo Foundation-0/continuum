@@ -39,4 +39,9 @@ A "fail" in B, C or D is a negative result about the matter clock. It will be th
 
 ## Changes
 
-None.
+**2026-12-29T12:18Z, with the results.** The question, parts and rules are unchanged.
+
+- **Sign.** In part A the clock term has the sign −μ²√(−(∂χ)²), not + as written above. The sign is what makes its energy negative.
+- **Part C, conserved current:** machine-checked on a flat expanding universe only. The extension to other backgrounds is argued by hand for short waves.
+- **Found on the way, not registered:** while testing part D, I found that the endless interior of CLOCK_WALL.md is incomplete without radiation. This is now Theorem 8 there, with Theorem 9 for the case with radiation. So the sentence above, that nothing here changes Theorems 2 to 7, needs a remark: the statements hold, but calling the result "regular" was too strong.
+- Theorem 4 of MATTER_CLOCK.md, the white hole after a whole number of turns, was not registered either.

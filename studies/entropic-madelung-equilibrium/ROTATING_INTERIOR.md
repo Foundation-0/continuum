@@ -14,7 +14,7 @@ An uncharged spinning black hole is the case closest to nature. With the clock w
 **What this does not show:**
 
 1. Part B is a computation for nine cases, not a proof. The proof in part A limits the size of the cross-section, which does not by itself rule out a singularity at a point.
-2. It covers **one** bounce. What follows is settled in only one case (section 4).
+2. It covers **one** bounce. The second is settled in only one case (section 4). In the charged case, endless bouncing without radiation turned out to be incomplete (CLOCK_WALL.md, Theorem 8). Whether that happens here too is open.
 3. The interior is assumed to be the same all along z and round the axis. Nothing here tests its stability.
 4. It is still an extension beyond the last time slice of an outside observer, not a prediction from outside. Steady negative energy is not included, and it destroys the charged solution.
 
