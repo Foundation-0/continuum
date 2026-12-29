@@ -1,94 +1,92 @@
-// Checks for the static site: the page loads its own engine and nothing
-// else, links and imports resolve, every section has a field picture and
-// a margin form, the fonts are licensed, and the atlas agrees with itself
-// between the HTML links and the instrument data.
+// The site holds together: links and imports resolve, every work has a bench
+// and an honest label, fonts are licensed, and a merged pull request needs no edit.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (rel) => fs.readFileSync(path.join(repo, rel), "utf8");
-const html = read("site/index.html");
+import { GRADES, articleHTML, sourceOf } from "../site/assets/work-html.js";
 
-function resolves(fromFile, ref) {
-  const clean = ref.split("#")[0].split("?")[0];
-  if (!clean) return true;
-  const target = path.resolve(path.dirname(fromFile), clean);
-  if (!target.startsWith(repo)) return false;
-  if (fs.existsSync(target) && fs.statSync(target).isFile()) return true;
-  return fs.existsSync(target) && fs.statSync(target).isDirectory() && fs.existsSync(path.join(target, "index.html"));
-}
-const isExternal = (r) => /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(r);
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (rel) => fs.readFileSync(path.join(repo, rel), "utf8");
+const pages = ["site/index.html", "site/atlas.html"], { works, themes } = JSON.parse(read("site/data/works.json")), byId = new Map(works.map((w) => [w.id, w]));
+const code = fs.readdirSync(path.join(repo, "site/assets"), { recursive: true }).map(String).filter((f) => /\.(js|css)$/.test(f)).map((f) => path.join("site/assets", f));
+const built = "everything.html"; // written by the build
+const ids = (html) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 
-test("the page has a title, one main landmark and its own engine", () => {
-  assert.match(html, /<title>[^<]+<\/title>/);
-  assert.equal([...html.matchAll(/<main id="main">/g)].length, 1);
-  for (const need of ["assets/continuum.css", "assets/continuum.js"]) {
-    assert.ok(html.includes(need), `index.html does not load ${need}`);
-  }
-  for (const gone of ["site.css", "loom.js", "theme.js", "condense", "reading-weave"]) {
-    assert.ok(!html.includes(gone), `index.html still references ${gone}`);
-  }
-});
-
-test("every relative href, src, import and fetch resolves", () => {
-  const files = ["site/index.html", "site/assets/continuum.js", "site/assets/continuum-math.js", "site/assets/engine.js", "site/assets/field.js", "site/assets/continuum.css"];
+test("every local link, script, import and font resolves", () => {
   const bad = [];
-  for (const rel of files) {
-    const abs = path.join(repo, rel);
-    const text = fs.readFileSync(abs, "utf8");
-    const refs = [
-      ...[...text.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/g)].map((m) => m[1]).filter((r) => r && !isExternal(r)),
-      ...[...text.matchAll(/\bfrom\s+"(\.{1,2}\/[^"]+)"/g)].map((m) => m[1]),
-      ...[...text.matchAll(/url\((fonts\/[^)]+)\)/g)].map((m) => m[1]),
-    ];
-    for (const ref of refs) if (!resolves(abs, ref)) bad.push(`${rel}: ${ref}`);
+  for (const rel of [...pages, ...code]) {
+    const text = read(rel), dir = path.dirname(path.join(repo, rel));
+    const refs = [...(rel.endsWith(".html") ? [...text.matchAll(/\b(?:href|src)="([^"]*)"/g)] : []), ...text.matchAll(/\bfrom\s+"(\.{1,2}\/[^"]+)"/g), ...text.matchAll(/url\((fonts\/[^)]+)\)/g)].map((m) => m[1]);
+    for (const r of refs) if (!/^([a-z]+:|#|$)/i.test(r) && r !== built && !fs.existsSync(path.join(dir, r.split("#")[0]))) bad.push(`${rel}: ${r}`);
   }
   assert.deepEqual(bad, []);
 });
 
-test("every in-page anchor lands on a section that exists", () => {
-  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-  for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(m[1]), `#${m[1]} has no target`);
+test("no page or script loads anything from another site", () => {
+  for (const rel of [...pages, ...code]) for (const m of read(rel).matchAll(/(?:src="|<link rel="(?:stylesheet|preload)"[^>]*href="|import\(?\s*["'`]|fetch\(["'`]|url\()(https?:\/\/[^"')]+)/g)) assert.fail(`${rel} loads ${m[1]}`);
 });
 
-test("every section has a field picture, a margin form and a rail stop, in order", async () => {
-  const ids = [...html.matchAll(/<section id="([^"]+)" data-plate="[^"]+">/g)].map((m) => m[1]);
-  assert.equal(ids.length, 7);
-  const { FORMS } = await import("../site/assets/continuum-math.js");
-  for (const id of ids) assert.ok(id in FORMS, `no margin form for ${id}`);
-  const js = read("site/assets/continuum.js");
-  const phaseIds = [...js.matchAll(/\{ id: "([^"]+)", name: "/g)].map((m) => m[1]);
-  assert.deepEqual(phaseIds, ids, "PHASES must follow the sections in order");
-  const rail = [...html.matchAll(/<li><a href="#([^"]+)"><b>/g)].map((m) => m[1]);
-  assert.deepEqual(rail, ids, "the rail lists the sections in order");
+test("each page has one title, one main and one first heading", () => {
+  for (const rel of pages) { const html = read(rel); for (const tag of [/<title>[^<]+<\/title>/g, /<main id="main">/g, /<h1/g]) assert.equal([...html.matchAll(tag)].length, 1, `${rel} ${tag}`); }
 });
 
-test("the field shader has one picture per section", () => {
-  const glsl = read("site/assets/field.js");
-  const branches = [...glsl.matchAll(/if \(k == (\d)\) return/g)].map((m) => Number(m[1]));
-  assert.deepEqual(branches, [0, 1, 2, 3, 4, 5], "phases 0..5 branch, 6 is the fall-through");
+test("the journey's links reach a chapter or a work, with the grade that work has", () => {
+  const html = read("site/index.html"), here = ids(html);
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(here.has(m[1]), m[1]);
+  for (const m of html.matchAll(/atlas\.html#([\w-]+)/g)) assert.ok(byId.has(m[1]), m[1]);
+  const finds = [...html.matchAll(/<li><a href="atlas\.html#([\w-]+)">.*?data-g="(\w+)">([^<]+)</g)]; assert.ok(finds.length > 30);
+  for (const [, id, g, name] of finds) { assert.equal(g, byId.get(id).grade, id); assert.equal(name, GRADES[g][0], id); }
+  assert.ok(html.includes(`all ${works.length} works`), "the count of works on the page is out of date");
 });
 
-test("every vendored font ships with its licence", () => {
-  const fonts = fs.readdirSync(path.join(repo, "site/assets/fonts"));
-  assert.ok(fonts.length > 0);
-  for (const f of fonts) {
-    const fam = f.startsWith("source-serif-4") ? "source-serif-4" : f.startsWith("jetbrains-mono") ? "jetbrains-mono" : null;
-    assert.ok(fam, `unexpected font ${f}`);
-    assert.match(read(`licenses/OFL-1.1-${fam}.txt`), /SIL Open Font License, Version 1\.1/);
+test("each chapter has a world, and each theme a chapter", async () => {
+  const { WORLDS } = await import("../site/assets/worlds.js"), html = read("site/index.html");
+  const order = [...html.matchAll(/data-world="([^"]+)"/g)].map((m) => m[1]); assert.deepEqual(order, WORLDS.map((w) => w.id));
+  for (const t of Object.values(themes)) assert.ok(order.includes(t.world), t.name);
+});
+
+test("every work is complete, and says what it does not show", () => {
+  assert.equal(byId.size, works.length);
+  for (const w of works) {
+    for (const k of ["title", "formal", "hook", "first", "result", "path"]) assert.ok(w[k]?.trim(), `${w.id} has no ${k}`);
+    assert.ok(w.grade in GRADES, w.id); assert.ok(w.theme in themes, w.id); assert.ok(w.theorems.length, w.id); assert.ok(w.limits.length, w.id);
+    if (w.grade === "proved") assert.ok(w.lean > 0, `${w.id} is graded proved without Lean`);
+    for (const id of w.related) assert.ok(byId.has(id) && id !== w.id, `${w.id} -> ${id}`);
+    if (!w.pr) assert.ok(fs.existsSync(path.join(repo, w.path)), `${w.id}: ${w.path} is not here`);
+    assert.ok(!("notes" in w) && !("visual" in w), `${w.id} carries an author's note`);
   }
 });
 
-test("the atlas HTML links and the instrument data agree", () => {
-  const js = read("site/assets/continuum.js");
-  const rows = [...js.matchAll(/\{\s*name: "([^"]+)", file: "([^"]+)", bytes: (\d+), audit: "([^"]+)", family: "([^"]+)", href: "([^"]+)"/g)];
-  assert.equal(rows.length, 7, "expected seven instruments");
-  for (const [, , file, bytes, audit, , href] of rows) {
-    assert.ok(Number(bytes) > 0, `${file} needs a byte size`);
-    assert.ok(html.includes(`href="${href}"`), `index.html does not link ${file}`);
-    assert.ok(html.includes(`>${file}</a>`), `index.html does not name ${file}`);
-    assert.ok(html.includes(audit), `index.html does not carry ${audit}`);
-  }
+test("every work has a bench, and every bench a work", async () => {
+  const dir = path.join(repo, "site/assets/benches"), have = fs.readdirSync(dir).filter((f) => !f.startsWith("_")).map((f) => f.replace(/\.js$/, ""));
+  assert.deepEqual(have.sort(), works.map((w) => w.id).sort());
+  for (const id of have) { const { default: b } = await import(path.join(dir, `${id}.js`)); assert.equal(typeof b.draw, "function", id); assert.equal(typeof b.say, "function", id); }
+});
+
+test("text from the catalogue cannot become markup", () => {
+  const w = { ...works[0], title: '<img src=x onerror="1">', hook: "a<b & c", related: [] }, html = articleHTML(w, { works, themes });
+  assert.ok(!html.includes("<img")); assert.ok(html.includes("a&lt;b &amp; c"));
+});
+
+test("every font ships with its licence", () => {
+  for (const f of fs.readdirSync(path.join(repo, "site/assets/fonts"))) { const family = ["source-serif-4", "jetbrains-mono", "anybody"].find((n) => f.startsWith(n)); assert.ok(family, f); assert.match(read(`licenses/OFL-1.1-${family}.txt`), /SIL Open Font License, Version 1\.1/i); }
+});
+
+test("the build follows merges and the public address by itself", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "continuum-site-")), out = path.join(tmp, "public");
+  try {
+    execFileSync(process.execPath, [path.join(repo, "scripts/build-pages.mjs"), out], { env: { ...process.env, SITE_URL: "https://example.org/x" } });
+    const page = (f) => fs.readFileSync(path.join(out, f), "utf8"), all = page("site/everything.html"), atlas = page("site/atlas.html"), have = ids(all);
+    for (const w of works) {
+      assert.ok(have.has(w.id), w.id); assert.ok(atlas.includes(`everything.html#${w.id}"`), w.id);
+      const landed = !w.pr || fs.existsSync(path.join(repo, w.path)), { href } = sourceOf({ ...w, landed });
+      assert.equal(href.includes("/pull/"), !landed, w.id); assert.ok(all.includes(`href="${href}"`), href);
+    }
+    for (const f of ["index.html", "site/index.html", "site/atlas.html"]) { assert.ok(page(f).includes('og:image" content="https://example.org/x/site/assets/share/continuum-card.jpg"'), f); assert.ok(!page(f).includes("foundation-0.github.io"), f); }
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  const w = { pr: 7, path: "studies/a/README.md" };
+  assert.match(sourceOf(w).href, /\/pull\/7$/); assert.match(sourceOf({ ...w, landed: true }).href, /\/blob\/main\/studies\/a\/README\.md$/);
 });

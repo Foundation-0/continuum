@@ -1,0 +1,50 @@
+/* The atlas: a map of every work, a shelf to search, and one reading page per work. */
+[hidden] { display: none !important; }
+.atlas #main { pointer-events: auto; padding: 0 var(--pad); min-height: 100svh; }
+.atlas .back { margin-left: 0; }
+.atlas #index { width: min(41rem, 100%); padding: 7.5rem 0 5rem; position: relative; }
+.atlas:not(.reading)::before { content: ""; position: fixed; inset: 0 auto 0 0; width: min(62vw, 62rem); background: linear-gradient(90deg, rgb(10 9 17 / .88) 45%, transparent); z-index: 1; pointer-events: none; }
+.atlas #main { pointer-events: none; } .atlas #index > *, .atlas #reader > * { pointer-events: auto; }
+.intro h1 { font-size: clamp(3.2rem, 7.4vw, 7rem); font-stretch: 78%; font-weight: 600; line-height: .92; margin: 0 0 1.3rem; white-space: normal; letter-spacing: -.015em; }
+.intro > p { font-size: 1.28rem; line-height: 1.45; max-width: 31em; }
+.find { display: grid; gap: 1.1rem; margin: 2.2rem 0 1.4rem; }
+.search { display: grid; gap: .4rem; color: var(--soft); } .search input { width: 100%; background: rgb(243 236 223 / .08); border: 0; border-radius: 12px; padding: .85rem 1.1rem; font-size: 1.15rem; color: var(--ink); } .search input::placeholder { color: var(--dim); }
+.grades { display: flex; flex-wrap: wrap; gap: .5rem; } .grades .grade { font-size: 1em; color: inherit; }
+.chip[aria-pressed="true"] .grade { --g: var(--ground); }
+.intro .tally { font-size: 1.05rem; color: var(--dim); min-height: 3.2em; }
+
+.shelf { padding-top: 4.2rem; } .shelf h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-stretch: 82%; font-weight: 600; color: var(--hue, var(--ink)); } .shelf .about { color: var(--soft); margin: .5rem 0 1.5rem; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.row { position: relative; display: grid; gap: .1rem; padding: .85rem 1rem; margin: 0 -1rem; border-radius: 12px; transition: background .2s; }
+.row a { text-decoration: none; } .row a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; } .row a:focus-visible { outline: none; } .row a:focus-visible::after { outline: 2px solid var(--p0); }
+.row:hover, .row.lit { background: rgb(243 236 223 / .09); } .row b { font: 600 1.28rem/1.3 var(--text); } .row > span { color: var(--soft); } .row > .grade { color: var(--dim); margin-top: .15rem; }
+
+.theme-name { font: 560 1.02rem/1 var(--display) !important; margin: 0 !important; white-space: nowrap; transition: opacity .35s; }
+.ring { width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; border-radius: 50%; border: 2px solid; }
+.tip { margin: 0 !important; background: var(--ink); color: var(--ground); text-shadow: none !important; font: 600 1rem/1.25 var(--text) !important; padding: .4rem .8rem; border-radius: 999px; white-space: nowrap; max-width: calc(100vw - 1.5rem); overflow: hidden; text-overflow: ellipsis; }
+
+/* Reading */
+#reader { max-width: 74rem; margin: 0 auto; padding: 7rem 0 5rem; }
+.work .where { color: var(--hue); font: 560 1.15rem/1.2 var(--display); margin: 0 0 1rem; } .work .where a { text-decoration: none; } .work .where a:hover { text-decoration: underline; }
+.work h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); font-stretch: 76%; font-weight: 600; line-height: .96; margin: 0; white-space: normal; max-width: 15em; letter-spacing: -.012em; } .work h1:focus { outline: none; }
+.work .hook { font-size: clamp(1.3rem, 2.1vw, 1.7rem); line-height: 1.38; max-width: 33em; margin: 1.5rem 0 2.4rem; }
+.work .bench { margin-bottom: 1rem; } .work .bench-say { font-size: 1.2rem; min-height: 2.9em; }
+.work h2 { font-size: 1.75rem; font-stretch: 84%; font-weight: 600; margin: 3.2rem 0 1rem; } .work aside h2 { font-size: 1.32rem; margin: 2.4rem 0 .8rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 22rem); justify-content: space-between; column-gap: 3rem; }
+.work .first { font-size: 1.24rem; line-height: 1.62; } .work .main > p { color: var(--ink); }
+.theorems { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; } .theorems p { margin: 0; }
+.theorems .plain { font-size: 1.16rem; line-height: 1.45; } .theorems .math { font: 500 .98rem/1.65 var(--mono); color: var(--hue); margin: .45rem 0 .3rem; overflow-wrap: anywhere; } .theorems .name { font-size: .95rem; color: var(--dim); overflow-wrap: anywhere; } .math sup, .math sub, .main sup, .main sub { font-size: .74em; line-height: 0; }
+.work aside { padding-top: 3.4rem; color: var(--soft); font-size: 1.05rem; line-height: 1.5; } .work aside li { margin-bottom: .7rem; } .work aside ul { padding-left: 1.1em; margin: 0; } .verdict { margin: 0 0 .3rem; } .verdict .grade { font-size: 1.3rem; color: var(--ink); font-weight: 600; } .meaning, .formal { color: var(--soft); }
+.facts { margin: 1.4rem 0; display: grid; gap: .8rem; } .facts dt { color: var(--dim); font-size: .95rem; } .facts dd { margin: 0; font: 500 1.05rem/1.4 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.go { background: var(--ink); }
+.turn { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; } .turn a { display: grid; gap: .2rem; text-decoration: none; padding: 1.2rem 1.4rem; border-radius: 14px; background: rgb(243 236 223 / .06); } .turn a:hover { background: rgb(243 236 223 / .12); } .turn a:last-child { text-align: right; } .turn small { color: var(--dim); font-size: 1rem; } .turn b { font: 600 1.2rem/1.3 var(--text); }
+
+@media (max-width: 899px) {
+  .atlas:not(.reading)::before { display: none; }
+  .atlas #index { padding-top: 58svh; } .intro h1, .intro > p { text-shadow: 0 0 18px var(--ground), 0 0 4px var(--ground); }
+  .shelf { padding-top: 3.2rem; } .theme-name { font-size: .82rem !important; }
+  .reading .ring { display: none; } .work h1, .work .hook { text-shadow: 0 0 18px var(--ground), 0 0 4px var(--ground); }
+  #reader { padding-top: 5.5rem; } .cols { grid-template-columns: minmax(0, 1fr); } .work aside { padding-top: 1rem; } .work .first { font-size: 1.16rem; }
+  .work .bench-view { margin-inline: calc(-1 * var(--pad) + .5rem); height: min(50svh, 440px); }
+}
+@media print { .atlas #reader { padding: 0; } .atlas * { color: #000 !important; } .bench, .turn { display: none; } }

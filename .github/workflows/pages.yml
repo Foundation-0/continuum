@@ -28,11 +28,14 @@ jobs:
           node-version: 22
       - name: Test the instruments and the site
         run: npm test
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - id: pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
         if: github.event_name != 'pull_request'
       - name: Assemble the site
         if: github.event_name != 'pull_request'
         run: node scripts/build-pages.mjs _site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         if: github.event_name != 'pull_request'
         with:
