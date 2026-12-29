@@ -1,0 +1,18 @@
+{
+  "verify_pr102_wave6_independent.py": {
+    "checks": "PASS independent finite checks",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "829ca219838ee8dc08579d6581f3fe788001dc0671a595bc915b8bb73be0e8a3",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "efabf51b559321f2b68f151eca2d3fcf1c7ebcb3f00fdc6b797b2304b4fee2e7"
+  }
+}
