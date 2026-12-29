@@ -1,0 +1,167 @@
+# A wall on the clock instead of on the curvature (working draft)
+
+**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py) unless another script is named. Units G = c = 1.
+
+## The question
+
+Every wall so far tried to make the **inner** horizon safe, and every one failed. [ROTATION.md](ROTATION.md) showed why: healthy waves leave no room for a second horizon in an uncharged black hole. So turn it around. Is there a healthy theory in which the inner horizon never forms?
+
+## Result
+
+**Partly yes, and it is the first positive result here that survives non-spherical waves.** Put the wall on the expansion rate of a clock that has no waves of its own.
+
+- **A charged black hole gets a regular interior.** There is no inner horizon and no singularity: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED).
+- **The waves are healthy.** Inside there are the two waves of gravity and the two of light, no ghost, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time.
+- **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
+
+**What it does not do.** These limits are as important as the result.
+
+1. **It is not a prediction from outside.** In this theory the time slices of an outside observer pile up at a surface between the horizons and stop there. The interior described here is an extension beyond that surface. It is a natural one, but the theory does not force it.
+2. **A black hole with exactly zero charge still ends in a singularity** (Theorem 3).
+3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 6).
+4. **Rotation inside is not solved.** Only the outside of a rotating black hole is covered.
+5. The clock picks out a preferred time inside the black hole.
+
+## 1. Health allows only one horizon
+
+**Theorem 1 (PROVED).** Take a static uncharged black hole ds² = −A dt² + dx²/B + r(x)² dΩ² in a theory covered by Theorem 3.4 of ROTATION.md, with a simple outer horizon. Suppose the twist modes are healthy: Z > 0 and 𝒢^t_t ≥ 0. Then
+
+- A/r² keeps falling all the way in, so there is no second horizon;
+- if the curvature is bounded, r never reaches zero. The interior is a changing universe, not a centre.
+
+*Proof.* The relabelling identity reads (√(B/A) Z r⁴ (A/r²)′)′ = −2√(A/B) 𝒢^t_t ≤ 0. The bracket is positive at the outer horizon, so it is positive everywhere further in, and A/r² increases with x there. It is therefore negative at every inner point. For the second part, (∇r)² = B r′² ≤ 0 inside, so the curvature of the sphere directions, (1 − (∇r)²)/r², is at least 1/r². ∎
+
+So a healthy regular black hole must look like a "black universe". Such solutions are KNOWN (Bronnikov and co-workers, [gr-qc/0611022](https://arxiv.org/abs/gr-qc/0611022)), and for scalar fields the horizon count goes back to them ([gr-qc/0109027](https://arxiv.org/abs/gr-qc/0109027)). One example is CHECKED. But they need a ghost field. The question is whether one can do without.
+
+## 2. The theory
+
+Slice spacetime by a clock. Write K for the expansion rate of the slices, σ for their shear and R₃ for their curvature. The action is
+
+    L = N√h [ R₃ + σ_ij σ^ij + (4/3) K φ + E(φ) ]  + Maxwell,       φ = φ(t) only.
+
+- With E = (2/3)φ² this is general relativity in slices of constant K.
+- The clock wall is **E(φ) = E_c sin²(wφ), w² = 2/(3E_c)**. Then K² = (3/2) E (1 − E/E_c) (CHECKED). The expansion rate can never exceed √(3E_c/8), and E lies between 0 and E_c.
+- φ depends on time only, so it cannot carry a wave. KNOWN: this is a member of the family of De Felice, Doll and Mukohyama (VCDM, a "minimally modified gravity" with only the two waves of general relativity; cited from memory).
+
+**Link to the transcript (HAND, an analogy only).** The transcript wanted a logarithmic wall that switches on by itself, tied to the phase of a Madelung wave. Here φ enters only through sin²(wφ), so it behaves like a phase, and each bounce is half a turn.
+
+**Outside the black hole.** With K = φ = 0 the equations are those of general relativity in slices with K = 0, because E and E′ vanish at φ = 0 (HAND). The static and rotating charged black holes have such slices (KNOWN), so they are exact solutions here and keep g = 2.
+
+## 3. The interior equations
+
+Inside, use ds² = −dt² + a² dz² + r² dΩ². Let s be the shear, so a and r change at the rates K/3 + 2s and K/3 − s. With charge Q and radiation of strength μ streaming both ways along z (CHECKED from the action):
+
+    6s² − 2/r² + 2Q²/r⁴ + 2μ/(a²r²) = E(φ),
+    ṡ = −Ks + (1/r² − 2Q²/r⁴ + μ/(a²r²))/3,
+    φ̇ = 1/r² + 3s² + E(φ).
+
+The last line is a sum of positive terms, so **the clock never stops**.
+
+The starting surface is the slice K = 0 between the horizons, at 2r² − 3Mr + Q² = 0. For Q = 0 that is r = 3M/2. The metric joins the ordinary black hole there with three continuous derivatives, since E differs from (2/3)φ² only at order φ⁴ (HAND). The acceleration of the clock slices jumps there.
+
+## 4. Charge makes the interior regular
+
+**Theorem 2 (PROVED).** Let Q ≠ 0 and μ ≥ 0. Every solution exists for all later times, and
+
+    r² ≥ r_min² = (√(1 + 2E_cQ²) − 1)/E_c > 0,        6s² ≤ E_c + 2/r_min².
+
+The curvature stays below a fixed bound. There is no inner horizon.
+
+*Proof.* The constraint gives 2Q²/r⁴ ≤ E_c + 2/r², which is the bound on r. It also gives 6s² ≤ E_c + 2/r² and 2μ/(a²r²) ≤ E_c + 2/r². So K, s, φ̇ and the matter terms are bounded, and ln r, ln a and φ cannot run off in finite time. The curvature is built from K, s, 1/r², K̇ and ṡ, all bounded. A horizon would need a = 0. ∎
+
+**Theorem 3 (PROVED).** Let Q = μ = 0. Once r < √(8/E_c), r reaches zero in finite time and the curvature diverges.
+
+*Proof.* Now 6s² = E + 2/r² ≥ 2/r², so s never changes sign, and it starts positive. Then ṙ = r(K/3 − s) ≤ r√(E_c/24) − 1/√3, which is negative for r < √(8/E_c) and stays so. ∎
+
+| Q | E_c | μ | Ends at t | Smallest r | Floor r_min | Outcome (M = 1, COMPUTED) |
+|---|---|---|---|---|---|---|
+| 0.9 | 30 | 0 | not by 40 | 0.618 | 0.449 | regular |
+| 0.1 | 1000 | 0 | not by 40 | 0.092 | 0.060 | regular |
+| 0.9 | 30 | 0.3 | not by 30 | 0.4496 | 0.4488 | regular, strong radiation |
+| 0.5 | 1000 | 0.3 | not by 30 | 0.149 | 0.146 | regular, strong radiation |
+| 0 | 1000 | 0 | 1.41 | 0 | none | singular after many bounces |
+| 0.9 | 30 | −0.01 | 3.97 | – | – | singular, negative energy |
+
+- **Why charge matters.** The electric field adds an energy that grows as 1/r⁴, faster than the 1/r² of the sphere's curvature. The clock wall caps the total, so r cannot shrink further. The tiniest charge is enough, but the floor is then tiny too: for Q² ≪ 1/E_c it is just r_min ≈ |Q|.
+- **Same statement as for particles.** A point charge needs its field cut off at some radius. The clock wall does that for the black hole, at a radius fixed by the charge.
+- The general floor on r holds for any extra homogeneous matter with non-negative energy density. The rest of the proof was done only for radiation along z.
+- Whether light rays run for infinitely long in the far future was not proved.
+
+## 5. The waves are healthy
+
+This is where the earlier walls failed. The full action was expanded to second order for ℓ = 2 to 6 and all wavelengths along z, coupled to light, on the interior of section 3 without radiation streams (μ = 0). The dependence on L = ℓ(ℓ+1) is a cubic fitted with two points to spare. Two independent tests hold exactly (CHECKED): every symmetry under changes of space coordinates and electromagnetic gauge, for an arbitrary K(t); and, for E = (2/3)φ², symmetry under changes of time as well.
+
+**Theorem 4 (PROVED, given that expansion).** Write κ = k²r²/a².
+
+- **Even modes, ℓ ≥ 2.** Two moving fields remain, one of gravity and one of light, and
+
+      det(kinetic) = 16 L²(L−2) (L + κ + r²φ̇)² / D.
+
+  With L = 6 + n, D is a polynomial in n, κ, (rs)² and Q²/r² with 81 terms, all positive. So the kinetic matrix is positive always and everywhere.
+- **Twist modes.** Kinetic matrix diag(L(L−2)/(L−2+κ), 4L), also positive.
+- **ℓ = 1** carries only light, and **ℓ = 0** carries no wave.
+- **The instantaneous part never breaks down.** Its determinants vanish only if L + κ + r²φ̇ = 0 or D = 0. Neither happens, because r²φ̇ ≥ 1.
+
+All four waves move at the speed of light at high frequency (CHECKED: the error falls as 1/frequency).
+
+**Through the bounce (COMPUTED).** Waves cross it with finite growth, then fade as the interior expands.
+
+| Wave | Q | E_c | k | ℓ | Largest gravity amplitude | Largest light amplitude |
+|---|---|---|---|---|---|---|
+| even | 0.9 | 30 | 1 | 2 | 1.8 | 1.3 |
+| even | 0.2 | 300 | 0.03 | 3 | 2.5 | 5.0 |
+| twist | 0.9 | 30 | 1 | 2 | 1.7 | 1.3 |
+| twist | 0.2 | 300 | 0.3 | 3 | 43 | 3.1 |
+| twist | 0.2 | 300 | 0.03 | 3 | 163 | 3.7 |
+| twist | 0.2 | 300 | 0.0001 | 3 | 230 | 3.9 |
+
+So long twist waves are amplified, by up to 230 in these runs. The growth levels off for longer waves. It is not a uniform bound: it depends on Q and E_c. A disturbance must be small enough to start with for the linear treatment to hold.
+
+## 6. The quantum energy of empty space
+
+[TORSION.md](TORSION.md) named this as the next candidate. It does not protect the inner horizon.
+
+- For a charged black hole with nothing sent in, the two-dimensional (Polyakov) estimate gives a steady ingoing flux −Nκ₋²/48π at the inner horizon, for N fields (CHECKED). It is negative and does not fade, so it beats any radiation tail that does.
+- Added by hand to the evolution of `verify_torsion.py` as a constant flux ±10⁻⁴, it sends the mass at v = 40 to −1.7·10⁶ or +6·10⁵, against 4.6·10³ without it (COMPUTED, scratch run: add the constant to `ingoing` and its integral to `first_mass`). Either sign runs away. This is not self-consistent quantum gravity.
+- In four dimensions the sign depends on the charge. Zilberman, Ori and co-workers computed the true fluxes ([2105.06521](https://arxiv.org/abs/2105.06521)). They say that the sign tells whether the horizon is pushed outwards or crushed. I read only summaries.
+- PR #104 studies the positive steady flux for the repaired curvature wall, where it does help in spherical symmetry.
+
+In the clock-wall interior, a steady **negative** stream is the one thing found that destroys the charged solution. Whether the quantum energy there is steady and negative after the bounce is OPEN, and it is the most important open question.
+
+## 7. Where the search stands
+
+| Candidate | Outcome |
+|---|---|
+| The transcript's wall, det G̃ > 0 | does not act in vacuum ([THEOREM.md](THEOREM.md)) |
+| Repaired curvature wall | works for exact spheres, breaks the waves otherwise ([ROTATION.md](ROTATION.md)) |
+| Softer wall | keeps the waves, leaves the singularity (PR #104) |
+| Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
+| Torsion | acts too weakly on the mass ([TORSION.md](TORSION.md)) |
+| Quantum energy of empty space | moves the singularity, does not remove it (section 6) |
+| **Clock wall** | **regular and healthy with charge; an extension, not a prediction; fails without charge or with steady negative energy** |
+
+**Next steps**, in order of importance:
+
+1. The quantum energy in the bouncing interior: its sign and whether it is steady.
+2. Rotation. Spin should add an energy that grows even faster than charge does as r shrinks, so it may supply its own floor (HAND, a guess). That would cover real black holes, which are nearly neutral but spin.
+3. What fixes the extension beyond the last outside slice.
+4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
+
+**What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min; or an error in the second-order action that passes both symmetry tests.
+
+## Prior work
+
+From searches on 2026-12-29, read through summaries only:
+
+- Chamseddine and Mukhanov, [1612.05861](https://arxiv.org/abs/1612.05861): bounded curvature inside a neutral black hole in mimetic gravity, with ever smaller black holes nested like Russian dolls. **Closest.** They report a regular end state for the neutral case. In the theory here the neutral case ends singular. The theories differ and I have not compared the equations.
+- Quintin and Yoshida, [1911.06040](https://arxiv.org/abs/1911.06040), and Sakakihara, Yoshida, Takahashi and Quintin, [2005.10844](https://arxiv.org/abs/2005.10844): the same idea of limiting the expansion rate with a field that has no waves, for universes.
+- De Felice, Maeda, Mukohyama and Pookkillath, [2211.14760](https://arxiv.org/abs/2211.14760), and Jalali, Martens and Mukohyama, [2306.10672](https://arxiv.org/abs/2306.10672): collapse in this family of theories. Their slices stop inside the horizon, which the first of them reads as a sign that the theory needs completing there. This is limit 1 above.
+- [2312.11450](https://arxiv.org/abs/2312.11450): in loop quantum gravity the inner horizon of a charged black hole is replaced by a transition surface. A similar picture from a different theory.
+
+I did not find Theorem 2 or the wave action of section 5 in these searches.
+
+## Reproduction
+
+```bash
+python3 -I -B verify_clock_wall.py     # sympy, mpmath and numpy; about 35 s on 4 cores
+```

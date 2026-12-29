@@ -137,6 +137,8 @@ A/r² vanishes at r₋ and r₊ and is negative between, so its derivative is ne
 For time-independent A_t(r), (†) gives (P A_t′)′ = (ℓ−1)(ℓ+2) S̃ A_t with P = √(B/A) Z r⁴ > 0 and S̃ = r²√(A/B) |𝒢^t_t|/|A| > 0. The comparison of Theorem 3.2 applies. ∎
 
 - For Lovelock-type theories (‡) integrates to Z r⁴(f/r²)′ = 6M − 2T (CHECKED). In general relativity both sides of (‡) equal −2.
+- **The inner zero need not be simple** (pointed out in PR #104). At a triple root the bracket starts at zero and still ends positive, so "inner-extremal" black holes are covered too. PR #104 also integrates (‡) to a sum rule for the size of the obstruction.
+- **Read the other way round:** healthy waves allow only one horizon. [CLOCK_WALL.md](CLOCK_WALL.md) starts from there.
 - The first step was tested on the static solution of the scalar–tensor theory of order 2, where the scalar is not trivial. The field A_t above solves the twist equation to rounding error, and fails to when the background is altered (CHECKED).
 - This covers the "non-polynomial" four-dimensional theories and quasi-topological gravity whenever their twist modes have the form (†). If they do not, the theory has extra modes.
 - Reissner–Nordström and Kerr escape for a clear reason: the electric field, or the rotation of the background, does change under t → t + vφ.

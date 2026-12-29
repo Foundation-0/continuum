@@ -92,7 +92,7 @@ The expected rate without torsion is 0.5664 at this v. |λ| = 1000 corresponds t
 | Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
 | Torsion | acts too weakly on the mass (here) |
 
-All five are classical and act locally. The next candidate is different in kind: the quantum energy of empty space, which does not vanish in vacuum and is known to be large at inner horizons. In an approximate model, Barceló, Boyanov, Carballo-Rubio and Garay ([2011.07331](https://arxiv.org/abs/2011.07331)) find that it pushes the inner horizon outwards, against the direction of mass inflation. They also say that their calculation holds only for the initial stage. Whether it can win against the infalling radiation is the next thing to compute.
+All five are classical and act locally. The next candidate is different in kind: the quantum energy of empty space, which does not vanish in vacuum and is known to be large at inner horizons. In an approximate model, Barceló, Boyanov, Carballo-Rubio and Garay ([2011.07331](https://arxiv.org/abs/2011.07331)) find that it pushes the inner horizon outwards, against the direction of mass inflation. They also say that their calculation holds only for the initial stage. This was the next thing to compute. The answer, and a different approach that gets further, are in [CLOCK_WALL.md](CLOCK_WALL.md).
 
 **What would refute it:** a run of `verify_torsion.py` with an admissible flux in which the mass stops growing exponentially, or an error in the proof.
 

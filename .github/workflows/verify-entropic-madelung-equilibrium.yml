@@ -78,3 +78,7 @@ jobs:
       - name: Check torsion at the inner horizon
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_torsion.py
+
+      - name: Check the clock wall
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_clock_wall.py

@@ -44,7 +44,7 @@ This replaces the rough estimate in PARTICLES.md §4 (mass below 0.64) with a co
 
     R₁′ = −(iK/Δ)R₁ + (λ + imr)R₂/√Δ,     R₂′ = (iK/Δ)R₂ + (λ − imr)R₁/√Δ,
 
-so |R₁|² − |R₂|² does not depend on r (CHECKED, for any K and Δ). It is zero, because the field is square-integrable. In a frame that is regular on the horizon, the components are one of the R's and the other divided by √Δ. So smoothness forces one of them to vanish at r₊, and then both do. Near a simple root 1/√Δ is integrable. Gronwall's inequality applied to |R₁|² + |R₂|² then gives zero on both sides of r₊, as far as r₋. ∎
+so |R₁|² − |R₂|² does not depend on r (CHECKED, for any K and Δ). It is zero, because the field is square-integrable: |R₁|² + |R₂|² tends to zero along some sequence r → ∞ (step spelled out in PR #104). In a frame that is regular on the horizon, the components are one of the R's and the other divided by √Δ. So smoothness forces one of them to vanish at r₊, and then both do. Near a simple root 1/√Δ is integrable. Gronwall's inequality applied to |R₁|² + |R₂|² then gives zero on both sides of r₊, as far as r₋. ∎
 
 - **In step or not makes no difference.** For a scalar wave the flux into the horizon is proportional to K(r₊)|ψ|², which vanishes when the wave rotates in step with the hole. That is what allows scalar hair. The Dirac flux is a density and has no such factor.
 - For Kerr–Newman this is the theorem of Finster, Kamran, Smoller and Yau ([gr-qc/9905047](https://arxiv.org/abs/gr-qc/9905047), KNOWN). Here it covers every metric in the transcript's class, including regular black holes with a modified mass function. For static holes with the field's own gravity included, see [gr-qc/9810048](https://arxiv.org/abs/gr-qc/9810048).
