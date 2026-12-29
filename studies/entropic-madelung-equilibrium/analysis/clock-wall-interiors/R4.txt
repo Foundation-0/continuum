@@ -1,0 +1,19 @@
+PASS clock action, curvature, charge floor, affine identity, NEC/WEC/SEC/DEC, scalar constraint
+log beta=1/2 M=1   r-=0.7386793540402082 r+=1.850076945992272 |kappa-|=0.8938164947232841
+PASS static Riemann, RN, log curvature and stress, Ori matching
+PASS saturation jets through order 3, twist threshold, compact collar
+PASS charged running dipole from action, Kerr-Newman match, maximal graph to spin squared
+PASS fading probe transport, affine fluence, homogeneous conservation obstruction
+GG | 36 symbolic Riemann entries, 3 coordinate tensors, KN, cubic ring, clock obstruction OK
+angular KS | scalar contractions, Ricci tensor, null eigenvector, Maxwell-clock trace and flux OK
+PASS reversible drift: m_back-m_forward in (0.150,0.151) nats, defects 1/6 7/15
+RN Ori v=240   jump=4.27035738652325e+55 R=0.6837722871095125 affine=1.618979149880192
+RN log slope=0.6595850922931573 corrected=0.6761401920439542 |kappa|=0.6763586945907676
+clock mu=0/100 t=4   r=5.585290498262146 affine=0.7102452278561782 phase=0.9858704200221469
+first sampled -/+ rdot bracket [1.3125,1.328125]
+t=4   R=0.0009637146183891327 Ric2=2.458779696243651e-6 K=0.09620765617842745 C2=0.09620304820099019
+dipole/J   B=-4.397548315197735 a*Bdot=-0.09032121827515601 Omega=-3.159367242486522
+clock mu=1/100 t=4   r=4.232465321727578 affine=0.7542688796792225 phase=0.9786004095931923
+first sampled -/+ rdot bracket [1.359375,1.375]
+t=4   R=0.002255956183591496 Ric2=0.02832273469285567 K=0.1150167210429296 C2=0.058372948103319
+PASS all symbolic, rational and numerical checks

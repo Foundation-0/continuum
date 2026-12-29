@@ -1,0 +1,9 @@
+name = "ClockWallObstructions"
+version = "0.1.0"
+defaultTargets = ["ClockWallObstructions"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "ClockWallObstructions"
