@@ -8,13 +8,18 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 
 ## Result
 
+> **Second correction, 2026-12-29.** An audit by Ahrazzle ([#103](https://github.com/Foundation-0/continuum/pull/103), commit `d47c8ab`) found two claims too strong. I checked both with separate code, and the audit is right.
+>
+> - **Spin does not do the same job as charge.** Theorem 5 needs two exactly equal axes. If they differ, the spin leaks away and the interior falls below the floor (section 6).
+> - **The longest waves do not fade.** They keep growing for as long as they were followed (section 5).
+
 > **Correction, 2026-12-29.** Earlier versions called the charged interior "regular" without a limit. That is too strong. The curvature is bounded on every slice, but if the clock runs forever and there is no radiation, light rays and moving observers cross infinitely many bounces in a **finite** affine length, and the tidal forces they feel grow without limit (Theorem 8). By the usual definition that is a singularity. It is absent with steady radiation from both sides (Theorem 9), or, for the classical equations, if the clock stops after a whole number of turns ([MATTER_CLOCK.md](MATTER_CLOCK.md), Theorem 4). Quantum energy spoils that second way out ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)).
 
 **Partly yes, and it is the first positive result here that survives non-spherical waves.** Put the wall on the expansion rate of a clock that has no waves of its own.
 
 - **A charged black hole bounces.** There is no inner horizon, and no singularity on any slice: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED). What happens after infinitely many bounces is a separate matter (section 4).
-- **The waves are healthy.** Inside there are the two waves of gravity and the two of light, no ghost, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time.
-- **Spin does the same job as charge.** In five dimensions, where a black hole with two equal spins can be treated exactly, any spin at all gives an interior that bounces, with bounded curvature on every slice (Theorem 5, PROVED). In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
+- **The waves have no ghost.** Inside there are the two waves of gravity and the two of light, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time. That is not yet stability: very long twist waves grow by large factors (section 5).
+- **Spin does the same job as charge only under exact symmetry.** In five dimensions, a black hole with two equal spins can be treated exactly. Any spin then gives an interior that bounces, with bounded curvature on every slice (Theorem 5, PROVED). A small deformation of the sphere destroys this (section 6). Charge is safe because Gauss's law conserves it; spin can be carried off by the geometry. In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
 - **There is a simple reason why it works.** At any moment the waves obey the same action as in general relativity (Theorem 6, PROVED). The wall changes only how the interior as a whole moves. The curvature walls changed the waves themselves, and that is what broke them.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
 
@@ -24,7 +29,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 2. **A black hole with no charge and no spin still ends in a singularity** (Theorem 3).
 3. **Steady negative energy destroys it** in finite time. Quantum theory gives such energy at an ordinary inner horizon. In a two-dimensional model it does not do so in the bouncing interior, but the full four-dimensional case is open (section 8).
 4. **Endless bouncing without radiation is incomplete** (Theorem 8). For the spinning interior in five dimensions the computation shows the same. In four dimensions with rotation it has not been studied.
-5. **Rotation inside is computed, not proved, in four dimensions**, for one bounce and without waves. In five, only one family of waves was followed through the bounce.
+5. **Rotation inside is computed, not proved, in four dimensions**, for one bounce, without waves, and with exact symmetry round the axis. That symmetry conserves the spin. Without it the spin may leak away as in five dimensions, which has not been tested. In five, only one family of waves was followed through the bounce.
 6. The clock picks out a preferred time inside the black hole. It is a field with negative energy and cannot be ordinary matter ([MATTER_CLOCK.md](MATTER_CLOCK.md)).
 
 ## 1. Health allows only one horizon
@@ -74,7 +79,7 @@ The curvature seen by observers at rest in the slices stays below a fixed bound.
 
 *Proof.* The constraint gives 2Q²/r⁴ ≤ E_c + 2/r², which is the bound on r. It also gives 6s² ≤ E_c + 2/r² and 2μ/(a²r²) ≤ E_c + 2/r². So K, s, φ̇ and the matter terms are bounded, and ln r, ln a and φ cannot run off in finite time. The curvature is built from K, s, 1/r², K̇ and ṡ, all bounded. A horizon would need a = 0. ∎
 
-**Theorem 3 (PROVED).** Let Q = μ = 0. Once r < √(8/E_c), r reaches zero in finite time and the curvature diverges.
+**Theorem 3 (PROVED).** Let Q = μ = 0 and start with s > 0, as a black hole does. Once r < √(8/E_c), r reaches zero in finite time and the curvature diverges.
 
 *Proof.* Now 6s² = E + 2/r² ≥ 2/r², so s never changes sign, and it starts positive. Then ṙ = r(K/3 − s) ≤ r√(E_c/24) − 1/√3, which is negative for r < √(8/E_c) and stays so. ∎
 
@@ -147,7 +152,7 @@ This is where the earlier walls failed. The full action was expanded to second o
 
 All four waves move at the speed of light at high frequency (CHECKED: the error falls as 1/frequency).
 
-**Through the bounce (COMPUTED).** Waves cross it with finite growth, then fade as the interior expands.
+**Through the bounce (COMPUTED).** Waves cross it with finite growth. The table gives the largest value up to t = 3 or t = 8.
 
 | Wave | Q | E_c | k | ℓ | Largest gravity amplitude | Largest light amplitude |
 |---|---|---|---|---|---|---|
@@ -158,7 +163,17 @@ All four waves move at the speed of light at high frequency (CHECKED: the error 
 | twist | 0.2 | 300 | 0.03 | 3 | 163 | 3.7 |
 | twist | 0.2 | 300 | 0.0001 | 3 | 230 | 3.9 |
 
-So long twist waves are amplified, by up to 230 in these runs. The growth levels off for longer waves. It is not a uniform bound: it depends on Q and E_c. A disturbance must be small enough to start with for the linear treatment to hold.
+So long twist waves are amplified, by up to 230 in these runs. **They do not fade soon, and the longest do not fade at all** (corrected after the audit in #103):
+
+| Q | E_c | ℓ | k | Followed to | Largest gravity amplitude | At the end |
+|---|---|---|---|---|---|---|
+| 0.2 | 300 | 3 | 0.0001 | t = 8 | 230 | 204 |
+| 0.2 | 300 | 3 | 0.0001 | t = 100 | 274 | 3.1 |
+| 0.9 | 30 | 2 | 0 | t = 8 | 161 | 161 |
+| 0.9 | 30 | 2 | 0 | t = 40 | 4.2·10³ | 4.2·10³ |
+| 0.9 | 30 | 2 | 0 | t = 1000 | 1.5·10⁵ | 1.5·10⁵ |
+
+A wave of finite length did fade, but only after the third bounce. For k = 0 the growth had not stopped when the run ended, so no single bound covers all wavelengths. A small long disturbance therefore leaves the range where this linear treatment holds. **What the full equations do then is open, also for the charged hole.**
 
 ## 6. Spin
 
@@ -178,12 +193,29 @@ The clock again never runs backwards. For E = (3/4)φ² the known spinning black
 
 *Proof.* Put X = E_c + 8/r². The constraint gives Σ² + 2J²/(r⁴b⁴) + 2b²/r⁴ ≤ X, and all three terms are non-negative, so each is at most X. From the last, b⁴ ≤ X²r⁸/4. Put into the second, X³r¹² ≥ 8J², so E_c r⁴ + 8r² ≥ 2|J|^{2/3}, which is the bound. Then X is bounded, and with it every rate and φ̇, so a, r and b stay finite and positive for any finite time. The curvature is built from these rates, their first derivatives, 1/r², b²/r⁴ and the frame dragging J/(r²b²), all bounded. ∎
 
+A sharper floor, with 2 replaced by 3·2^{1/3} ≈ 3.78, is proved in the audit in #103.
+
 | J | E_c | Ends at t | Smallest r | Floor | Outcome (M = 1, COMPUTED) |
 |---|---|---|---|---|---|
 | 2 | 30 | not by 40 | 0.664 | 0.467 | regular |
 | 0.4 | 1000 | not by 40 | 0.234 | 0.171 | regular |
 | 0.04 | 1000 | not by 40 | 0.196 | 0.109 | regular |
 | 0 | 1000 | 0.885 | 0 | none | singular |
+
+**Without the exact symmetry it fails.** Let the axes be r₁ and r₂ instead of r and r. Then J is no longer conserved (CHECKED; found in the audit in #103):
+
+    dJ/dt = −b w (r₁² − r₂²)² / (a r₁ r₂).
+
+Starting with r₁ = r e^β and r₂ = r e^{−β}, the full equations give (COMPUTED, [`verify_unequal_axes.py`](verify_unequal_axes.py)):
+
+| J | E_c | β | Followed to | J at the end | Largest axis at the end |
+|---|---|---|---|---|---|
+| 2 | 30 | 0.1 | t = 24.7 | 0.003 | 0.3 × floor |
+| 2 | 30 | 0.2 | t = 6.6 | −0.003 | 0.3 × floor |
+| 0.4 | 1000 | 0.05 | t = 5.6 | 0.0001 | 0.3 × floor |
+| 0.4 | 1000 | 0.3 | t = 2.5 | 0.0001 | 0.3 × floor |
+
+The runs stop at 0.3 times the floor of Theorem 5. All three axes are then smaller than the theorem allows, so its protection is gone. One run was followed to a tenth of the floor and was still shrinking. That it ends in a singularity is likely but not proved. The audit also found cases that were still open when stopped.
 
 **In four dimensions (HAND, an estimate).** To second order in spin, the frame dragging has shear energy 12J²/r⁶ when averaged over the sphere (CHECKED). That grows faster than the 1/r² of the sphere's curvature, just as charge does, so it should stop the collapse as well. But the average leaves out the dependence on angle, and near the bounce the spin terms are no longer small. So this is a reason to expect the same result, not a derivation. The full calculation has since been done in [ROTATING_INTERIOR.md](ROTATING_INTERIOR.md) and agrees.
 
@@ -217,7 +249,7 @@ Eliminating ψ and then u turns the kinetic matrix into 1 + S Sᵀ/((d−1)²Λ�
 
     (V ẋ)˙ + V ω² x = 0,    ω² = (k + Pw)²/a² + 4P²/b² − 4P/r²,    V = a r² b.
 
-In nine runs with J from 0.04 to 2 they never doubled, and had faded to less than 0.15 of their starting size at the end. The other waves of the spinning interior are covered by Theorems 6 and 7, but were not followed in time.
+In nine runs with J from 0.04 to 2 they never doubled, and had faded to less than 0.15 of their starting size at the end. That depends on the wavelengths chosen: the audit in #103 finds growth by 10 to 37 times for waves tuned to the frame dragging, k ≈ −2w (I have not repeated this). The other waves of the spinning interior are covered by Theorems 6 and 7, but were not followed in time.
 
 ## 8. The quantum energy of empty space
 
@@ -240,14 +272,15 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 | Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
 | Torsion | acts too weakly on the mass ([TORSION.md](TORSION.md)) |
 | Quantum energy of empty space | moves the singularity, does not remove it (section 8) |
-| **Clock wall** | **bounded curvature on every slice and healthy with charge, but complete only with steady radiation or if the clock stops; the same bound with spin in five dimensions, with waves as in general relativity; regular with spin in four dimensions for one bounce (computed); an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
+| **Clock wall** | **bounded curvature on every slice and healthy with charge, but complete only with steady radiation or if the clock stops; but the longest waves keep growing; the same bound with spin in five dimensions only for two exactly equal axes; regular with spin in four dimensions for one bounce (computed); an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
 
 **Next steps**, in order of importance:
 
-1. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
-2. The back-reaction of the quanta that the bounce creates. How many there are is known for a scalar field ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)); what they do to the interior is not.
-3. Waves on the rotating interior in four dimensions, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
-4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
+1. Whether the charged interior survives a long, small deformation in the full equations. Its longest waves grow without a limit seen so far (section 5).
+2. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
+3. The back-reaction of the quanta that the bounce creates. How many there are is known for a scalar field ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)); what they do to the interior is not.
+4. Waves on the rotating interior in four dimensions, also without symmetry round the axis, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
+5. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 
 **What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min, or of section 6 with J ≠ 0 below its floor; an error in the second-order action that passes both symmetry tests; or a homogeneous interior where the wave action differs from that of general relativity at the same state.
 
@@ -270,5 +303,6 @@ I did not find Theorem 2, Theorem 5 or the wave action of section 5 in these sea
 python3 -I -B verify_clock_wall.py     # sympy, mpmath and numpy; about 35 s on 4 cores
 python3 -I -B verify_clock_spin.py     # sympy and numpy; about 4 s
 python3 -I -B verify_spin_waves.py     # numpy; about 3 s
+python3 -I -B verify_unequal_axes.py   # sympy and numpy; about a minute
 python3 -I -B verify_matter_clock.py   # sympy and numpy; about 20 s
 ```

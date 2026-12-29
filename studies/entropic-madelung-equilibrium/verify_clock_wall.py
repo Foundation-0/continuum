@@ -485,7 +485,7 @@ def check_interiors(pool):
             need(abs(o[:, 5]).max() < 1e-6 * Ec and err < 1e-3, f"accuracy: {abs(o[:, 5]).max():.1e} {err:.1e}")
         else:
             need(o[-1, 0] < T and abs(rough[-1, 0] / o[-1, 0] - 1) < 1e-3, "neutral, or negative energy: ends in finite time")
-    print("  charge, with or without radiation: regular. No charge, or a steady negative energy: singular in finite time")
+    print("  charge, with or without radiation: bounded on every slice. No charge, or a steady negative energy: singular in finite time")
 
 
 def check_waves(pool, mats):
@@ -501,7 +501,10 @@ def check_waves(pool, mats):
         print(f"   {par:4s} {q:5.2f} {Ec:6.0f} {kz:7.4f} {l:3d}   {top[0]:9.2f} {top[1]:9.2f}     {end[0]:6.2f} {end[1]:6.2f} {ph:9.2f}   {err:.0e}   {drift:.0e}")
         need(ph > 0.9 and err < 1e-2 and drift < 1e-5, "accuracy of the waves")
         need(top.max() < 500 and (end <= top).all(), "waves cross the bounce with finite growth")
-    print("  waves cross the bounce; growth is finite and then fades")
+    first, later = pool.map(waves, [("odd", mats["odd"], wt["odd"], 0.9, 30.0, 0.0, 2, T, 0.1) for T in (8.0, 40.0)])
+    print(f"  k = 0, l = 2, twist, Q = 0.9, Ec = 30: {first[2][0]:.0f} at t = 8, {later[2][0]:.0f} at t = 40, so the longest waves keep growing")
+    need(max(first[4], later[4]) < 1e-5 and later[2][0] > 10 * first[2][0] > 1000, "the longest waves keep growing")
+    print("  waves cross the bounce with finite growth in any finite time, but not with a common bound for all wavelengths")
 
 
 def check_vacuum_flux():

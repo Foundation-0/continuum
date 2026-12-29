@@ -15,7 +15,7 @@ An uncharged spinning black hole is the case closest to nature. With the clock w
 
 1. Part B is a computation for nine cases, not a proof. The proof in part A limits the size of the cross-section, which does not by itself rule out a singularity at a point.
 2. It covers **one** bounce. The second is settled in only one case (section 4). In the charged case, endless bouncing without radiation turned out to be incomplete (CLOCK_WALL.md, Theorem 8). Whether that happens here too is open.
-3. The interior is assumed to be the same all along z and round the axis. Nothing here tests its stability.
+3. The interior is assumed to be the same all along z and round the axis. Nothing here tests its stability. This matters more than I first thought: the symmetry round the axis is what conserves the spin. In five dimensions the bounce is lost once the matching symmetry is broken (CLOCK_WALL.md, section 6).
 4. It is still an extension beyond the last time slice of an outside observer, not a prediction from outside. Steady negative energy is not included, and it destroys the charged solution.
 
 ## 1. Setup
@@ -123,7 +123,7 @@ At phase 1 the slices have their largest volume and begin to contract again.
 
 ## 5. What it means for the study
 
-- **Spin does the job of charge, now also in four dimensions.** CLOCK_WALL.md had a proof for charge, a proof for spin in five dimensions, and an estimate here.
+- **Under exact symmetry, spin does the job of charge, now also in four dimensions.** CLOCK_WALL.md had a proof for charge, a proof for spin in five dimensions, and an estimate here.
 - **The same statement holds for spin as for charge.** Charge sets a smallest radius of about |Q| when E_cQ² is small. Spin sets a smallest area of 8π|J| when E_c|J| is small. Both come from the same constraint. This is the test proposed for the theory: that it treats charge and spin alike, for particles and black holes. It is a statement about the interior of black holes. Nothing here derives a particle.
 - **Theorem 6 of CLOCK_WALL.md** (waves as in general relativity) is for homogeneous interiors. This one is not homogeneous, so its waves are not covered.
 
