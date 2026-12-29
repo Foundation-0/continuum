@@ -128,7 +128,7 @@ Applying this to each spheroidal harmonic gives φ ≡ 0. ∎
 
 Part (a) matches what Brihaye, Herdeiro and Radu report for black holes with synchronized hair ([1605.08901](https://arxiv.org/abs/1605.08901), pointed out in PR #104).
 
-So the "vortex stress flattens the inner root" step has nothing to act with. If nontrivial stationary hair exists outside, as for Kerr black holes with synchronized hair, the conclusion is that there is no smooth inner horizon, not that κ₋ = 0. Part (b) is a test-field statement on the given metric. "No inner horizon with scalar hair" results are known for charged hair (Cai–Li–Yang), and arXiv:2110.06225 reportedly has an appendix on the rotating case, so this theorem may overlap with existing work.
+So the "vortex stress flattens the inner root" step has nothing to act with. If nontrivial stationary hair exists outside, as for Kerr black holes with synchronized hair, the conclusion is that there is no smooth inner horizon, not that κ₋ = 0. A Dirac field in place of the scalar has no such hair on these metrics ([DIRAC.md](DIRAC.md) §3). Part (b) is a test-field statement on the given metric. "No inner horizon with scalar hair" results are known for charged hair (Cai–Li–Yang), and arXiv:2110.06225 reportedly has an appendix on the rotating case, so this theorem may overlap with existing work.
 
 ## 4. Adding the Riemann sector does not restore the implication
 

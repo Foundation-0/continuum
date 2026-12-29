@@ -70,3 +70,7 @@ jobs:
       - name: Check particles and charged black holes
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_particles.py
+
+      - name: Check the Dirac field
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_dirac.py

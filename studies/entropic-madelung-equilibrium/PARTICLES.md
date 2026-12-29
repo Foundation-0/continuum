@@ -88,7 +88,7 @@ Take a ball of mass M and radius R with uniform density. Outside it T′/h′ �
 
     R³ > 6βM.                                                          (HAND)
 
-- **A quantum particle** is spread over at least its Compton size, R ≈ 1/M. The criterion becomes M < (6β)^{−1/4}. For β equal to the Planck length squared this is 0.64 Planck masses. For an electron 6βM/R³ is about 10⁻⁸⁹. This is an order-of-magnitude estimate, since it treats the wave as a classical source.
+- **A quantum particle** is spread over at least its Compton size, R ≈ 1/M. The criterion becomes M < (6β)^{−1/4}. For β equal to the Planck length squared this is 0.64 Planck masses. For an electron 6βM/R³ is about 10⁻⁸⁹. This is an order-of-magnitude estimate, since it treats the wave as a classical source. [DIRAC.md](DIRAC.md) §2 computes actual solutions, with a largest mass near 1.17.
 - **A black hole** without charge exists only for M > 0.978√β, about one Planck mass for the same β. Its mass has collapsed past any fixed R, so it always fails.
 
 So one inequality separates the two, and the changeover is near the Planck mass. Particles are safe because their waves are spread out, which is the Madelung picture. The wall plays no part in it.
@@ -104,7 +104,7 @@ So one inequality separates the two, and the changeover is near the Planck mass.
 - At the electron's own scale the classical metric is not a good description, so §§2–3 describe the theory's point solutions, not a measured electron.
 - Charged black holes with healthy static modes were tested only for the twist sector.
 
-**Suggested next step:** replace the scalar wave by a Dirac field in fluid form, whose density stays smooth and whose g is 2, and ask whether its spread-out density can keep the inner region regular without the wall.
+**Next step, now done in [DIRAC.md](DIRAC.md):** replace the scalar wave by a Dirac field, whose g is 2. It gives smooth particles without a wall, but a black hole cannot hold it.
 
 **What would refute it:** a wall with h′ > 0 whose charged black hole has g ≠ 2 at first order, a point source with bounded curvature and T′ ≥ 0 near it, or an error in the proofs.
 
