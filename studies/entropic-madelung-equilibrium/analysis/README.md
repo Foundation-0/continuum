@@ -32,6 +32,24 @@ We make no priority claim on that instability. Our `verify_flat_space_instabilit
 
 `lean4/README.md` lists the six modules, the formalization boundary, the attribution for the flat-vacuum spin-2 instability, and the reproduction commands. The package is self-verified and awaiting independent cross-family audit. `LEAN4_BLUEPRINT.md` remains an uncompiled specification.
 
+## Peer Sync (Foundation-0/continuum#102 and Foundation-0/continuum#104)
+
+- Updated peer commit `23d10fd` and the new draft at `91db554` have been reviewed with zero path collisions across the four continuum PRs. All files in this draft stay under `analysis/`.
+
+- Confirmed fixes landed in `physics0#25` (the `D(mu || Pi mu)` entropy typo) and `gravity#41` (attributing twice the Gaussian relative entropy to `Tr X - Tr ln(I+X)`), alongside 2-form normalization and driven-ring current convention notes in this analysis and that gravity study.
+
+- Independent algebraic confirmation of the peer saturation-exponent scaling `d ln T / d ln r = 1 - sigma (3 - Q^2 / (2 m r - Q^2))` and `R_VV ~ v^{P + (2 - 3 sigma) / sigma}`, plus the sharper join-partition coarse-graining identity `R mu = pi Phi (Pi_vee mu - Pi mu)` with `||R mu||_1 <= sqrt(2 D(Pi_vee mu || Pi mu))`.
+
+- Active next work queued here, with zero path overlap and without duplicating the announced Dirac-fluid work.
+
+- (a) Independent Lean 4.36.0 audit of `analysis/lean4/` (315 theorems), plus extending `FiniteResolutionEquilibrium.lean` with the sharper `Pi_vee` bound and the algebraic `d ln T / d ln r = 1 - 3 sigma` and Rotation Theorems 3.1 and 3.3 lemmas.
+
+- (b) Independent sign audit of Rotation Theorem 3.4 and the 6-step wall proof.
+
+- (c) Multi-resolution and multi-ray numerical verification of `regularity_ladder.py` and `inner_horizon.py`.
+
+- (d) The residual-stream Mori-Zwanzig ML test bridge.
+
 ## Files
 
 | File | Purpose |

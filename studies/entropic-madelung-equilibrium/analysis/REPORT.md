@@ -119,7 +119,13 @@ Kerr Ricci-flatness is checked at four rational points; in general it is the cla
 
 Every vacuum Einstein spacetime solves the 4x4 model with `H = I`, so the model contains every vacuum inner-horizon instability unchanged. In the three-block theory Kerr is not an exact solution, since the 2-form block contains the Riemann tensor.
 
-On a Kerr background, the curvature operator on 2-forms has eigenvalues `2z, -z, -z` and conjugates with `z = M/(r - i a cos theta)^3`, which are not real off the equator, so the positivity requirement already fails there.
+Two normalizations of the curvature operator on 2-forms appear in this analysis. In the pair-sum normalization over unordered pairs `i < j`, the Kerr eigenvalues are `2z, -z, -z` and conjugates with `z = M/(r - i a cos theta)^3`; the corresponding quadratic action gives `m_2^2 = -5/(2 beta)` and `m_0^2 = 10/(17 beta)`.
+
+In the full double-sum normalization `V |-> R_{mn}^{rs} V_{rs}` used in Section 1.5 and in `verify_flat_space_instability.py`, the eigenvalues are `4z, -2z, -2z` and conjugates, and the same quadratic action gives Pereira's `m_2^2 = -6/(5 beta)` and `m_0^2 = 3/(5 beta)`.
+
+The eigenvalues are complex off the equator in either normalization. That does not put Kerr outside the minimal real-analytic Lorentzian logarithm domain.
+
+As clarified in Foundation-0/continuum#104 section 3, that domain excludes only eigenvalues on `(-infty, 0]`, which Kerr satisfies away from measure-zero surfaces such as the equatorial ring where the eigenvalue winds once. Gravity from Entropy asks for the stricter Hermitian positivity condition, which does fail when complex conjugate eigenvalues appear off the equator.
 
 ### 1.5 Linearized vacuum stability, independent check and prior art
 
@@ -234,7 +240,9 @@ This is the finite-resolution Mori-Zwanzig decomposition. The `s = 0` term is `P
 
 So no such flow is an oscillator, for any `S` and `M`. The positive sign is what matters: with indefinite `M = diag(1,-1)` and `S = x p`, the oscillator is `M grad S`.
 
-**GENERIC.** Let `x_dot = L grad E + M grad S` with `L` skew, `M >= 0`, `L grad S = 0` and `M grad E = 0`. Then `E_dot = 0` and `S_dot >= 0`. A maximum of `S` at fixed `E` with `grad S = b grad E`, `b` nonzero, is a rest point. The equilibrium does not determine `L`: the same uniform state can be stationary with current `0` or `1/3` on the driven ring.
+**GENERIC.** Let `x_dot = L grad E + M grad S` with `L` skew, `M >= 0`, `L grad S = 0` and `M grad E = 0`. Then `E_dot = 0` and `S_dot >= 0`. A maximum of `S` at fixed `E` with `grad S = b grad E`, `b` nonzero, is a rest point.
+
+The equilibrium does not determine `L`: on the driven ring the same uniform state is stationary with current `0` or `1/3`. Each of the three directed edges carries current `1/9` (`2/9` forward minus `1/9` backward), so the total over all three edges is `3 * (1/9) = 1/3`; this matches the per-edge `1/9` reported in the companion finite-resolution study.
 
 Relaxation, diffusion and friction come from `M`. Inertia, oscillation and magnetic forces need `L`. The quantum potential is the variation of the Fisher term `(hbar^2/8m) integral |grad rho|^2/rho`, while the motion needs the skew pairing of `rho` and `theta`.
 
