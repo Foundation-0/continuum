@@ -74,3 +74,7 @@ jobs:
       - name: Check the Dirac field
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_dirac.py
+
+      - name: Check torsion at the inner horizon
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_torsion.py
