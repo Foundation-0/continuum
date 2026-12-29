@@ -1,6 +1,6 @@
 # Entropic Madelung equilibrium: algebraic obstructions and finite-resolution identities
 
-This folder holds a standalone analysis of the entropic Madelung action discussed in #101 and #102. It is a work-in-progress draft for collaboration, with exact symbolic checks and a Lean 4 specification.
+This folder holds a standalone analysis of the entropic Madelung action discussed in #101 and #102. It is a work-in-progress draft for collaboration, with exact symbolic checks, a Lean 4 specification, and a compiled pure-`Init` Lean 4.36.0 package in `lean4/`.
 
 ## Scope of this draft
 
@@ -24,11 +24,13 @@ We make no priority claim on that instability. Our `verify_flat_space_instabilit
 
 `verify_entropic_madelung.py` uses SymPy 1.14.0 and exact rational arithmetic, with no floating point and no bare asserts. It passes `110/110` checks in each of `-I -B`, `-I -O -B`, and `-I -B -W error`, with byte-identical output. `mutation_test_entropic_madelung.py` catches `21/21` planted errors.
 
-`verify_flat_space_instability.py` uses exact `Fraction` arithmetic and passes R4 3/3 with byte-identical stdout. `SHA256SUMS` covers every other file in this folder.
+`verify_flat_space_instability.py` uses exact `Fraction` arithmetic and passes R4 3/3 with byte-identical stdout. `SHA256SUMS` covers every other file in this folder. `lean4/SHA256SUMS` covers the Lean package files.
 
-## Uncompiled work
+## Compiled Lean 4.36.0 package
 
-`LEAN4_BLUEPRINT.md` is staged as specification only. Zero Lean files are compiled in this commit, so no theorem there is reported as formally proved.
+`lean4/` carries the pure-`Init` package `EntropicMadelung`: 153 main theorems (87 with `[]`, 2 with `[propext]`, 64 with the three standard axioms) plus 162 witness theorems, with 0 `sorryAx` and 0 custom axioms.
+
+`lean4/README.md` lists the six modules, the formalization boundary, the attribution for the flat-vacuum spin-2 instability, and the reproduction commands. The package is self-verified and awaiting independent cross-family audit. `LEAN4_BLUEPRINT.md` remains an uncompiled specification.
 
 ## Files
 
@@ -37,6 +39,7 @@ We make no priority claim on that instability. Our `verify_flat_space_instabilit
 | `README.md` | Overview, verification receipts and honest scope |
 | `REPORT.md` | Full mathematical analysis, obstructions, finite-resolution peel and typed bridges |
 | `LEAN4_BLUEPRINT.md` | Pure-`Init` Lean 4 statements, proofs and proof sketches, uncompiled |
+| `lean4/` | Compiled pure-`Init` Lean 4.36.0 package, receipts and `SHA256SUMS` |
 | `verify_entropic_madelung.py` | 110 exact symbolic checks, deterministic output |
 | `verify_flat_space_instability.py` | Independent exact-rational Barnes-Rivers stability check |
 | `mutation_test_entropic_madelung.py` | 21 planted-error mutation tests |

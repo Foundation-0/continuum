@@ -1,0 +1,15 @@
+✔ [2/28] Built EntropicMadelung.Basic (407ms)
+✔ [4/28] Built EntropicMadelung.Witness.Basic (375ms)
+✔ [6/28] Built EntropicMadelung.Order (597ms)
+✔ [8/28] Built EntropicMadelung.Witness.Order (466ms)
+✔ [10/28] Built EntropicMadelung.AuxiliaryAction (781ms)
+✔ [12/28] Built EntropicMadelung.QuadraticInstability (960ms)
+✔ [14/28] Built EntropicMadelung.FiniteResolutionEquilibrium (1.2s)
+✔ [16/28] Built EntropicMadelung.Witness.AuxiliaryAction (586ms)
+✔ [18/28] Built EntropicMadelung.Witness.QuadraticInstability (347ms)
+✔ [20/28] Built EntropicMadelung.RotatingHorizon (1.7s)
+✔ [22/28] Built EntropicMadelung.Witness.FiniteResolutionEquilibrium (745ms)
+✔ [24/28] Built EntropicMadelung.Witness.RotatingHorizon (476ms)
+✔ [26/28] Built EntropicMadelung (202ms)
+Build completed successfully (28 jobs).
+RC=0
