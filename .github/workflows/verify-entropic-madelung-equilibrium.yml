@@ -93,3 +93,7 @@ jobs:
       - name: Check whether matter can supply the clock
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_matter_clock.py
+
+      - name: Check the quantum energy in the bouncing interior
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_quantum_energy.py

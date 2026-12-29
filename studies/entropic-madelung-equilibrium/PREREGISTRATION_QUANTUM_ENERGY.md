@@ -49,4 +49,8 @@ If D comes out as predicted, Theorem 4 of MATTER_CLOCK.md stays true as a statem
 
 ## Changes
 
-None.
+**2026-12-29T12:38Z, with the results.** The question, model, parts and rules are unchanged.
+
+- **Part D, second half (blind):** passed. The existence of the special parameters is proved, not only located numerically. The proof (mirror symmetry, Theorem 3 of QUANTUM_ENERGY.md) was found after seeing in the first table that κ_n = κ goes with M_n = M.
+- **Range:** for two turns, seven of the 24 grid points in Q and E_c could not be resolved, because the sphere grows beyond about 5·10⁸ M and the constraint is lost in rounding. The special charges were also computed for three turns and for E_cM² = 1, outside the registered range.
+- Part B: the condition is r_min² ≥ 8q, with r_min² = (√(1+2E_cQ²) − 1)/E_c.

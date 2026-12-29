@@ -22,7 +22,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 
 1. **It is not a prediction from outside.** In this theory the time slices of an outside observer pile up at a surface between the horizons and stop there. The interior described here is an extension beyond that surface. It is a natural one, but the theory does not force it.
 2. **A black hole with no charge and no spin still ends in a singularity** (Theorem 3).
-3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 8).
+3. **Steady negative energy destroys it** in finite time. Quantum theory gives such energy at an ordinary inner horizon. In a two-dimensional model it does not do so in the bouncing interior, but the full four-dimensional case is open (section 8).
 4. **Endless bouncing without radiation is incomplete** (Theorem 8). For the spinning interior in five dimensions the computation shows the same. In four dimensions with rotation it has not been studied.
 5. **Rotation inside is computed, not proved, in four dimensions**, for one bounce and without waves. In five, only one family of waves was followed through the bounce.
 6. The clock picks out a preferred time inside the black hole. It is a field with negative energy and cannot be ordinary matter ([MATTER_CLOCK.md](MATTER_CLOCK.md)).
@@ -228,7 +228,7 @@ In nine runs with J from 0.04 to 2 they never doubled, and had faded to less tha
 - In four dimensions the sign depends on the charge. Zilberman, Ori and co-workers computed the true fluxes ([2105.06521](https://arxiv.org/abs/2105.06521)). They say that the sign tells whether the horizon is pushed outwards or crushed. I read only summaries.
 - PR #104 studies the positive steady flux for the repaired curvature wall, where it does help in spherical symmetry.
 
-In the clock-wall interior, a steady **negative** stream is the one thing found that destroys the charged solution. Whether the quantum energy there is steady and negative after the bounce is OPEN, and it is the most important open question.
+In the clock-wall interior, a steady **negative** stream is the one thing found that destroys the charged solution. [QUANTUM_ENERGY.md](QUANTUM_ENERGY.md) shows that in the two-dimensional estimate this does not happen: the steady part is never negative, the smallest radius does not change, and in thermal balance the quantum energy even makes the endless interior complete. Waves with angular dependence are not included there, so the four-dimensional answer is OPEN.
 
 ## 9. Where the search stands
 
@@ -245,7 +245,7 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 **Next steps**, in order of importance:
 
 1. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
-2. The quantum energy in the bouncing interior: its sign and whether it is steady.
+2. The quantum energy of waves with angular dependence in the bouncing interior. The two-dimensional part is done ([QUANTUM_ENERGY.md](QUANTUM_ENERGY.md)).
 3. Waves on the rotating interior in four dimensions, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
 4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 

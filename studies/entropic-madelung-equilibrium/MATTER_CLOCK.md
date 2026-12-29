@@ -11,7 +11,7 @@
 | **C.** Unusual matter can be the clock with healthy waves | **Fail** for the two types tested: a field with waves of its own, and a clock carried by a conserved current |
 | **D.** Evolution from outside selects the bounce | **Fail.** The covariant equations allow several continuations of the same data |
 
-**One of those continuations is better than what I had before** (Theorem 4). The clock may rest after a whole number of turns. What follows is then exactly the white hole of an ordinary charged black hole, and light gets out of it. If the clock never rests and there is no radiation, the interior is **not** complete (CLOCK_WALL.md, Theorem 8).
+**One of those continuations is better than what I had before** (Theorem 4). The clock may rest after a whole number of turns. What follows is then exactly the white hole of an ordinary charged black hole, and light gets out of it. With quantum energy counted, this is a safe ending only at special charges ([QUANTUM_ENERGY.md](QUANTUM_ENERGY.md)). If the clock never rests and there is no radiation, the interior is **not** complete (CLOCK_WALL.md, Theorem 8).
 
 **In short:** the clock wall cannot be derived from ordinary matter. It is a separate ingredient with negative energy, and the theory does not say when it starts or stops.
 
@@ -98,7 +98,8 @@ entered between its horizons and moving outwards. Up to the white hole's outer h
 
 (M = 1 at the start, COMPUTED. For Q = 0.05 and E_c = 1000 the sphere still shrinks after one turn, so two are needed.)
 
-- **The mass is not kept.** It can rise or fall. The new outside region is a different one, so no conservation law is broken, but it shows how much the clock's negative energy does. For large r each turn multiplies it as M → (32/3)E_cM³ (COMPUTED to 2%).
+- **The mass is not kept** in general. It can rise or fall. The new outside region is a different one, so no conservation law is broken, but it shows how much the clock's negative energy does. For large r each turn multiplies it as M → (32/3)E_cM³ (COMPUTED to 2%).
+- **There is an exception:** for every E_c and every number of turns, one charge gives back exactly the same mass. In a simple model of the quantum energy, only then is that energy finite at the new horizon. So for other charges the white hole is not a safe ending once quantum effects count ([QUANTUM_ENERGY.md](QUANTUM_ENERGY.md), section 4).
 - The new outside region has a future black hole of its own, where the same choice comes up again. I have not studied the endless chain.
 - White holes are known to be unstable to infalling matter in general relativity (KNOWN). That is not tested here, and neither are waves across the moment when the clock stops.
 
