@@ -66,3 +66,7 @@ jobs:
       - name: Check the rotating extension
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_rotation.py
+
+      - name: Check particles and charged black holes
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_particles.py

@@ -112,7 +112,7 @@ If h bounds the curvature, meaning ψ stays below some ψ_∞ < ∞ for all H = 
 
 *Proof.* If it were nonnegative for H ≥ H₀, then d ln h′/d ln H ≤ 1/3 there, so 1/h′ ≥ cH^{−1/3}, and ψ = ∫dH/h′ would diverge. ∎
 
-This quantity is T′ in the static case. With crossing null dust it is still the coefficient 𝒢^{uv}/g^{uv}, by the field equations (CHECKED). In the spherical theorem M → ∞ at finite r on every ray, so H passes through all large values. **The bad region is always met before the smooth Cauchy horizon.** The mass growth that switches gravity off, and so protects the horizon, is what breaks the waves. Charge does not help, because the argument only uses M → ∞.
+This quantity is T′ in the static case. With crossing null dust it is still the coefficient 𝒢^{uv}/g^{uv}, by the field equations (CHECKED). In the spherical theorem M → ∞ at finite r on every ray, so H passes through all large values. **The bad region is always met before the smooth Cauchy horizon.** The mass growth that switches gravity off, and so protects the horizon, is what breaks the waves. Charge does not help, because the argument only uses M → ∞. Without crossing flux it can help: see [PARTICLES.md](PARTICLES.md) §3.
 
 ### Theorem 3.4 (changing the theory does not help). PROVED
 
@@ -167,7 +167,7 @@ Not at order 2 on spheres, the only spherical case where the action of §1 works
 - Read as an effective theory valid only at scales longer than √β, the growth at large ℓ may be an artefact. But the inner horizon sits at r₋ ≈ √β, which is the scale where that reading stops working.
 - **A partial way out (HAND).** Adding the square of the Pontryagin density, *RR, changes no spherical solution. It adds a term proportional to ℓ(ℓ+1) to Z, so the growth rate stays bounded as ℓ → ∞ on a static background. It does not change (‡): 𝒢^t_t is still negative, and with crossing flux the equation is still elliptic at late times.
 - **Extra modes are the main loophole, and for the entropic actions they are unhealthy too.** Ahrazzle's gravity PR #41 shows that a logarithmic action with nonnegative weights (x, y, u) on the scalar, Ricci and two-form blocks always has a tachyon around flat space, and a ghost, unless only the scalar block is present. [`vacuum_modes.py`](vacuum_modes.py) confirms that formula independently. The weights that remove both modes at that order, (1, −4, 1), form the Gauss–Bonnet combination, which is the second member of the Lovelock family. So the known way out of that problem leads into the class where Theorem 3.3 applies.
-- Whether a black hole that already carries charge or spin can keep healthy modes in a theory outside the Lovelock-type class.
+- Whether a black hole that already carries spin can keep healthy modes. For charge, [PARTICLES.md](PARTICLES.md) shows that a static hole can when Q⁶ > 2.14 βM⁴ (logarithm), until infalling radiation raises the local mass.
 
 **What would refute it:** an uncharged static black hole with an inner horizon, in a covariant theory with twist modes of the form (†) and with Z and 𝒢^t_t both positive between the horizons. Or an error in the proofs above.
 
