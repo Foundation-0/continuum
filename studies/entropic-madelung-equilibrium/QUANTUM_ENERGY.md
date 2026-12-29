@@ -4,6 +4,8 @@
 
 ## Result
 
+> **Update, 2026-12-29.** The test announced in section 5 is done ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)). For a four-dimensional field, the quantum energy diverges at the white hole's horizon **also at the equal-mass charges**. So the last row of the table holds for the two-dimensional model only, except for the existence of the equal-mass white holes (Theorem 3), which is a statement about the classical equations. Parts A to C were not tested in four dimensions.
+
 | Registered part | Outcome |
 |---|---|
 | **A.** The steady quantum stream is never negative | **Pass** (PROVED in the model) |
@@ -105,13 +107,13 @@ The charges, as Q/M (COMPUTED, with M_n/M and κ_n/κ equal to 1 within 2·10⁻
 | 10⁴ | 0.2343 | 0.0420 | not computed |
 
 - In every case computed there is exactly one such charge, and it is also the only one with κ_n = κ. That it is always the only one is not proved.
-- **In the two-dimensional model, finite quantum energy therefore picks out the holes that give back exactly what went in.** At fixed E_c, mass and charge then lie on separate curves, one for each number of turns. This looks like a list of allowed states. I do not claim that it is a quantisation rule: nothing here says what a hole off these curves does.
+- **In the two-dimensional model, finite quantum energy therefore picks out the holes that give back exactly what went in.** With angular waves this is no longer so (see the update above). At fixed E_c, mass and charge then lie on separate curves, one for each number of turns. This looks like a list of allowed states. I do not claim that it is a quantisation rule: nothing here says what a hole off these curves does.
 - It does not tell a given hole when its clock stops. The missing selection rule of MATTER_CLOCK.md, section 4, is narrowed by this, not found.
 - With the back-reaction of Theorem 1 included, the mirror symmetry still holds, because the quantum term does not change when time is reversed. The special charges then move slightly (HAND).
 
 ## 5. What this does not cover
 
-- **Waves with angular dependence.** In two dimensions the fields pass the bounce undisturbed. In four, the bounce creates quanta in these waves. For a stream along z this adds positive energy, which helps Theorem 2. But the state that arrives at the white hole is then no longer thermal, so its energy probably diverges at the horizon even at the special charges (HAND). **This is the most important test still to do.**
+- **Waves with angular dependence.** In two dimensions the fields pass the bounce undisturbed. In four, the bounce creates quanta in these waves. For a stream along z this adds positive energy, which helps Theorem 2. But the state that arrives at the white hole is then no longer thermal, so its energy diverges at the horizon even at the special charges. This was a guess here and is now COMPUTED in [ANGULAR_WAVES.md](ANGULAR_WAVES.md).
 - The coupling of the fields to the changing size of the sphere.
 - One-sided streams, as from an evaporating hole, and a closed z axis.
 - Whether the mirror-symmetric solution is stable. White holes are unstable to infalling matter in general relativity (KNOWN), and I expect no better here.

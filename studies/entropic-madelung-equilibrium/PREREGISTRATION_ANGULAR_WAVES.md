@@ -57,4 +57,9 @@ If B fails, the headline of QUANTUM_ENERGY.md section 4 has to say that equal ma
 
 ## Changes
 
-None.
+**2026-12-29T13:29Z, with the results.** The question, method, parts, cases and rules are unchanged.
+
+- **Part C:** the prediction was half wrong. A sign change exists in two of the six cases, and far from the equal-mass charge, not near it.
+- **Range:** a white hole exists only above a smallest charge, and very cold new holes were not computed. ANGULAR_WAVES.md section 4 lists the range used in each case.
+- **Added:** a comparison with the inner horizon of an ordinary charged black hole. It relies on a published number quoted from memory.
+- **Errors found and fixed before publication:** steps too coarse outside the hole for small ℓ, and next to the horizon for large ℓ. The registered second resolution did not catch either. A run with twice as many ℓ and a tighter flux check did.

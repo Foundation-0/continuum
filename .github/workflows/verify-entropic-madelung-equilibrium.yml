@@ -97,3 +97,7 @@ jobs:
       - name: Check the quantum energy in the bouncing interior
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_quantum_energy.py
+
+      - name: Check quantum waves with angular dependence at the white hole
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_angular_waves.py

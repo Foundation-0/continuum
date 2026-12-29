@@ -8,7 +8,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 
 ## Result
 
-> **Correction, 2026-12-29.** Earlier versions called the charged interior "regular" without a limit. That is too strong. The curvature is bounded on every slice, but if the clock runs forever and there is no radiation, light rays and moving observers cross infinitely many bounces in a **finite** affine length, and the tidal forces they feel grow without limit (Theorem 8). By the usual definition that is a singularity. It is absent with steady radiation from both sides (Theorem 9), or if the clock stops after a whole number of turns ([MATTER_CLOCK.md](MATTER_CLOCK.md), Theorem 4).
+> **Correction, 2026-12-29.** Earlier versions called the charged interior "regular" without a limit. That is too strong. The curvature is bounded on every slice, but if the clock runs forever and there is no radiation, light rays and moving observers cross infinitely many bounces in a **finite** affine length, and the tidal forces they feel grow without limit (Theorem 8). By the usual definition that is a singularity. It is absent with steady radiation from both sides (Theorem 9), or, for the classical equations, if the clock stops after a whole number of turns ([MATTER_CLOCK.md](MATTER_CLOCK.md), Theorem 4). Quantum energy spoils that second way out ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)).
 
 **Partly yes, and it is the first positive result here that survives non-spherical waves.** Put the wall on the expansion rate of a clock that has no waves of its own.
 
@@ -245,7 +245,7 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 **Next steps**, in order of importance:
 
 1. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
-2. The quantum energy of waves with angular dependence in the bouncing interior. The two-dimensional part is done ([QUANTUM_ENERGY.md](QUANTUM_ENERGY.md)).
+2. The back-reaction of the quanta that the bounce creates. How many there are is known for a scalar field ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)); what they do to the interior is not.
 3. Waves on the rotating interior in four dimensions, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
 4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 
