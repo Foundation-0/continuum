@@ -89,7 +89,7 @@ A phase counts as reached if two runs with different grids agree to 5% and their
 | (0.5, 100) | 1.9999 | 1.999 | 1.997 |
 | (0.2, 300) | **2** (the end) | 1.9985 | 1.98 |
 
-This is closer to the end in phase than in time. In the one complete case, the last 0.0005 of phase takes 181 of the 209 units of proper time at the equator. The curvature is small there: |Ric₃| ≤ 0.15 since phase 1.999. In the case (0.2, 300) with ε = 10⁻², σ² near the poles was rising again, from 0.24 to 0.80, when resolution was lost. **Whether the curvature stays bounded in this stretch, and in a third bounce, is open.**
+This is closer to the end in phase than in time. In the one complete case, the last 0.0005 of phase takes 181 of the 209 units of proper time at the equator. The curvature is small there: |Ric₃| ≤ 0.15 since phase 1.999. In the case (0.2, 300) with ε = 10⁻², σ² near the poles was rising again, from 0.24 to 0.80, when resolution was lost. **Whether the curvature stays bounded in this stretch, and in a third bounce, is open.** A better method for this stretch is registered in [PREREGISTRATION_QUIET_STRETCH.md](PREREGISTRATION_QUIET_STRETCH.md).
 
 ## 5. Checks
 
