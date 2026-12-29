@@ -1,4 +1,4 @@
-"""Symbolic checks for CONNECTIONS.md (sympy 1.14.0, about 15 s).
+"""Symbolic and exact-arithmetic checks for CONNECTIONS.md (sympy 1.14.0 and numpy, about 15 s).
 
 Each check is an identity or an exact inequality used in the bridges of CONNECTIONS.md.
 The proofs and the readings of the literature are not machine-checked.
@@ -315,6 +315,214 @@ gain = -sum(x * sp.log(x) for x in averaged if x) + sum(x * sp.log(x) for x in p
 check("B10b counterexample to the form 'H(Pi mu) - H(mu) = D(Phi mu || Pi mu)': the left side is ln 2, and the right "
       "side is infinite because Phi mu has mass where Pi mu has none",
       sp.simplify(gain - sp.log(2)) == 0 and any(m > 0 and q == 0 for m, q in zip(moved, averaged)))
+
+# ---------------------------------------------------------------------------------------
+# B11. Many steps: the coarse error is a sum of one-step mismatches, and memory enters only the path law.
+#      X_t is the block at time t. P is the law of the block path under mu, Q is the Markov model
+#      built from the coarse law, K(a, b) = |B_a n Phi^-1 B_b| / |B_a|.
+# ---------------------------------------------------------------------------------------
+import itertools
+
+rng = random.Random(11)
+exact, bounds, tighter, cases, share = True, True, 0, 0, []
+for _ in range(300):
+    size, blocks, steps = rng.choice([6, 8, 9, 12]), rng.choice([2, 3]), rng.choice([2, 3, 4])
+    label = [i % blocks for i in range(size)]
+    rng.shuffle(label)
+    perm = list(range(size))
+    rng.shuffle(perm)
+    weights = [Fraction(rng.randint(0, 9)) for _ in range(size)]
+    if not sum(weights):
+        continue
+    law = [x / sum(weights) for x in weights]
+    count = [label.count(a) for a in range(blocks)]
+    kernel = [[Fraction(sum(label[i] == a and label[perm[i]] == b for i in range(size)), count[a])
+               for b in range(blocks)] for a in range(blocks)]
+
+    def project(m):
+        out = [Fraction(0)] * blocks
+        for i in range(size):
+            out[label[i]] += m[i]
+        return out
+
+    def evolve(m):
+        out = [Fraction(0)] * size
+        for i in range(size):
+            out[perm[i]] += m[i]
+        return out
+
+    def model(q):
+        return [sum(q[a] * kernel[a][b] for a in range(blocks)) for b in range(blocks)]
+
+    def average(m, cells):
+        total, number = {}, {}
+        for i in range(size):
+            total[cells[i]] = total.get(cells[i], 0) + m[i]
+            number[cells[i]] = number.get(cells[i], 0) + 1
+        return [total[cells[i]] / number[cells[i]] for i in range(size)]
+
+    def kl(a, b):
+        return sum(float(x) * math.log(float(x) / float(y)) for x, y in zip(a, b) if x > 0)
+
+    orbit = [list(range(size))]
+    laws, coarse = [law], project(law)
+    for _ in range(steps):
+        orbit.append([perm[i] for i in orbit[-1]])
+        laws.append(evolve(laws[-1]))
+        coarse = model(coarse)
+    path = [tuple(label[points[i]] for points in orbit) for i in range(size)]
+    error = [x - y for x, y in zip(project(laws[-1]), coarse)]
+
+    # (a) telescope of PR #103: error = sum_s K^(T-1-s) R(Phi^s mu), with R nu = pi Phi nu - K pi nu
+    telescope = [Fraction(0)] * blocks
+    for s_ in range(steps):
+        defect = [x - y for x, y in zip(project(evolve(laws[s_])), model(project(laws[s_])))]
+        for _ in range(steps - 1 - s_):
+            defect = model(defect)
+        telescope = [x + y for x, y in zip(telescope, defect)]
+    exact &= telescope == error
+    # (b) the error sees mu only through the cells of P v Phi^-1 P v ... v Phi^-T P
+    refined = average(law, path)
+    for _ in range(steps):
+        refined = evolve(refined)
+    exact &= project(refined) == project(laws[-1])
+
+    # one-step mismatch m_t = D(Pi_join nu || Pi nu) at nu = Phi^t mu; it is the relative entropy of the true
+    # transition probabilities of the block process to the kernel K
+    mismatch = []
+    for nu in laws[:-1]:
+        joined = average(nu, [(label[i], label[perm[i]]) for i in range(size)])
+        m_t = kl(joined, average(nu, label))
+        weight, conditional = project(nu), 0.0
+        for a in range(blocks):
+            if weight[a]:
+                true = [sum(nu[i] for i in range(size) if label[i] == a and label[perm[i]] == b) / weight[a]
+                        for b in range(blocks)]
+                conditional += float(weight[a]) * kl(true, kernel[a])
+        bounds &= abs(m_t - conditional) < 1e-12
+        mismatch.append(m_t)
+
+    path_law = {}
+    for i in range(size):
+        path_law[path[i]] = path_law.get(path[i], 0) + law[i]
+
+    def markov(word):
+        q = project(law)[word[0]]
+        for a, b in zip(word, word[1:]):
+            q *= kernel[a][b]
+        return q
+
+    def entropy(index):
+        marginal = {}
+        for word, weight in path_law.items():
+            key = tuple(word[j] for j in index)
+            marginal[key] = marginal.get(key, 0) + weight
+        return -sum(float(x) * math.log(float(x)) for x in marginal.values() if x > 0)
+
+    divergence = sum(float(x) * math.log(float(x) / float(markov(word))) for word, x in path_law.items() if x > 0)
+    # memory at step t: the conditional mutual information I(X_{t+1}; X_0..X_{t-1} | X_t)
+    memory = [entropy(range(t + 1)) + entropy([t, t + 1]) - entropy([t]) - entropy(range(t + 2)) for t in range(steps)]
+    bounds &= all(x > -1e-12 for x in memory) and abs(divergence - sum(mismatch) - sum(memory)) < 1e-10
+    distance = float(sum(abs(x) for x in error))
+    variation = float(sum(abs(path_law.get(word, 0) - markov(word))
+                          for word in itertools.product(range(blocks), repeat=steps + 1)))
+    by_steps, by_paths = sum(math.sqrt(2 * x) for x in mismatch), math.sqrt(2 * max(divergence, 0.0))
+    bounds &= distance <= by_steps + 1e-12 and distance <= variation + 1e-12 and variation <= by_paths + 1e-12
+    cases += 1
+    tighter += by_paths < by_steps
+    if divergence > 1e-9:
+        share.append(sum(memory) / divergence)
+check("B11a the T-step error equals the telescope sum of one-step defects and depends on mu only through the cells of "
+      f"the T-step refinement  [{cases} random cases, exact]", exact and cases > 250)
+check("B11b ||error||_1 <= sum_t sqrt(2 m_t), with m_t the one-step mismatch of B10 at time t; no memory term enters",
+      bounds)
+check("B11c D(path law || Markov model) = sum_t m_t + sum_t I(X_{t+1}; past | X_t), and ||error||_1 <= sqrt(2 D)"
+      f"  [memory is {sum(share) / len(share):.0%} of D on average; this bound is the tighter one in {tighter} cases]",
+      bounds and 0 < tighter < cases)
+# under the uniform law every mismatch vanishes and the coarse marginal is exact, yet the block process has memory
+label, perm = [0, 0, 1, 1], [1, 2, 3, 0]
+paths = [tuple(label[x] for x in (i, perm[i], perm[perm[i]])) for i in range(4)]
+first_order = all(sum(label[i] == a and label[perm[i]] == b for i in range(4)) == 1 for a in (0, 1) for b in (0, 1))
+check("B11d rotation of four points, blocks {0,1},{2,3}, uniform law: K is the fair coin and the coarse marginal is "
+      "exact, but only 4 of the 8 two-step block paths occur, so the block process is not that Markov chain",
+      first_order and len(set(paths)) == 4)
+
+# ---------------------------------------------------------------------------------------
+# B12. Cross-checks of ROTATION.md Theorem 3.4 and PARTICLES.md in PR #102, and a sum rule.
+# ---------------------------------------------------------------------------------------
+QQ, aa_, JJ = sp.symbols("Q a J", real=True)
+psi_f, w_f = sp.Function("psi"), sp.Function("w")
+H_charged = 2 * MM / rr**3 - QQ**2 / rr**4
+field = {sp.Derivative(psi_f(rr), rr): w_f(H_charged) * sp.diff(H_charged, rr)}  # psi' = w H'
+f_static = 1 - rr**2 * psi_f(rr)
+T_charged = rr / w_f(H_charged)
+bracket = sp.simplify((rr**4 / w_f(H_charged) * sp.diff(f_static / rr**2, rr)).subs(field))
+check("B12a equation (++) of ROTATION.md for any wall: h' r^4 (f/r^2)' = 6M - 4Q^2/r - 2T, so its derivative is "
+      "-2T' + 4Q^2/r^2. Without charge the twist coefficient is T'",
+      sp.simplify(bracket - (6 * MM - 4 * QQ**2 / rr - 2 * T_charged)) == 0)
+# sum rule: integrate (++) between two horizons, where r^2 psi = 1 and kappa = |f'|/2
+slope = sp.simplify(sp.diff(f_static, rr).subs(field).subs(psi_f(rr), 1 / rr**2))
+check("B12b sum rule: at a horizon kappa r^2 h' = +-(3M - 2Q^2/r - T), so between two horizons "
+      "T(r_-) - T(r_+) + 2Q^2(1/r_- - 1/r_+) = kappa_+ r_+^2 h'_+ + kappa_- r_-^2 h'_-  (> 0)",
+      sp.simplify(slope / 2 * rr**2 / w_f(H_charged) - (3 * MM - 2 * QQ**2 / rr - T_charged)) == 0)
+h_f, h0, h1 = sp.Function("h"), sp.Symbol("h0"), sp.Symbol("h1", positive=True)  # h and h' at psi = 1/r_+^2
+growth = sp.diff(rr**3 * h_f(1 / rr**2) / 2, rr).replace(lambda e: isinstance(e, sp.Subs), lambda e: h1)
+growth = growth.subs(h_f(1 / rr**2), h0)
+kappa_plus = (slope / 2).subs(QQ, 0).subs(w_f(2 * MM / rr**3), 1 / h1).subs(MM, rr**3 * h0 / 2)
+first_law = growth - kappa_plus * rr * h1
+check("B12c first law without charge: dM = kappa r_+ h'(1/r_+^2) dr_+, so dS/dr_+ = 2 pi r_+ h' and the horizon value "
+      "of h' is the entropy per quarter area, dS/d(A/4)", sp.simplify(first_law) == 0 and growth.has(h1))
+sigma_s = sp.Symbol("sigma_l", positive=True)
+dlnH = sp.simplify(rr * sp.diff(H_charged, rr) / H_charged)
+check("B12d with charge d ln T/d ln r = 1 - sigma (3 - Q^2/(2Mr - Q^2)) (PARTICLES.md section 3), and for the "
+      "logarithm it is positive everywhere exactly when Q^6 > (2187/1024) beta M^4",
+      sp.simplify(1 + sigma_s * dlnH - (1 - sigma_s * (3 - QQ**2 / (2 * MM * rr - QQ**2)))) == 0
+      and sp.simplify((6 * MM / rr**3 - 4 * QQ**2 / rr**4).subs(rr, 8 * QQ**2 / (9 * MM))
+                      - sp.Rational(2187, 1024) * MM**4 / QQ**6) == 0
+      and sp.simplify(sp.diff(6 * MM / rr**3 - 4 * QQ**2 / rr**4, rr).subs(rr, 8 * QQ**2 / (9 * MM))) == 0)
+omega, alpha_m = aa_ * psi_f(rr), aa_ * QQ / rr
+first = (rr**4 / w_f(H_charged) * sp.diff(omega, rr)).subs(field) - (4 * QQ * alpha_m - 6 * aa_ * MM)
+second = sp.diff(f_static * sp.diff(alpha_m, rr), rr) - (2 * alpha_m / rr**2 + QQ * sp.diff(omega, rr))
+check("B12e g = 2 for every wall (PARTICLES.md Theorem 1): omega = a psi and A_phi = a Q/r solve both first-order "
+      "equations with J = a M, whatever w is", sp.simplify(first) == 0 and sp.simplify(second.doit()) == 0)
+
+# ---------------------------------------------------------------------------------------
+# B13. Logarithmic wall with a cosmological constant: kappa_- is set by the wall, not by the mass.
+# ---------------------------------------------------------------------------------------
+import numpy as np
+
+
+def de_sitter(mass, cosmological, b=1.0):
+    def f(x):
+        return 1 + x**2 * np.expm1(-b * (2 * mass / x**3 + cosmological / 3)) / b
+
+    grid = np.geomspace(0.3, 400.0, 40001)
+    values, roots = f(grid), []
+    for i in np.nonzero(values[:-1] * values[1:] < 0)[0]:
+        lo, hi = grid[i], grid[i + 1]
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if f(lo) * f(mid) > 0 else (lo, mid)
+        roots.append(lo)
+    return roots, [abs(f(x * (1 + 1e-6)) - f(x * (1 - 1e-6))) / (4e-6 * x) for x in roots]
+
+
+worst, wall_scale, seen = 0.0, [], 0
+for mass in (1.6, 2.0, 3.0, 5.0, 10.0, 30.0):
+    for cosmological in np.geomspace(1e-5, 0.3, 40):
+        roots, kappas = de_sitter(mass, cosmological)
+        if len(roots) == 3:
+            seen += 1
+            worst = max(worst, 4 * kappas[2] / kappas[0])
+            wall_scale.append((mass, kappas[0]))
+near = [4 * de_sitter(mass, 1e-3)[1][2] / de_sitter(mass, 1e-3)[1][0] for mass in (0.98, 1.0, 1.05)]
+check(f"B13a for M >= 1.6 sqrt(beta) and every Lambda with three horizons ({seen} cases), 4 kappa_c/kappa_- <= "
+      f"{worst:.2f} < 1/2: exponential tails set by the cosmological horizon lie in the lower bounded window",
+      seen > 100 and worst < 0.5)
+check("B13b kappa_- sqrt(beta) -> 1 as the mass grows (0.87 at M = 2, 0.9993 at M = 5), and near the smallest "
+      f"mass the ratio passes through the divergent window: {near[0]:.2f}, {near[1]:.2f}, {near[2]:.2f} at "
+      "M = 0.98, 1.00, 1.05 for beta Lambda = 0.001",
+      all(abs(k - 1) < 1e-3 for m_, k in wall_scale if m_ >= 5) and near[0] > 2 > near[1] > 0.5 > near[2])
 
 print(f"\n{sum(RESULTS)}/{len(RESULTS)} checks passed")
 sys.exit(0 if all(RESULTS) else 1)
