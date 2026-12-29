@@ -1,0 +1,91 @@
+{
+  "checks": {
+    "action": {
+      "aligned_null_flux_leaves_det_unchanged": true,
+      "control_det_positive_does_not_imply_log_domain": true,
+      "control_naive_lambda_equals_lambda_prime_fails": true,
+      "control_printed_action_has_extra_linear_term": true,
+      "lambda_map_closes_embedding_identity": true,
+      "lambda_map_leading_order_is_lambda_prime": true,
+      "repaired_eliminates_to_minus_log": true,
+      "repaired_stationary_H_is_inverse_of_I_plus_X": true
+    },
+    "btz_string": {
+      "constant_curvature_minus_one_over_l2": true,
+      "kappa_minus": "(r_m - r_p)*(r_m + r_p)/(l**2*r_m)",
+      "kappa_minus_verified_as_killing_horizon_surface_gravity": true
+    },
+    "de_sitter": {
+      "X_is_minus_beta_LambdaPrime_identity": true,
+      "control_unmapped_lambda_rejected": true,
+      "mapped_lambda_solves": true
+    },
+    "degenerate_example": {
+      "control_double_root_has_wrong_sign_at_centre": true,
+      "every_shift_has_simple_inner_root_and_satisfies_wall": true,
+      "horizon_eigenvalue_1": "1/(x**2 + 1)",
+      "horizon_eigenvalue_2_is_zero": true,
+      "m0": "(7*r**2 - 10*r + 13)/(2*r**2 + 8)",
+      "shifted_by_-1/100": "r_minus=1.40049 kappa_minus=-0.0280078 max_eigenvalue_on_horizon=0.378595",
+      "shifted_by_1/100": "r_minus=0.727870 kappa_minus=-0.0619723 max_eigenvalue_on_horizon=1.76854",
+      "triple_root_at_1": true
+    },
+    "kasner_control": {
+      "control_wrong_scalar_amplitude_rejected": true
+    },
+    "kasner_scalar": {
+      "X_vanishes_identically": true,
+      "all_nonlinear_field_equations_hold": true,
+      "ricci_diverges_at_t0": "-11/(18*t**2)",
+      "ricci_nonzero": true
+    },
+    "kerr_kappa": {
+      "abs_kappa_minus_slow_spin_expansion": "M/a**2 - 3/(4*M) - a**2/(16*M**3)",
+      "kappa_minus_closed_form": true,
+      "kretschmann_formula_at_rational_point": true,
+      "slow_spin_expansion_matches_text": true
+    },
+    "madelung": {
+      "control_transcript_coefficient_one_half_fails": true,
+      "density_equation_bohm_coefficient_is_one": true,
+      "effective_mass_squared_factor_at_H_equal_I": "4"
+    },
+    "newman_janis": {
+      "constant_m_is_ricci_flat": true,
+      "ricci_minimal_polynomial": true,
+      "ricci_trace": true,
+      "spectrum_invariant_under_constant_shift_of_m": true,
+      "surface_gravity_is_half_DeltaPrime_over_r2_plus_a2": true
+    },
+    "plane_wave": {
+      "ricci_flat_for_arbitrary_profile": true,
+      "riemann_operator_nonzero": true,
+      "riemann_operator_squares_to_zero": true,
+      "two_form_wall_determinant_is_one": true
+    },
+    "schwarzschild": {
+      "all_static_field_equations_hold": true,
+      "ricci_flat": true
+    },
+    "schwarzschild_de_sitter": {
+      "all_static_field_equations_hold": true,
+      "control_unmapped_lambda_rejected": true,
+      "ricci_is_LambdaPrime_identity": true
+    },
+    "tachyon": {
+      "dispersion": "beta*(k - omega)*(k + omega)*(beta*k**2 - beta*omega**2 - 2)/2",
+      "dispersion_is_P_times_1_plus_half_beta_P": true,
+      "growth_rate_squared_at_k0_is_2_over_beta": true,
+      "no_linear_term": true
+    },
+    "vortex": {
+      "K_plus_and_K_minus_vanish_together_only_trivially": true,
+      "indicial_exponents_zero_and_2iK_over_DeltaPrime": true,
+      "indicial_polynomial": "s*(D1*s - 2*I*K0)",
+      "ingoing_radial_equation": true,
+      "klein_gordon_separates_for_arbitrary_Delta": true
+    }
+  },
+  "failed": [],
+  "verdict": "PASS"
+}
