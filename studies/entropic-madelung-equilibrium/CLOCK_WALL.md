@@ -1,6 +1,6 @@
 # A wall on the clock instead of on the curvature (working draft)
 
-**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), [`verify_matter_clock.py`](verify_matter_clock.py) for Theorems 8 and 9, [`verify_clock_spin.py`](verify_clock_spin.py) in section 6 and [`verify_spin_waves.py`](verify_spin_waves.py) in section 7. Units G = c = 1.
+**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), [`verify_matter_clock.py`](verify_matter_clock.py) for Theorems 8 and 9, [`verify_clock_spin.py`](verify_clock_spin.py) and [`verify_unequal_axes.py`](verify_unequal_axes.py) in section 6 and for Theorem 11 and [`verify_spin_waves.py`](verify_spin_waves.py) in section 7. Units G = c = 1.
 
 ## The question
 
@@ -15,11 +15,11 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 
 > **Correction, 2026-12-29.** Earlier versions called the charged interior "regular" without a limit. That is too strong. The curvature is bounded on every slice, but if the clock runs forever and there is no radiation, light rays and moving observers cross infinitely many bounces in a **finite** affine length, and the tidal forces they feel grow without limit (Theorem 8). By the usual definition that is a singularity. It is absent with steady radiation from both sides (Theorem 9), or, for the classical equations, if the clock stops after a whole number of turns ([MATTER_CLOCK.md](MATTER_CLOCK.md), Theorem 4). Quantum energy spoils that second way out ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)).
 
-**Partly yes, and it is the first positive result here that survives non-spherical waves.** Put the wall on the expansion rate of a clock that has no waves of its own.
+**Partly yes, and it is the first wall here whose non-spherical waves have no ghost.** Put the wall on the expansion rate of a clock that has no waves of its own.
 
 - **A charged black hole bounces.** There is no inner horizon, and no singularity on any slice: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED). What happens after infinitely many bounces is a separate matter (section 4).
 - **The waves have no ghost.** Inside there are the two waves of gravity and the two of light, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time. That is not yet stability: very long twist waves grow by large factors (section 5).
-- **Spin does the same job as charge only under exact symmetry.** In five dimensions, a black hole with two equal spins can be treated exactly. Any spin then gives an interior that bounces, with bounded curvature on every slice (Theorem 5, PROVED). A small deformation of the sphere destroys this (section 6). Charge is safe because Gauss's law conserves it; spin can be carried off by the geometry. In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
+- **Spin does the same job as charge only under exact symmetry.** In five dimensions, a black hole with two equal spins can be treated exactly. Any spin then gives an interior that bounces, with bounded curvature on every slice (Theorem 5, PROVED). In the cases computed, a small deformation of the sphere destroys this (section 6). Charge is different: its flux is conserved whatever the shape, so the smallest cross-section it sets needs no symmetry at all (Theorem 10, PROVED, section 4). In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
 - **There is a simple reason why it works.** At any moment the waves obey the same action as in general relativity (Theorem 6, PROVED). The wall changes only how the interior as a whole moves. The curvature walls changed the waves themselves, and that is what broke them.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
 
@@ -98,6 +98,42 @@ In this table and the one in section 6, "regular" means that the curvature on th
 - **Same statement as for particles.** A point charge needs its field cut off at some radius. The clock wall does that for the black hole, at a radius fixed by the charge.
 - The general floor on r holds for any extra homogeneous matter with non-negative energy density. The rest of the proof was done only for radiation along z.
 - Whether light rays can run on forever is a separate question. Theorems 8 and 9 answer it.
+
+### Charge does not need the symmetry
+
+The audit in #103 asked, in effect, whether the bounce depends on exact symmetry. For spin it does (section 6). For charge the smallest size does not. Theorems 10 and 11 were found while answering the audit and were not registered beforehand.
+
+**Theorem 10 (PROVED).** Take any slice of the clock-wall theory with a light field and any further uncharged matter of non-negative energy density. No symmetry is assumed. Let the slice be a tube S² × ℝ that repeats along its length, or is the same all along it, and let 4πQ be the electric flux through it. Then every cross-section has an area of at least
+
+    A_min = 4π r_min²,        r_min² = (√(1 + 2E_cQ²) − 1)/E_c.
+
+This is the same floor as in Theorem 2, so exact spheres are the worst case.
+
+*Proof.* The lapse may vary in space, so the constraint holds at every point: R₃ + E(φ) = σ² + 2(E² + B²) + …, with all terms on the right non-negative. Among all closed surfaces that wrap the tube once, take one of least area, S. It exists, is smooth and may be taken connected (KNOWN). Its mean curvature is zero, and moving it by a constant distance cannot reduce its area to second order. Together with Gauss's equation this gives
+
+    ∫_S R₃ dA ≤ ∫_S R_S dA ≤ 8π.
+
+By the Cauchy–Schwarz inequality ∫_S (E·n)² dA ≥ (4πQ)²/A. Integrating the constraint over S gives 32π²Q²/A ≤ 8π + E_c A, which is the bound. ∎
+
+- For E_c → 0 this is the known inequality A ≥ 4πQ² of general relativity, which also needs no symmetry (Dain, Jaramillo and Reiris, [1109.5602](https://arxiv.org/abs/1109.5602); read through summaries). The proof is an adaptation of theirs. The matching limit for spin, A ≥ 8π|J|, is known only with symmetry about an axis. That is the same split as here.
+- **Why the difference:** the flux of charge through a closed surface is the same for every surface that wraps the tube. Spin has such a conserved flux only if there is a symmetry.
+- **What it does not show:** it limits the area, not the curvature at each point. It does not say that solutions exist for all times, or what the growing long waves of section 5 lead to.
+
+**Theorem 11 (PROVED).** In the five-dimensional interior of section 6, let the three axes be different and change in any way, with any frame dragging, but the same at every point. If there is an electric flux q ≠ 0, every solution exists for all later times. The largest axis ℓ obeys E_c ℓ⁶ + 8ℓ⁴ ≥ q². Here q²/(r₁r₂b)² is the energy of the electric field along z in the constraint.
+
+*Proof.* Order the squares of the axes as A ≤ B ≤ C. The 3-sphere has curvature 2(4AB − (A + B − C)²)/(ABC) ≤ 8/C, and frame dragging only lowers the curvature of the slice (CHECKED). The flux is conserved because A_z enters the action only through its time derivative. The electric energy is at least q²/(ABC) ≥ q²/C³. The constraint gives q²/C³ ≤ E_c + 8/C, which is the bound on ℓ² = C. It also bounds the shear, the dragging and the energy of light by E_c + 8/C. So all rates are bounded, and the axes, a, the light field and φ stay finite and non-zero for any finite time. ∎
+
+The same deformed shapes that collapse without charge, now with it (COMPUTED, [`verify_unequal_axes.py`](verify_unequal_axes.py); β is the deformation defined in section 6):
+
+| J | E_c | β | q | Followed to | J at the end | Smallest value of the largest axis | Floor |
+|---|---|---|---|---|---|---|---|
+| 2 | 30 | 0.2 | 0.1 | t = 12 | −0.008 | 0.225 | 0.183 |
+| 2 | 30 | 0.2 | 0.5 | t = 12 | 1.63 | 0.449 | 0.378 |
+| 0.4 | 1000 | 0.3 | 0.02 | t = 4 | −0.003 | 0.100 | 0.074 |
+| 0.4 | 1000 | 0.05 | 0.1 | t = 7 | 0.039 | 0.244 | 0.139 |
+| 0 | 30 | 0.2 | 0.3 | t = 8 | 0 | 0.337 | 0.303 |
+
+The spin still leaks away in most runs, but the interior no longer collapses. In the fourth case small step errors grow quickly after t = 7, so later details are not reliable. The starting slices are made up for this test. They are not slices of a known charged black hole.
 
 ### After many bounces
 
@@ -295,7 +331,7 @@ From searches on 2026-12-29, read through summaries only:
 
 The equal-spin shortcut in five dimensions is a standard tool, used for example in [1605.08901](https://arxiv.org/abs/1605.08901).
 
-I did not find Theorem 2, Theorem 5 or the wave action of section 5 in these searches.
+I did not find Theorem 2, Theorem 5 or the wave action of section 5 in these searches. Theorem 10 is a small change to a known theorem.
 
 ## Reproduction
 
@@ -303,6 +339,6 @@ I did not find Theorem 2, Theorem 5 or the wave action of section 5 in these sea
 python3 -I -B verify_clock_wall.py     # sympy, mpmath and numpy; about 35 s on 4 cores
 python3 -I -B verify_clock_spin.py     # sympy and numpy; about 4 s
 python3 -I -B verify_spin_waves.py     # numpy; about 3 s
-python3 -I -B verify_unequal_axes.py   # sympy and numpy; about a minute
+python3 -I -B verify_unequal_axes.py   # sympy and numpy; about a minute and a half
 python3 -I -B verify_matter_clock.py   # sympy and numpy; about 20 s
 ```
