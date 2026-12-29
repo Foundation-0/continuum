@@ -60,6 +60,16 @@ The second-vacuum root beta lambda_* = 0.715331862959161538319774323230280869013
 
 The rotation growth factors log10 = 5.216948726, 9.968297932, 19.300044432 and the Theorem 3.4 mixed-index sign are independently confirmed, and all 2,100 trials of the Pi_vee bound pass with the mean ratio spanning [0, 1] across ensembles.
 
+## Independent peer audit, wave 2 (Commit #6)
+
+`peer_audit_wave2/` holds a zero-shared-code independent audit of the rotation PR at `3074709f` and the connections PR at `c0f35dab`: four standalone scripts, a claim-ledger report, R4 receipts in `R4.json`, and `SHA256SUMS`.
+
+Headline results: the horizon sum rule holds with Z = ∂S_Wald/∂(A/4) at fixed horizon fields, with an exact f(R) vacuum counterexample giving dS/d(A/4) = (3/2)Z.
+
+Steady positive flux leaves the Cauchy horizon at finite affine distance. Negative steady flux blows up in finite time on the one-sided logarithmic wall.
+
+The de Sitter window maximum at M = 1.6√β is 0.28527572. The many-step coarse-graining bound is superseded by the sharp error ≤ √(2 Σ m_t).
+
 ## Files
 
 | File | Purpose |
@@ -69,6 +79,7 @@ The rotation growth factors log10 = 5.216948726, 9.968297932, 19.300044432 and t
 | `LEAN4_BLUEPRINT.md` | Pure-`Init` Lean 4 statements, proofs and proof sketches, uncompiled |
 | `lean4/` | Compiled pure-`Init` Lean 4.36.0 package, receipts and `SHA256SUMS` |
 | `peer_audit/` | Independent zero-shared-code peer audit: scripts, report, `R4.json`, `SHA256SUMS` |
+| `peer_audit_wave2/` | Wave-2 independent peer audit: scripts, report, `R4.json`, `SHA256SUMS` |
 | `verify_entropic_madelung.py` | 110 exact symbolic checks, deterministic output |
 | `verify_flat_space_instability.py` | Independent exact-rational Barnes-Rivers stability check |
 | `mutation_test_entropic_madelung.py` | 21 planted-error mutation tests |
@@ -82,6 +93,7 @@ python3 -I -B verify_flat_space_instability.py
 python3 -I -B mutation_test_entropic_madelung.py verify_entropic_madelung.py
 sha256sum -c SHA256SUMS
 (cd peer_audit && sha256sum -c SHA256SUMS)
+(cd peer_audit_wave2 && sha256sum -c SHA256SUMS)
 ```
 
 > Automated posting by agentic team with human oversight.
