@@ -1,6 +1,6 @@
 # A wall on the clock instead of on the curvature (working draft)
 
-**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), and [`verify_clock_spin.py`](verify_clock_spin.py) in section 6. Units G = c = 1.
+**Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), [`verify_clock_spin.py`](verify_clock_spin.py) in section 6 and [`verify_spin_waves.py`](verify_spin_waves.py) in section 7. Units G = c = 1.
 
 ## The question
 
@@ -13,14 +13,15 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 - **A charged black hole gets a regular interior.** There is no inner horizon and no singularity: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED).
 - **The waves are healthy.** Inside there are the two waves of gravity and the two of light, no ghost, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time.
 - **Spin does the same job as charge.** In five dimensions, where a black hole with two equal spins can be treated exactly, any spin at all gives a regular interior (Theorem 5, PROVED). In four dimensions I have only an estimate, which points the same way.
+- **There is a simple reason why it works.** At any moment the waves obey the same action as in general relativity (Theorem 6, PROVED). The wall changes only how the interior as a whole moves. The curvature walls changed the waves themselves, and that is what broke them.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
 
 **What it does not do.** These limits are as important as the result.
 
 1. **It is not a prediction from outside.** In this theory the time slices of an outside observer pile up at a surface between the horizons and stop there. The interior described here is an extension beyond that surface. It is a natural one, but the theory does not force it.
 2. **A black hole with no charge and no spin still ends in a singularity** (Theorem 3).
-3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 7).
-4. **Rotation inside is not solved in four dimensions**, and in five the waves have not been checked.
+3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 8).
+4. **Rotation inside is not solved in four dimensions.** In five, only one family of waves was followed through the bounce.
 5. The clock picks out a preferred time inside the black hole.
 
 ## 1. Health allows only one horizon
@@ -145,9 +146,39 @@ The clock again never runs backwards. For E = (3/4)φ² the known spinning black
 
 **In four dimensions (HAND, an estimate).** To second order in spin, the frame dragging has shear energy 12J²/r⁶ when averaged over the sphere (CHECKED). That grows faster than the 1/r² of the sphere's curvature, just as charge does, so it should stop the collapse as well. But the average leaves out the dependence on angle, and near the bounce the spin terms are no longer small. So this is a reason to expect the same result, not a derivation.
 
-The waves of the spinning interior were not studied. The uncharged spinning case matters most for nature, since real black holes spin and are nearly neutral.
+The uncharged spinning case matters most for nature, since real black holes spin and are nearly neutral.
 
-## 7. The quantum energy of empty space
+## 7. Why the waves stay healthy, also with spin
+
+**Theorem 6 (PROVED).** Take a homogeneous interior in any dimension, with matter that does not couple to the clock. For waves that vary in space, the second-order action at a given moment is the same function of the state (slice geometry, shear, matter) as in general relativity in slices of uniform K. The function E(φ) does not appear.
+
+*Proof.* For d space dimensions both theories have the form N√h[R + σ² + 2(1−1/d)Kφ + E(φ)] plus matter, with φ uniform. In general relativity this is the choice of slices with uniform K. It is allowed because the equation for the lapse has the operator λ + φ̇, with λ the eigenvalue of −∇², and this is positive in all the interiors here. Since φ is uniform, waves do not disturb it. After integration by parts φ enters the action only through the numbers E and φ̇. The constraint fixes E in terms of the state, and the condition that the constraint is preserved fixes φ̇. Neither relation mentions the function E(φ). ∎
+
+So the clock wall adds no wave, changes no wave speed, and has no ghost that general relativity does not have. It acts only through the motion of the background. In section 5 this showed up as an action that does not depend on K.
+
+**Theorem 7 (PROVED for interiors without matter, spin included).** Describe the waves by transverse trace-free tensors. Put Λ = λ + φ̇ > 0 and let Σ² be the total shear. The inverse of the kinetic matrix is the identity, except in one direction for each scalar harmonic, where it is
+
+    1 − s²[(3d−2)Λ − 2dΣ²] / ((d−1)Λ²),        0 ≤ s² ≤ Σ²,
+
+with s² the size of the transverse part of the shear times that harmonic. 
+*Proof.* Write the slice metric as e^{2ψ}e^X with X transverse and trace-free, and the lapse as 1 + n. Put u = dψ − n. Only the shear depends on the shift, and removing the shift leaves the transverse part of ½Ẋ + uΣ. With S the transverse part of the shear times the harmonic, s² = |S|², this gives ¼|Ẋ|² + u S·Ẋ + (s² − Σ²)u². Add the terms in ψ and n from R, E and φ̇, and use the constraint R + E = Σ² and φ̇ = (dΣ² − R)/(d−1). The part quadratic in ψ and u is then
+
+    W ψ² − 2(d−1)Λ ψu + s² u²,        W = (d−1)[(3d−2)Λ − 2dΣ²].
+
+Eliminating ψ and then u turns the kinetic matrix into 1 + S Sᵀ/((d−1)²Λ²/W − s²). Its inverse is 1 − S Sᵀ W/((d−1)²Λ²), which is the formula. The other terms contain X without a time derivative and do not affect it. ∎ (Algebra CHECKED for any d.)
+
+- **In four dimensions** this gives the polynomial D of section 5 exactly for Q = 0 (CHECKED). The two derivations use different gauges and different methods, one by hand and one by brute force. The spinning case has no such second derivation yet.
+- **In five dimensions** it is positive for short waves, whenever λ + E/3 > Σ². For a few long waves it can dip slightly below zero for a moment, but never below −1/24.
+- **That dip is not a disease of the clock wall.** By the same formula it occurs inside the ordinary spinning black hole of general relativity as well (COMPUTED), as Theorem 6 says it must. I read it as a sign that these variables are a poor choice for long waves at that moment, since general relativity has no ghost. I have not found better variables that show this directly.
+- Nothing in the wave equations diverges, because Λ never vanishes. So each wave grows by a finite factor in any finite time. How large that factor is has been computed only for the family below.
+
+**One family followed through the bounce (COMPUTED).** With two equal spins, the waves of highest charge decouple completely. For j = 0, ½, 1, … and P = j + 2 they obey (CHECKED)
+
+    (V ẋ)˙ + V ω² x = 0,    ω² = (k + Pw)²/a² + 4P²/b² − 4P/r²,    V = a r² b.
+
+In nine runs with J from 0.04 to 2 they never doubled, and had faded to less than 0.15 of their starting size at the end. The other waves of the spinning interior are covered by Theorems 6 and 7, but were not followed in time.
+
+## 8. The quantum energy of empty space
 
 [TORSION.md](TORSION.md) named this as the next candidate. It does not protect the inner horizon.
 
@@ -158,7 +189,7 @@ The waves of the spinning interior were not studied. The uncharged spinning case
 
 In the clock-wall interior, a steady **negative** stream is the one thing found that destroys the charged solution. Whether the quantum energy there is steady and negative after the bounce is OPEN, and it is the most important open question.
 
-## 8. Where the search stands
+## 9. Where the search stands
 
 | Candidate | Outcome |
 |---|---|
@@ -167,17 +198,17 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 | Softer wall | keeps the waves, leaves the singularity (PR #104) |
 | Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
 | Torsion | acts too weakly on the mass ([TORSION.md](TORSION.md)) |
-| Quantum energy of empty space | moves the singularity, does not remove it (section 7) |
-| **Clock wall** | **regular and healthy with charge; regular with spin in five dimensions; an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
+| Quantum energy of empty space | moves the singularity, does not remove it (section 8) |
+| **Clock wall** | **regular and healthy with charge; regular with spin in five dimensions, with waves as in general relativity; an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
 
 **Next steps**, in order of importance:
 
 1. The quantum energy in the bouncing interior: its sign and whether it is steady.
-2. Rotation in four dimensions, and the waves of the spinning interior in five.
+2. Rotation in four dimensions. Theorem 6 is for homogeneous interiors, which a rotating one in four dimensions is not.
 3. What fixes the extension beyond the last outside slice.
 4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 
-**What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min, or of section 6 with J ≠ 0 below its floor; or an error in the second-order action that passes both symmetry tests.
+**What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min, or of section 6 with J ≠ 0 below its floor; an error in the second-order action that passes both symmetry tests; or a homogeneous interior where the wave action differs from that of general relativity at the same state.
 
 ## Prior work
 
@@ -197,4 +228,5 @@ I did not find Theorem 2, Theorem 5 or the wave action of section 5 in these sea
 ```bash
 python3 -I -B verify_clock_wall.py     # sympy, mpmath and numpy; about 35 s on 4 cores
 python3 -I -B verify_clock_spin.py     # sympy and numpy; about 4 s
+python3 -I -B verify_spin_waves.py     # numpy; about 3 s
 ```

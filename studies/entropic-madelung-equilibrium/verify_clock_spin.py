@@ -22,7 +22,7 @@ ENERGY = SIGMA2 + SPIN - CURV
 
 def need(ok, what):
     if not ok:
-        raise SystemExit("FAILED: " + what)
+        raise RuntimeError("FAILED: " + what)                        # not SystemExit: that would hang a worker pool
 
 
 def accelerations(kd):

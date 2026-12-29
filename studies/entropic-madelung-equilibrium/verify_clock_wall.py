@@ -29,7 +29,7 @@ PHIDOT = 9 * s**2 - 1 / r**2 + 2 * Q**2 / r**4
 
 def need(ok, what):
     if not ok:
-        raise SystemExit("FAILED: " + what)
+        raise RuntimeError("FAILED: " + what)                        # not SystemExit: that would hang a worker pool
 
 
 # ---------------------------------------------------------------- second-order action, one angular number
@@ -384,6 +384,33 @@ def check_no_ghosts(red):
     print(f"  det(kinetic, even) = 16 L^2 (L-2) (L + kappa + r^2 dphi/dt)^2 / D; all {count} terms of D are positive for l >= 2")
 
 
+def check_general_formula(red):
+    """Section 7: a derivation by hand, in another gauge, for any homogeneous vacuum interior. It must give the same D at Q = 0."""
+    n1, n2, kk = sp.symbols("n1 n2 kk")                              # shift, and k r/a, at r = 1
+    total, div = 6 * s**2, kk * n1 - L * n2
+    gap = (total - 2 * s * (2 * kk * n1 + L * n2) + (kk * n1) ** 2 + L * (n1 - kk * n2) ** 2 / 2 + n2**2 * (L**2 - L) - div**2 / 3)
+    best = sp.solve([sp.diff(gap, n1), sp.diff(gap, n2)], [n1, n2], dict=True)[0]
+    s2 = sp.cancel(gap.subs(best)).subs(kk, sp.sqrt(KAP))            # |transverse part of u Sigma|^2
+    big = L + KAP + 9 * s**2 - 1                                     # lambda + dphi/dt
+    top = sp.numer(sp.cancel(2 * big**2 - s2 * (7 * big - 6 * total)))
+    D = sp.denom(sp.cancel(red["even"][0][0, 0].subs(Q, 0)))
+    ratio = sp.cancel(top / D)
+    need(ratio.is_number, "the general formula reproduces D")
+    print("  a separate derivation by hand gives the same D for Q = 0")
+    # the algebra of Theorem 7 for any dimension d: psi = conformal factor, v = d psi - (lapse change), p = momentum source
+    d, R, S2, lam, S, psi, v, p = sp.symbols("d R S2 lam S psi v p")
+    E, rate, n = S2 - R, (d * S2 - R) / (d - 1), d * psi - v         # constraint, and the homogeneous psi equation
+    quad = (S2 * (d**2 * psi**2 / 2 - d * psi * n + n**2) - S2 * v**2 + S * v**2 + E * (d**2 * psi**2 / 2 + d * psi * n)
+            + (d - 2) ** 2 * R * psi**2 / 2 + (d - 1) * (d - 2) * lam * psi**2 + n * psi * ((d - 2) * R + 2 * (d - 1) * lam)
+            - d * (d - 1) * rate * psi**2 + p * v)
+    at = sp.solve([sp.diff(quad, psi), sp.diff(quad, v)], [psi, v], dict=True)[0]
+    gain = 4 * sp.cancel(quad.subs(at) / p**2)                       # kinetic matrix = 1 + gain * (S-direction)
+    big = lam + rate
+    formula = 1 - S * ((3 * d - 2) * big - 2 * d * S2) / ((d - 1) * big**2)
+    need(sp.cancel(1 / (1 + gain * S) - formula) == 0, "Theorem 7 for any dimension")
+    print("  algebra of Theorem 7 confirmed for any dimension")
+
+
 def check_lowest(act):
     """l = 0: no wave at all, and the instantaneous equation can always be solved."""
     W = act["even"].subs(E0, ENERGY).subs(L, 0).subs({S["H"]: S["y"], S["dH"]: S["dy"]}, simultaneous=True)
@@ -518,6 +545,7 @@ def main():
         wo = {"chi": (0, 0), "aS": (0, 1), "g": (0, 1)}
         red["odd"] = reduce_action(odd, ("chi", "aS"), ("g",), ("g",), wo)
         check_no_ghosts(red)
+        check_general_formula(red)
         check_lowest(act)
         mats = {"even": wave_matrices(red["even"], ((0, 0), (1, 0))), "odd": wave_matrices(red["odd"], ((0, 0), (0, 1)))}
         check_speeds(mats)
