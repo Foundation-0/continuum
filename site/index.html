@@ -1,265 +1,459 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Continuum · reality as transformations within a single continuum</title>
-  <meta name="description" content="A theory of reality as transformations within a single continuum, presented as one: a single page on a single medium where you can twist the probe, couple it to the slits, coarse-grain the field, and watch what survives.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Continuum</title>
+  <meta name="description" content="Eleven worlds you can touch, and 83 pieces of research behind them. Sand, spacetime, crystals in 24 dimensions, black holes, and one question: what stays the same when you change how you look?">
   <!-- share-preview:start -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Foundation-0">
   <meta property="og:title" content="Continuum">
-  <meta property="og:description" content="An interactive research atlas about what survives when you change how you measure.">
+  <meta property="og:description" content="What stays the same when you change how you look? Eleven worlds you can touch, and the research behind them.">
   <meta property="og:url" content="https://foundation-0.github.io/continuum/">
   <meta property="og:image" content="https://foundation-0.github.io/continuum/site/assets/share/continuum-card.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cyan and coral nodal lines cross a dark field, inspired by the Continuum plate experiment.">
+  <meta property="og:image:alt" content="A web of teal, violet and rose light: the 720 edges of the 600-cell, a four-dimensional crystal, seen as a shadow.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Continuum">
-  <meta name="twitter:description" content="An interactive research atlas about what survives when you change how you measure.">
+  <meta name="twitter:description" content="What stays the same when you change how you look? Eleven worlds you can touch, and the research behind them.">
   <meta name="twitter:image" content="https://foundation-0.github.io/continuum/site/assets/share/continuum-card.jpg">
-  <meta name="twitter:image:alt" content="Cyan and coral nodal lines cross a dark field, inspired by the Continuum plate experiment.">
+  <meta name="twitter:image:alt" content="A web of teal, violet and rose light: the 720 edges of the 600-cell, a four-dimensional crystal, seen as a shadow.">
   <link rel="apple-touch-icon" sizes="180x180" href="https://foundation-0.github.io/continuum/site/assets/share/continuum-icon.png">
   <!-- share-preview:end -->
-  <meta name="theme-color" content="#070f19">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070f19'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%234be4e5' stroke-width='2'/%3E%3Cpath d='M5 16C8.7 7.8 12.3 7.8 16 16s7.3 8.2 11 0' fill='none' stroke='%23ff9086' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/continuum.css">
-  <script>
-    // Before first paint: the theme this browser last chose, else the system's.
-    (function () {
-      var r = document.documentElement, p = "auto";
-      try { p = localStorage.getItem("continuum-theme") || "auto"; } catch (e) {}
-      var light = p === "light" || (p === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
-      r.setAttribute("data-theme", light ? "light" : "dark");
-      r.setAttribute("data-pref", p);
-    })();
-  </script>
-  <script type="module" src="assets/continuum.js"></script>
+  <meta name="theme-color" content="#0a0911">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0911'/%3E%3Cg fill='none' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M16 6a10 10 0 0 1 10 10' stroke='%23ff9e38'/%3E%3Cpath d='M26 16a10 10 0 0 1-10 10' stroke='%23ff4573'/%3E%3Cpath d='M16 26A10 10 0 0 1 6 16' stroke='%238f84ff'/%3E%3Cpath d='M6 16A10 10 0 0 1 16 6' stroke='%2329ccbd'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/journey.css">
+  <script type="module" src="assets/journey.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <canvas class="field" aria-hidden="true"></canvas>
-  <nav class="rail" aria-label="Main">
-    <a class="mark" href="#main" aria-label="Continuum, top of the page"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="16" cy="16" r="12.6"/><path d="M3.4 16C7.6 6.6 11.8 6.6 16 16s8.4 9.4 12.6 0"/><circle cx="16" cy="16" r="2.3" fill="currentColor" stroke="none"/></svg><span>Continuum</span></a>
-    <div class="track">
-      <ol>
-      <li><a href="#thesis"><b>01</b><span>Thesis</span></a></li>
-      <li><a href="#frame"><b>02</b><span>Frame</span></a></li>
-      <li><a href="#grammar"><b>03</b><span>Grammar</span></a></li>
-      <li><a href="#scale"><b>04</b><span>Scale</span></a></li>
-      <li><a href="#atlas"><b>05</b><span>Atlas</span></a></li>
-      <li><a href="#record"><b>06</b><span>Record</span></a></li>
-      <li><a href="#program"><b>07</b><span>Program</span></a></li>
-      </ol>
-      <span class="marker" aria-hidden="true"></span>
-    </div>
-    <span class="s-read" aria-hidden="true">s = 0.00</span>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="marks"></div>
+  <header class="bar">
+    <a class="home" href="#opening">Continuum</a>
+    <a href="atlas.html">All work</a>
     <a class="src" href="https://github.com/Foundation-0/continuum">Source</a>
-    <button class="theme" type="button" data-theme-toggle aria-label="Theme: auto. Activate to change.">auto</button>
-  </nav>
+    <button id="wheel" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="chapters">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><circle cx="20.00" cy="5.00" r="1.9" fill="#ff9e38"/><circle cx="26.97" cy="6.72" r="1.9" fill="#ff8a45"/><circle cx="32.34" cy="11.48" r="1.9" fill="#ff6260"/><circle cx="34.89" cy="18.19" r="1.9" fill="#ff4672"/><circle cx="34.03" cy="25.32" r="1.9" fill="#ec4986"/><circle cx="29.95" cy="31.23" r="1.9" fill="#b157c1"/><circle cx="23.59" cy="34.56" r="1.9" fill="#7d64f6"/><circle cx="16.41" cy="34.56" r="1.9" fill="#6f6cfb"/><circle cx="10.05" cy="31.23" r="1.9" fill="#5393e2"/><circle cx="5.97" cy="25.32" r="1.9" fill="#33bec6"/><circle cx="5.11" cy="18.19" r="1.9" fill="#2dcbbb"/><circle cx="7.66" cy="11.48" r="1.9" fill="#70bd91"/><circle cx="13.03" cy="6.72" r="1.9" fill="#cfa856"/><g id="hand"><path d="M20 20V8.5" stroke="#f3ecdf" stroke-width="1.6" stroke-linecap="round"/></g></svg>
+    </button>
+    <nav id="chapters" aria-label="Chapters">
+      <ol>
+        <li><a href="#opening">Sand on a plate</a></li>
+        <li><a href="#net">Every measurement is a net</a></li>
+        <li><a href="#order">Before and after</a></li>
+        <li><a href="#cut">Hide the inside</a></li>
+        <li><a href="#slits">Watch, and the stripes go</a></li>
+        <li><a href="#round">How round can a crystal be?</a></li>
+        <li><a href="#golden">Order that never repeats</a></li>
+        <li><a href="#flock">How a crowd agrees</a></li>
+        <li><a href="#pattern">Spreading that builds</a></li>
+        <li><a href="#cliff">Where numbers run out</a></li>
+        <li><a href="#island">Found by ruling out</a></li>
+        <li><a href="#wall">No safe setting</a></li>
+        <li><a href="#answer">What stays</a></li>
+      </ol>
+    </nav>
+  </header>
   <main id="main">
-    <article class="paper" id="paper">
-      <header class="opening">
-        <div class="kicker"><span>Foundation-0</span><span>A research program</span><span>One page · one field</span></div>
+    <section class="world opening" id="opening" data-world="opening">
+      <header class="arrive">
         <h1>Continuum</h1>
-        <p class="lede">Reality as transformations within a single continuum. What is real is not the sample caught in the net, but the invariant that survives every change of net.</p>
-        <div class="readout-plate">
-          <p class="plate-head"><span>Field behind this page</span><span id="field-name">Chladni plate</span></p>
-          <p class="numbers" id="field-eq">φ(x, y; s) = f₀(x, y, t)     s = 0.000</p>
+        <div class="row">
+          <p class="lede">Shake a plate of sand and most of it flies. The sand that stays still draws the picture. This site is about what stays still.</p>
+          <aside class="console" aria-label="Controls for the plate"></aside>
         </div>
-        <div class="spectrum" role="img" aria-label="The visible solar spectrum from 380 to 780 nanometres, crossed by dark Fraunhofer absorption lines.">
-          <div class="band"><i style="--x:3.35%;--w:1.5px"></i><i style="--x:4.2%;--w:1.5px" data-l="H K"></i><i style="--x:12.7%;--w:1.5px" data-l="G"></i><i style="--x:26.5%;--w:2px" data-l="F"></i><i style="--x:34.3%;--w:1px"></i><i style="--x:36.75%;--w:1.5px" data-l="E"></i><i style="--x:52.3%;--w:3px" data-l="D"></i><i style="--x:69.1%;--w:2px" data-l="C"></i><i style="--x:76.7%;--w:1.5px" data-l="B"></i><i style="--x:94.85%;--w:2px" data-l="A"></i></div>
-          <div class="axis" aria-hidden="true"><span>380 nm</span><span>Fraunhofer lines · same gaps, any spectrograph</span><span>780 nm</span></div>
-        </div>
-        <p class="quiet">This page is one document on one field. The contour lines behind the text are a single function φ(x, y; s), drawn live, and s is how far you have read: as you scroll, the field passes through one physical picture per section and deforms continuously from each to the next, never cutting. The bright lines are where φ = 0. Move a pointer through the margin and it becomes a probe: the net of contours grows finer around it, and the bright lines stay exactly where they were. The argument below is that slicing a continuum into labelled fragments is where our theories fracture, so this site does as little slicing as a page can: one flow, places along it, and instruments that let you change the net and watch what does not move.</p>
       </header>
-
-      <section id="thesis" data-plate="Invariance">
-        <h2>1 · What survives every change of net</h2>
-        <p>Every instrument and every formal language makes the same quiet assumption: the world is things, at points, ticking along an external clock. We cut a seamless, wavelike continuum with grids we invented, name the fragments with nouns, and then wonder why our deepest theories break at the seams between the names.</p>
-        <p>The mismatch is structural, not a matter of better instruments. Any symbol system is countably infinite, ℵ<sub>0</sub> strings over a finite alphabet. The continuum is uncountable, 𝔠. Almost all of it falls between our symbols permanently, whatever resolution we choose. Raising the resolution only changes which part we miss.</p>
-        <p>The way out is not to give up rigour. It is to change what counts as knowledge: not the reading of one net, but whatever stays fixed under every change of net. Twist the probe, resample, recoordinatise, change basis, zoom out. What moves belongs to the apparatus. What stands still has a claim to be real. The rest of this page builds that one idea four ways, then asks what would prove it wrong.</p>
-        <p>Start with a net of your own. Below, a continuous signal, three waves at frequencies 1, 3 and 7, is read by a net of N evenly spaced samples, shifted by an offset δ. Slide either and every sample changes. The amplitudes recovered from those samples do not: the shift theorem makes them blind to δ, and they come back exact for every N above 14, twice the highest frequency present. Drop N to 14 or below and the invariant breaks: the fastest wave folds onto a slower one, and the net reports a world that is not there. That is the thesis in miniature, failure mode included. What survives every change of net has a claim to be real, provided the net is fine enough to hold it.</p>
-        <figure class="movement" data-instrument="Change of net · sampling and aliasing">
-          <canvas class="stage" id="net-stage" role="img" aria-label="A continuous signal with the samples a net takes of it, and the amplitude spectrum recovered from those samples against the true one. The same numbers follow as text."></canvas>
-          <div class="controls">
-            <div class="field"><label for="net-n">Samples N</label><input id="net-n" type="range" min="4" max="40" step="1" value="24"><output id="net-n-out" for="net-n">24</output></div>
-            <div class="field"><label for="net-delta">Offset δ</label><input id="net-delta" type="range" min="0" max="1" step="0.01" value="0.25"><output id="net-delta-out" for="net-delta">0.25</output></div>
-          </div>
-          <p class="numbers" id="net-numbers">Net numbers loading.</p>
-          <p class="try">Try: sweep δ and watch the samples swim while the recovered column holds still. Then take N down to 12, where 7 lands on 5, and 10, where it lands on 3 and starts depending on δ.</p>
-        </figure>
-      </section>
-
-      <section id="frame" data-plate="The observer quotient">
-        <h2>2 · Dissolving the frame</h2>
-        <p>Four inherited habits have to be replaced at the root before the invariant idea can do any work. Each replacement is standard mathematics, read in a particular direction.</p>
-        <ol>
-          <li><strong>Replace points with overlapping relations.</strong> A point of ℝ<sup>n</sup> is an unobservable fiction: resolving one takes infinite energy. Pointless topology defines space by regions and their overlaps instead, and the Yoneda lemma says an object is fully determined by its web of relations. Map how a thing transforms under every interaction and you no longer need to say what it is made of.</li>
-          <li><strong>Replace the external clock with intrinsic flow.</strong> A reference clock imposes a rhythm from outside. Modular theory shows a faithful state generates its own one-parameter flow, σ<sub>s</sub><sup>ω</sup>(a) = Δ<sub>ω</sub><sup>is</sup> a Δ<sub>ω</sub><sup>−is</sup>. Time stops being a stage and becomes a parameter woven from correlation and asymmetry inside the system.</li>
-          <li><strong>Quotient out the observer.</strong> An observation is a physical coupling between a system and a probe, never a passive readout. Treat every way of probing, each sensor, rate, polarisation and basis, as a transformation group G<sub>obs</sub>. Whatever changes when you twist the probe is apparatus. The data is the observer-invariant part, the limit that all the twisted views agree on.</li>
-          <li><strong>Unify the senses as one bundle.</strong> Vision, sound, pressure, magnetism and heat are separate only to our organs. As local sections of one bundle, their failure to glue across overlapping patches is not noise but curvature and cohomological obstruction. A pattern, on this reading, is a hole, a holonomy or a persistent class that refuses to contract when the data is stretched or resampled.</li>
-        </ol>
-        <p>The third habit is the one you can test with your hands. Four points sit on a line. The sliders apply a projective probe, φ(x) = (αx + β)/(γx + 1), the same family of maps a lens, a perspective or a change of observer applies. Every coordinate moves. The cross-ratio (A, B; C, D) underneath does not, because cross-ratios are exactly what projective maps preserve. The synthesis instruments in the atlas use the same invariance with exact rational arithmetic, where two cross-ratios, 9/7 and 27/19, cancel two unknown observer parameters identically.</p>
-        <figure class="movement" data-instrument="Projective probe · cross-ratio">
-          <canvas class="stage short" id="quotient-stage" role="img" aria-label="Four points on a line and their images under the projective probe set below. The same numbers follow as text."></canvas>
-          <div class="controls">
-            <div class="field"><label for="probe-alpha">Stretch α</label><input id="probe-alpha" type="range" min="0.2" max="3" step="0.01" value="1.6"><output id="probe-alpha-out" for="probe-alpha">1.60</output></div>
-            <div class="field"><label for="probe-beta">Shift β</label><input id="probe-beta" type="range" min="-3" max="3" step="0.01" value="0.8"><output id="probe-beta-out" for="probe-beta">0.80</output></div>
-            <div class="field"><label for="probe-gamma">Perspective γ</label><input id="probe-gamma" type="range" min="-0.12" max="0.4" step="0.01" value="0.22"><output id="probe-gamma-out" for="probe-gamma">0.22</output></div>
-          </div>
-          <p class="numbers" id="quotient-numbers">Cross-ratio loading.</p>
-          <p class="try">Try: push perspective γ toward its ends. The images crowd together and stretch apart, and the cross-ratio does not move in its tenth decimal.</p>
-        </figure>
-        <p>Notice what kind of fact survives: not a position, not a length, but a relation among four things at once. That is the shape the thesis predicts real facts will have. A quantity that depends on one probe setting is a property of the probe. A relation that every probe in the group preserves is the closest a finite observer gets to the continuum itself.</p>
-      </section>
-
-      <section id="grammar" data-plate="Generative grammar">
-        <h2>3 · The generative grammar</h2>
-        <p>Strip the labels, grids and single-sense silos away, and raw streams from unrelated domains keep showing the same four transformations. The thesis reads them as a grammar: the small set of moves by which a continuum makes structure, repeated everywhere because they are moves of the medium, not of any one material.</p>
-        <ol>
-          <li><strong>Subtractive selection.</strong> We build by stacking parts. The continuum builds by cancellation: waves interfere, almost everything erases itself, and what persists is a knot of stationary phase, δS = 0, that refuses to cancel. Zooming out does the same work a second time. Under renormalisation, microscopic accidents die along irrelevant directions and unlike systems fall into the same universality classes. Reality forgets its details and remembers its symmetries.</li>
-          <li><strong>Symmetry fracture.</strong> A perfectly symmetric continuum has no features at all. Features arrive when a symmetry G breaks to a subgroup H and the field settles unevenly, trapping defects classified by π<sub>k</sub>(G/H): walls, strings, vortices, monopoles. A particle, on this reading, is often a topological scar, a knot that cannot be untied without tearing the medium.</li>
-          <li><strong>Irreversibility as geometry.</strong> The arrow of time is an asymmetry between a path and its reversal. Entropy production along a trajectory Γ is the log ratio Σ[Γ] = ln(dP[Γ]/dP[ΘΓ]). Wherever forward and backward fail to mirror each other, direction crystallises out of reversible laws: ratchets, memory, ageing, causal history.</li>
-          <li><strong>Duality and emergent space.</strong> Unrelated descriptions turn out to be exact translations: adjunctions L ⊣ R, dualities τ ↦ −1/τ, waves against frequencies. In holographic systems distance itself is built from correlation, S = Area/4G. Space is not a container holding correlated fields. Space is the shape of their correlation.</li>
-        </ol>
-        <p>The first move, selection by cancellation, is where observation enters, and the double slit is its cleanest stage. Couple a probe to the slits with strength γ and the fringes fade by an exact rule, V = (1 − γ²)/(1 + γ²), while which-way knowledge grows as D = 2γ/(1 + γ²), with V² + D² = 1 for a pure probe. Try it. Then open a third slit. Sorkin's combination I<sub>ABC</sub> = P<sub>ABC</sub> − P<sub>AB</sub> − P<sub>AC</sub> − P<sub>BC</sub> + P<sub>A</sub> + P<sub>B</sub> + P<sub>C</sub> is zero for any linear theory with the Born rule, however strong the probe. It can only become nonzero two ways, and the instrument separates them by turning up the source: looped slit-to-slit coupling keeps κ<sub>3</sub> fixed as intensity λ grows, while a quartic Kerr term makes the raw signal grow as λ<sup>4</sup>.</p>
-        <figure class="movement" data-instrument="Slit array · Sorkin test">
-          <canvas class="stage" id="slit-stage" role="img" aria-label="Slit intensity pattern for the regime chosen below, with the Sorkin combination where it applies. The same numbers follow as text."></canvas>
-          <div class="controls">
-            <button class="chip" type="button" data-slit-mode="two" aria-pressed="true">Two slits + probe</button>
-            <button class="chip" type="button" data-slit-mode="linear" aria-pressed="false">Three: linear</button>
-            <button class="chip" type="button" data-slit-mode="looped" aria-pressed="false">Three: looped</button>
-            <button class="chip" type="button" data-slit-mode="kerr" aria-pressed="false">Three: Kerr</button>
-          </div>
-          <div class="controls">
-            <div class="field"><label for="slit-gamma">Probe coupling γ</label><input id="slit-gamma" type="range" min="0" max="2" step="0.01" value="0.5"><output id="slit-gamma-out" for="slit-gamma">0.50</output></div>
-            <div class="field"><label for="slit-coupling">Loop g / Kerr drive</label><input id="slit-coupling" type="range" min="0" max="0.6" step="0.01" value="0.35"><output id="slit-coupling-out" for="slit-coupling">0.35</output></div>
-            <span>Source λ</span>
-            <button class="chip" type="button" data-lambda="1" aria-pressed="true">1</button>
-            <button class="chip" type="button" data-lambda="2" aria-pressed="false">2</button>
-            <button class="chip" type="button" data-lambda="3" aria-pressed="false">3</button>
-          </div>
-          <p class="numbers" id="slit-numbers">Slit numbers loading.</p>
-          <p class="try">Try: set γ to 1 and the fringes vanish exactly, V = 0. Then choose Three: Kerr and step λ from 1 to 3, and compare with Three: looped at the same steps.</p>
-        </figure>
-        <p>Read the regimes honestly and they cut the founding postulate down to size. Observation influencing the continuum does explain fringe loss, but fringe loss alone proves almost nothing: a classical disturbance destroys fringes too. The exact audit behind this figure separates four regimes, and only a genuinely quantum coupling passes the delayed-choice and eraser tests, where the classical version is fenced in by D² + V² ≤ 1 and a CHSH bound of 2 against an exact 14/5. A nonlinear continuum is not ruled out. It is given a price: a nonzero I<sub>ABC</sub> with the λ<sup>4</sup> signature above, currently bounded near 10<sup>−5</sup>.</p>
-        <p>This figure is floating-point illustration in your browser. The claims it draws were checked in exact rational arithmetic, with no floats in any theorem or check, in the double-slit instrument listed in the atlas. Where the two disagree, the exact instrument is the authority and this page is the picture. The record section grades every claim on the page the same way.</p>
-      </section>
-
-      <section id="scale" data-plate="Renormalisation">
-        <h2>4 · The vertical axis</h2>
-        <p>The four moves do not happen once, on one floor. They repeat across size, across self-similar structure, and across levels of abstraction. When invariance holds only at discrete magnifications λ<sup>n</sup>, power laws pick up a log-periodic heartbeat and their exponents go complex. Fractals stop being curiosities and become what recursive contraction naturally settles into, described not by one dimension but by a whole spectrum of them.</p>
-        <p>That raises a testable question: when is a level of description real, rather than a convenient summary? Take a fine state space with dynamics T, a coarse-graining π onto a coarser one, and candidate coarse dynamics T′. Measure the failure to commute, δ<sub>emg</sub> = ‖π∘T − T′∘π‖. A level earns its reality when that defect falls to zero while the coarse dynamics still predict and compress. A wave, a cell, an economy: each is a place where the diagram nearly commutes.</p>
-        <figure class="movement" data-instrument="Block coarse-graining · δ_emg">
-          <canvas class="stage square" id="scale-stage" role="img" aria-label="The fixed field after block averaging at the block size chosen below. The defect and mode numbers follow as text."></canvas>
-          <div class="controls">
-            <span>Block b</span>
-            <button class="chip" type="button" data-block="1" aria-pressed="false">1</button>
-            <button class="chip" type="button" data-block="2" aria-pressed="false">2</button>
-            <button class="chip" type="button" data-block="3" aria-pressed="false">3</button>
-            <button class="chip" type="button" data-block="4" aria-pressed="true">4</button>
-            <button class="chip" type="button" data-block="6" aria-pressed="false">6</button>
-            <button class="chip" type="button" data-block="8" aria-pressed="false">8</button>
-            <button class="chip" type="button" data-block="12" aria-pressed="false">12</button>
-          </div>
-          <p class="numbers" id="scale-numbers">Scale numbers loading.</p>
-          <p class="try">Try: b = 12, then compare the two defects. The same coarse picture passes or fails depending only on which macro dynamics you propose for it.</p>
-        </figure>
-        <p>The field above is fixed: two long waves, one local bump, one short wave and a checkerboard at the finest scale. Average it in blocks and the short wave and the checkerboard die exactly as the sinc factors in the repository tests predict, while the long wave survives. The defect tells the subtler story. Reusing the fine diffusion step unchanged at coarse scale fails badly, past 0.9 at b = 12. Renormalise the step to ν/b², the right macro dynamics for the same physics, and the defect collapses below 0.05. Commutation is not a gift of coarse-graining. It is a test a proposed level can pass or fail, and the original slogan, that emergence simply is commutation, did fail it as a monolith: the exact instruments split it by semiring, with cases where the linear defect vanishes and the tropical one does not, and the reverse.</p>
-      </section>
-
-      <section id="atlas" data-plate="Taxonomy">
-        <h2>5 · A periodic table of invariants</h2>
-        <p>If relations are what survive, knowledge should be organised by shared mathematical shape, not by which organ or discipline noticed it first. The sessions behind this repository produced a first taxonomy that way: ten sensor channels read without labels, each reduced to the sculpture its mathematics makes. Treat it as a map of where to look, not as measurement. The forms were written in exploratory sessions, and the audit that later tested the session code found its raw detectors easy to fool. The table keeps the taxonomy and drops any claim that the numbers in it were measured here.</p>
-        <table class="wide">
-          <thead><tr><th scope="col">Form</th><th scope="col">Channel</th><th scope="col">Emergent sculpture</th></tr></thead>
-          <tbody>
-            <tr><td>0</td><td>Visible optical stream</td><td>Bounded high-entropy islands in low-entropy planes</td></tr>
-            <tr><td>I</td><td>Spacetime strain</td><td>One brief chirp in a stationary noise sea</td></tr>
-            <tr><td>II</td><td>Optical photometry</td><td>Negative combs locked in an integer chord</td></tr>
-            <tr><td>III</td><td>Bioelectric potential</td><td>Spontaneous rank collapse into global phase-lock</td></tr>
-            <tr><td>IV</td><td>Microwave flux on a sphere</td><td>Damped standing-wave multipole ladder</td></tr>
-            <tr><td>V</td><td>GHz radio flux</td><td>Dispersion shear, delay growing as ν<sup>−2</sup></td></tr>
-            <tr><td>VI</td><td>Elastic vibration</td><td>A degenerate mode split into a multiplet</td></tr>
-            <tr><td>VII</td><td>AC grid phase</td><td>Clock-locked jumps in a stochastic balance</td></tr>
-            <tr><td>VIII</td><td>Deep thermal record</td><td>Time-irreversible sawtooth</td></tr>
-            <tr><td>IX</td><td>Barometric pressure</td><td>A spherical pulse cycling through quarter turns</td></tr>
-          </tbody>
-        </table>
-        <p>What the repository can stand behind today is narrower and stronger: seven runnable instruments, six of them built on exact rational arithmetic, each independently audited, each with stated falsification criteria. Below they are drawn as a field where cell area is file size in bytes and nothing else, because a picture should encode only quantities it can name. Threads join each family: exact, and the one sampled instrument with its null controls.</p>
-        <figure class="movement" data-instrument="Instrument field · area ∝ bytes">
-          <canvas class="stage" id="atlas-stage" role="img" aria-label="Value field of the seven audited instruments. Cell area is file size in bytes. The same instruments follow as text links."></canvas>
-          <p class="numbers" id="atlas-readout" aria-live="polite">Press a cell. The same instruments are listed as links below.</p>
-          <p class="try">Try: press the largest and the smallest cell. The area ratio is the byte ratio, about 3.5 to 1, and nothing else on the figure encodes anything.</p>
-        </figure>
-        <ul class="filelist">
-          <li><a href="https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-double-slit-continuum/double_slit_continuum_observer.py">double_slit_continuum_observer.py</a> <span class="badge here">AUDIT-054</span></li>
-          <li><a href="https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/tropical_quotient_sheaf_bridge.py">tropical_quotient_sheaf_bridge.py</a> <span class="badge here">AUDIT-004</span></li>
-          <li><a href="https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/two_loop_omitted_variable.py">two_loop_omitted_variable.py</a> <span class="badge here">AUDIT-005</span></li>
-          <li><a href="https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/optimal_inertia_rank.py">optimal_inertia_rank.py</a> <span class="badge here">AUDIT-006R</span></li>
-          <li><a href="https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/audit_continuum_probes.py">audit_continuum_probes.py</a> <span class="badge here">AUDIT-007R</span></li>
-          <li><a href="https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/portal78_homotopy_bregman_bridge.py">portal78_homotopy_bregman_bridge.py</a> <span class="badge here">AUDIT-008R</span></li>
-          <li><a href="https://github.com/Foundation-0/continuum/blob/4f78015ef4c11673b8d98bc3ebf453ca7293054c/expedition-synthesis/fold_sheaf_collapse.py">fold_sheaf_collapse.py</a> <span class="badge here">AUDIT-019</span></li>
-        </ul>
-        <p>Those source links point at the instruments on <code>main</code> through pull request 16, at merge commit <code>4f78015e</code>.</p>
-        <p>Each instrument runs on the Python standard library alone and prints a verdict you can reproduce byte for byte.</p>
-      </section>
-
-      <section id="record" data-plate="Audit">
-        <h2>6 · What is proven, what is proposed</h2>
-        <p>A page about invariants should say plainly which of its own sentences would survive an audit. The grades below were read from the repository on 22 November 2026. Exact means checked in rational arithmetic with an independent verifier. Sampled means measured on stated cases with null controls. Proposed means argued, not yet tested. Falsified means tested and found wrong as stated, with the repair named where one exists.</p>
-        <table class="wide">
-          <thead><tr><th scope="col">Claim</th><th scope="col">Grade</th><th scope="col">Where it stands</th></tr></thead>
-          <tbody>
-            <tr><td>The framework: invariants over objects, the four moves, the vertical axis</td><td><span class="badge thesis">Proposed</span></td><td><a href="https://github.com/Foundation-0/continuum/pull/1">Pull request 1</a>, open. A research program, not a result.</td></tr>
-            <tr><td>The ten-form atlas of sensor channels</td><td><span class="badge thesis">Proposed</span></td><td><a href="https://github.com/Foundation-0/continuum/pull/2">Pull request 2</a>, open. Session taxonomy, not measurements taken by this project.</td></tr>
-            <tr><td>Raw session detectors for blind invariants</td><td><span class="badge falsified">Falsified as stated</span></td><td>Fooled by drifts and uncoupled carriers. Repaired detector in AUDIT-007R separates coupled from uncoupled on fresh seeds.</td></tr>
-            <tr><td>Emergence is commutation, as one slogan</td><td><span class="badge falsified">Falsified as monolith</span></td><td>Exact counterexamples split linear from tropical commutation. Repaired as a per-semiring test in AUDIT-004 and AUDIT-008R.</td></tr>
-            <tr><td>Six synthesis instruments: quotient peeling, inertia rank, fold collapse and kin</td><td><span class="badge here">Verified, exact</span></td><td><a href="https://github.com/Foundation-0/continuum/pull/16">Pull request 16</a>, now on <code>main</code>. One of the six is sampled rather than exact, and says so.</td></tr>
-            <tr><td>Double-slit postulate split into four regimes, with the Kerr price</td><td><span class="badge here">Verified, exact</span></td><td>AUDIT-054, on <code>main</code> through pull request 16. Labelled N0; prior art fenced off by name. Algebraic toy models (labelled graphs and a qubit / Bell pair), not a physical continuum.</td></tr>
-            <tr><td>The figures on this page</td><td><span class="badge sampled">Illustrative</span></td><td>Floating-point in your browser, with Node tests for the identities they draw. The exact instruments outrank them.</td></tr>
-          </tbody>
-        </table>
-        <p>The raw session exports in the open pull requests are not republished here. They are working transcripts, valuable as provenance and rough as working notes always are. This page is a distillation written for readers, and every strong sentence in it points back to a branch, a pull request or a test where it can be checked.</p>
-        <p>One more separation matters. The framework being proposed does not make the verified instruments evidence for the whole framework. They verify particular bridges, a peeling tower here, a rank collapse there, a regime split at the slits. A bridge is not the continent. The honest summary is that a few planks have been load-tested, several have snapped and been replaced, and the crossing as a whole is still an open program.</p>
-      </section>
-
-      <section id="program" data-plate="Program">
-        <h2>7 · The program ahead</h2>
-        <p>For anyone who wants to push perception closer to the continuum, the framework ends in four working instructions. None of them needs new physics. All of them can start with instruments that exist.</p>
-        <ol>
-          <li><strong>Compute in the wave before digitising.</strong> Let interference in an analogue, optical or wave-based medium do the first layer of invariant extraction at propagation speed, and delay conversion to symbols until only spectral and topological invariants remain.</li>
-          <li><strong>Learn operators, not grids.</strong> Train on function spaces and gauge-equivariant bundles, with consistency enforced across resolutions and across modalities, instead of teaching one fixed grid to imitate another under linguistic supervision.</li>
-          <li><strong>Never trust a stationary sensor.</strong> Vary coupling, basis, bandwidth and geometry continuously, and discard everything that moves with the probe. What is left when the apparatus has been twisted every way it can turn is the observer-quotiented core.</li>
-          <li><strong>Build the table of invariants, not nouns.</strong> File knowledge by shared mathematical shape: dispersion shears, broken-degeneracy multiplets, rank-collapse bifurcations, rational resonance lattices, commutation strata. Disciplines follow the shapes around, not the other way.</li>
-        </ol>
-        <p>A paradox sits at the centre and stays there. Perfectly frictionless perception, pure resonance with no boundary between observer and field, would remove distortion and distinction together: no cut, no memory, no knower. The finite fold that distorts the continuum is the same fold that makes awareness possible. We cannot step outside the frame. We can stop mistaking it for the world, turn our lenses against each other until their biases cancel, and read the repeating grammar through the cut.</p>
-        <p>This page tries to practise its own instructions at the only scale a page can. It is a single document, not a stack of routes. Behind it runs one continuous field, and your reading position is its parameter: the page never switches scenes, it deforms from one to the next. The navigation is the same coordinate drawn as a path, and the margin measures a winding number that no amount of scrolling can change while the curve that carries it never stops changing. Every figure computes its claim live and prints the invariant beside the quantity that moves. Nothing on the page rewrites what you are reading, and printing prints the text alone.</p>
-        <p>The engine behind the page is written for this repository and small enough to read in one sitting: a contour renderer for the field, a frame loop for the figures, and the instrument mathematics in <code>continuum-math.js</code>, which Node tests check against closed-form oracles. Take the instruments from this repository, check them before believing them, and treat every picture here as a picture: the exact verifiers outrank it.</p>
-      </section>
-    </article>
+      <div class="text">
+        <section>
+          <h3>One sheet, many shapes</h3>
+          <p>About two hundred thousand points of light make up everything you are about to see. None is ever added or removed. As you scroll, the same points become a net, a light cone, a circuit, a crystal from 24 dimensions and the inside of a black hole.</p>
+          <p>That is the working idea of this project. Treat the world as one continuous thing, and treat objects as shapes it takes. Then ask the only question that makes sense: <strong>what stays the same when everything else is changing?</strong></p>
+          <p class="no-stage">Your browser cannot run the moving picture (it needs WebGL 2). The text and the full list of work are all here.</p>
+        </section>
+        <section>
+          <h3>How to use it</h3>
+          <p>Drag the figures. Turn the dials until something surprising happens. Each picture is computed as you watch, from the same mathematics as the research behind it.</p>
+          <p>Every result carries a grade, because they are not all equally certain:</p>
+          <ul class="finds">
+            <li><span class="grade" data-g="proved">Proved in Lean</span><span>A computer has checked every step of the proof.</span></li>
+            <li><span class="grade" data-g="exact">Exact arithmetic</span><span>Computed with whole numbers and fractions, with no rounding.</span></li>
+            <li><span class="grade" data-g="measured">Measured</span><span>Simulated or sampled. Good evidence, open to error.</span></li>
+            <li><span class="grade" data-g="proposed">Proposed</span><span>An idea waiting for a test.</span></li>
+            <li><span class="grade" data-g="falsified">Refuted</span><span>We tried it and it failed. These stay on the page.</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="net" data-world="net">
+      <header class="arrive">
+        <h2>Every measurement is a net</h2>
+        <p>A net catches the world only at its knots. Between them, it guesses. The surface you see is that guess, and it can be completely wrong while every knot is right.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Every measurement is a net"></aside>
+      <div class="text">
+        <section>
+          <h3>How a true reading tells a lie</h3>
+          <p>A film camera takes 24 pictures a second. Film a wagon wheel and it can seem to roll backward. Every picture is accurate. The backward motion lives only in the gaps.</p>
+          <p>The same thing happens on this surface. It is built from three ripples, the fastest with 7 crests along one side and 4 along the other. The bright points are the knots of your net. Lower the number of knots and watch the surface change shape, though nothing about it has changed.</p>
+          <p class="sum">On N knots, a ripple of 7 looks exactly like a ripple of 7 − N.</p>
+          <p>With 15 knots or more per side, the net sees every ripple as it is. With 12, the ripple of 7 passes itself off as one of 5 running the other way.</p>
+        </section>
+        <section>
+          <h3>How to catch the lie</h3>
+          <p>Slide the net sideways. The true surface has no idea where your knots are, so nothing true can move. If something does move, it came from the net.</p>
+          <p>That test is the idea behind this whole project. Change how you look. Whatever changes with you is yours. Whatever stays put has a claim to be real.</p>
+        </section>
+        <section>
+          <h3>What hides between the knots</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#exact-box-krawczyk-compiler"><b>What a grid of samples can never see</b></a><span>A grid of 4,096 test points all pass, while a small disc between them fails. Testing whole boxes instead of points finds it.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#exact-torax-transport-boxes"><b>Heat steps that explode between the grid points</b></a><span>A heat step that looks safe at every grid point overshoots in the gap between two of them.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#polymer-lean"><b>Four ways that AI measurements can fool you</b></a><span>Round a pure note to a coarse grid and new notes appear that nobody played. The conditions are proved.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#continuum-all-datasets-wave"><b>Nine unrelated datasets, one set of measuring tools</b></a><span>Nine unrelated datasets go through one toolkit. Four measurements beat every shuffle, and two favourite ideas fail on all nine.</span><span class="grade" data-g="measured">Measured</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="order" data-world="order">
+      <header class="arrive">
+        <h2>Move, and before becomes after</h2>
+        <p>Up is time, across is space. Change your speed and every event slides somewhere new. The cone in the middle stays exactly where it is.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Before and after"></aside>
+      <div class="text">
+        <section>
+          <h3>Why time tilts</h3>
+          <p>Light has the same speed for everyone, however they move. That single fact forces time and space to mix. Two events that happen together for you can happen one after the other for somebody passing by.</p>
+          <p>So is “before” only a point of view? Set your speed and follow C and D. They start on one side of A in time and end up on the other. Then follow B. However fast you go, B stays after A.</p>
+        </section>
+        <section>
+          <h3>What everyone agrees on</h3>
+          <p>B lies inside the cone, where a signal from A could reach it. For such pairs, one number is the same for all observers:</p>
+          <p class="sum">(time apart)² − (distance apart)²</p>
+          <p>When it is zero or more, the order is a fact. When it is negative, nothing could have passed between the two events, and there is no order to disagree about.</p>
+        </section>
+        <section>
+          <h3>Reading time from a table</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#causal-gram"><b>Which came first? Reading time from a table</b></a><span>Take only the table of these numbers, plus one known “this came first”. That is almost always enough to recover every other order. The exact exception is proved too.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#signed-defect-daze-bridge"><b>Flat space, even when lengths can be negative</b></a><span>The parallelogram law of flat space holds even when squared lengths go negative.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#causal-currents-continuum"><b>Settling down, flowing round, and forgetting</b></a><span>A system can look perfectly steady while something circulates in it for ever. One ratio tells you which.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#pure-init-physics-pack"><b>Physics laws checked down to the last fraction</b></a><span>A precise clock must waste energy. The famous price tag fails for clocks that tick in steps.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="cut" data-world="cut">
+      <header class="arrive">
+        <h2>Hide the inside. Lose nothing.</h2>
+        <p>Current runs through a tangle of wires. Tap a junction to delete it. The wiring changes completely, and the resistance from in to out does not change at all.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Hide the inside"></aside>
+      <div class="text">
+        <section>
+          <h3>The rule</h3>
+          <p>Current entering a junction must leave it. That is all a junction does, so it can be replaced by direct wires between its neighbours. If the wires meeting there have conductances <i>a</i>, <i>b</i>, <i>c</i>, …, each pair of neighbours gets a new wire:</p>
+          <p class="sum">new wire between a and b = a × b ÷ (a + b + c + …)</p>
+          <p>Do it again and again and the whole inside disappears. The terminals cannot tell. Mathematicians call this a Schur complement, and it turns up wherever you can see only part of something.</p>
+        </section>
+        <section>
+          <h3>Why it matters beyond wires</h3>
+          <p>You never see the inside of most things. You see a surface, a few terminals, a handful of readings. This rule says exactly what a surface knows about its interior, and what it can never know: many different insides give the same outside.</p>
+        </section>
+        <section>
+          <h3>How far the rule goes</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#thomson-schur-resistance-gram"><b>Electricity finds the cheapest route</b></a><span>Current always splits in the way that wastes least heat. Proved together with the elimination rule.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#wall-breaker-adelic"><b>Networks that refuse to imitate each other</b></a><span>Bend the law of resistance and the trick dies: no triangle of wires can copy a star. A certificate rules out every one.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#schur-steklov-galois"><b>When irrational numbers cancel on a ring</b></a><span>Hide every second point on a ring of 8 or 12 and all irrational numbers cancel. No other even ring does this.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#kirchhoff-schur-foster"><b>Counting trees and measuring resistance at once</b></a><span>Build a cube from 1-ohm wires and every edge measures 7/12 of an ohm. One table gives this and counts the cube’s 384 spanning trees.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#brownian-tap-schur-tripod"><b>A jittering particle and a chain of resistors</b></a><span>A particle wandering at random and a chain of resistors obey the same table of numbers.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="slits" data-world="slits">
+      <header class="arrive">
+        <h2>Watch, and the stripes go</h2>
+        <p>Points pass through two slits one at a time and land in stripes. Start checking which slit each one used, and the stripes dissolve.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Watch, and the stripes go"></aside>
+      <div class="text">
+        <section>
+          <h3>Adding arrows</h3>
+          <p>Throw sand at two gaps and you get two heaps. Send light through and you get stripes. The difference is in what you add up. For sand you add amounts. For waves you add arrows that turn as they travel, and two arrows can cancel.</p>
+          <p class="sum">stripes = |arrow 1 + arrow 2|²</p>
+          <p>Where the arrows point the same way, points land often. Where they point opposite ways, points never land.</p>
+        </section>
+        <section>
+          <h3>The exchange rate</h3>
+          <p>To know which slit was used, something must carry a record of it. The better the record, the weaker the stripes. In the pure case the trade is exact:</p>
+          <p class="sum">V² + D² = 1</p>
+          <p>V is how sharp the stripes are and D is how well you know the path. Move the slider: both numbers change and the sum holds still.</p>
+        </section>
+        <section>
+          <h3>Telling two explanations apart</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#expedition-double-slit-continuum"><b>What a double slit can and cannot tell you</b></a><span>Shaking the slits also kills stripes. So fading alone proves nothing, and the study works out which experiments can tell the two causes apart.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#kahler-schur-ptkrein"><b>Balanced gain and loss, and the point where it breaks</b></a><span>Let one box glow and its twin fade at the same rate. At one exact setting, two states merge into one.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#hagedorn-free-field-units"><b>The particle recipe with a perfect mirror</b></a><span>Mix particles in any recipe. A perfect mirror symmetry appears only with exactly one vector.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="round" data-world="round">
+      <header class="arrive">
+        <h2>How round can a crystal be?</h2>
+        <p>This figure lives in four dimensions. Its 120 corners are all alike. You are watching its shadow turn in a direction you cannot point to.</p>
+      </header>
+      <aside class="console" aria-label="Controls: How round can a crystal be?"></aside>
+      <div class="text">
+        <section>
+          <h3>Climbing the dimensions</h3>
+          <p>Six coins fit snugly around a seventh. Twelve balls fit around a ball. In eight dimensions, 240 fit. In twenty-four, exactly 196,560.</p>
+          <p>Switch to the Leech lattice and that is what you see: every grain of light is one of those spheres, squashed from 24 dimensions down to yours. The 23-fold flower was not drawn by anyone. It is a symmetry of the arrangement.</p>
+        </section>
+        <section>
+          <h3>A question about π</h3>
+          <p>Two angles describe such a shape. One is the angle between nearest neighbours. The other is the widest gap, the farthest you can point from every corner.</p>
+          <p>Step round a circle by the first angle and you often come home: 60° closes in six steps. Step round by the second and usually you never do, not after a million steps. Which shapes close both ways? The answer is a short list, and it is proved.</p>
+        </section>
+        <section>
+          <h3>The short list, and its neighbours</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#coxeter-pi-dichotomy-nonade"><b>A complete census of mirror symmetries</b></a><span>A census of every finite kaleidoscope. Beyond the plane, exactly seven have both angles in step with π.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#leech-unconditional-pi-defect"><b>A perfect packing with an irrational gap</b></a><span>The Leech arrows meet at a clean 60°, and their widest gap can never be any fraction of a circle.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#lattice-isotropy-upgrade"><b>Why four dimensions can look perfectly smooth</b></a><span>One family of crystals exists in every dimension from three up. Only in dimension four does it look the same in all directions, to fourth order.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#h4-600cell-isotropy-audit"><b>Hiding the grid: waves on a 600-cell</b></a><span>Mix three shapes in the ratio 625 : 512 : 243 and the grain of the grid cancels to degree 11.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#trig-creal"><b>Building π and cosine from nothing but fractions</b></a><span>The irrational angles, proved from fractions alone.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="golden" data-world="golden">
+      <header class="arrive">
+        <h2>Order that never repeats</h2>
+        <p>Two tiles, one rule, no repetition. Walk for ever and you will never find the pattern starting again.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Order that never repeats"></aside>
+      <div class="text">
+        <section>
+          <h3>Where the order comes from</h3>
+          <p>Bathroom tiles repeat because they follow a grid. This pattern follows a grid too, but the grid has five directions and the pattern is a thin flat slice through it, tilted at an angle set by the golden ratio, φ = 1.618…</p>
+          <p>Because φ is irrational, the slice never meets the grid the same way twice. Turn the figure and you can look at it from the hidden side. The endless tiling folds up into four small pentagons.</p>
+        </section>
+        <section>
+          <h3>The golden equation</h3>
+          <p class="sum">φ² = φ + 1</p>
+          <p>Everything special about φ comes from this line. It says that a big tile is a sum of small ones, so the pattern contains larger copies of itself. Press “Grow by the golden ratio”. In base φ, the same line makes the number 2 come out as 10.01.</p>
+        </section>
+        <section>
+          <h3>An honest scorecard for φ</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#phi-keystone-continuum"><b>Where the golden ratio wins, and where it loses</b></a><span>φ has a reputation for being best at everything. Against five rivals it wins some rounds and loses others.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#phi-keystone"><b>One equation, a carry and an icosahedron</b></a><span>Out of a whole family of 12-point shapes, the golden equation picks the icosahedron.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#quasicrystal-scale-invariants"><b>Order without repetition</b></a><span>Replace 1 by 10 and 0 by 1, over and over. The word never settles, and one quantity never changes.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#industrial-operators"><b>Factory-floor mathematics, tested exactly</b></a><span>Turn each printed layer by 67° and a flaw mostly cancels. Turn by 90° and it piles up.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="flock" data-world="flock">
+      <header class="arrive">
+        <h2>How a crowd agrees</h2>
+        <p>Each light keeps its own time. Raise how much they listen to each other. For a while, nothing happens. Then everything does.</p>
+      </header>
+      <aside class="console" aria-label="Controls: How a crowd agrees"></aside>
+      <div class="text">
+        <section>
+          <h3>The tipping point</h3>
+          <p>Everyone here has a natural pace, some quick and some slow. Each also leans a little toward the beat of the crowd. If the lean is weak, the spread of paces wins and the crowd stays a murmur.</p>
+          <p>Past one exact strength, a few fall into step. That makes the common beat louder, which pulls in more. This is the textbook Kuramoto model, and for this crowd the tipping point is 0.878.</p>
+        </section>
+        <section>
+          <h3>Who is watching whom</h3>
+          <p>Here everyone hears everyone. Real groups are lopsided: A watches B while B watches someone else. That one asymmetry changes the mathematics. The study below proves that a one-way flock of five can shake itself apart, and that making attention mutual removes the cause.</p>
+        </section>
+        <section>
+          <h3>Flocks, switches and gases</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#collective-synchronisation-operator-map"><b>How a flock turns as one, and what breaks it</b></a><span>160 theorems on how a turn travels through a group, how much delay it survives, and what breaks it.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#crnt-three-equilibrium-descartes-certs"><b>Counting the settings of a chemical switch</b></a><span>A chemical switch with two stable states. An ordinary computation can see only one of them.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#kinetic-phase-continuum-lean"><b>Nine arrows that imitate a gas</b></a><span>Nine arrows are enough to imitate a gas in which molecules fly every way. Five provably are not.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="pattern" data-world="pattern">
+      <header class="arrive">
+        <h2>Spreading that builds</h2>
+        <p>Ink in water spreads until it is even. Here two substances spread, and the evenness tears itself into ridges. Draw on the surface to disturb it.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Spreading that builds"></aside>
+      <div class="text">
+        <section>
+          <h3>How evenness fails</h3>
+          <p>One substance feeds on itself. The other holds it back. Stirred together, they settle to a calm balance. Now let them spread, the second one faster.</p>
+          <p>A small bump grows, and its brake drains away sideways before it can act. A little further off, the escaped brake stops anything from growing. Bump, gap, bump, gap: a pattern with its own spacing, from nothing but spreading.</p>
+        </section>
+        <section>
+          <h3>How much faster?</h3>
+          <p>For this pair of substances, the answer is an exact number:</p>
+          <p class="sum">2 + √7 ⁄ 2 = 3.3229…</p>
+          <p>Take the slider below it and the surface sinks to flat. Take it above and the flat state becomes impossible to keep. The picture adds one ingredient to the certified equations, a limit on growth, so that ridges stop rising.</p>
+        </section>
+        <section>
+          <h3>Certified, with fractions</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#krawczyk-matrix-diffusion-certificates"><b>How spreading out can create stripes</b></a><span>The threshold is trapped between 33/10 and 10/3 and checked on 2,595 exact cases.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#nimbus-sheaf-lean"><b>Loops that turn you, chains that amplify</b></a><span>Carry an arrow round a loop by honest local rules and it can come home pointing somewhere else.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#continuum-boundary-leakage"><b>Why three colours must always meet</b></a><span>Colour a triangle with one rule at its edges. Some small triangle must show all three colours, always.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="cliff" data-world="cliff">
+      <header class="arrive">
+        <h2>Where numbers run out</h2>
+        <p>Your own computer is drawing this, right now, by answering one yes-or-no question 16,384 times. The red pillars are the ones it just got wrong.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Where numbers run out"></aside>
+      <div class="text">
+        <section>
+          <h3>A ruler with a last mark</h3>
+          <p>A computer writes a number with about 16 digits and drops the rest. Usually nobody notices. But some questions ask only for a sign. Is this bridge stable, yes or no? If the true answer is a sliver above zero, the dropped digits can be larger than the sliver.</p>
+          <p>From far away the answer is a cliff: yes on the high ground, no on the low. Zoom in by 16,384 times and the edge frays. Wherever a red pillar stands, the true answer and your machine’s answer disagree.</p>
+        </section>
+        <section>
+          <h3>How we know it is wrong</h3>
+          <p>Each point is worked out twice: once the usual way, and once with whole numbers of unlimited length, where nothing is ever dropped. Red marks a disagreement. No simulation is involved. The mistakes are real ones, made by the device in your hands.</p>
+        </section>
+        <section>
+          <h3>Mapping the edge</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#binary64-cliff-atlas"><b>Where a computer's plus sign should be a minus</b></a><span>A 3 by 3 table of exactly stored numbers makes three standard solvers agree on the wrong answer.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#binary64-cliff-atlas-w2"><b>A guard that knows when to stop trusting floats</b></a><span>A guard that spots the danger zone and calls for exact arithmetic. Zero sign errors in 10,600 cases.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#wilkinson-sign-flip-cliffs"><b>A neat law of rounding errors, tested and broken</b></a><span>We proposed a neat law for when signs flip. Real power-grid cases refused to obey it.</span><span class="grade" data-g="falsified">Refuted</span></li>
+          <li><a href="atlas.html#hermitian-descartes-abstain"><b>The test that knows when to stay silent</b></a><span>A test that says “I cannot tell” when it cannot tell.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          <li><a href="atlas.html#galactic-shadow-duality"><b>Faster algorithms you will never live to use</b></a><span>A clever method seems to win from size 165. It loses again at 257 and wins for good only from 280.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="island" data-world="island">
+      <header class="arrive">
+        <h2>Found by ruling everything else out</h2>
+        <p>Every spot on this map is a guess about a quantum particle. Check one more fact and most of the guesses drown.</p>
+      </header>
+      <aside class="console" aria-label="Controls: Found by ruling out"></aside>
+      <div class="text">
+        <section>
+          <h3>Squares are never negative</h3>
+          <p>Take any quantity at all, square it, and average. The result cannot be below zero. That sounds too obvious to be useful.</p>
+          <p>But for a quantum particle in a valley, guess its energy and how far it strays on average, and the laws of motion fix every other average. Now test them. If any square comes out negative, the guess was impossible.</p>
+          <p class="sum">average of (anything)² ≥ 0</p>
+        </section>
+        <section>
+          <h3>An island in the sea</h3>
+          <p>With two checks, most of the map survives. With eight, a sliver. With twelve, a speck around 1.39235, the particle’s true lowest energy. Nobody solved for its wave.</p>
+          <p>The live picture uses ordinary computer arithmetic, which holds up at this depth. The study does the same with exact fractions, so its islands are certificates.</p>
+        </section>
+        <section>
+          <h3>Certified islands</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#quantum_bootstrap"><b>Finding quantum energies by ruling everything else out</b></a><span>7,984 boxes of guesses excluded with exact arithmetic, checked by two independent programs.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#yangmills_massgap_tunneling_bootstrap"><b>A particle trapped in endless valleys</b></a><span>A particle in a landscape with endless flat valleys still cannot escape. Its smallest energy jump is pinned near 1.27.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#yangmills_orthogonal_bootstrap"><b>Choosing better rulers to rescue a lost sign</b></a><span>Same question, better building blocks: wrong answers fall from 51.5% to none.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#k-collar-orthoplex-sos"><b>A positive landscape no squares can build</b></a><span>A landscape that never dips below zero, and still cannot be written as a sum of squares.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="wall" data-world="wall">
+      <header class="arrive">
+        <h2>No safe setting</h2>
+        <p>Every pixel here is a ray of light bent by a black hole. The question is what happens inside, and whether anything could make it gentle.</p>
+      </header>
+      <aside class="console" aria-label="Controls: No safe setting"></aside>
+      <div class="text">
+        <section>
+          <h3>The trouble inside</h3>
+          <p>From outside, a black hole is a shadow about 2.6 times the size of its horizon. Inside a spinning or charged one lies a second boundary, the inner horizon. In general relativity, light falling in piles up there without limit.</p>
+          <p>A proposal: let gravity switch off as space bends harder, like a spring that goes slack. The dial σ sets how quickly. Choose “Fall inside” and turn it.</p>
+        </section>
+        <section>
+          <h3>Two wishes</h3>
+          <p>You want two things. Ripples should pass through calmly, and space should not bend without limit. Ripples stay calm only if σ is at most 1/3. Bending stays finite only if σ is above 1.</p>
+          <p class="sum">σ ≤ ⅓ and σ &gt; 1</p>
+          <p>No number does both. On this dial, every cure for the centre sets the ripples on fire. The picture exaggerates the ripples so you can see where they grow.</p>
+        </section>
+        <section>
+          <h3>A way round?</h3>
+          <p>Perhaps the dial was the wrong thing to turn. The newest work here limits something else: how fast space inside may shrink. With any electric charge, space then narrows, bounces and opens again. An inner horizon never forms, and ripples stay healthy, because this rule leaves the ripples themselves alone.</p>
+          <p>This is not yet a rescue. The bounce is a natural continuation, not something the theory forces. A hole with neither charge nor spin is still crushed, and a steady stream of negative energy would ruin it. <a href="atlas.html#entropic-madelung-clock-wall">Fall in and see</a>.</p>
+        </section>
+        <section>
+          <h3>Each idea, tested until it broke or held</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#entropic-madelung-wall-refuted"><b>Why the first singularity shield never switches on</b></a><span>The first version of the shield is blind to empty space. It never switches on.</span><span class="grade" data-g="falsified">Refuted</span></li>
+          <li><a href="atlas.html#entropic-madelung-repaired-wall"><b>A round black hole whose inner horizon stays smooth</b></a><span>Change one formula and the inside of a perfectly round, non-rotating hole stays smooth in simulation. The proof is by hand and awaits review.</span><span class="grade" data-g="measured">Measured</span></li>
+          <li><a href="atlas.html#entropic-madelung-rotation"><b>Let it spin a little, and the smooth interior breaks</b></a><span>Add a little rotation’s worth of twist and ripples grow by a factor of up to 10¹⁹.</span><span class="grade" data-g="falsified">Refuted</span></li>
+          <li><a href="atlas.html#entropic-madelung-connections"><b>One dial that decides how a black hole's interior ends</b></a><span>One exponent explains both results, and shows the two wishes never meet.</span><span class="grade" data-g="measured">Measured</span></li>
+          <li><a href="atlas.html#entropic-madelung-clock-wall"><b>Limit the clock, and a charged black hole bounces inside</b></a><span>The first cure whose ripples stay healthy, with open questions about negative energy and spin.</span><span class="grade" data-g="measured">Measured</span></li>
+          <li><a href="atlas.html#entropic-madelung-obstructions"><b>Three things equilibrium alone can never decide</b></a><span>315 theorems on what an equilibrium principle can never decide, including the direction of time.</span><span class="grade" data-g="proved">Proved in Lean</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="world" id="answer" data-world="answer">
+      <header class="arrive">
+        <h2>What stays</h2>
+        <p>Every light here is a piece of work, gathered with its relatives. Lines join related work.</p>
+        <p><a class="go" href="atlas.html">Open the map of all work</a></p>
+      </header>
+      <div class="text">
+        <section>
+          <h3>The idea behind it all</h3>
+          <p>You have now seen one move many times. Slide the net. Change your speed. Delete the inside. Turn the crystal. Each time most of the picture changed, and something did not.</p>
+          <p class="sum">What is real is the invariant that survives every change of net.</p>
+          <p>That sentence is the thesis of this project. It is a proposal. The theorems on these pages stand without it, and nothing here proves it.</p>
+        </section>
+        <section>
+          <h3>Four moves nature seems to repeat</h3>
+          <p><strong>Cancelling.</strong> Waves add as arrows, most of them cancel, and what is left is what you see. The slits and the sand both work this way.</p>
+          <p><strong>Breaking evenness.</strong> A perfectly even world has no features. Ridges, flocks and crystals begin where evenness fails.</p>
+          <p><strong>Forgetting.</strong> Processes that cannot be run backward give time its direction. A current can circle for ever inside something that looks still.</p>
+          <p><strong>Translating.</strong> Two descriptions that look unrelated turn out to be the same one: wandering particles and resistors, a tiling and a five-dimensional grid.</p>
+          <p>Do these four really organise raw data from every field? That is the open hypothesis. No analysis of measured data here supports it yet.</p>
+        </section>
+        <section>
+          <h3>When is a big thing real?</h3>
+          <p>Is a wave a real object, or only shorthand for water? The thesis offers a test. Let the small parts move and then zoom out. Or zoom out first and let the big thing move by its own rule. If both routes land in the same place, the big thing has a life of its own.</p>
+          <p class="sum">gap = | zoom(move x) − move′(zoom x) |</p>
+          <p>The gap can be measured. <a href="atlas.html#thesis">Try it on the thesis page</a>, or <a href="https://github.com/Foundation-0/continuum/blob/main/thesis/continuum.md">read the full essay</a>.</p>
+        </section>
+        <section>
+          <h3>We also try to break it</h3>
+          <ul class="finds">
+          <li><a href="atlas.html#audit-2026-11-22"><b>An audit that tried to break our own claims</b></a><span>Every headline result rebuilt from scratch, trusting none of the old code. Some statements did not survive.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#expedition-synthesis"><b>Six exact tools, and a detector that learned to say no</b></a><span>Our first detector found links between unrelated signals. The repaired one learned to say “nothing there”.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          <li><a href="atlas.html#curvature-triad-and-transform-crossover"><b>Three shapes of space, tested with small exact numbers</b></a><span>A study whose earlier claims about real datasets could not be reproduced, and were withdrawn.</span><span class="grade" data-g="exact">Exact arithmetic</span></li>
+          </ul>
+          <p><a class="go" href="atlas.html">Explore all 83 works</a></p>
+        </section>
+      </div>
+    </section>
   </main>
-  <aside class="margin" aria-hidden="true">
-    <div class="margin-plate">
-      <p class="plate-head"><span>Behind the text</span></p>
-      <p class="margin-name" id="field-name-m"></p>
-      <p class="margin-note" id="field-note"></p>
-    </div>
-    <div class="margin-plate">
-      <p class="plate-head"><span>Homotopy of the page</span></p>
-      <canvas id="portrait-stage"></canvas>
-      <p class="numbers" id="portrait-numbers"></p>
-    </div>
-  </aside>
-  <footer class="coda">
-    <span>Continuum: theory of reality as transformations within a single continuum. <a href="https://github.com/Foundation-0/continuum">Foundation-0/continuum</a>.</span>
-    <span>Engine written for this page · type: Source Serif 4, JetBrains Mono (OFL-1.1) · claims graded in the <a href="#record">record</a></span>
+  <footer>
+    <span>Continuum, by Foundation-0</span>
+    <a href="atlas.html">All work</a>
+    <a href="https://github.com/Foundation-0/continuum">Source, proofs and data</a>
+    <a href="https://github.com/Foundation-0/continuum/blob/main/LICENSE">Licence</a>
   </footer>
 </body>
 </html>
-

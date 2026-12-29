@@ -1,0 +1,40 @@
+// Two detectors read the same pair of lines. Old: similarity of shape (delay embedding, kernels, CKA). Repaired: remove a
+// cubic trend, take the change over 4 steps, scan lags -16..16, and score against far time-shifted copies: z = (score - mean) / spread.
+import { rng, normal, wrap } from "./_g6.js";
+export const LEN = 480;
+export function similarity(x, y, stride = 3) { // centred kernel alignment of 5-dimensional delay embeddings, delay 3
+  const emb = (s) => { const m = s.reduce((a, b) => a + b) / s.length, d = Math.sqrt(s.reduce((a, b) => a + (b - m) ** 2, 0) / s.length) + 1e-12, out = []; for (let i = 0; i + 12 < s.length; i += stride) out.push([0, 3, 6, 9, 12].map((k) => (s[i + k] - m) / d)); return out; };
+  const ker = (X) => { const n = X.length, D = new Float64Array(n * n), all = []; for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) { let t = 0; for (let k = 0; k < 5; k++) t += (X[i][k] - X[j][k]) ** 2; D[i * n + j] = D[j * n + i] = t; if (t > 0) all.push(t); } all.sort((a, b) => a - b); const med = all[all.length >> 1], R = new Float64Array(n); let tot = 0;
+    for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) R[i] += D[i * n + j] = Math.exp(-D[i * n + j] / (2 * med)); tot += R[i]; } for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) D[i * n + j] += tot / (n * n) - (R[i] + R[j]) / n; return D; };
+  const A = ker(emb(x)), B = ker(emb(y)); let ab = 0, aa = 0, bb = 0; for (let i = 0; i < A.length; i++) { ab += A[i] * B[i]; aa += A[i] * A[i]; bb += B[i] * B[i]; } return ab / Math.sqrt(aa * bb); }
+export function clean(x) { // least-squares cubic removed (orthogonal polynomials by Gram-Schmidt), then x[t+4] - x[t]
+  const n = x.length, basis = []; let r = Float64Array.from(x); for (let d = 0; d < 4; d++) { let v = Float64Array.from({ length: n }, (_, i) => (2 * i / (n - 1) - 1) ** d); for (const b of basis) { let t = 0; for (let i = 0; i < n; i++) t += v[i] * b[i]; v = v.map((q, i) => q - t * b[i]); } const L = Math.hypot(...v); v = v.map((q) => q / L); basis.push(v); let t = 0; for (let i = 0; i < n; i++) t += r[i] * v[i]; r = r.map((q, i) => q - t * v[i]); }
+  return Float64Array.from({ length: n - 4 }, (_, i) => r[i + 4] - r[i]); }
+export function detect(x, y) { const a = clean(x), b = clean(y), n = a.length, norm = Math.hypot(...a) * Math.hypot(...b) + 1e-12, all = Float64Array.from({ length: n }, (_, k) => { let t = 0; for (let i = 0; i < n; i++) t += a[i] * b[(i + k) % n]; return Math.abs(t) / norm; }), peak = (c) => { let m = 0; for (let k = -16; k <= 16; k++) m = Math.max(m, all[(c + k + n) % n]); return m; };
+  const score = peak(0), nul = []; for (let c = 50; c <= n - 50; c += 9) nul.push(peak(c)); const m = nul.reduce((p, q) => p + q) / nul.length, sd = Math.sqrt(nul.reduce((p, q) => p + (q - m) ** 2, 0) / nul.length); let lag = 0; for (let k = -16; k <= 16; k++) if (all[(k + n) % n] === score) lag = k; return { z: (score - m) / (sd + 1e-12), lag, score }; }
+export function pair(kind, seed) { const r = rng(seed), e = () => normal(r), a = [], b = [];
+  if (kind === "drift") for (let i = 0; i < LEN; i++) { a.push(0.018 * i + 0.09 * e()); b.push(-0.022 * i + 0.09 * e()); }
+  else { let s = 0, u = 0; const h = []; for (let i = 0; i < LEN + 12; i++) { s = 0.86 * s + e(); u = 0.7 * u + 0.6 * s; h.push(u); } for (let i = 0; i < LEN; i++) { a.push(h[i + 12] + 0.5 * e()); b.push(Math.tanh(h[kind === "late" ? i : i + 12] * 0.22) * 6 + 0.5 * e()); } } return [a, b]; }
+const load = (s, kind) => { s.kind = kind; s.seed += 1; s.sig = pair(kind, s.seed); s.view = null; judge(s); s.anim = 0; };
+const judge = (s) => { s.old = similarity(...s.sig); s.new = detect(...s.sig); };
+export default {
+  live: true,
+  controls: [
+    { type: "button", label: "Two unrelated drifts", act: (s) => load(s, "drift") }, { type: "button", label: "Truly linked", act: (s) => load(s, "linked") }, { type: "button", label: "Linked, one arrives late", act: (s) => load(s, "late") },
+  ],
+  init(s) { s.seed = 5; load(s, "drift"); s.anim = 0.4; },
+  drag(s, g) { const b = s.box; if (!b) return; const u = (s.pointer.x - b.x) / b.w, k = s.pick; if (k < 0 || u < 0 || u > 1) return; const i = Math.round(u * (LEN - 1)), x = s.sig[k], q = s.view[k], v = q.lo + (1 - (s.pointer.y - b.y[k]) / b.h) * (q.hi - q.lo), from = s.lastI ?? i, was = s.lastV ?? v; for (let j = Math.min(i, from); j <= Math.max(i, from); j++) { const t = i === from ? 1 : (j - from) / (i - from); x[j] = was + (v - was) * t + (q.hi - q.lo) * 0.008 * (Math.random() - 0.5); } s.lastI = i; s.lastV = v; s.kind = "own"; s.stale = true; },
+  down(s, g) { const b = s.box; s.pick = b ? b.y.findIndex((y) => s.pointer.y > y - 8 && s.pointer.y < y + b.h + 8) : -1; s.lastI = s.lastV = undefined; this.drag(s, g); }, up(s) { if (s.stale) { s.stale = false; s.view = null; judge(s); } },
+  draw(g, s) {
+    const { w, h } = g, top = 34, bh = (h - 206) / 2, W = w - 28; s.anim = Math.min(1, s.anim + g.dt * 0.9); s.box = { x: 14, w: W, h: bh, y: [top, top + bh + 26] }; s.view ||= s.sig.map((x) => { let lo = Math.min(...x), hi = Math.max(...x); const m = (hi - lo) * 0.08 + 1e-6; return { lo: lo - m, hi: hi + m }; });
+    const pts = s.sig.map((x, k) => { const q = s.view[k]; return Array.from(x, (v, i) => [14 + (i / (LEN - 1)) * W, s.box.y[k] + bh * (1 - (v - q.lo) / (q.hi - q.lo))]); }), show = Math.floor(LEN * (1 - (1 - s.anim) ** 2)), real = s.new.z > 3;
+    if (real && !s.stale) for (let i = 0; i < show; i += 5) { const j = i + s.new.lag; if (j >= 0 && j < LEN) g.line([pts[0][i], pts[1][j]], `rgba(243,236,223,${0.16})`, 1); }
+    pts.forEach((p, k) => { const q = p.slice(0, Math.max(2, show)), hue = k ? 0.62 : 0.03; g.line(q, g.phase(hue, 0.22), 7); g.line(q, g.phase(hue, 1), 2); g.glow(...q[q.length - 1], 18, hue, 1); });
+    g.text("First line", 14, 22, { size: 13 }); g.text(w < 440 ? "Draw on either line" : "Draw on either line with your finger or mouse", w - 14, 22, { size: 13, align: "right" }); g.text("Second line", 14, s.box.y[1] - 6, { size: 13 });
+    // The two verdicts.
+    const y = s.box.y[1] + bh + 36, H = h - y - 12, cw = (W - 20) / 2, u = s.anim, lamp = (x, title, frac, value, verdict, on, hue, mark) => { g.text(title, x, y, { size: 14, color: g.ink }); const by = y + Math.min(34, H * 0.28); g.line([[x, by], [x + cw, by]], g.faint, 9); g.line([[x, by], [x + cw * Math.max(0.005, frac * u), by]], g.phase(hue, on ? 1 : 0.55), 9); g.glow(x + cw * frac * u, by, 30, hue, on ? 1 : 0.35); if (mark) { g.line([[x + cw * mark, by - 11], [x + cw * mark, by + 11]], g.ink, 1.5); } g.text(value, x, by + 34, { size: 20, color: g.ink, mono: true }); wrap(g, verdict, x, by + 56, cw, { size: 14, color: on ? g.ink : g.dim }); };
+    lamp(14, w < 440 ? "Old detector" : "Old detector: do they look alike?", s.old, s.old.toFixed(3), s.old > 0.7 ? "“Strongly linked!”" : "“Not much in common.”", s.old > 0.7, 0.25); lamp(14 + cw + 20, w < 440 ? "Repaired detector" : "Repaired detector: beyond chance?", g.clamp(s.new.z / 12), `z = ${s.new.z.toFixed(1)}`, real ? (Math.abs(s.new.lag) > 1 ? `“Linked, shifted by ${Math.abs(s.new.lag)} steps.”` : "“Really linked.”") : "“Nothing there.”", real, 0.75, 0.25);
+  },
+  read: (s) => [["Old score", s.old.toFixed(3), s.old > 0.7 ? "moves" : ""], ["Repaired score", `${s.new.z.toFixed(1)} (needs 3)`]],
+  say: (s) => s.kind === "own" ? `Your own lines: the old detector gives ${s.old.toFixed(2)}, the repaired one says ${s.new.z > 3 ? "there is a link beyond chance" : "nothing here beats chance"}. Try to fool them.` : s.kind === "drift" ? `These two lines have nothing to do with each other: one happens to rise, one happens to fall. The old detector cries link. The repaired one ${s.new.z > 3 ? "is fooled this time, which chance allows now and then" : "says no"}.` : s.kind === "linked" ? "Now one hidden signal drives both lines. The repaired detector finds the link, because wiggles match where shifted copies do not." : "The second line gets the same signal 12 steps later. The repaired detector still finds it, and measures the delay.",
+};

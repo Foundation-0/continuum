@@ -1,11 +1,12 @@
 # Third-party files in this repository
 
 The site in `site/` runs on its own engine, written for this repository.
-Its only third-party files are two typefaces, vendored as WOFF2 subsets
-(Latin and Greek) from the Fontsource builds of the upstream fonts:
+Its only third-party files are three typefaces, vendored as WOFF2 subsets
+from the Fontsource builds of the upstream fonts:
 
 | Files | Typeface | Licence |
 |---|---|---|
+| `site/assets/fonts/anybody-*.woff2` | Anybody (variable width and weight), from `@fontsource-variable/anybody` 6.0.1 | SIL Open Font License 1.1, [`licenses/OFL-1.1-anybody.txt`](licenses/OFL-1.1-anybody.txt) |
 | `site/assets/fonts/source-serif-4-*.woff2` | Source Serif 4 (variable, optical size and weight), from `@fontsource-variable/source-serif-4` 5.3.2 | SIL Open Font License 1.1, [`licenses/OFL-1.1-source-serif-4.txt`](licenses/OFL-1.1-source-serif-4.txt) |
 | `site/assets/fonts/jetbrains-mono-*.woff2` | JetBrains Mono (variable weight), from `@fontsource-variable/jetbrains-mono` 5.3.1 | SIL Open Font License 1.1, [`licenses/OFL-1.1-jetbrains-mono.txt`](licenses/OFL-1.1-jetbrains-mono.txt) |
 
