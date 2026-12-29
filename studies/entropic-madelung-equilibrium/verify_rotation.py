@@ -450,6 +450,37 @@ def scalar_term_is_rank_one(seed):
     return close(psi.value(), 0) and close(c, [k * m[0] ** 2, k * m[0] * m[1], k * m[1] ** 2]) and abs(k) > 1e-3
 
 
+def integrate_v(rate, start):
+    """Series in v with the given v-derivative and value."""
+    i, j, m = _DERIV[V]
+    out = np.zeros_like(rate.c)
+    out[i] = rate.c[j] / m[:, None]
+    return const(start) + Series(out)
+
+
+def relabelled_time(offset):
+    """t -> t + phi turns a static metric into the local twist mode A = (f/r^2)/(1-x^2) dt.
+    Return the largest residual of the twist equation, for the scalar-tensor theory of order 2 on
+    its own static solution. `offset` spoils the solution."""
+    a, r0 = 0.3, 4.0
+    f_of = lambda r: 1 + r * r * (1 - (1 + r**-3 * (8 * a)) ** 0.5) / (2 * a) + r**-2 * offset
+    r = const(r0)  # r and phi as functions of r* = (v - u)/2, first as series in one variable
+    for _ in range(DEGREE + 1):
+        r = integrate_v(f_of(r), r0)
+    phi = integrate_v((f_of(r) - f_of(r) ** 0.5) / r, 0.1)
+    star = (coordinate(V, 0) - coordinate(U, 0)) * 0.5
+    r, phi = (total(star**k * s.c[INDEX[0, k, 0, 0, 0], 0] for k in range(DEGREE + 1)) for s in (r, phi))
+    f, x, zero = f_of(r), coordinate(X, 0.3), const(0)
+    fields = {"r": r, "s": f.log() * 0.5, "phi": phi, "P": zero, "Q": zero, "Au": zero, "Av": zero}
+    action = lambda q: [one + two * a for one, two in zip(tower(1)(q), tower(2)(q))]
+    mode = f / (r * r * (1 - x * x)) * 0.5
+    return float(np.abs(euler_lagrange(four_dim(action, True), fields, ["Au", "Av"], [{"Au": mode, "Av": mode}])).max())
+
+
+def relabelling_identity():
+    return relabelled_time(0.0) < TOL and relabelled_time(0.05) > 1e-4
+
+
 # psi(H) and 1/h' = dpsi/dH, with H = 2M/r^3
 THEORIES = {
     "gr": (lambda x: x, lambda x: 1 + 0 * x),
@@ -516,6 +547,7 @@ CHECKS = {
     "twist: sphere, order 2 with scalar": (twist_equations, 2, True, 7),
     "twist: 5D Gauss-Bonnet, no scalar": (twist_equations, 2, True, 3, True),
     "twist: the scalar's term has rank one": (scalar_term_is_rank_one, 7),
+    "identity: t -> t + phi solves the twist equation": (relabelling_identity,),
     "theorem: T' >= 0 leaves room for one horizon": (one_horizon_theorem,),
     "modes: growth inside the wall black hole": (growth,),
 }

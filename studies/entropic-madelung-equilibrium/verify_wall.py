@@ -115,7 +115,10 @@ def angular_coupling():
     g_uv = hp * guv + hpp * c_uv
     ratio = 16 * exp(-4 * s) * hpp**2 * L * K / (r**4 * (hp**2 - 3 * h * hpp) ** 2)
     dust = zero(g_uv / guv - (hp - 3 * h * hpp / hp), hpp**2 * c_uu * c_vv / g_uv**2 - ratio)
-    return static and logarithm and dust
+    h_prime = big_t / r
+    slope = (h_prime * r**4 * diff(1 / r**2 - psi, r)).subs(diff(psi, r), -6 * M / (r**4 * h_prime))
+    relabelling = zero(slope - (6 * M - 2 * big_t))
+    return static and logarithm and dust and relabelling
 
 
 def de_sitter_limit():

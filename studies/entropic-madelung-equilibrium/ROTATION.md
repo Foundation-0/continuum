@@ -5,8 +5,9 @@
 ## Result
 
 - **First order in spin works.** Frame dragging switches off at the wall and stays smooth across the inner horizon (§2). κ₋ stays nonzero.
-- **Beyond first order, the mechanism fails in every theory of the type tested here.** Bounding the curvature forces the non-spherical modes to lose their wave character before the inner horizon is reached (§3). There they grow without limit as the angular scale shrinks, so the evolution is not predictable.
-- So the smooth inner horizon of [REPAIRED_WALL.md](REPAIRED_WALL.md) depends on exact spherical symmetry in these theories. The transcript's "tamed attractor" does not extend to a realistic rotating black hole this way.
+- **Beyond first order, the mechanism fails.** Non-spherical modes lose their wave character before the inner horizon is reached (§3). There they grow without limit as the angular scale shrinks, so the evolution is not predictable.
+- **Changing the theory does not help, within wide limits.** For an uncharged static black hole with an inner horizon this happens in any covariant theory whose twist modes obey ordinary second-order equations (Theorem 3.4).
+- So the smooth inner horizon of [REPAIRED_WALL.md](REPAIRED_WALL.md) depends on exact spherical symmetry. The transcript's "tamed attractor" does not extend to a realistic rotating black hole this way.
 
 ## The question
 
@@ -113,6 +114,33 @@ If h bounds the curvature, meaning ψ stays below some ψ_∞ < ∞ for all H = 
 
 This quantity is T′ in the static case. With crossing null dust it is still the coefficient 𝒢^{uv}/g^{uv}, by the field equations (CHECKED). In the spherical theorem M → ∞ at finite r on every ray, so H passes through all large values. **The bad region is always met before the smooth Cauchy horizon.** The mass growth that switches gravity off, and so protects the horizon, is what breaks the waves. Charge does not help, because the argument only uses M → ∞.
 
+### Theorem 3.4 (changing the theory does not help). PROVED
+
+Take any generally covariant theory in four dimensions with a static solution
+
+    ds² = −A dt² + dr²/B + r²dΩ²,
+
+whose other fields, if any, do not change under t → t + vφ. That covers vacuum and scalars that depend only on r. Suppose the twist modes have an action of the form
+
+    −¼ √−g₂ Z r⁴F² − ½ (ℓ−1)(ℓ+2) √−g₂ r² 𝒢^{ab}A_aA_b                    (†)
+
+with Z and 𝒢^{ab} independent of ℓ but otherwise arbitrary. Then
+
+    ( √(B/A) Z r⁴ (A/r²)′ )′ = −2 √(A/B) 𝒢^t_t.                           (‡)
+
+If A has two neighbouring simple zeros r₋ < r₊ with A < 0 between them, and Z > 0 on [r₋, r₊], then 𝒢^t_t < 0 somewhere between the horizons. There the time-independent modes grow at least like cosh(c√((ℓ−1)(ℓ+2))).
+
+*Proof.* The change of coordinate t → t + vφ is a symmetry of the theory. To first order in v it changes the metric only by g_tφ = −vA, which is the twist field A_t = −v (A/r²) S with S = 1/sin²ϑ. This field is singular on the axis, but the twist equation is local, so it holds away from the axis. With x = cos ϑ, S satisfies ∂_x((1−x²)²∂_xS) = 2 = −λ(1−x²)S with λ = −2. So A/r² solves the mode equation of (†) with (ℓ−1)(ℓ+2) replaced by −2, which is (‡).
+
+A/r² vanishes at r₋ and r₊ and is negative between, so its derivative is negative at r₋ and positive at r₊. The bracket in (‡) therefore goes from negative to positive, and its derivative is positive somewhere between. There 𝒢^t_t < 0.
+
+For time-independent A_t(r), (†) gives (P A_t′)′ = (ℓ−1)(ℓ+2) S̃ A_t with P = √(B/A) Z r⁴ > 0 and S̃ = r²√(A/B) |𝒢^t_t|/|A| > 0. The comparison of Theorem 3.2 applies. ∎
+
+- For Lovelock-type theories (‡) integrates to Z r⁴(f/r²)′ = 6M − 2T (CHECKED). In general relativity both sides of (‡) equal −2.
+- The first step was tested on the static solution of the scalar–tensor theory of order 2, where the scalar is not trivial. The field A_t above solves the twist equation to rounding error, and fails to when the background is altered (CHECKED).
+- This covers the "non-polynomial" four-dimensional theories and quasi-topological gravity whenever their twist modes have the form (†). If they do not, the theory has extra modes.
+- Reissner–Nordström and Kerr escape for a clear reason: the electric field, or the rotation of the background, does change under t → t + vφ.
+
 ### The logarithmic wall in numbers
 
 - T′/h′ = 1 − 3y with y = 2βM/r³, so the bad region is y > 1/3 (CHECKED).
@@ -127,29 +155,34 @@ Not at order 2 on spheres, the only spherical case where the action of §1 works
 
 ## 4. What this does and does not settle
 
-**Settled, for Lovelock-type theories:** a wall that bounds the curvature cannot protect the inner horizon of a black hole that is even slightly non-spherical in a predictable way.
+**Settled:**
+
+- An uncharged static black hole with an inner horizon has ill-behaved twist modes in any covariant theory where those modes obey equations of the form (†). It cannot be the starting point for a predictable rotating version.
+- For Lovelock-type theories this also holds with crossing flux and with charge: any wall that bounds the curvature meets the bad region before the smooth inner horizon.
 
 **Not settled:**
 
 - A stationary rotating solution may still exist order by order in the spin. Nothing here excludes it. The obstruction is to its evolution, not its existence.
-- The "non-polynomial" four-dimensional theories and quasi-topological gravity at ℓ ≥ 2 were not tested. For them (∗) is an assumption.
-- Theories with higher-derivative equations are outside the class. That includes Bianconi's full Gravity from Entropy, whose vacuum has its own instability (§5 of [THEOREM.md](THEOREM.md) and PR #103).
+- Theories with extra twist modes or higher-derivative equations are outside (†). That includes Bianconi's full Gravity from Entropy, whose vacuum has its own instability (§5 of [THEOREM.md](THEOREM.md) and PR #103).
 - Read as an effective theory valid only at scales longer than √β, the growth at large ℓ may be an artefact. But the inner horizon sits at r₋ ≈ √β, which is the scale where that reading stops working.
+- **A partial way out (HAND).** Adding the square of the Pontryagin density, *RR, changes no spherical solution. It adds a term proportional to ℓ(ℓ+1) to Z, so the growth rate stays bounded as ℓ → ∞ on a static background. It does not change (‡): 𝒢^t_t is still negative, and with crossing flux the equation is still elliptic at late times.
+- **Extra modes are the main loophole, and for the entropic actions they are unhealthy too.** Ahrazzle's gravity PR #41 shows that a logarithmic action with nonnegative weights (x, y, u) on the scalar, Ricci and two-form blocks always has a tachyon around flat space, and a ghost, unless only the scalar block is present. [`vacuum_modes.py`](vacuum_modes.py) confirms that formula independently. The weights that remove both modes at that order, (1, −4, 1), form the Gauss–Bonnet combination, which is the second member of the Lovelock family. So the known way out of that problem leads into the class where Theorem 3.3 applies.
+- Whether a black hole that already carries charge or spin can keep healthy modes in a theory outside the Lovelock-type class.
 
-**What would refute it:** a covariant theory with bounded curvature whose spherical black holes have an inner horizon and whose twist modes keep T′ > 0, or an error in the proofs above.
+**What would refute it:** an uncharged static black hole with an inner horizon, in a covariant theory with twist modes of the form (†) and with Z and 𝒢^t_t both positive between the horizons. Or an error in the proofs above.
 
 ## 5. Prior work
 
 Read only through abstracts and search summaries, since arXiv is not reachable from this environment.
 
-- **Closest:** Peng, Tao, Zhu and Cai, [2611.06460](https://arxiv.org/abs/2611.06460), report a no-go theorem for stable static regular black holes with a radial scalar in a broad class of scalar–tensor theories, including DHOST. It also uses the odd-parity wave cone. Theorem 3.1 looks like a counterpart without a scalar field, and may overlap with it.
+- **Closest:** Peng, Tao, Zhu and Cai, [2611.06460](https://arxiv.org/abs/2611.06460), report a no-go theorem for stable static regular black holes with a radial scalar in a broad class of scalar–tensor theories, including DHOST. From the summaries, it also uses the odd-parity wave cone and a minimum-versus-maximum argument. Theorem 3.4 may be the same mechanism, derived in a different way and without choosing a class of theories. The overlap needs checking against the text.
 - De Felice and Tsujikawa, [2507.11803](https://arxiv.org/abs/2507.11803): ghost and Laplacian instabilities near r = 0 for the planar black holes of the regularized tower. Consistent with §3.
 - Static regular black holes in Horndeski theories, [2607.08228](https://arxiv.org/abs/2607.08228): obstructions that seem related to the failure on spheres in §1.
 - Ye and Yang, [2610.30812](https://arxiv.org/abs/2610.30812): at most one inner horizon in Lovelock gravity under a curvature condition.
 - Takahashi and Soda, [1008.1385](https://arxiv.org/abs/1008.1385), [1008.1618](https://arxiv.org/abs/1008.1618): perturbations and instability of small Lovelock black holes.
 - Slow rotation in quasi-topological gravity: [2012.06618](https://arxiv.org/abs/2012.06618).
 
-I did not find the statement for crossing flux, or Theorem 3.3, in these searches. No novelty is claimed.
+I did not find Theorem 3.3, the statement for crossing flux, or the relabelling argument of Theorem 3.4 in these searches. No novelty is claimed.
 
 ## Reproduction
 

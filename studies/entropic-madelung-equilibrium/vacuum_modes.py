@@ -1,6 +1,6 @@
 """Modes of the vacuum wall actions about flat space, for any wave (sympy, about 1 s).
 
-Independent cross-check of section 1.5 of the report in PR #103. It shares no code
+Independent cross-check of section 1.5 of the report in PR #103, and of gravity PR #41. It shares no code
 with that script and uses a different method: the full quadratic action in momentum
 space, with no wave ansatz and no use of the Gauss-Bonnet identity.
 
@@ -49,6 +49,8 @@ def modes(action):
     return {root: k for root, k in sp.roots(sp.Poly(sp.expand(det / w**8), P)).items() if root != 0}
 
 
+x, y, u = sp.symbols("x y u", positive=True)  # weights of the scalar, Ricci and two-form blocks
+
 # -Tr ln(1 - beta Q) = beta Tr Q + beta^2 Tr Q^2 / 2 + ...
 CASES = [
     ("general relativity (control: no extra mode)", EH, {}),
@@ -60,6 +62,9 @@ CASES = [
     ("three blocks, sum over pairs (different masses)",
      sp.Rational(5, 2) * EH + beta * (R**2 + RIC2 + RIEM2 / 4) / 2,
      {-sp.Rational(5, 2) / beta: 5, sp.Rational(10, 17) / beta: 1}),
+    # General weights, as in gravity PR #41.
+    ("three blocks with weights x, y, u", (x + y + u) * EH + beta * (x * R**2 + y * RIC2 + u * RIEM2) / 2,
+     {-2 * (x + y + u) / (beta * (y + 4 * u)): 5, (x + y + u) / (beta * (3 * x + y + u)): 1}),
 ]
 
 
