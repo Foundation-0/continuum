@@ -51,4 +51,20 @@ Deformations that vary along z or have no axis, steady or fading radiation, quan
 
 ## Changes
 
-None yet.
+### 2026-12-29T23:58Z: after trial runs of all nine cases, before the counting runs
+
+**What I have now seen.** Single trial runs of part A on 100 and 200 points, and of all nine cases on 200 to 560 points. So the counting runs confirm rather than test. In the trial runs:
+
+- part A holds to 10⁻⁵;
+- all nine cases get through both bounces, and no curvature exceeds 5 E_c;
+- **part E holds in all nine cases, so my prediction "false for some case with a ≥ 0.5" looks wrong.**
+
+The questions, limits and predictions above stay as registered.
+
+**Solver.** That of `QUIET_STRETCH.md`, with the other mirror symmetry for the four fields that carry the spin. Two settings differ: the points move more slowly, and the rule that places them has a lower limit where the shear vanishes. Without light the first version broke down at phase 1 on 200 and 400 points. The start is found from the condition of largest volume and has to obey the constraints to 10⁻⁹.
+
+**Three rules are made precise.**
+
+- **Small values.** Where a curvature is below E_c/100, the constraint error of the grid is comparable to it. For the 5% rule such a value counts as E_c/100.
+- **One extra grid.** In the case (0.2, 0.9) with E_c = 100 the spin drifts by 0.5% on 560 points, more than the 0.1% allowed. It gets a run on 1120 points as well. Its two finest grids are then 800 and 1120.
+- **The spin limit in part D.** It is proven for the part of the spin that sits in the geometry, ∫σ(n, ∂_φ)dA/8π. Without light that is all of J. With light the rest of J is in the field. The proven limit is tested with the first number. The same limit with the full J is reported too, but it is not proven.
