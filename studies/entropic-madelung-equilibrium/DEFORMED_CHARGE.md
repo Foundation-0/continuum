@@ -13,7 +13,7 @@
 | **C.** The same through two bounces | false for some case with ε = 0.1 | **True** for all nine (COMPUTED). **My prediction was wrong** |
 | **D.** The twist levels off below half of the shear energy | false | **False**, as predicted. By phase 1.9 it has reached 0.70, 0.81 and 0.86 in three cases (COMPUTED) |
 
-**What this does not show.** It is a calculation for one family of deformations, not a proof. After the second bounce the waves become too sharp for my grids in eight of the nine cases, so what follows is open (section 4). And a bounded curvature on each slice does not remove the limits already known for this interior: without radiation it is still incomplete in the sense of Theorem 8.
+**What this does not show.** The very large linear growth, 2.4·10⁵ for (0.9, 30), comes later than these runs end (section 4). It is a calculation for one family of deformations, not a proof. After the second bounce the waves become too sharp for my grids in eight of the nine cases, so what follows is open (section 4). And a bounded curvature on each slice does not remove the limits already known for this interior: without radiation it is still incomplete in the sense of Theorem 8.
 
 ## 1. Setup
 
@@ -23,7 +23,7 @@ The interior is the same along z and round the axis. On each slice
 
 and α, η, ω, g depend on the clock and on the polar angle. The light field has the components A_z and A_φ. The clock φ is used as time; phase means φw/π. The volume is smallest at phases ½ and 1½. At phases 1 and 2 it is largest and the wall is off (E = 0).
 
-The start is the exact charged interior at phase 0 plus the twist μσ^z_φ ∝ sin²θ cosθ. ε is its largest share of the shear before the constraint is solved again.
+The start is the exact charged interior at phase 0 plus the twist μσ^z_φ ∝ sin²θ cosθ, with μ the volume per unit of cosθ. The size of the twist is proportional to √(ε/(1−ε)). ε is its largest share of the shear before the constraint is solved again.
 
 ## 2. Numbers
 
@@ -69,9 +69,17 @@ The largest |Ric₃| for (0.9, 30) with ε = 0.1 is quoted from 112 to 160 point
 
 E_c is the same everywhere. Unless the slice itself is sharply curved, the shear must reach about E_c at every angle at once. This also says when the argument fails: if R₃ became much larger than E_c somewhere. The largest case of this kind is (0.2, 300) with ε = 0.1. There σ² reaches 1.9 E_c at the poles, inside such a tube.
 
-So the growth found in the linear equations is real, but it builds up in the quiet stretch and each bounce undoes most of it. I have no proof that this must be so.
+So the growth found in the linear equations is real, but it builds up in the quiet stretches, and the second bounce undoes most of what the first stretch built up. I have no proof that this must be so.
 
 ## 4. How far each case can be followed
+
+The linear growth of the longest twist wave for (0.9, 30) shows where the full runs matter (COMPUTED, not part of the script; counted as in CLOCK_WALL.md, section 5):
+
+| Phase | 1 | 1.1 | 1.5 | 1.9 | 1.99 | 1.999 | 1.9995 | 1.99995 |
+|---|---|---|---|---|---|---|---|---|
+| Linear growth | 175 | 4.9 | 18 | 120 | 1.2·10³ | 1.2·10⁴ | 2.4·10⁴ | 2.3·10⁵ |
+
+The registered runs stop at phase 1.9. They cover the first peak and its undoing, but not the second and much larger rise. Further runs show how far each case can be followed:
 
 A phase counts as reached if two runs with different grids agree to 5% and their constraint error is below 2%. These runs used one step size and are not part of the script.
 
@@ -85,7 +93,7 @@ This is closer to the end in phase than in time. In the one complete case, the l
 
 ## 5. Checks
 
-- **Linear growth.** With ε = 10⁻⁹ the code follows a separate solution of the linear equations through both bounces to 10⁻⁵. The registered limit was 2%.
+- **Linear growth.** With ε = 10⁻⁹ the code follows a separate solution of the linear equations through both bounces to 10⁻⁵. The registered limit was 2%. For (0.9, 30) the growth is 175.137 at phase 1 and −119.93 at phase 1.9. Ahrazzle found 175.137 and −119.931 with older code from this folder.
 - **Constraints.** They are not used to correct the evolution. In the registered runs their error stays below 0.3% for eight cases. For (0.9, 30) with ε = 0.1 it reaches 6% on the finest grid. That comes from rounding on the first slices, where points lie very close together. On the coarsest of the three grids it is below 1%, with the same results.
 - **False alarms.** On coarse grids the strongest cases seemed to collapse at the poles near phase 1. With more points there this is gone. Whenever a run lost resolution, both the curvature and the constraint errors shot up. I never saw a smooth wrong answer.
 - **Magnetic part.** The formula was checked against the general curl with Christoffel symbols.

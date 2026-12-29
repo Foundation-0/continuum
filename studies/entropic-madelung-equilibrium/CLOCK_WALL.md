@@ -18,7 +18,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 **Partly yes, and it is the first wall here whose non-spherical waves have no ghost.** Put the wall on the expansion rate of a clock that has no waves of its own.
 
 - **A charged black hole bounces.** There is no inner horizon, and no singularity on any slice: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED). What happens after infinitely many bounces is a separate matter (section 4).
-- **The waves have no ghost.** Inside there are the two waves of gravity and the two of light, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time. That is not yet stability: very long twist waves grow by large factors (section 5). In nine runs of the full equations this growth deformed the charged interior strongly but did not break it, through two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md), COMPUTED).
+- **The waves have no ghost.** Inside there are the two waves of gravity and the two of light, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time. That is not yet stability: very long twist waves grow by large factors (section 5). In nine runs of the full equations a twist deformed the charged interior strongly but did not break it, through two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md), COMPUTED). Most of the growth comes after the point where those runs end.
 - **Spin does the same job as charge only under exact symmetry.** In five dimensions, a black hole with two equal spins can be treated exactly. Any spin then gives an interior that bounces, with bounded curvature on every slice (Theorem 5, PROVED). In the cases computed, a small deformation of the sphere destroys this (section 6). Charge is different: its flux is conserved whatever the shape, so the smallest cross-section it sets needs no symmetry at all (Theorem 10, PROVED, section 4). In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
 - **There is a simple reason why it works.** At any moment the waves obey the same action as in general relativity (Theorem 6, PROVED). The wall changes only how the interior as a whole moves. The curvature walls changed the waves themselves, and that is what broke them.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
@@ -109,7 +109,7 @@ The audit in #103 asked, in effect, whether the bounce depends on exact symmetry
 
 This is the same floor as in Theorem 2, so exact spheres are the worst case.
 
-*Proof.* The lapse may vary in space, so the constraint holds at every point: R₃ + E(φ) = σ² + 2(E² + B²) + …, with all terms on the right non-negative. Among all closed surfaces that wrap the tube once, take one of least area, S. It exists, is smooth and may be taken connected (KNOWN). Its mean curvature is zero, and moving it by a constant distance cannot reduce its area to second order. Together with Gauss's equation this gives
+*Proof.* The lapse may vary in space, so the constraint holds at every point: R₃ + E(φ) = σ² + 2(E² + B²) + …, with all terms on the right non-negative. If the tube is the same all along its length, cut out a piece and join its ends, so that the slice becomes S² × S¹. Among all closed surfaces there that wrap the tube once, take one of least area. It exists and is smooth (KNOWN). At least one of its connected parts, S, is not the boundary of a region. Such a part wraps the tube exactly once, up to direction, so the full flux passes through it, and it is no larger than the whole. (This step was spelled out by Ahrazzle.) Its mean curvature is zero, and moving it by a constant distance cannot reduce its area to second order. Together with Gauss's equation this gives
 
     ∫_S R₃ dA ≤ ∫_S R_S dA ≤ 8π.
 
@@ -119,19 +119,21 @@ By the Cauchy–Schwarz inequality ∫_S (E·n)² dA ≥ (4πQ)²/A. Integrating
 - **Why the difference:** the flux of charge through a closed surface is the same for every surface that wraps the tube. Spin has such a conserved flux only if there is a symmetry.
 - **What it does not show:** it limits the area, not the curvature at each point. It does not say that solutions exist for all times, or what the growing long waves of section 5 lead to.
 
-**Theorem 11 (PROVED).** In the five-dimensional interior of section 6, let the three axes be different and change in any way, with any frame dragging, but the same at every point. If there is an electric flux q ≠ 0, every solution exists for all later times. The largest axis ℓ obeys E_c ℓ⁶ + 8ℓ⁴ ≥ q². Here q²/(r₁r₂b)² is the energy of the electric field along z in the constraint.
+**Theorem 11 (PROVED).** In the five-dimensional interior of section 6, let the three axes be different and change in any way, with any frame dragging, but the same at every point. If there is an electric flux q ≠ 0, every solution exists for all later times. The geometric mean v = (r₁r₂b)^{1/3} of the axes obeys E_c v⁶ + 6v⁴ ≥ q². Here q²/(r₁r₂b)² is the energy of the electric field along z in the constraint.
 
-*Proof.* Order the squares of the axes as A ≤ B ≤ C. The 3-sphere has curvature 2(4AB − (A + B − C)²)/(ABC) ≤ 8/C, and frame dragging only lowers the curvature of the slice (CHECKED). The flux is conserved because A_z enters the action only through its time derivative. The electric energy is at least q²/(ABC) ≥ q²/C³. The constraint gives q²/C³ ≤ E_c + 8/C, which is the bound on ℓ² = C. It also bounds the shear, the dragging and the energy of light by E_c + 8/C. So all rates are bounded, and the axes, a, the light field and φ stay finite and non-zero for any finite time. ∎
+*Proof.* Let A, B, C be the squares of the axes, so v⁶ = ABC. The 3-sphere has curvature 2(4AB − (A + B − C)²)/(ABC). By Schur's inequality this is at most 18/(A + B + C), and that is at most 6/v². Frame dragging only lowers the curvature of the slice (CHECKED). The flux is conserved because A_z enters the action only through its time derivative. The electric energy is at least q²/v⁶. The constraint gives q²/v⁶ ≤ E_c + 6/v², which is the bound on v. It also bounds the shear, the dragging and the energy of light by E_c + 6/v². So all rates are bounded, and the axes, a, the light field and φ stay finite and non-zero for any finite time. In particular one axis cannot vanish while another grows. ∎
+
+This sharper form is Ahrazzle's ([comment in #102](https://github.com/Foundation-0/continuum/pull/102#issuecomment-8189894298)). My first version had 8 in place of 6 and limited only the largest axis. The floor is exact: round data with no shear and only the flux q at E = E_c reach it.
 
 The same deformed shapes that collapse without charge, now with it (COMPUTED, [`verify_unequal_axes.py`](verify_unequal_axes.py); β is the deformation defined in section 6):
 
-| J | E_c | β | q | Followed to | J at the end | Smallest value of the largest axis | Floor |
+| J | E_c | β | q | Followed to | J at the end | Smallest v | Floor |
 |---|---|---|---|---|---|---|---|
-| 2 | 30 | 0.2 | 0.1 | t = 12 | −0.008 | 0.225 | 0.183 |
-| 2 | 30 | 0.2 | 0.5 | t = 12 | 1.63 | 0.449 | 0.378 |
-| 0.4 | 1000 | 0.3 | 0.02 | t = 4 | −0.003 | 0.100 | 0.074 |
-| 0.4 | 1000 | 0.05 | 0.1 | t = 7 | 0.039 | 0.244 | 0.139 |
-| 0 | 30 | 0.2 | 0.3 | t = 8 | 0 | 0.337 | 0.303 |
+| 2 | 30 | 0.2 | 0.1 | t = 12 | −0.008 | 0.214 | 0.194 |
+| 2 | 30 | 0.2 | 0.5 | t = 12 | 1.63 | 0.439 | 0.392 |
+| 0.4 | 1000 | 0.3 | 0.02 | t = 4 | −0.003 | 0.092 | 0.076 |
+| 0.4 | 1000 | 0.05 | 0.1 | t = 7 | 0.039 | 0.188 | 0.140 |
+| 0 | 30 | 0.2 | 0.3 | t = 8 | 0 | 0.324 | 0.316 |
 
 The spin still leaks away in most runs, but the interior no longer collapses. In the fourth case small step errors grow quickly after t = 7, so later details are not reliable. The starting slices are made up for this test. They are not slices of a known charged black hole.
 
@@ -211,7 +213,7 @@ So long twist waves are amplified, by up to 230 in these runs. **They do not fad
 
 (Corrected 2026-12-29T14:19Z. The first version of the last two rows had 4.2·10³ and 1.5·10⁵, from steps that were too coarse. The new values agree with separate code for k = 0 to 0.02%.)
 
-A wave of finite length did fade, but only after the third bounce. For k = 0 the growth had not stopped when the run ended. It is then proportional to t, so no single bound covers all wavelengths. A small long disturbance therefore leaves the range where this linear treatment holds. **What the full equations do then** has been computed for the charged interior with a twist that is the same all along z ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)). The twist comes to dominate between the bounces, the curvature stays bounded through two bounces in all nine cases, and each bounce undoes most of the deformation. There is no proof, and no result for later bounces.
+A wave of finite length did fade, but only after the third bounce. For k = 0 the growth had not stopped when the run ended. It is then proportional to t, so no single bound covers all wavelengths. A small long disturbance therefore leaves the range where this linear treatment holds. **What the full equations do then** has been computed for the charged interior with a twist that is the same all along z ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)). The twist comes to dominate between the bounces, the curvature stays bounded through two bounces in all nine cases, and the second bounce undoes most of the deformation. These runs end at phase 1.9, where the linear growth for (0.9, 30) is about 120-fold. The factor 2.4·10⁵ in the table is reached at phase 1.99995, in the quiet stretch after the second bounce, which the full runs do not resolve. So that growth is still untested. There is no proof.
 
 ## 6. Spin
 

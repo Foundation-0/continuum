@@ -115,6 +115,7 @@ def start(J, beta, q=0.):
 
 def follow(J, Ec, beta, T, fine, q=0., stop=.3):
     y, t, worst, least = start(J, beta, q), 0., 0., np.inf
+    size = (lambda y: np.exp(y[1:4].mean())) if q else (lambda y: np.exp(y[1:4].max()))   # what the floor limits
     first = error(y, Ec, q)
     while t < T:
         low = np.exp(-y[1:4].min())
@@ -126,7 +127,7 @@ def follow(J, Ec, beta, T, fine, q=0., stop=.3):
         k3 = flow(y + dt / 2 * k2, Ec, q)
         k4 = flow(y + dt * k3, Ec, q)
         y, t = y + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4), t + dt
-        worst, least = max(worst, error(y, Ec, q)), min(least, np.exp(y[1:4].max()))
+        worst, least = max(worst, error(y, Ec, q)), min(least, size(y))
         if np.exp(y[1:4].max()) < stop * floor(J, Ec) or not worst < 1e-3:
             break
     return t, y, first, worst, least
@@ -137,23 +138,24 @@ def floor(J, Ec):
 
 
 def charge_floor(q, Ec):
-    """Theorem 11: Ec C^3 + 8 C^2 >= q^2 for C = (largest axis)^2."""
+    """Theorem 11: Ec v^6 + 6 v^4 >= q^2 for the geometric mean v of the three axes."""
     lo, hi = 0., 1. + q
     for _ in range(200):
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if Ec * mid**3 + 8 * mid * mid < q * q else (lo, mid)
+        lo, hi = (mid, hi) if Ec * mid**3 + 6 * mid * mid < q * q else (lo, mid)
     return np.sqrt(hi)
 
 
 def charged():
     X = np.exp(np.random.default_rng(1).uniform(-4, 4, (100000, 3)))
-    A, B, C = np.sort(X**2, axis=1).T
-    need(((2 * (A * B + B * C + C * A) - A * A - B * B - C * C) * 2 / (A * B * C) <= 8 / C * (1 + 1e-9)).all(),
-         "curvature of the 3-sphere <= 8 / (largest axis)^2, on 100000 random shapes")
+    A, B, C = (X**2).T
+    R = (2 * (A * B + B * C + C * A) - A * A - B * B - C * C) * 2 / (A * B * C)
+    need((R <= 18 / (A + B + C) * (1 + 1e-9)).all() and (18 / (A + B + C) <= 6 / (A * B * C)**(1 / 3) * (1 + 1e-9)).all(),
+         "curvature of the 3-sphere <= 18 / (sum of the squared axes) <= 6 / (geometric mean)^2, on 100000 random shapes")
     t, y, first, worst, _ = follow(2, 30, 0, 6, .03, .3)
     need(max(first, worst) < 1e-5 and abs(y[8] + .6 * y[11] - 2) < 1e-6 and abs(y[8] - 2) > .01,
          "equal axes with charge: the spin of hole and light together is conserved")
-    print("     J     Ec   beta     q     t   J at the end   smallest value of the largest axis   floor (Theorem 11)   constraint")
+    print("     J     Ec   beta     q     t   J at the end   smallest geometric mean of the axes   floor (Theorem 11)   constraint")
     for J, Ec, beta, q, T in ((2, 30, .2, .1, 12), (2, 30, .2, .5, 12), (.4, 1000, .3, .02, 4), (.4, 1000, .05, .1, 7), (0, 30, .2, .3, 8)):
         (_, _, _, _, other), (t, y, first, worst, least) = (follow(J, Ec, beta, T, f, q, 0.) for f in (.06, .03))
         print("%6.2g %6g %6.2f %5.2f %5.0f   %10.2e   %8.4f   %8.4f   %.0e" % (J, Ec, beta, q, t, y[8], least, charge_floor(q, Ec), worst), flush=True)
