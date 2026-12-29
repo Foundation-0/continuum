@@ -3,6 +3,7 @@
 **Status:** work in progress, 2026-12-29. Each claim below carries its own label. Nothing here is peer reviewed.
 
 - **CHECKED**: verified by computer algebra.
+- **COMPUTED**: a numerical result, reproducible with [`inner_horizon.py`](inner_horizon.py).
 - **HAND**: derived by hand, not yet checked by machine.
 - **CONJECTURE**: a target, not a result.
 - **KNOWN**: already in the literature.
@@ -36,7 +37,7 @@ Theories with field equation h(ψ) = 2M/r³ for a chosen function h are KNOWN (t
 | 5 | First law dM = T dS with M = −(r₊³/2β) ln(1 − β/r₊²) and S = πr₊² + πβ ln(r₊² − β) + const | CHECKED |
 | 6 | The effective coupling is 1/h′(ψ) = W, so gravity switches off exponentially at the wall | CHECKED |
 | 7 | A reduced 2D Horndeski action gives the null constraint `∂_v(e^{−2σ} r_v) = −4πL e^{−2σ}/(r h′)`. The vacuum side was compared at random points for h = ψ, ψ², ψ³ and ψⁿ at n = 7/2 | CHECKED (vacuum side) |
-| 8 | The r_uv equation from the same action | HAND, comparison in progress |
+| 8 | The same action gives `r_uv = −e^{2σ}(r/4h′)(3h − 2ψh′)`, compared in the same way | CHECKED |
 | 9 | If independent masses multiply W at fixed r, then h must be the logarithm | HAND |
 | 10 | Homogeneous cosmology: H² + k/a² = (1 − e^{−8πβρ/3})/β, so de Sitter at high density and GR at low density. Marginally bound dust never reaches R = 0 | HAND |
 
@@ -44,23 +45,46 @@ Theories with field equation h(ψ) = 2M/r³ for a chosen function h are KNOWN (t
 
 κ₋ ≠ 0 here in general, so the exponential blueshift is still present. The question is what it does to the geometry.
 
-**CONJECTURE.** With continuous ingoing and outgoing null flux, the Misner–Sharp-type mass M at the inner horizon grows only linearly in advanced time, instead of exponentially as in general relativity. Because every curvature in row 3 is bounded uniformly in M, the metric then extends smoothly across the Cauchy horizon.
+arXiv:2604.27980 argues that null thin shells do not exist in ordinary distribution theory for this class of theories, which would undermine the usual thin-shell argument. So everything below uses **continuous** ingoing and outgoing null flux.
 
-The hand argument uses a thin outgoing shell and goes as follows. The mass outside the shell obeys dm₊/dv ∝ f₊(r₋, m₊). In general relativity f₊ is linear in m₊, which gives e^{κv}. Here f₊ is bounded, which gives linear growth.
-
-**Known weakness.** arXiv:2604.27980 argues that null thin shells do not exist in ordinary distribution theory for this class of theories. The argument above is therefore only motivation. The test that matters uses continuous fluxes:
+### Reduced system
 
     ds² = −e^{2σ} du dv + r² dΩ²
     r_uv = −e^{2σ} (r/4h′)(3h − 2ψh′)
-    ∂_v(e^{−2σ} r_v) = −4πL(v) e^{−2σ}/(r h′)
-    ∂_u(e^{−2σ} r_u) = −4πK(u) e^{−2σ}/(r h′)
+    ∂_v(e^{−2σ} r_v) = −L(v) e^{−2σ}/(r h′)
+    ∂_u(e^{−2σ} r_u) = −K(u) e^{−2σ}/(r h′)
 
-**What would refute it:** a run with continuous fluxes in which M grows exponentially, or stays linear while the metric fails to extend.
+The factor 4π is absorbed into the fluxes L and K. In the trapped region put p = −r_u, q = −r_v, F = −(∇r)² > 0 and a = F/2q. The whole system becomes (HAND)
+
+    M_v = L F/2q = L a,     M_u = K F/2p,     p_v = q_u = f_r pq/F,     (ln a)_u = K/(r p h′),
+
+where F and f_r are the static functions evaluated at (r, M). The gauge is a = 1 on the first outgoing ray that carries flux.
+
+### Numerical result (COMPUTED)
+
+Ingoing flux L = v⁻⁴, constant outgoing flux, β = 0.5, final mass 1. Here κ = |κ₋|, V = ∫dv/2a is a coordinate that stays finite at the Cauchy horizon, and R_VV is the Ricci component along the ingoing null direction in that coordinate.
+
+| Theory | Growth of M | Final M_v ÷ prediction | R_VV at the Cauchy horizon |
+|---|---|---|---|
+| General relativity with charge, h = ψ | exponential, measured rate 0.5873 against 0.5873 expected | 0.9945 | grows exponentially |
+| Hayward type, h = ψ/(1 − βψ) | linear | 0.9999 | grows like a power of v, exponent rising 1.55, 1.68, 1.75, 1.79 towards 2 |
+| **Logarithmic wall**, h = −ln(1 − βψ)/β | linear | 0.9999 | falls faster than any power, about 10⁻⁷¹ by v = 240 |
+
+The prediction is M_v = F(r₋, M) · κr₋h′(r₋)/2 · (1 − P/κv + …) for L ∝ v^{−P}. At late times F tends to r₋²/β − 1 in the last two theories, so M_v tends to a constant.
+
+Both bounded theories stop the exponential growth. **Only the logarithm also removes the null singularity in this comparison.** With the Hayward-type function the scalars stay bounded, but the curvature felt by an observer crossing the horizon still diverges.
+
+### Target theorem (CONJECTURE)
+
+For the logarithmic wall with these fluxes, M grows linearly in v and the metric extends as a C^∞ metric across the Cauchy horizon, where it matches de Sitter space of radius √β to all orders in V. A proof is being written.
+
+**What would refute it:** exponential growth of M for some admissible continuous flux, or a derivative of the metric in V that fails to converge.
 
 ## Limits
 
 - Spherical symmetry only. Nothing here applies yet to Kerr, which was the transcript's actual question.
 - κ₋ is not forced to zero. This is the transcript's second option, a tamed attractor.
+- The fluxes are null dust that crosses without scattering. Scattering, and fields other than null dust, are not covered.
 - The Madelung or vortex sector plays no part yet.
 
 ## Prior work

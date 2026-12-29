@@ -39,7 +39,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install pinned dependencies
-        run: python3 -m pip install "sympy==1.14.0"
+        run: python3 -m pip install "sympy==1.14.0" "numpy==2.3.5"
 
       - name: Run the study verification
         working-directory: studies/entropic-madelung-equilibrium
@@ -50,3 +50,7 @@ jobs:
             python3 $flags verify.py > "${RUNNER_TEMP}/cert.out"
             cmp "${RUNNER_TEMP}/cert.out" CERT.json
           done
+
+      - name: Run the inner-horizon comparison
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error inner_horizon.py
