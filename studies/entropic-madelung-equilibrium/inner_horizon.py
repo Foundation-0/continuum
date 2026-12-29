@@ -9,6 +9,9 @@ W = 1/h'(psi), the reduced field equations are equivalent to
 with a = F/(2q) and a = 1 on the first ray u = u0. The remaining equation M_u = K F/(2p) is
 not imposed. It is used as an error estimate.
 
+The table follows the last ray, u - u0 = 1. It starts just below r_-, outside the region covered by
+the theorem in REPAIRED_WALL_PROOF.md. A second ray, trapped from the start, tests the theorem itself.
+
 The variables are advanced in v with RK4 on a logarithmic grid in u - u0, because the
 transition layer has width e^{-kappa v}. Three theories are compared, each at two resolutions:
 
@@ -103,11 +106,16 @@ def run(task):
         return (-f / (2 * a), ingoing(t) * a, fr / (2 * a), 1 / (2 * a)), a, f, w
 
     rows, v = [], V_START
+    start = geometry(kind, r, m)[0]
+    inside = np.nonzero(start > 0)[0][-1]  # last ray that is trapped at the start
+    trapped, inner = True, None
     total = int(round((v_end - V_START) / dv))
     marks = {round(total * i / 6) for i in range(7)}
     for i in range(total + 1):
         if i in marks:
             _, a, f, w = rhs(v, r, m, lnp)
+            trapped &= bool(f[inside] > 0)
+            inner = (start[-1], ingoing(v) * a[inside], r[inside], x[inside])
             expected = (FLUX_OUT * f * np.exp(log_du - lnp) / 2)[1:]
             residual = np.max(np.abs(np.gradient(m[1:], dx) - expected)[3:-3]) / np.max(np.abs(expected))
             # R_VV = 2 L (dv/dV)^2 W/r^2 with dv/dV = 2a, in the regular coordinate V
@@ -126,7 +134,8 @@ def run(task):
     factor = kappa * r_minus / (2 * w_minus)
     predicted = [float(geometry(kind, np.array(r_minus), row[1])[0]) * factor * (1 - POWER / (kappa * row[0])) for row in rows]
     limit = None if kind == "gr" else (r_minus**2 / BETA - 1) * factor
-    return kind, dx, r_minus, kappa, limit, rows, predicted
+    own = float(geometry(kind, np.array(r_minus), m[inside])[0]) * factor * (1 - POWER / (kappa * v_end))
+    return kind, dx, r_minus, kappa, limit, rows, predicted, (trapped, *inner, inner[1] / own)
 
 
 def main():
@@ -137,7 +146,7 @@ def main():
         results = {(res[0], res[1]): res for res in pool.map(run, tasks)}
     ok = True
     for kind in ends:
-        _, dx, r_minus, kappa, limit, rows, predicted = results[kind, 0.05]
+        _, dx, r_minus, kappa, limit, rows, predicted, inner = results[kind, 0.05]
         print(f"\n{kind}: r_- = {r_minus:.6f}, kappa = {kappa:.5f}, limit of M_v: {limit or 'none, exponential'}")
         print(f"{'v':>8} {'M':>12} {'M_v':>11} {'M_v pred.':>11} {'r':>9} {'V':>11} {'R_VV':>11} {'residual':>9}")
         for row, guess in zip(rows, predicted):
@@ -147,6 +156,9 @@ def main():
         ratio = last[2] / predicted[-1]
         print(f"final M_v / prediction = {ratio:.4f}; change of final M between resolutions = {change:.1e}")
         ok &= change < 2e-2 and abs(ratio - 1) < 2e-2 and all(row[6] < 2e-2 for row in rows)
+        trapped, below, _, _, offset, inner_ratio = inner
+        print(f"ray trapped from the start (ln(u - u0) = {offset:.2f}): final M_v / prediction = {inner_ratio:.4f}")
+        ok &= trapped and below < 0 and abs(inner_ratio - 1) < 2e-2
         if kind == "gr":
             growth = np.log(last[2] / before[2]) / (last[0] - before[0])
             expected = kappa - POWER * np.log(last[0] / before[0]) / (last[0] - before[0])

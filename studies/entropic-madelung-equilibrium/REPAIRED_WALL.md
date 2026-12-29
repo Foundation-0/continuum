@@ -78,6 +78,8 @@ Ingoing flux L = v⁻⁴, constant outgoing flux, β = 0.5, final mass 1. Here �
 | Hayward type, h = ψ/(1 − βψ) | linear | 0.9999 | grows like a power of v, exponent rising 1.55, 1.68, 1.75, 1.79 towards 2 |
 | **Logarithmic wall**, h = −ln(1 − βψ)/β | linear | 0.9999 | falls faster than any power, about 10⁻⁷¹ by v = 240 |
 
+The table follows a ray that starts just below r₋, which is outside the region the theorem covers (pointed out in PR #104). `inner_horizon.py` therefore also follows a ray that is trapped from the start. It gives the same ratios, 0.9945, 0.9999 and 0.9999.
+
 The prediction is M_v = F(r₋, M) · κr₋h′(r₋)/2 · (1 − P/κv + …) for L ∝ v^{−P}. At late times F tends to r₋²/β − 1 in the last two theories, so M_v tends to a constant.
 
 Both bounded theories stop the exponential growth. **Only the logarithm also removes the null singularity in this comparison.** With the Hayward-type function the scalars stay bounded, but the curvature felt by an observer crossing the horizon still diverges.

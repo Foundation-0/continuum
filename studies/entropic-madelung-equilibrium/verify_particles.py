@@ -63,6 +63,14 @@ def charge_threshold():
             and len(top) == 1 and zero(worst.subs(x, top[0]) - sp.Rational(2187, 1024) * M**4 / Q**6))
 
 
+def soft_wall_exponent():
+    """d ln T/d ln r = 1 - sigma (3 - Q^2/(2Mr - Q^2)) for any coupling w(H) = 1/h', sigma = -d ln w/d ln H."""
+    x, w = sp.Symbol("x"), sp.Function("w")
+    sigma = -H * sp.diff(w(x), x).subs(x, H) / w(H)
+    slope = r * sp.diff(sp.log(r / w(H)), r)
+    return zero(slope - 1 + sigma * (3 - Q**2 / (2 * M * r - Q**2)))
+
+
 def known_charged_modes():
     """With Z = T' = 1 the coupled modes used below reduce to Moncrief's for Reissner-Nordstrom."""
     u, al = sp.Function("u")(r), sp.Function("al")(r)
@@ -160,6 +168,7 @@ CHECKS = {
     "g = 2 at first order in spin, for every wall": gyromagnetic_ratio,
     "identity with charge": charged_identity,
     "charge threshold for healthy modes": charge_threshold,
+    "soft walls with charge": soft_wall_exponent,
     "coupled modes reduce to Reissner-Nordstrom": known_charged_modes,
     "charged black hole with two horizons and healthy modes": healthy_charged_black_hole,
     "point particles: bounded curvature or healthy modes, not both": point_particles,

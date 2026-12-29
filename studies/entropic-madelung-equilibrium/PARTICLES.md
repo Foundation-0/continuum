@@ -75,6 +75,11 @@ For the logarithm T′/h′ = 1 − β(6M/r³ − 4Q²/r⁴). This is positive a
 
 - **Charged black holes can pass.** With M = 1, Q = 0.9, β = 0.2 there are two horizons, at 0.758 and 1.285, and T′/h′ ≥ 0.196 everywhere. So the no-go for uncharged holes does not extend to static charged ones. In its place (‡) becomes (h′r⁴(f/r²)′)′ = −2T′ + 4Q²/r², and the charge term supplies what was missing.
 - **That does not rescue the inner horizon.** Infalling and outgoing radiation raise the local mass m there, and T′/h′ depends on the local mass (HAND). It turns negative at r₋ once m > r₋³/(6β) + 2Q²/(3r₋). In the example that is 1.076, an increase of 8%. Mass inflation passes that quickly.
+- **Softer walls with charge.** PR #104 describes a wall by the exponent σ = −d ln(1/h′)/d ln H and finds healthy waves for σ ≤ 1/3 without charge. With charge, wherever H > 0 (CHECKED),
+
+      d ln T/d ln r = 1 − σ(3 − Q²/(2mr − Q²)).
+
+  So charge only relaxes the condition, and it returns to σ ≤ 1/3 as the local mass m grows. #104's conclusion therefore holds with charge too: a wall with σ ≤ 1/3 keeps the twist modes healthy, but the curvature at the inner horizon still diverges.
 - **An electron passes by a huge margin.** As a point charge it is healthy for any √β below about 4,000 km. It has far more charge than mass in these units.
 
 ## 4. A spread-out source needs no wall
