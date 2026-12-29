@@ -115,4 +115,4 @@ For V > V_* solve the same equations with 𝓔 = 0 and a = a*. All derivatives m
 - **The matter flux still diverges.** The energy flux of the dust in the V frame is proportional to L(2a*)² and grows like v^P. The geometry stays smooth because the effective coupling W falls faster than the flux grows. Treating such a flux as classical dust is not reliable physically.
 - **The wall is reached at the Cauchy horizon.** M → ∞ and W → 0 there at finite r, whereas in the static solution this happens only at r = 0. The extension solves the field equation in the limiting sense ψ = 1/β. It is one possible smooth extension, not a unique prediction.
 - It covers a neighbourhood of the early part of the Cauchy horizon, u₁ close to u₀, in spherical symmetry, with null dust that does not scatter.
-- It says nothing about rotating black holes or non-spherical perturbations.
+- It says nothing about rotating black holes or non-spherical perturbations. Those are treated in [ROTATION.md](ROTATION.md), with a negative result beyond first order in spin.

@@ -440,6 +440,69 @@ def twist_equations(kind, sphere, seed, five=False):
     return good_z and close(g_ab, lovelock)
 
 
+def scalar_term_is_rank_one(seed):
+    """The scalar's contribution to G^{ab} on spheres is proportional to m^a m^b, m = grad(r e^{-phi})."""
+    f = spacetime(seed, True)
+    psi, c, guv = curvature(dict(f, r=f["r"] * (-f["phi"]).exp(), s=f["s"] - f["phi"]), 1)
+    rt = f["r"] * (-f["phi"]).exp()
+    m = guv * rt.d(V).value(), guv * rt.d(U).value()
+    k = c[1] / (m[0] * m[1])
+    return close(psi.value(), 0) and close(c, [k * m[0] ** 2, k * m[0] * m[1], k * m[1] ** 2]) and abs(k) > 1e-3
+
+
+# psi(H) and 1/h' = dpsi/dH, with H = 2M/r^3
+THEORIES = {
+    "gr": (lambda x: x, lambda x: 1 + 0 * x),
+    "gauss-bonnet": (lambda x: (np.sqrt(1 + 2 * x) - 1), lambda x: 1 / np.sqrt(1 + 2 * x)),
+    "hayward": (lambda x: x / (1 + x / 2), lambda x: (1 + x / 2) ** -2.0),
+    "log": (lambda x: 2 * (1 - np.exp(-x / 2)), lambda x: np.exp(-x / 2)),
+}
+
+
+def one_horizon_theorem():
+    """T = r h' is increasing only if f is. Every f with a minimum has T' < 0 outside that minimum."""
+    r = np.geomspace(0.2, 200, 200001)
+    good = True
+    for name, (psi, w) in THEORIES.items():
+        x = 2 * 1.0 / r**3
+        f, t = 1 - r**2 * psi(x), r / w(x)
+        falling_f, falling_t = r[1:][np.diff(f) < 0], r[1:][np.diff(t) < 0]
+        if name == "gr":
+            good &= falling_f.size == 0 and falling_t.size == 0
+        else:
+            good &= falling_f.size > 0 and falling_t.size > 0 and falling_t.max() > falling_f.max()
+    return bool(good)
+
+
+def mode_growth(name, ell, start, stop, mass=1.0, steps=2000):
+    """log10 |Q| at `stop` for the time-independent twist mode with Q = 1, Q' = 0 at `start`."""
+    psi, w = THEORIES[name]
+    x = lambda r: 2 * mass / r**3
+    f = lambda r: 1 - r * r * psi(x(r))
+    step = 1e-5
+    slope = lambda r: ((r + step) / w(x(r + step)) - (r - step) / w(x(r - step))) / (2 * step)
+    lam, r, dr = (ell - 1) * (ell + 2), start, (stop - start) / steps
+    rate = lambda r, y: np.array([y[1] * slope(r) * r * r / f(r), lam * w(x(r)) * y[0] / r**4])
+    y, largest = np.array([1.0, 0.0]), 1.0
+    for _ in range(steps):
+        a = rate(r, y)
+        b = rate(r + dr / 2, y + dr / 2 * a)
+        c = rate(r + dr / 2, y + dr / 2 * b)
+        y = y + dr / 6 * (a + 2 * b + 2 * c + rate(r + dr, y + dr * c))
+        r += dr
+        largest = max(largest, abs(y[0]))
+    return math.log10(largest)
+
+
+def growth():
+    """beta = 1/2, M = 1: T' < 0 for r < 1.442 and the inner horizon is at 0.739."""
+    wall = [mode_growth("log", ell, 1.413, 0.753) for ell in (5, 10, 20)]
+    einstein = mode_growth("gr", 20, 1.413, 0.753)
+    print("log10 growth of modes l = 5, 10, 20 inside the wall black hole: " + ", ".join(f"{g:.1f}" for g in wall)
+          + f"; general relativity, l = 20: {einstein:.1f}")
+    return wall[2] - wall[1] > 9 and wall[1] - wall[0] > 4 and einstein < 0.5
+
+
 CHECKS = {
     "action: plane, order 2": (covariant, 2, False, 1),
     "action: plane, order 3": (covariant, 3, False, 2),
@@ -452,6 +515,9 @@ CHECKS = {
     "twist: plane, logarithm": (twist_equations, "log", False, 5),
     "twist: sphere, order 2 with scalar": (twist_equations, 2, True, 7),
     "twist: 5D Gauss-Bonnet, no scalar": (twist_equations, 2, True, 3, True),
+    "twist: the scalar's term has rank one": (scalar_term_is_rank_one, 7),
+    "theorem: T' >= 0 leaves room for one horizon": (one_horizon_theorem,),
+    "modes: growth inside the wall black hole": (growth,),
 }
 
 

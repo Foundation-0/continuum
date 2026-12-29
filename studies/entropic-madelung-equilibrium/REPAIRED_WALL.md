@@ -14,6 +14,8 @@ In spherical symmetry, replacing the transcript's wall by the logarithm of the c
 
 This is the transcript's second option, a tamed attractor. It is obtained in a different action and without rotation, so it does not answer the original question about Kerr.
 
+**It does not survive non-spherical perturbations in the theories tested so far.** [ROTATION.md](ROTATION.md) shows that in Lovelock-type theories, a wall that bounds the curvature makes modes with ℓ ≥ 2 grow without control before the inner horizon is reached.
+
 ## Why a repair is needed
 
 [THEOREM.md](THEOREM.md) shows that the transcript's wall cannot work as written. It is built from the Ricci tensor, so it equals the identity on every vacuum solution, Kerr included, and it never sees the blueshift at the inner horizon.

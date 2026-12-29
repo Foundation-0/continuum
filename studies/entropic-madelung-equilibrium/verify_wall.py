@@ -1,4 +1,4 @@
-"""Computer-algebra checks for REPAIRED_WALL.md. Requires sympy 1.14.0. Prints canonical JSON."""
+"""Computer-algebra checks for REPAIRED_WALL.md and ROTATION.md. Requires sympy 1.14.0. Prints canonical JSON."""
 
 import json
 import random
@@ -96,6 +96,28 @@ def proof_identities():
     )
 
 
+def angular_coupling():
+    """Identities behind section 3 of ROTATION.md, for an arbitrary h.
+
+    G^{ab} = h' g^{ab} + h'' C^{ab}, with C^{ab} = (2/r)(D^a D^b r - g^{ab} Box r) - 2 psi g^{ab}.
+    """
+    psi, big_t = sp.Function("psi")(r), sp.Function("T")(r)
+    slope = diff(1 - r**2 * psi, r).subs(diff(psi, r), -6 * M / (r**3 * big_t))
+    static = zero(slope + 2 * r * (psi - 3 * M / (r**2 * big_t)))
+    w = wall()[0]
+    logarithm = zero(diff(r / w, r) * w - (1 - 6 * b * M / r**3))
+    ru, rv, s, h, hp, hpp = symbols("r_u r_v s h hp hpp", real=True)
+    guv = -2 * exp(-2 * s)
+    x = (1 - 2 * guv * ru * rv) / r**2
+    r_uv = -exp(2 * s) * r / (4 * hp) * (3 * h - 2 * x * hp)
+    c_uv = guv * (-2 * guv * r_uv / r - 2 * x)
+    c_uu, c_vv = (2 * guv**2 * (-flux / (r * hp)) / r for flux in (L, K))
+    g_uv = hp * guv + hpp * c_uv
+    ratio = 16 * exp(-4 * s) * hpp**2 * L * K / (r**4 * (hp**2 - 3 * h * hpp) ** 2)
+    dust = zero(g_uv / guv - (hp - 3 * h * hpp / hp), hpp**2 * c_uu * c_vv / g_uv**2 - ratio)
+    return static and logarithm and dust
+
+
 def de_sitter_limit():
     """With W = 0 the limiting equations r_V = 1 - r^2/beta, (ln p)_V = -2r/beta give de Sitter space."""
     big_f = r**2 / b - 1
@@ -179,6 +201,7 @@ CHECKS = {
     "action_n2": (action, "2"),
     "action_n3": (action, "3"),
     "action_symbolic_n_at_7_over_2": (action, "n"),
+    "angular_coupling": (angular_coupling,),
     "curvature_bounds": (curvature_bounds,),
     "de_sitter_limit": (de_sitter_limit,),
     "first_law": (first_law,),
