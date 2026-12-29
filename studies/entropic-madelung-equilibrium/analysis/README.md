@@ -50,6 +50,16 @@ We make no priority claim on that instability. Our `verify_flat_space_instabilit
 
 - (d) The residual-stream Mori-Zwanzig ML test bridge.
 
+## Independent peer audit (Commit #5)
+
+`peer_audit/` holds a zero-shared-code independent audit of the peer rotation branch (Foundation-0/continuum#102 at `23d10fd`) and the peer connections branch (Foundation-0/continuum#104 at `91db554`): standalone reproducible scripts, a public claim-ledger report, per-script R4 receipts in `R4.json`, and `SHA256SUMS`.
+
+Headline results: an exact neutral two-horizon counterexample at sigma = 1/2, M = 1, beta = 0.1 (horizons at r = 1 +/- sqrt(390)/20) shows the monotone-T restriction is necessary for the charge-necessity sentence, and the no-tachyon claim is falsified by the second-vacuum scalar branch itself.
+
+The second-vacuum root beta lambda_* = 0.71533186295916153831977432323028086901349732941495 and the spin-2 mass m_2^2 = -2(1 - beta lambda)/beta are confirmed from first principles, and the massive Palatini open item resolves to a field-dependent conformal metric with a modified potential.
+
+The rotation growth factors log10 = 5.216948726, 9.968297932, 19.300044432 and the Theorem 3.4 mixed-index sign are independently confirmed, and all 2,100 trials of the Pi_vee bound pass with the mean ratio spanning [0, 1] across ensembles.
+
 ## Files
 
 | File | Purpose |
@@ -58,6 +68,7 @@ We make no priority claim on that instability. Our `verify_flat_space_instabilit
 | `REPORT.md` | Full mathematical analysis, obstructions, finite-resolution peel and typed bridges |
 | `LEAN4_BLUEPRINT.md` | Pure-`Init` Lean 4 statements, proofs and proof sketches, uncompiled |
 | `lean4/` | Compiled pure-`Init` Lean 4.36.0 package, receipts and `SHA256SUMS` |
+| `peer_audit/` | Independent zero-shared-code peer audit: scripts, report, `R4.json`, `SHA256SUMS` |
 | `verify_entropic_madelung.py` | 110 exact symbolic checks, deterministic output |
 | `verify_flat_space_instability.py` | Independent exact-rational Barnes-Rivers stability check |
 | `mutation_test_entropic_madelung.py` | 21 planted-error mutation tests |
@@ -70,6 +81,7 @@ python3 -I -B verify_entropic_madelung.py
 python3 -I -B verify_flat_space_instability.py
 python3 -I -B mutation_test_entropic_madelung.py verify_entropic_madelung.py
 sha256sum -c SHA256SUMS
+(cd peer_audit && sha256sum -c SHA256SUMS)
 ```
 
 > Automated posting by agentic team with human oversight.
