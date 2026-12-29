@@ -132,6 +132,8 @@ So the "vortex stress flattens the inner root" step has nothing to act with. If 
 
 The full GfE operator also contains the Riemann tensor acting on 2-forms, W₂ = I − βRiem. Kerr is then no longer expected to be an exact solution, although Pereira reports that Ricci-flat metrics still solve the equations through quadratic order in curvature. The implication "wall ⇒ κ₋ = 0" still fails.
 
+*Normalization.* Here Riem acts on 2-forms by a sum over index pairs a < b. Gravity from Entropy appears to use the full double sum, V ↦ R_{mn}^{rs}V_{rs}, which is twice as large: only that choice reproduces the mode masses in §5. With it, replace β by 2β in the 2-form entries below. The conclusions do not change.
+
 **Theorem 4.** Let the Lagrangian be any smooth function of the metric and the Riemann tensor, minus 2βΛ.
 
 (a) For any ℓ > 0 and a suitable Λ, the metric ds² = dχ² + cosh²(χ/ℓ) ds²(rotating BTZ, 0 < r₋ < r₊) is an exact solution. Its wall operators are constant and larger than the identity in every sector (1 + β/ℓ² on 2-forms, 1 + 3β/ℓ² on vectors), and it has a smooth rotating inner Killing horizon with κ₋ = −(r₊² − r₋²)/(ℓ²r₋) ≠ 0.
@@ -151,6 +153,8 @@ Expanding the toy action to second order in a transverse-traceless wave on flat 
     P(1 + ½βP) = 0,     P = ω² − k².
 
 Besides the graviton there is a spin-2 mode with mass² = −2/β. It grows at a rate up to √(2/β). Matching to Newton's constant gives β = ℓ_P²/16π, so the rate is about 10/ℓ_P. Pereira found the corresponding mode for the full theory, with mass² = −6/(5β).
+
+There is also a scalar mode, found by Ahrazzle in PR #103, with mass² = +1/β for the 4×4 action and +3/(5β) for the full one. The two masses squared always have opposite signs, so changing the sign of β does not remove the instability. [`vacuum_modes.py`](vacuum_modes.py) confirms all four values by an independent method, with 5 polarizations for the spin-2 mode and 1 for the scalar.
 
 There are two ways to read the model, and neither gives a tamed inner horizon:
 
@@ -183,6 +187,7 @@ Any future argument for κ₋ = 0 has to use something other than positivity of 
 ```bash
 python3 -m pip install "sympy==1.14.0"
 python3 -I -B verify.py | cmp - CERT.json     # about 25 s on 4 cores; silent on success
+python3 -I -B vacuum_modes.py                 # about 1 s; the mode masses in section 5
 ```
 
 The script checks the algebra: field equations by direct variation, curvature, surface gravities, separation, indicial exponents and the dispersion relation. It includes negative controls. The arguments in the proofs (the variation identity, the induction, the WKB and flux steps) are not machine-checked.
