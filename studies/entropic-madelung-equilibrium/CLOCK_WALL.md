@@ -12,7 +12,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 
 - **A charged black hole gets a regular interior.** There is no inner horizon and no singularity: the sphere shrinks to a smallest size set by the charge, bounces, and grows again. This holds for any charge Q ≠ 0, and also with steady streams of radiation from both sides, the situation that ruins the inner horizon in general relativity (Theorem 2, PROVED).
 - **The waves are healthy.** Inside there are the two waves of gravity and the two of light, no ghost, and all move at the speed of light. The kinetic part is PROVED for every angular number, wavelength and time.
-- **Spin does the same job as charge.** In five dimensions, where a black hole with two equal spins can be treated exactly, any spin at all gives a regular interior (Theorem 5, PROVED). In four dimensions I have only an estimate, which points the same way.
+- **Spin does the same job as charge.** In five dimensions, where a black hole with two equal spins can be treated exactly, any spin at all gives a regular interior (Theorem 5, PROVED). In four dimensions, the case closest to nature, all nine cases computed from a Kerr start pass through a full bounce without a singularity. There is no proof of this, only of a smallest cross-section ([ROTATING_INTERIOR.md](ROTATING_INTERIOR.md)).
 - **There is a simple reason why it works.** At any moment the waves obey the same action as in general relativity (Theorem 6, PROVED). The wall changes only how the interior as a whole moves. The curvature walls changed the waves themselves, and that is what broke them.
 - **Outside, nothing changes.** Charged and rotating black holes stay exact solutions, with g = 2, as [PARTICLES.md](PARTICLES.md) requires.
 
@@ -21,7 +21,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 1. **It is not a prediction from outside.** In this theory the time slices of an outside observer pile up at a surface between the horizons and stop there. The interior described here is an extension beyond that surface. It is a natural one, but the theory does not force it.
 2. **A black hole with no charge and no spin still ends in a singularity** (Theorem 3).
 3. **Steady negative energy destroys it** in finite time, and quantum theory predicts negative energy of about this kind (section 8).
-4. **Rotation inside is not solved in four dimensions.** In five, only one family of waves was followed through the bounce.
+4. **Rotation inside is computed, not proved, in four dimensions**, for one bounce and without waves. In five, only one family of waves was followed through the bounce.
 5. The clock picks out a preferred time inside the black hole.
 
 ## 1. Health allows only one horizon
@@ -144,7 +144,7 @@ The clock again never runs backwards. For E = (3/4)φ² the known spinning black
 | 0.04 | 1000 | not by 40 | 0.196 | 0.109 | regular |
 | 0 | 1000 | 0.885 | 0 | none | singular |
 
-**In four dimensions (HAND, an estimate).** To second order in spin, the frame dragging has shear energy 12J²/r⁶ when averaged over the sphere (CHECKED). That grows faster than the 1/r² of the sphere's curvature, just as charge does, so it should stop the collapse as well. But the average leaves out the dependence on angle, and near the bounce the spin terms are no longer small. So this is a reason to expect the same result, not a derivation.
+**In four dimensions (HAND, an estimate).** To second order in spin, the frame dragging has shear energy 12J²/r⁶ when averaged over the sphere (CHECKED). That grows faster than the 1/r² of the sphere's curvature, just as charge does, so it should stop the collapse as well. But the average leaves out the dependence on angle, and near the bounce the spin terms are no longer small. So this is a reason to expect the same result, not a derivation. The full calculation has since been done in [ROTATING_INTERIOR.md](ROTATING_INTERIOR.md) and agrees.
 
 The uncharged spinning case matters most for nature, since real black holes spin and are nearly neutral.
 
@@ -199,12 +199,12 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 | Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
 | Torsion | acts too weakly on the mass ([TORSION.md](TORSION.md)) |
 | Quantum energy of empty space | moves the singularity, does not remove it (section 8) |
-| **Clock wall** | **regular and healthy with charge; regular with spin in five dimensions, with waves as in general relativity; an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
+| **Clock wall** | **regular and healthy with charge; regular with spin in five dimensions, with waves as in general relativity; regular with spin in four dimensions for one bounce (computed); an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
 
 **Next steps**, in order of importance:
 
 1. The quantum energy in the bouncing interior: its sign and whether it is steady.
-2. Rotation in four dimensions. Theorem 6 is for homogeneous interiors, which a rotating one in four dimensions is not.
+2. Waves on the rotating interior in four dimensions, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
 3. What fixes the extension beyond the last outside slice.
 4. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 

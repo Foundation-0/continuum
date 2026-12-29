@@ -78,4 +78,10 @@ To take a free task, say so on PR #102. If you have already started on part A or
 
 ## Changes
 
-None.
+**2026-12-29T11:31Z, with the results.** The question, theory, cases, limits and rules are unchanged. The rules left some points open, or the work needed something not foreseen:
+
+- **How the constraint error is measured.** The error is the largest |R₃ + E − σ²| on the slice, divided by the largest |R₃| + E + σ². This was not specified. The second constraint, D_jσ^j_i = 0, was not named in the rules. It is reported separately.
+- **Two formulations were used, the most allowed.** In the first, the points always keep a uniform density. It passed the control but lost accuracy near the end of the bounce. In the second, the points keep a uniform density until phase 0.995 and then move with the slices. They are relabelled once at that moment, so that more of them sit near the poles. All results use the second. It passed the control too.
+- **Settings.** The phase of 0.995, the strength of the relabelling (2.5 for a/M = 0.3, otherwise 1) and the number of modes kept (at most 288) were chosen after trials, by the size of the constraint error. The rejected settings gave the same peaks on 256 points or more. On 192 points one of them gave a false blow-up with a constraint error of 100% (a/M = 0.9, E_c M² = 300).
+- **Grids.** The three resolutions are 256, 320 and 384 points. Early trials with 24 to 192 points were too coarse. A run with 512 points is reported as an extra.
+- **Twist.** At every step a constant twist φ̂ → φ̂ + cz is taken out. This is only a change of coordinates.
