@@ -41,4 +41,8 @@ Deformations that vary along z or have no axis, more than two bounces, quantum e
 
 ## Changes
 
-None.
+**2026-12-29T14:18Z, before any run of the nonlinear code.** Two gaps in the text above, found while deriving the equations.
+
+- **Part D needs a better measure.** In the undisturbed interior the shear itself passes through zero once. At that moment any twist, however small, is all of the shear. So the share is taken of σ² + 2(E² + B²), the whole right side of the constraint, which never vanishes. The limit of ½ and the prediction stay. The share of σ² alone is reported as well.
+- **The growth quoted under "Why"** was not converged. The correct value is 2.4·10⁵, not 1.5·10⁵.
+- **The starting twist** is put into the shear, with the slice still undeformed: μσ^z_φ ∝ sin²θ cosθ. This satisfies the momentum constraint for any amplitude. The other constraint is then solved for a conformal factor.

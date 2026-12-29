@@ -204,12 +204,14 @@ So long twist waves are amplified, by up to 230 in these runs. **They do not fad
 | Q | E_c | ℓ | k | Followed to | Largest gravity amplitude | At the end |
 |---|---|---|---|---|---|---|
 | 0.2 | 300 | 3 | 0.0001 | t = 8 | 230 | 204 |
-| 0.2 | 300 | 3 | 0.0001 | t = 100 | 274 | 3.1 |
+| 0.2 | 300 | 3 | 0.0001 | t = 100 | 275 | about 4 |
 | 0.9 | 30 | 2 | 0 | t = 8 | 161 | 161 |
-| 0.9 | 30 | 2 | 0 | t = 40 | 4.2·10³ | 4.2·10³ |
-| 0.9 | 30 | 2 | 0 | t = 1000 | 1.5·10⁵ | 1.5·10⁵ |
+| 0.9 | 30 | 2 | 0 | t = 40 | 3.5·10³ | 3.5·10³ |
+| 0.9 | 30 | 2 | 0 | t = 1000 | 2.4·10⁵ | 2.4·10⁵ |
 
-A wave of finite length did fade, but only after the third bounce. For k = 0 the growth had not stopped when the run ended, so no single bound covers all wavelengths. A small long disturbance therefore leaves the range where this linear treatment holds. **What the full equations do then is open, also for the charged hole.**
+(Corrected 2026-12-29T14:19Z. The first version of the last two rows had 4.2·10³ and 1.5·10⁵, from steps that were too coarse. The new values agree with separate code for k = 0 to 0.02%.)
+
+A wave of finite length did fade, but only after the third bounce. For k = 0 the growth had not stopped when the run ended. It is then proportional to t, so no single bound covers all wavelengths. A small long disturbance therefore leaves the range where this linear treatment holds. **What the full equations do then is open, also for the charged hole.**
 
 ## 6. Spin
 
