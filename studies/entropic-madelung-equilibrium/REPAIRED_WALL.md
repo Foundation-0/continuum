@@ -108,4 +108,7 @@ These papers were read only through abstracts and search summaries, because arXi
 
 - Regular black holes from pure gravity, D ≥ 5: Bueno, Cano, Hennigar, [2403.04827](https://arxiv.org/abs/2403.04827). A static metric of the form in row 1 may already appear in this line of work.
 - Reduced action and collapse: [2412.02742](https://arxiv.org/abs/2412.02742), [2505.09680](https://arxiv.org/abs/2505.09680). Four-dimensional versions: [2509.19016](https://arxiv.org/abs/2509.19016), [2510.25823](https://arxiv.org/abs/2510.25823).
-- Mass inflation in these theories: [2601.01861](https://arxiv.org/abs/2601.01861), [2604.27980](https://arxiv.org/abs/2604.27980), [2611.04618](https://arxiv.org/abs/2611.04618).
+- **Slower mass growth is already known.** Thin-shell (Ori) models of regular black holes, Hayward's included, give a late-time power law or a logarithm after a transient exponential phase: Bonanno and co-authors, [2010.04226](https://arxiv.org/abs/2010.04226), [2507.03581](https://arxiv.org/abs/2507.03581), and Borissova, [2611.04618](https://arxiv.org/abs/2611.04618), for limiting-curvature black holes. A published comment, [2212.07458](https://arxiv.org/abs/2212.07458), disputes that such black holes are free of mass inflation. The runs here also show the transient exponential phase before the linear one.
+- Null shells in quasi-topological gravity: [2601.01861](https://arxiv.org/abs/2601.01861), and the objection to thin shells, [2604.27980](https://arxiv.org/abs/2604.27980).
+
+**What was not found in the searches of 2026-12-29:** a treatment with continuous crossing flux, a proof of smoothness at the Cauchy horizon, or the criterion based on how fast 1/h′ decays. No novelty is claimed, because the papers above have not been read in full.
