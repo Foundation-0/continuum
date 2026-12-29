@@ -160,7 +160,7 @@ because the bracket is never positive (CHECKED). Hence y does not grow, and then
    The left side is the rate of a quantity that stays negative. Once r ≥ 2|Q| the right side is at least a/6. So ∫a dt from then on is at most 6ar²|s|. For a light ray with momentum p along z, the affine length is at most ∫a dt/|p|, and the same bound holds for the proper time of a moving body.
 6. *The curvature.* Along a light ray in the z direction, G_kk = −(4/3) sin²(wφ) φ̇ p²/a². At each half phase φ̇ ≥ E_c, while a → 0. ∎
 
-Each turn adds one third of the length of the turn before (COMPUTED: 0.334 to 0.337). For Q = 0.9 and E_c = 30 the length converges to about 1.10 M, although infinite time passes for an observer at rest.
+After many turns, each turn adds one third of the length of the turn before (COMPUTED: 0.334 to 0.337). In the limit the factor is exactly 1/3 (HAND, found by Ahrazzle, checked here). Let x be the distance of φ to the nearest whole phase and z = rx/√(3 + r²x²). On the way to a whole phase ln(−ar²s) falls by ∫₀¹dz/(2 − z) = ln 2, and on the way out by ∫₀¹dz/(2 + z) = ln(3/2), together ln 3. The length of a turn is three times the drop of −ar²s, up to terms that vanish as r grows. For Q = 0.9 and E_c = 30 the length converges to about 1.10 M, although infinite time passes for an observer at rest.
 
 **Theorem 9 (PROVED).** Let Q ≠ 0 and μ > 0. Then every light ray and every freely falling body runs on forever in the future. The interior is complete.
 
