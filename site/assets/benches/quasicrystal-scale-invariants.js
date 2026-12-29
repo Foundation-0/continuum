@@ -24,7 +24,7 @@ function step(s) { const p = s.path[s.path.length - 1]; if (s.gone < 0 && doomed
 export default {
   live: true,
   controls: [
-    { id: "E", label: "Energy of the electron", min: -2.5, max: 3, step: 0.01, value: 0.83, act: restart },
+    { id: "E", label: "Energy of the electron", min: -2.2, max: 2.2, step: 0.01, value: 0.83, act: restart },
     { id: "V", label: "Strength of the chain's pattern", min: 0, max: 1.5, step: 0.01, value: 0, act: restart },
     { type: "button", label: "Trapped, V = 0", act: (s) => { s.set("E", 0.83); s.set("V", 0); restart(s); } },
     { type: "button", label: "Escaping, V = 0.4", act: (s) => { s.set("E", 0.7); s.set("V", 0.4); restart(s); } },

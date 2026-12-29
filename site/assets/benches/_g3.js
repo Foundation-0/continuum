@@ -38,7 +38,7 @@ export function power(g, x, y, base, exp, { size = 14, color = g.dim, tail = "",
 
 /* ---------- Pixels ---------- */
 // Detail follows the machine: `time(work)` measures a drawing step and lowers the resolution if it is slow.
-export function pace(top = 1.6, low = 0.8) { let k = Math.min(top, Math.max(1.3, globalThis.devicePixelRatio || 1)), avg = 6, wait = 20; return { get k() { return k; }, time(work) { const t = performance.now(); work(); avg += (performance.now() - t - avg) * 0.1; if (--wait < 0) { if (avg > 11 && k > low) { k = Math.max(low, k * 0.85); wait = 30; } else if (avg < 4.5 && k < top) { k = Math.min(top, k * 1.12); wait = 60; } } } }; }
+export function pace(top = 1.6, low = 1) { let k = Math.min(top, Math.max(1.3, globalThis.devicePixelRatio || 1)), avg = 6, wait = 20; return { get k() { return k; }, time(work) { const t = performance.now(); work(); avg += (performance.now() - t - avg) * 0.1; if (--wait < 0) { if (avg > 11 && k > low) { k = Math.max(low, k * 0.85); wait = 30; } else if (avg < 4.5 && k < top) { k = Math.min(top, k * 1.12); wait = 60; } } } }; }
 const FILM = Float32Array.from({ length: 2048 }, (_, i) => 1 - Math.exp(-(i + 0.5) / 256)); // response of the film to light
 export function sheet() {
   const c = document.createElement("canvas"), x = c.getContext("2d"), S = { c, W: 0, H: 0 };

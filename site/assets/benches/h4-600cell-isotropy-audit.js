@@ -29,7 +29,7 @@ export default {
   drag: turn,
   draw(g, s) {
     const { w, h } = g, key = [s.d, s.e, s.f].join();
-    if (s.key !== key) { s.key = key; s.goal = s.B.dirs.map((n) => bias(n, s.d, [1, s.e, s.f]) - 1); { const all = [...s.goal, ...[...corners, ...edges, ...faces].map((n) => bias(n, s.d, [1, s.e, s.f]) - 1)]; s.lo = Math.min(...all); s.hi = Math.max(...all); } const m = Math.max(-s.lo, s.hi); s.even = m < 1e-9; s.zoom = s.even ? 1 : m < 0.02 ? 40 : m < 0.07 ? 6 : 1.6; s.goal = s.goal.map((x) => (s.even ? 0 : x * s.zoom)); s.now ??= s.goal.slice(); }
+    if (s.key !== key) { s.key = key; s.goal = s.B.dirs.map((n) => bias(n, s.d, [1, s.e, s.f]) - 1); { const all = [...s.goal, ...[...corners, ...edges, ...faces].map((n) => bias(n, s.d, [1, s.e, s.f]) - 1)]; s.lo = Math.min(...all); s.hi = Math.max(...all); } const m = Math.max(-s.lo, s.hi); s.even = m < 1e-9; s.zoom = s.even ? 1 : m < 0.007 ? 40 : m < 0.025 ? 14 : m < 0.07 ? 6 : 1.6; s.goal = s.goal.map((x) => (s.even ? 0 : x * s.zoom)); s.now ??= s.goal.slice(); }
     let gap = 0; const u = still() ? 1 : Math.min(1, g.dt * 6); for (let i = 0; i < s.goal.length; i++) { const q = s.goal[i] - s.now[i]; gap = Math.max(gap, Math.abs(q)); s.now[i] += q * u; }
     if (gap > 1e-4 || s.drawn !== key) { s.drawn = key; s.B.shape((_, i) => 1 + s.now[i], (r) => (r - 1) * 3.2); }
     if (!s.pointer.down && !still()) s.yaw += g.dt * 0.16;
