@@ -46,4 +46,23 @@ The third bounce. Whoever takes it registers it separately. Also open: deformati
 
 ## Changes
 
-None yet.
+### 2026-12-30T02:10Z: another variable for the twist, before the counting runs
+
+**Why.** In the first trial runs J drifted far beyond the 0.1% allowed. It is what remains of large contributions that cancel, because the slices get very large and very uneven.
+
+**What changes.**
+
+- **The twist is carried by the potential of the spin density.** Its equation is a total derivative that vanishes at both ends, so J is a constant of the solver. The check "J constant to 0.1%" therefore says nothing any more.
+- **In its place each case gets one more run in the old variables**, on 560 points, where J is free to drift. I report how far the two agree. This run does not decide which phases count.
+- In trial runs up to 2 − 10⁻⁵ the two versions agree to 2% or better, although J drifts by a factor of up to 10⁴ in the old one. So the drift does not show in the curvature there.
+- All other settings are those of \`CHARGE_AND_SPIN.md\`. I tried seven others in two hard cases, judged by the constraint error, and none removes the problem below.
+
+**What I have now seen.** Trial runs of all nine cases on 200 and 400 points, and of two on 800. So the counting runs confirm rather than test.
+
+- Parts A and B held in all nine cases, as far as each run went.
+- **Part C held for both (0.9, 0.1) cases, so my prediction "false" looks wrong there.** For (0, 0.6) with E_c = 100 the share was still below ½ where the run on 400 points ended.
+- **Part D looks doubtful:** on 400 points only (0.9, 0.1) with E_c = 30 reached phase 2.
+- **Part E looks false for that case**, against my prediction: the size there is about 3·10¹³.
+- The cases with much spin and little or no charge end early. A thin layer near the pole gets too few points after the second bounce, and the constraint error exceeds 10%. I expect them to be unresolved.
+
+The questions, limits and predictions above stay as registered.
