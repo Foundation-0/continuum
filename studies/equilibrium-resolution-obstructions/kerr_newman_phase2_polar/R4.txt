@@ -1,0 +1,4 @@
+mode=[-I -B] rc=0 stderr_bytes=0 stdout_sha256=2df4d4d61fc1c6c0daa77d903b800911589e04622fba0eda65c5468449ab4380
+mode=[-I -O -B] rc=0 stderr_bytes=0 stdout_sha256=2df4d4d61fc1c6c0daa77d903b800911589e04622fba0eda65c5468449ab4380
+mode=[-I -B -W error] rc=0 stderr_bytes=0 stdout_sha256=2df4d4d61fc1c6c0daa77d903b800911589e04622fba0eda65c5468449ab4380
+3/3 identical, exit status 0, nothing on stderr
