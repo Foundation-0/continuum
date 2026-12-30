@@ -296,10 +296,14 @@ class Wave:
         new[:10, :m] = Y[:10, :m]                                    # the last implicit stage is the solution there
         return new, fr
 
+    def near(self, T):
+        """the floor of `slope` for a slice; verify_cascade.py lowers it"""
+        return 1e-4
+
     def advance(self, y, goal, every, keep, cfl=.7, inner=.02):
         """to the slice T = goal(x); keep(y) is called whenever t has grown by `every`"""
         m, A = int(np.ceil((self.x < inner).sum() / 4)) * 4, self.geo(y[13], 2)[0]
-        Ax, Gx, z, last, big, o = self.slope(A), self.slope(goal), 0., y[13].copy(), 1., slice(m, None)
+        Ax, Gx, z, last, big, o = self.slope(A, self.near(A)), self.slope(goal, self.near(A)), 0., y[13].copy(), 1., slice(m, None)
         fr = self.frame(y[13], 0., A, Ax, goal, Gx)
         while z < 1:
             t, W, Lp, Lm, ts, fp, fm = fr

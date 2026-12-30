@@ -67,3 +67,15 @@ I had chosen the cases badly. **For the second test I looked at T on nine other 
 - **G1** and **G2** as before, 90% and 0.05.
 - **G4.** The first value v₀ fixes the whole chain at that place: v₀, 2 − v₀, v₀ − 1, 3 − v₀, v₀ − 2, 4 − v₀ and so on. It holds if at least 90% of all values lie within 0.05 of it.
 - **The test is undecided** if fewer than three cases have three pairs.
+
+## 2026-12-30T22:03Z: outcome of the second test
+
+- **G1 holds.** All 67 pairs in the four cases obey the rule.
+- **G2 holds.** No pair goes from v to −v.
+- **G4 holds.** 86 of 87 values lie on the chain that the first value fixes.
+- **G3 stays untested.**
+- 14 of 101 values did not count, because the grid with twice the spacing does not give them. Some of these break the rule.
+
+Details are in [CASCADE.md](CASCADE.md).
+
+**Correction of wording:** λ is the logarithm of the length along z, not "of a circle round the axis" as I wrote above. The numbers and the predictions are not affected. With the right meaning the pole's v = −1 gives the exponents −⅓, ⅔, ⅔, as it should.

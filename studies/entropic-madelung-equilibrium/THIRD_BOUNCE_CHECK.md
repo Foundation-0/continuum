@@ -148,10 +148,11 @@ My values (COMPUTED, 400 points), Ahrazzle's in brackets.
 
 - **Against the direct run:** the script compares three slices, T1 to T7 and L with it, on few points (about ten minutes). The slices agree to 0.7%, |Ric₃| to 1% and L to 0.6%.
 - **The equations:** the implicit part is tested against differences of the equations themselves, the coefficients of the time stepping against their order conditions, and the rule for counting on invented runs.
-- **Planted errors:** the test is still running. The result will be entered here.
+- **The total charge** must stay the same, which nothing imposes. The script asks for 0.1%.
+- **Planted errors:** 63 errors were planted one at a time, and 60 were caught. The other three make no difference: a spin wrong by 3% at the hand-over (J is far below the parts that add up to it, see section 3), slices 1% closer to phase 2, and twice the correction for equal shear at the pole, which itself is at most 10⁻⁵. In `verify_fourth_bounce.py` all eleven planted errors were caught.
 
 ## 6. Not covered
 
-- Other cases with a strong wall, and anything after phase 2.9 there. The fourth bounce is covered only for three weak walls.
+- Other cases with a strong wall, and anything after phase 2.9 there. The fourth bounce is covered only for three weak walls. For (0.9, 0.1, 30) the same bridge does not get across phase 3. [CASCADE.md](CASCADE.md) shows why.
 - Slices without symmetry round the axis.
 - A proof. These are calculations for single cases.
