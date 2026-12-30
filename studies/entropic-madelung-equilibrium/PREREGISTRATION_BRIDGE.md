@@ -100,3 +100,16 @@ So in Ahrazzle's case (0.5, 0.5, 100) phase 2 is not 10⁻³⁰ away but closer 
 
 - **(0.9, 0.1, 100)** gets through, and T1 to T7 and L hold.
 - **The others** probably stay unresolved. After phase 2 the interior has to shrink again by the same hundreds of powers of e before phase 2.5, while spikes get ever narrower. If so, I report how far phase 2 is and stop there.
+
+### 2026-12-30T13:46Z, before T1 to T7 or L have been seen in (0.9, 0.1, 100)
+
+The runs above did not count: my solver could not take over the slices, and its constraint error at the pole was of order 1. **While finding out why, I looked at slices of (0.9, 0.1, 100) up to phase 2 + 10⁻⁸.** I have seen where phase 2 is (T = 2.015 at the pole, 2.002 at the equator) and the values there. I have not seen anything after the solver takes over.
+
+Causes, and what changes:
+
+- **A cone at the pole.** ν at the pole must follow from the condition that the pole is smooth. It was off by 10⁻³, and that spoils the curvature of a thin tube. Two sources:
+  - *The starting slice* obeys the constraints only to about 10⁻⁵, and the tube amplifies this. **ν is now computed from the constraints on the starting slice.** This is possible only if one condition holds at T = y. I meet it with one factor on dλ/dt, which is 1 − 5·10⁻⁷ here. ν changes by 9·10⁻⁶. After the start the constraints are not imposed.
+  - *Time steps and points* were too coarse. The points near the pole now follow the solution, too, and the steps are shorter. The cone is now below 10⁻⁶.
+- **Tolerances** of the two runs: 10⁻⁷ and 10⁻⁸ instead of 10⁻⁶ and 10⁻⁷.
+- **Points of my solver.** Lengths on the slice at phase 2 differ by e⁴⁸ between pole and equator. The smoothing width of its points is therefore smaller (0.014 on slices in the bridge, 0.02 after it, instead of 0.035), and slices in the bridge get 800 and 1120 points. After it there are 400 and 560, as registered.
+- **The limits do not change.**
