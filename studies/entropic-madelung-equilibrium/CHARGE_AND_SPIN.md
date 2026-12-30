@@ -148,7 +148,7 @@ From searches on 2026-12-29 and 30, read through abstracts and summaries only:
 
 ```bash
 python3 -I -B verify_charge_and_spin.py         # sympy and numpy; four of the nine cases on coarse grids, about 1 min on 4 cores
-python3 -I -B verify_charge_and_spin.py full    # the registered runs; about half an hour
+python3 -I -B verify_charge_and_spin.py full    # the registered runs; about 10 min
 ```
 
 To test the script, 29 errors were planted one at a time: in the start, the equations, the limits, the formula of section 3 and the checks themselves. 28 were caught at first. A 5% error in the twist part of |Ric₃| got through. The script now also compares |Ric₃| and the magnetic part with their exact values on a slice of constant r in Kerr–Newman, where they agree to 10⁻¹², and catches that error too.

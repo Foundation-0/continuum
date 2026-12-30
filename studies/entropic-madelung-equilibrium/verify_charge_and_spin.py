@@ -1,7 +1,7 @@
 """Checks for CHARGE_AND_SPIN.md: the clock-wall interior that starts on the K = 0 slice of Kerr-Newman, full equations, two bounces.
 
 Equations and solver are those of verify_quiet_stretch.py.  With spin the fields w = om', h = A_phi', S and p have the other mirror symmetry.
-Without arguments: four of the nine cases on coarse grids, one to two minutes.  With "full": the registered runs, about half an hour.
+Without arguments: four of the nine cases on coarse grids, one to two minutes.  With "full": the registered runs, about ten minutes.
 """
 import os
 import sys
