@@ -40,3 +40,30 @@ The rule does not contain charge, spin or the strength of the wall. So it should
 - **G3.** In the cases without charge the share of pairs that obey the rule is as large as in those with charge, within 10 percentage points.
 
 **A case with fewer than three pairs says nothing** and is reported as such. If fewer than two cases have three pairs, the test is undecided.
+
+## 2026-12-30T21:45Z: the first test is undecided, and a second one
+
+**Outcome of the first test: undecided.** No test case gave a single pair.
+
+- **The three cases before phase 2** start with T of about 0.2 near the pole. Only single values counted there: 3.009 and 4.042 with charge, 4.241 and −0.598 without.
+- **The two cases before phase 3** start in the middle of the reversals. In (0.2, 0.9, 1) T already runs from 0.03 at the pole to 10⁻⁵, with velocities up to 17. My code got stuck on that slice and on the one of (0, 0.9, 1).
+
+I had chosen the cases badly. **For the second test I looked at T on nine other starting slices, and at nothing about velocities.** T at x = 0.03 and at the equator, 3 − 10⁻³, 400 points:
+
+| Case | T at x = 0.03 | T at the equator | Used |
+|---|---|---|---|
+| (0.9, 0.1, 10) | 2·10⁻⁴ | 7·10⁻⁸ | yes |
+| (0.9, 0.05, 30) | 10⁻⁷ | 8·10⁻¹¹ | yes |
+| (0.8, 0.1, 30) | 2·10⁻⁶ | 7·10⁻¹¹ | yes |
+| (0.95, 0.1, 30) | 7·10⁻¹⁰ | 6·10⁻¹³ | yes |
+| (0.9, 0.1, 3) | 0.03 | 0.009 | no, T too large |
+| (0, 0.3, 3), (0, 0.1, 10), (0, 0.5, 1) | 0.5 to 1 | 0.6 to 1.2 | no, T too large |
+| (0, 0.3, 10) | 0.03 | 10⁻³ | no, constraint error 100% |
+
+**So G3 cannot be tested here:** none of my cases without charge starts with a tiny T. That is a difference between charge and spin in itself, and it was not predicted.
+
+**Second test:** the four cases marked "yes". Places as before. New: **a value counts only if a second run with twice the spacing gives it, too, to 0.02.** This separates the rule from the limits of my grids. A run ends after 40 minutes at the latest.
+
+- **G1** and **G2** as before, 90% and 0.05.
+- **G4.** The first value v₀ fixes the whole chain at that place: v₀, 2 − v₀, v₀ − 1, 3 − v₀, v₀ − 2, 4 − v₀ and so on. It holds if at least 90% of all values lie within 0.05 of it.
+- **The test is undecided** if fewer than three cases have three pairs.
