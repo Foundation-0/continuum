@@ -135,7 +135,7 @@ The last column is the strict test, since it looks at the small correction alone
 - **Why it is large.** Nearly all of C comes from c₂ there, and c₂ from the shape of the slices next to the ring of the Kerr black hole. So the cause is general relativity, not the wall.
 - **I have not checked their derivation step by step,** only its numbers. They give no bound on the error either.
 
-**Where it fails.** Close to the largest possible spin c₁ is negative and the law does not apply. Without charge this happens above a = 0.996217 (found by Ahrazzle, checked here). They find that the bounce is then slightly smaller than the inner horizon.
+**Where it fails.** Close to the largest possible spin c₁ is negative and the law does not apply. Without charge this happens above a = 0.996217 (found by Ahrazzle, checked here). They find that the bounce is then slightly smaller than the inner horizon, by a fixed amount for large E_c. My solver gives the same for a = 0.999: ln(A_min/A₋) = −1.4679·10⁻⁴ at E_c = 10⁶ (theirs −1.4680·10⁻⁴), with the limit −1.50899·10⁻⁴ from the slices of general relativity (COMPUTED, not part of the script).
 
 With little charge and little spin c₁ is large. The formula needs E_c well above c₁. Ahrazzle points out a natural mark: without spin, no slice can get down to the inner horizon unless E_c ≥ 4c₁. For (0, 0.3) with E_c = 30 it is off by a factor of two. Without charge and spin there is no inner horizon and no formula, which fits the singularity of Theorem 3 in CLOCK_WALL.md.
 

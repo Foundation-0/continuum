@@ -1,0 +1,50 @@
+# An independent check of the third bounce: registration
+
+**Registered:** 2026-12-30T05:56Z, before any of my runs of the full equations has gone past phase 2. After this commit only dated entries are added at the end. Results go to `THIRD_BOUNCE_CHECK.md` and `verify_third_bounce.py`, whatever they are.
+
+## What this is
+
+Ahrazzle registered seven predictions, T1 to T7, for the third bounce at phase 2.5 ([`THIRD_BOUNCE_PREREGISTRATION.md`](https://github.com/Foundation-0/continuum/blob/4fd5a2e3/studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/THIRD_BOUNCE_PREREGISTRATION.md) in #106, commit `4fd5a2e3`) and asked for an independent check. This is that check. **Statements, limits and cases are theirs, unchanged.** Only the code is mine, which shares nothing with theirs.
+
+Cases (Q, a, E_c): (0.9, 0.1, 30), (0.5, 0.5, 100), (0.2, 0.9, 100).
+
+## How my code measures their quantities
+
+The slice is dl² + η(dφ + ω dz)² + α²dz², with shear σ_n along z and σ_p round the axis.
+
+- **Rates at K = 0** (T2): −σ_n − σ_p along the slice, σ_p round the axis, σ_n along z, each divided by √E_c, at the first grid point next to the pole.
+- **Growth of lengths from phase 2.4 to 2.6** (T3, T7): the rates are integrated along the normals of the slices. My points move, so the integrals are carried along as extra fields.
+- **T7:** the share of the cross-section is taken on the slice at phase 2.5. The rates at 2.5 are carried to 2.6 in the same way.
+- **T1, T5, T6:** largest and smallest values over the slice, at every third step and at the phases listed below.
+- **Phases recorded:** 2 + 10⁻ᵏ for k = 20 to 1, then 2.2, 2.4, 2.5, 2.6, 2.8 and 2.9.
+
+## Rules
+
+- **Grids:** 400, 560 and 800 points for (0.9, 0.1, 30). For the other two 800 and 1120 points, more if they stop early and time allows.
+- **A case counts** as Ahrazzle defines it: two grids agree to 5% on every number used, and both constraint errors are below 5% from phase 2.4 to 2.6. I read the second condition as the largest error on a slice divided by the largest sum of the sizes of the terms on that slice. The ratio point by point is reported as well.
+- **The two finest grids decide.** The third is reported.
+- A run that stops earlier is unresolved. It is neither a pass nor a failure.
+- Errors are planted in the script one at a time, and it must catch them.
+
+## What I have already seen
+
+- My runs of (0.9, 0.1, 30) up to phase 2 on 400, 560 and 800 points. They agree to 0.02% on the two finest.
+- My runs of the other two up to 2 − 10⁻¹³ and 2 − 10⁻¹⁰. They broke off there, and (0.2, 0.9, 100) had already lost accuracy at 2 − 10⁻⁴.
+- Two bounces of all nine cases, in my code and in Ahrazzle's.
+- Linear waves through a third bounce (`CLOCK_WALL.md` section 5). No full solution past phase 2.
+
+## My predictions
+
+| | (0.9, 0.1, 30) | The other two |
+|---|---|---|
+| **T1** to **T7** | all pass | unresolved with my code, because it will not get past phase 2 |
+
+The reason for the first column: by phase 2.4 the volume has shrunk enough for the pole to settle, as it did before the second bounce. I am least sure of T5 and T6, like Ahrazzle.
+
+## Not covered
+
+A cause for a failure, if there is one. Cases other than these three.
+
+## Changes
+
+None.

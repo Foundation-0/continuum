@@ -16,12 +16,14 @@
 | **D.** At least three cases reach phase 2 | true | **False.** Only (0.9, 0.1, 30) does (COMPUTED). **My prediction was wrong** |
 | **E.** The interior stays tame for its size | true for (0.9, 0.1), false for some other case | **False** for (0.9, 0.1, 30), where the number is 3.6·10¹³ instead of below 100 (COMPUTED). **My prediction was wrong** |
 
-Cases are written (Q, a, E_c).
+Cases are written (Q, a, E_c). The table keeps the outcome by the rule I registered.
+
+**Added later on 2026-12-30: an independent solver by Ahrazzle settles most of what was open here** ([#106](https://github.com/Foundation-0/continuum/pull/106), `kerr_newman_phase2_polar`, commit `184ea79`). It follows all nine cases to 2 − 10⁻⁴ or further, and where both codes work they agree (section 4). Up to 2 − 10⁻⁴ no case is undecided any more: A and B hold in all nine. By the end of their runs the twist has exceeded ½ in all nine as well, so my prediction for part C was wrong for both (0.9, 0.1) cases and right for the other seven.
 
 **What this does not show.**
 
 - For (0, 0.6, 100) the parts A and B say nothing new, because its runs already differ at phase 1.99.
-- With much spin and little or no charge the end of the stretch stays open. The code loses accuracy there (section 4). That is a limit of the code. It is no sign of a singularity, and no proof against one.
+- With much spin and little or no charge the very end of the stretch stays open. My code loses accuracy there (section 5), and Ahrazzle's runs stop at 2 − 10⁻⁴ to 2 − 10⁻⁵·⁵. That is a limit of the code. It is no sign of a singularity, and no proof against one.
 - It is a calculation for nine cases, not a proof. The third bounce is open.
 
 ## 1. Method
@@ -79,9 +81,28 @@ This section was not registered. I looked at it after seeing the results.
 
 **That interior gets very old and very large.** At phase 2, 4·10¹⁵ units of proper time have passed at the equator and 4·10⁵ at the poles. The cross-section is 4π · 3·10¹⁸.
 
-**For the user's test** (spin and charge should tell the same story): in this stretch they do, as far as the runs go. The shear decays, a twist wave takes over, and what differs is how strong it is. For the cases dominated by spin this rests on weak evidence.
+**For the user's test** (spin and charge should tell the same story): in this stretch they do, as far as the runs go. The shear decays, a twist wave takes over, and what differs is how strong it is. In my runs this rests on weak evidence for the cases dominated by spin. Ahrazzle's solver supports it there up to 2 − 10⁻⁴.
 
-## 4. Checks
+## 4. An independent solver
+
+Ahrazzle's code works with waves instead of differences, a different set of fields, other points and other time steps. It shares nothing with mine. I compared its stored results with my finest runs at every phase that both have, 2 − 10⁻ᵏ with k = 1 to 7 (COMPUTED, not part of the script).
+
+| Quantity | Agreement |
+|---|---|
+| Cross-section | 10⁻⁵ or better in five cases, 1% or better in all |
+| σ², \|Ric₃\|, light, twist share | 0.7% or better, with the exceptions below and where the twist share is under 10⁻⁵ (1.4%) |
+| \|Ric₃\| at phase 1.9 in the two cases that do not count | 0.003474 and 0.01198, as on my 800 and 1120 points |
+
+**Two places where my numbers are wrong.**
+
+- **(0, 0.6, 100) at 2 − 10⁻³:** my |Ric₃| and twist share are 38% too low. My constraint error is 20% there and theirs 10⁻⁵. The registered rule had already excluded this phase.
+- **(0.2, 0.9, 100) at 2 − 10⁻⁴:** the largest light energy is 1.87·10⁻⁶, not 1.70·10⁻⁶. It sits in a spike too thin for my grids. **All my grids agreed with each other and missed it**, so agreement between grids was no proof here. The value is 1.6·10⁵ times below the earlier maximum, so A and B are not affected.
+
+**How the twist takes over.** Ahrazzle finds that its share grows like d^(−10/3) after the second bounce, with d = 2 − phase, because the pole settles to the exponents (2/3, 2/3, −1/3). I get the same power by hand, and my runs show it: between d = 0.05 and 0.01 the slope is 3.35 for (0.9, 0.1, 30).
+
+**How the size grows.** Ahrazzle explains the large number in part E: the middle of the slice is stretched in one direction like 1/d while its curvature stays tiny. This growth does end. In (0.9, 0.1, 30), which my code follows to phase 2, the cross-section levels off at d ≈ 10⁻¹⁷.
+
+## 5. Checks
 
 - **An outside check.** Once the wall is off, the largest value C of a certain wave in α√η must not change. The code does not use this. On the finest grid C stays the same to 2·10⁻⁴ in every case, as far as it counts.
 - **The old variables**, where J is free to drift, agree with the new ones to 5% until 2 − 10⁻⁸ or later in eight cases, and until 2 − 10⁻¹¹ or later in six of them. For (0, 0.6, 100) they agree only until 1.99.
@@ -89,7 +110,7 @@ This section was not registered. I looked at it after seeing the results.
 - **Charge** stays constant to 0.02% as far as the cases count. Later it drifts, in (0.2, 0.9, 100) by more than its own size.
 - **Planted errors.** 32 errors were planted in the script one at a time: in the new variable, the start, the registered rule, the checks and the shared solver. 31 were caught at first. A shift of the phase by 0.1% got through. The script now also checks σ² = E at phase 1.9 where light and space curvature are tiny, and catches that error too.
 
-## 5. Not covered
+## 6. Not covered
 
 The third bounce, deformations that vary along z or have no axis, radiation and quantum effects.
 
