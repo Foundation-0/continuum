@@ -747,7 +747,8 @@ def show(job, r):
     print("%s: %d points before the bridge, %d on slices in it, %d after it; tolerance %.0e" % ((job[:3],) + job[3:7]))
     T = info["seen"][0.]
     print("    wave map: median error of the null constraints %.0e, largest nu %.1f; factor on the starting slice %.1e" % (info["median"], info["nu"], info["factor"]))
-    print("    phase 2 at T = %.5f (pole), %.5f (equator); %d slices, Newton to %.0e; largest cone %.0e; hand-over at 2 + %.0e" % (T[0], T[1], info["slices"], info["newton"], max(abs(v[2]) for v in info["seen"].values()), info["end"]))
+    print("    phase 2 at T = %.5f (pole), %.5f (equator); %d slices, Newton to %.0e; largest cone %.0e; hand-over at 2 + %.0e; charge conserved to %.0e before it and %.0e after it" % (T[0], T[1], info["slices"], info["newton"], max(abs(v[2]) for v in info["seen"].values()), info["end"],
+        max(v["dQ"] for d, v in rows.items() if d < info["end"]), max(v["dQ"] for d, v in rows.items() if d >= info["end"])))
     print("    there: sigma^2 %.4g, |Ric3| %.4g, light %.4g, magnetic %.4g, twist share %.4g, cross-section/4pi %.5g; Ric3 at the pole %.3f, %.3f" % (*rows[0.]["here"], rows[0.]["area"] / 4 / np.pi, *rows[0.]["pole"]))
 
 
@@ -866,6 +867,7 @@ def fast():
     report(x)
     need(x[0] and all(x[2].values()), "T1 to T7 and L")
     need(info["median"] < 1e-6 and info["bridge"] < .02, "the constraints, which nothing imposes")
+    need(max(v["dQ"] for v in rows.values()) < 1e-3, "the charge, which nothing imposes either")
     need(max(abs(v[2]) for v in info["seen"].values()) < 1e-5 and max(abs(v[3]) for v in info["seen"].values()) < 1e-4, "a smooth pole: no cone, and equal shear across the axis")
     need(abs(info["factor"]) < 1e-5 and abs(np.array(info["seen"][0.][:2]) / [2.15629, 2.14379] - 1).max() < 1e-4, "the place of phase 2 as in the registered runs")
     off = {k: (abs(x[1][k] - v) / abs(np.array(v))).max() for k, v in dict(RECORD, L=[.6403]).items()}

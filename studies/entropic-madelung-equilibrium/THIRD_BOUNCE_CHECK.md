@@ -6,7 +6,7 @@
 
 **(0.9, 0.1, 30) goes through a third bounce, and all seven predictions hold.** Two ways through phase 2 give this: directly, and over a bridge that uses other coordinates (section 3).
 
-**(0.9, 0.1, 100) gets through as well, with all seven inside the limits in both runs. By the registered rule it still does not count.** The two runs differ in one number, the largest light. It is of order 10⁻⁹ in units of E_c, where the limit is 1.
+**(0.9, 0.1, 100) gets through as well, with all seven inside the limits in both runs. By the registered rule it still does not count.** The two runs differ in one number, the largest light. It is of order 10⁻⁹ in units of E_c, where the limit is 1. The coarser run probably has it wrong: it also loses 20% of the charge at that point (section 3).
 
 **The fourth bounce of three milder cases agrees with Ahrazzle's numbers** to 0.2% or better (section 4).
 
@@ -71,7 +71,13 @@ Case (0.9, 0.1, 30). Largest values within 0.1 of each bounce, divided by E_c, a
 | Largest light/E_c | 1.468·10⁻⁷ in both | **3.0·10⁻⁹ and 6.6·10⁻¹⁰** |
 | All other numbers agree to | 0.07% | 0.004% |
 | Largest constraint error in the bridge | 0.1% | 1% |
+| Largest error of the total charge before the hand-over | 10⁻⁵ and 6·10⁻⁷ | 6% and 0.4% |
+| The same from the hand-over on | 10⁻⁵ and 9·10⁻⁷ | **20%** and 0.1% |
 | **Counts** (the runs agree to 5%, errors below 5%) | **yes** | **no, because of the light** |
+
+**The charge shows where the light goes wrong.** Nothing in the bridge imposes the charge. I looked at it only after the runs. In the coarser run of (0.9, 0.1, 100) it is off by 20% once the solver takes over, in the finer one by 0.1%. So 6.6·10⁻¹⁰ is probably the right value for the light. That would need another run to confirm.
+
+**The spin cannot be checked this way.** Near phase 2 the twist at different places adds up to millions of times J (E_c = 30), or hundreds of millions (E_c = 100), and almost cancels. In trial runs the total then misses J by about 3 J (E_c = 30) or 10⁴ to 8·10⁴ J (E_c = 100). Relative to the parts that is 10⁻⁶ and 10⁻⁴. The solver has J built in after the hand-over.
 
 L is Ahrazzle's law for the curvature after phase 2: |Ric₃| falls like cos^(4/3)(π(phase − 2)/2). The table's number is its ratio between phase 2.5 and 2.1.
 
