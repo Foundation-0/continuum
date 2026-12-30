@@ -183,3 +183,27 @@ So (0.9, 0.1, 100) still does not count, and "the error comes from each move of 
 - **Hand-over at phase 2 + 10⁻⁹** in both cases, smoothing width 0.035, no correction at the pole after it.
 - **Limits unchanged:** the two runs agree to 5%, constraint errors below 5%, T1 to T7 as registered, L within 2% of 0.6404.
 - **If they disagree or L fails,** the case does not count, and I do not change the settings again. It is then reported as unresolved.
+
+### 2026-12-30T19:39Z, outcome of the blind test and of the counting runs
+
+**Blind test: all three predictions hold.** 800 points after the hand-over:
+
+| Slices | from 2 + 10⁻⁹: \|Ric₃\| at 2.5, L | from 2 + 10⁻¹⁰: L | from 2 + 10⁻⁸: L |
+|---|---|---|---|
+| predicted | 3.085·10⁻⁷ and 0.6404, each within 1% (B1) | with tolerance 10⁻⁹ closer than 7.1 and 1.07 (B2) | fails (B3) |
+| tolerance 10⁻⁹, 800 points | 3.084·10⁻⁷, 0.6405 | **0.6413** | 3.0 |
+| tolerance 10⁻⁷, points closer by 1.6 | 3.093·10⁻⁷, 0.6424 | 2.1 | 11.4 |
+
+**Counting runs, with exactly the settings above:**
+
+| | (0.9, 0.1, 30) | (0.9, 0.1, 100) |
+|---|---|---|
+| T1 to T7, both runs | all pass | all pass |
+| L, both runs (0.6404) | 0.6411 and 0.6406, pass | 0.6405 and 0.6405, pass |
+| Largest \|Ric₃\|/E_c, part of T5 | 4.064·10⁻⁷ and 4.051·10⁻⁷ | 4.8938·10⁻⁹ and 4.8944·10⁻⁹ |
+| Largest light/E_c, part of T5 | 1.4677·10⁻⁷ and 1.4678·10⁻⁷ | **3.0·10⁻⁹ and 6.6·10⁻¹⁰** |
+| All other numbers agree to | 0.07% | 0.004% |
+| Largest constraint error in the bridge; from 2.4 to 2.6 | 0.1%; 4·10⁻⁶ | 1%; 4·10⁻⁶ |
+| **Counts** | **yes** | **no** |
+
+**(0.9, 0.1, 100) does not count.** The two runs must agree to 5% on every number used, and the largest light differs by a factor of 4.6. Both values are nine powers of ten below the limit of T5. In the coarser run the light rises after phase 2.2, while in the finer one it falls by a factor of 0.41 from 2.1 to 2.5, just as in (0.9, 0.1, 30). So I take the coarser run to be wrong there. That is an explanation, not a pass: I had written that I would not change the settings again, and I do not.
