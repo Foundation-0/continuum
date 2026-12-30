@@ -29,7 +29,7 @@ Every wall so far tried to make the **inner** horizon safe, and every one failed
 2. **A black hole with no charge and no spin still ends in a singularity** (Theorem 3).
 3. **Steady negative energy destroys it** in finite time. Quantum theory gives such energy at an ordinary inner horizon. In a two-dimensional model it does not do so in the bouncing interior, but the full four-dimensional case is open (section 8).
 4. **Endless bouncing without radiation is incomplete** (Theorem 8). For the spinning interior in five dimensions the computation shows the same. In four dimensions with rotation it has not been studied.
-5. **Rotation inside is computed, not proved, in four dimensions**, for one bounce, without waves, and with exact symmetry round the axis. That symmetry conserves the spin. Without it the spin may leak away as in five dimensions, which has not been tested. In five, only one family of waves was followed through the bounce.
+5. **Rotation inside is computed, not proved, in four dimensions**, for two bounces, with and without charge ([CHARGE_AND_SPIN.md](CHARGE_AND_SPIN.md)), without waves, and with exact symmetry round the axis. That symmetry conserves the spin. Without it the spin may leak away as in five dimensions, which has not been tested. In five, only one family of waves was followed through the bounce.
 6. The clock picks out a preferred time inside the black hole. It is a field with negative energy and cannot be ordinary matter ([MATTER_CLOCK.md](MATTER_CLOCK.md)).
 
 ## 1. Health allows only one horizon
@@ -312,14 +312,14 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 | Spread-out Dirac matter | is lost in the collapse ([DIRAC.md](DIRAC.md)) |
 | Torsion | acts too weakly on the mass ([TORSION.md](TORSION.md)) |
 | Quantum energy of empty space | moves the singularity, does not remove it (section 8) |
-| **Clock wall** | **bounded curvature on every slice and healthy with charge, but complete only with steady radiation or if the clock stops; but the longest waves keep growing; the same bound with spin in five dimensions only for two exactly equal axes; regular with spin in four dimensions for one bounce (computed); an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
+| **Clock wall** | **bounded curvature on every slice and healthy with charge, but complete only with steady radiation or if the clock stops; but the longest waves keep growing; the same bound with spin in five dimensions only for two exactly equal axes; regular with spin in four dimensions for two bounces, with and without charge (computed); an extension, not a prediction; fails without charge and spin, or with steady negative energy** |
 
 **Next steps**, in order of importance:
 
-1. A proof that the curvature of a deformed charged interior stays bounded, or a case where it does not. Nine cases survive two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)). In the quiet stretch after the second the curvature does not run away either, as far as they can be followed ([QUIET_STRETCH.md](QUIET_STRETCH.md)). The third bounce is open.
+1. A proof that the curvature of a deformed charged interior stays bounded, or a case where it does not. Nine deformed cases survive two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)), and so do nine with charge, spin or both ([CHARGE_AND_SPIN.md](CHARGE_AND_SPIN.md)). In the quiet stretch after the second the curvature does not run away either, as far as they can be followed ([QUIET_STRETCH.md](QUIET_STRETCH.md)). The third bounce is open.
 2. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
 3. The back-reaction of the quanta that the bounce creates. How many there are is known for a scalar field ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)); what they do to the interior is not.
-4. Waves on the rotating interior in four dimensions, also without symmetry round the axis, and what happens there after the first bounce. Theorem 6 is for homogeneous interiors, which this one is not.
+4. Waves on the rotating interior in four dimensions, also without symmetry round the axis. Theorem 6 is for homogeneous interiors, which this one is not.
 5. Waves that vary along z in a nonlinear way, such as a real fading tail of radiation.
 
 **What would refute it:** a negative kinetic eigenvalue for allowed (r, s, Q, κ, L) with E ≥ 0; a solution of section 3 with Q ≠ 0, μ ≥ 0 and r below r_min, or of section 6 with J ≠ 0 below its floor; an error in the second-order action that passes both symmetry tests; or a homogeneous interior where the wave action differs from that of general relativity at the same state.

@@ -63,8 +63,8 @@ class Grid:
             p = pad(f, left, right)
             return sum(D1[4 + k] * (p[B + k:B + k + n] - p[B - k:B - k + n]) for k in (4, 3, 2, 1)) / h
 
-        def ends(f, right):                                         # integrals over xi from the equator and up to the pole
-            p = pad(f, 1, right)
+        def ends(f, right, left=1):                                 # integrals over xi from the equator and up to the pole
+            p = pad(f, left, right)
             whole, first = (h * sum(c[k] * p[B - 4 + k:B - 4 + k + n] for k in range(9)) for c in (CELL, HALF))
             total = np.cumsum(whole)
             return total - whole + first, np.append(np.cumsum(whole[:0:-1])[::-1], 0) + whole - first
@@ -121,13 +121,18 @@ class Grid:
 
 class Interior:
     """Notation of verify_deformed_charge.py; w = om', h = A_phi'."""
-    NAMES = "la X sn sp mu Pz w h S G p".split()                    # the first eight are even in c, the others odd
-    EVEN = 8
+    NAMES = "la X sn sp mu Pz w h S G p".split()
+    least = 0.
+    MIRROR = 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1                     # even or odd in c.  With total spin w, h, S, p change places
 
     def __init__(self, n, Q, Ec, eps, share=(.15, .15, .3, .4), width=.035, pace=.05, most=.6, tip=2.):
         g = self.g = Grid(n)
         self.Q, self.Ec, self.rate, self.eps, self.share, self.width, self.pace = Q, Ec, np.sqrt(2 / (3 * Ec)), eps, share, width, pace
         self.most, self.tip = most, tip
+        self.start()
+
+    def start(self):
+        g, Q, eps, n = self.g, self.Q, self.eps, self.g.n
         r = (3 + np.sqrt(9 - 8 * Q * Q)) / 4
         a2, s0, rho = 2 / r - 1 - Q * Q / r**2, np.sqrt((2 / r**2 - 2 * Q * Q / r**4) / 6), Q * Q / r**4
         c = np.sqrt(eps / (1 - eps) * 6 * s0**2 / (a2 / (r * r) * 9 / 2))
@@ -141,6 +146,13 @@ class Interior:
         self.y = np.array([.5 * np.log(a2) + 2 * np.log(psi), 2 * np.log(r) + 4 * np.log(psi), 2 * s0 * psi**-6, -s0 * psi**-6,
                            np.sqrt(a2) * r * r * psi**6, Q + o, o, o, 3 * c * g.x * psi**-6, o, o])
         self.phi, self.T, self.i, self.v = -2 * np.pi / self.rate, np.zeros(2), 0, np.zeros(n)
+
+    def Dw(self, f):
+        """d/dc of a field with the symmetry of w and h, and (Ds) of S and p."""
+        return (self.g.De if self.MIRROR[6] > 0 else self.g.Do) @ f
+
+    def Ds(self, f):
+        return (self.g.De if self.MIRROR[8] > 0 else self.g.Do) @ f
 
     def E(self, p):
         return self.Ec * np.sin(self.rate * p)**2
@@ -177,12 +189,12 @@ class Interior:
             -K * N * sp + Do @ (F * a2 * deta) / (2 * mu) - cen + 2 * N * tw + t + 2 * N * (bp - ep) + b * (De @ sp),
             N * K * mu + Do @ (b * mu),
             Do @ (F * eta * G + b * Pz),
-            Do @ (wd + b * w),
-            Do @ (F * eta * pp + b * h),
-            -K * N * S + (g.raw(J1**3 * H, 1, -1) - g.x * g.q * H) / (2 * mu * g.q) + 2 * N * eX * (G * h - Pz * pp) / mu**2
-            + b * (Do @ S - 2 * g.x / g.q * S),
+            self.Ds(wd + b * w),
+            self.Ds(F * eta * pp + b * h),
+            -K * N * S + (g.raw(J1**3 * H, self.MIRROR[6], -1) - g.x * g.q * H) / (2 * mu * g.q) + 2 * N * eX * (G * h - Pz * pp) / mu**2
+            + b * (self.Ds(S) - 2 * g.x / g.q * S),
             De @ (F * a2 * Pz + b * G) + F * eta * pp * w - wd * h,
-            De @ (F * a2 * h + b * pp) - F * eta * w * G + wd * Pz]), N, s2 + rho, dt
+            self.Dw(F * a2 * h + b * pp) - F * eta * w * G + wd * Pz]), N, s2 + rho, dt
 
     def step(self, stop, cfl):
         g, p, y = self.g, self.phi, self.y
@@ -195,7 +207,7 @@ class Interior:
         k4, n4 = self.rhs(y + h * k3, p + h)[:2]
         y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
         for i, f in enumerate(y):                                   # removes the shortest waves, and changes smooth fields by O(h^10)
-            f = pad(f, 1 if i < self.EVEN else -1, 1)
+            f = pad(f, self.MIRROR[i], 1)
             y[i] += sum(FILTER[k] * f[k + B - 5:k + B - 5 + g.n] for k in range(11))
         if self.tip:                                                # the pole is a smooth point: no cone, and equal shear across the axis
             bump = np.exp(-((np.arange(g.n)[::-1] + .5) / self.tip)**2)
@@ -209,10 +221,11 @@ class Interior:
         bend of the radius (the tips), to the length 1/sqrt(sigma^2 + 2 light) and to the changes of the fields.
         l = distance between neighbours per unit of xi: it relaxes to want = c (1 - width^2 (1/l)'' l), so that |l'/l| < 1/width (Dorfi and Drury)."""
         g, (la, X, sn, sp, mu, Pz, w, hh, S, G, pp) = self.g, self.y
+        e = e + self.least * e.max()                                # without light it can vanish somewhere
         r, bend = np.sqrt(e), np.exp(la + X) * (g.q * (g.De @ X) - 2 * g.x) / (2 * mu)
-        fields = la, np.log1p(g.q * np.exp(X) * e) / 2, .5 * np.log(e), sn / r, sp / r, np.log(N), np.exp(la + X) * g.q * w / mu / r
+        fields = la, np.log1p(g.q * np.exp(X) * e) / 2, .5 * np.log(e), sn / r, sp / r, np.log(N)
         tube = bend**2 * (1 - bend**2)**2 / (g.q * np.exp(X))        # (dln(radius)/dl)^2 in a thin tube, and nothing at the tip
-        parts = (g.Do @ bend)**2, e * mu**2 / dt, sum((g.De @ v)**2 for v in fields) + tube * mu**2 / dt    # squares: no kinks
+        parts = (g.Do @ bend)**2, e * mu**2 / dt, sum((g.De @ v)**2 for v in fields) + self.Dw(np.exp(la + X) * g.q * w / mu / r)**2 + tube * mu**2 / dt    # squares: no kinks
         parts = [np.ones(g.n)] + [g.q * p for p in parts]
         want = np.sqrt(sum(f**2 * p / max(np.sqrt(p).mean(), 1.)**2 for f, p in zip(self.share, parts)))    # below 1: nothing to follow
         l = mu / np.sqrt(dt) * g.J1
@@ -235,11 +248,11 @@ class Interior:
         ddt, cen = a2 * (deta + 2 * eta * dla), eta**2 * w**2 / (2 * mu**2)
         R = -(Do @ ddt - ddt * (De @ mu) / mu - a2 * dla * deta) / mu**2 - cen
         rn, rp = Do @ (-2 * dt * dla / mu) / (2 * mu) - cen, Do @ (-a2 * deta / mu) / (2 * mu) + cen
-        rt = De @ (-eta**2 * w / mu) / (2 * mu) * np.sqrt(a2 / eta)
+        rt = self.Dw(-eta**2 * w / mu) / (2 * mu) * np.sqrt(a2 / eta)
         ric = np.sqrt(rn**2 + rp**2 + 2 * rt**2 + (R - rn - rp)**2)
         gi, sx, root = np.sqrt(dt) / mu, -sn - sp, np.sqrt(a2 / eta)
         mom = gi * (De @ sx + (sx - sn) * dla + .5 * (sx - sp) * deta / eta - g.q * S * w - 2 * (Pz * G + pp * h) / mu)
-        slope = gi * (De @ sn), gi * (De @ sp), np.exp(la + X / 2) / mu * (g.q * (Do @ (S * np.exp(la - X / 2))) - g.x * S * np.exp(la - X / 2))
+        slope = gi * (De @ sn), gi * (De @ sp), np.exp(la + X / 2) / mu * (g.q * self.Ds(S * np.exp(la - X / 2)) - g.x * S * np.exp(la - X / 2))
         mag = magnetic((sn, sp, g.q * S * root), slope, (gi * dla, gi * deta / (2 * eta)), gi * w / (2 * root))
         # C: with the wall off, W = alpha sqrt(eta) obeys the flat wave equation, so W = C sin(T) sin(y) and its partner is
         # V = C cos(T) cos(y).  C, the largest value of W + V or W - V, must not change
@@ -251,7 +264,7 @@ class Interior:
                     area=4 * np.pi * (g.at[0] @ (g.J @ (mu * np.exp(-la)) + g.Jp @ (mu * np.exp(-la)))), C=C,
                     ham=abs(R + E - s2 - 2 * rho).max() / (abs(R) + E + s2 + 2 * rho).max(), mom=abs(mom).max() / (s2 + 2 * rho).max()**1.5,
                     ham_here=(abs(R + E - s2 - 2 * rho) / (s2 + 2 * rho)).max(), T=self.T[0], Tp=self.T[1], stretch=np.exp(la.max() - la.min()),
-                    flux=abs((g.at[0] @ (g.J @ Pz + g.Jp @ Pz)) / self.Q - 1))
+                    flux=abs(g.at[0] @ (g.J @ Pz + g.Jp @ Pz) - self.Q))
 
 
 NAMES = "s2 ric rho mag share".split()

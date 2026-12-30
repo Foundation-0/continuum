@@ -8,7 +8,7 @@ An uncharged spinning black hole is the case closest to nature. With the clock w
 
 | Registered part | Outcome |
 |---|---|
-| **A. Smallest size set by spin** | **Partial.** A positive lower limit is PROVED, but it is weaker than the form I predicted. The predicted form fits every numerical test and is not proved |
+| **A. Smallest size set by spin** | **Partial.** A positive lower limit is PROVED, but it is weaker than the form I predicted. The predicted form fits every numerical test. I did not prove it; Ahrazzle since has ([#106](https://github.com/Foundation-0/continuum/pull/106)) |
 | **B. Evolution through one bounce** | **Pass.** All nine cases are regular (COMPUTED) |
 
 **What this does not show:**
@@ -68,7 +68,7 @@ Here 2p = ln(I K_τ). Use x ln(x/y) ≥ x − y with x = K_τ and y = 4K(1 − K
 
 **Step 6.** So 4J² ≤ e^{2c} (X − F) e^{F−1} with X = 2 + E_c e^c. The largest value over F is at F = X − 1, which gives 4J² ≤ e^{2c} exp(E_c e^c). Insert e^c = A/4π. ∎
 
-**The predicted sharper form is not proved.** It reads 8π|J| ≤ A √((1 + E_cA/8π)(1 + E_cA/24π)). Step 4 uses a simple test function. Searching for the best one, and then for the worst shape, gives (COMPUTED):
+**The sharper form is proved by Ahrazzle** ([#106](https://github.com/Foundation-0/continuum/pull/106), report, section 1.2, 2026-12-29), with charge included. I have checked the proof ([CHARGE_AND_SPIN.md](CHARGE_AND_SPIN.md), section 4). This section was written before and shows what the numbers said. The form reads 8π|J| ≤ A √((1 + E_cA/8π)(1 + E_cA/24π)). Step 4 uses a simple test function. Searching for the best one, and then for the worst shape, gives (COMPUTED):
 
 | E_cA/8π | Largest 8πJ/A found | Predicted form | Proven limit |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Here 2p = ln(I K_τ). Use x ln(x/y) ≥ x − y with x = K_τ and y = 4K(1 − K
 | 3 | 2.828419 | 2.828427 | 20.09 |
 | 10 | 6.903961 | 6.904105 | 22 026 |
 
-So the prediction is very likely the exact answer. What is missing is a proof that no other shape does better.
+So the prediction looked like the exact answer. The missing step, that no other shape does better, is what Ahrazzle's proof supplies.
 
 **Test on random slices (COMPUTED).** 1200 random slices were built that obey both constraints to 10⁻⁵, half of them close to the extreme profile. None breaks either form. The closest reaches 0.966 of the proven limit and 0.971 of the sharper one.
 
@@ -119,7 +119,7 @@ At phase 1 the slices have their largest volume and begin to contract again.
 
 - **a = 0.3, E_c = 30** was followed to phase 1.9. The second bounce is regular and milder: the largest σ² is 1.47E_c and the area never drops below 103. Two grids agree to 0.5% (COMPUTED).
 - **a = 0.3, E_c = 300:** the shear at the poles peaks at 22.8 shortly after phase 1 and then falls. Two grids agree to 1% (scratch run).
-- **In the other cases** the constraint fails at some point in the second contraction, in the worst one right after phase 1. The structure near the poles becomes too fine for these grids. Nothing can be said about them.
+- **In the other cases** the constraint fails at some point in the second contraction, in the worst one right after phase 1. The structure near the poles becomes too fine for these grids. Nothing can be said about them here. A later method follows a = 0.6 with E_c = 30 and 100 to phase 1.9; both stay regular ([CHARGE_AND_SPIN.md](CHARGE_AND_SPIN.md)).
 
 ## 5. What it means for the study
 
@@ -127,7 +127,7 @@ At phase 1 the slices have their largest volume and begin to contract again.
 - **The same statement holds for spin as for charge.** Charge sets a smallest radius of about |Q| when E_cQ² is small. Spin sets a smallest area of 8π|J| when E_c|J| is small. Both come from the same constraint. This is the test proposed for the theory: that it treats charge and spin alike, for particles and black holes. It is a statement about the interior of black holes. Nothing here derives a particle.
 - **Theorem 6 of CLOCK_WALL.md** (waves as in general relativity) is for homogeneous interiors. This one is not homogeneous, so its waves are not covered.
 
-**Next steps:** the quantum energy in the bouncing interior; waves on this rotating background; the second contraction, with grids that follow the poles; a proof of the sharper form.
+**Next steps:** the quantum energy in the bouncing interior; waves on this rotating background; a proof that the curvature stays bounded. *Done since:* the second contraction, also with charge, up to phase 1.9 ([CHARGE_AND_SPIN.md](CHARGE_AND_SPIN.md)), and the proof of the sharper form (section 2).
 
 **What would refute it:** a slice that obeys the constraints and lies below the proven limit; an error in steps 1 to 6; or a computation with independent code in which one of the nine cases becomes singular before phase 1.
 
