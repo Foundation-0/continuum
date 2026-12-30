@@ -3,6 +3,7 @@
 The statements and the numbers THIRD and FOURTH are Ahrazzle's (bounce-4 report in #106); the solver is that of verify_third_bounce.py.
 At the third bounce the points stand still from phase 2.001 on.  Towards the fourth they move until phase 3.001 and then stand still, and the
 solver leaves out its correction at the pole.  280 and 400 points, about three minutes on four cores.
+With "rows": Ahrazzle's prediction rows 1, 2 and 4 for the wall 0.31 (fourth-bounce replication in #106), 448 and 608 points, a few minutes.
 """
 import os
 import pickle
@@ -74,8 +75,32 @@ def off(a, b):
     return (abs(a - b) / np.where(b == 0, 1., abs(b))).max()
 
 
+ROWS = dict(C031=(.2, .9, .31), D031=(0., .9, .31))
+
+
+def rows():
+    """rows 1 (F4 of C031), 2 (F5 of D031) and 4 (T7 of C031), with the conditions set for them.  The spin is built into the solver, so its
+    error is not measured"""
+    CONTROLS.update(ROWS)
+    FOURTH.update(dict.fromkeys(ROWS))
+    grids = 448, 608
+    with Pool(4) as pool:
+        r = pool.map(on, [(name, n) for name in ROWS for n in grids], chunksize=1)
+    c, d = [fourth(ROWS["C031"], q[1]) for q in r[:2]], [fourth(ROWS["D031"], q[1]) for q in r[2:]]
+    share = [numbers(ROWS["C031"], q[0])["T7"][0] for q in r[:2]]
+    bad = max(v["bad"][:2].max() for q in r for run in q for v in run.values())
+    charge = max(max(v["dQ"] for v in run.values()) for q in r for run in q)
+    print("both constraint errors at most %.1e, charge error at most %.1e" % (bad, charge))
+    for name, x, low, high in (("1: F4 of C031", [v[5] for v in c], .015, .06), ("2: F5 of D031", [v[6] for v in d], .08, .4), ("4: T7 of C031", share, .08, .5)):
+        print("row %s: %.6f on %d points, %.6f on %d; band %g to %g" % (name, x[0], grids[0], x[1], grids[1], low, high))
+        need(all(low <= v <= high for v in x) and off(x[:1], x[1:]) < .05 and bad < .05 and charge < .005, "row " + name)
+
+
 def main():
     began = time.time()
+    if "rows" in sys.argv:
+        rows()
+        return print("PASS (%.0f s)" % (time.time() - began))
     jobs = [(name, n) for name in CONTROLS for n in GRIDS]
     with Pool(4) as pool:
         runs = dict(zip(jobs, pool.map(on, jobs[::-1], chunksize=1)[::-1]))

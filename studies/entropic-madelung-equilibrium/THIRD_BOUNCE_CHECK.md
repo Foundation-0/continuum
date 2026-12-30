@@ -136,6 +136,18 @@ My values (COMPUTED, 400 points), Ahrazzle's in brackets.
 
 **So weak walls with high spin break the predictions at the third bounce, but at the fourth the pole follows the closed solution again.** Its twist share is still 3% there.
 
+**Ahrazzle's five prediction rows** ([replication package in #106](https://github.com/Foundation-0/continuum/tree/9a87dc4/studies/equilibrium-resolution-obstructions/kerr_newman_fourth_bounce_replication)). Four pass here too, one stays open. I knew Ahrazzle's values when I ran them.
+
+| Row | Case | Number | Band | My two runs | Ahrazzle's | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | (0.2, 0.9, 0.31) | F4 | 0.015 to 0.060 | 0.03970, 0.03970 | 0.03971, 0.03971 | **pass** |
+| 2 | (0, 0.9, 0.31) | F5 | 0.080 to 0.400 | 0.19366, 0.19368 | 0.19367, 0.19367 | **pass** |
+| 3 | (0.9, 0.1, 100) | L | 0.6276 to 0.6532 | 0.6405, 0.6405 | – | **unresolved:** one run has the charge wrong (section 3) |
+| 4 | (0.2, 0.9, 0.31) | T7, share | 0.08 to 0.50 | 0.1755, 0.1769 | 0.1769, 0.1765 | **pass** |
+| 5 | (0.9, 0.1, 30) | \|Ric₃\| at 2.6 over 2.4 | 0.630 to 0.678 | 0.6531, 0.6534 | 0.6532, 0.6532 | **pass** |
+
+Rows 1, 2 and 4 come from `verify_fourth_bounce.py rows` (448 and 608 points), row 5 from the direct runs on 560 and 800 points. Ahrazzle also asks for a spin error below 0.005. My solver has the spin built in, so I cannot measure that error independently.
+
 ## 5. Checks
 
 - **Growth of lengths** is added up along the normals of the slices. At the pole and at the equator it agrees with the metric itself to 10⁻¹⁰.
