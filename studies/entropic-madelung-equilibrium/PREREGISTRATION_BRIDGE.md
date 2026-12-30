@@ -113,3 +113,18 @@ Causes, and what changes:
 - **Tolerances** of the two runs: 10⁻⁷ and 10⁻⁸ instead of 10⁻⁶ and 10⁻⁷.
 - **Points of my solver.** Lengths on the slice at phase 2 differ by e⁴⁸ between pole and equator. The smoothing width of its points is therefore smaller (0.014 on slices in the bridge, 0.02 after it, instead of 0.035), and slices in the bridge get 800 and 1120 points. After it there are 400 and 560, as registered.
 - **The limits do not change.**
+
+### 2026-12-30T14:35Z, after the first two complete runs of (0.9, 0.1, 100)
+
+**Both runs get through phase 2 and reach phase 2.9, but the case does not count.** The largest |Ric₃| differs between them by 28%; the limit is 5%.
+
+| (0.9, 0.1, 100) | 800 and 400 points | 1120 and 560 points |
+|---|---|---|
+| T1 to T7 | all inside the limits | all inside the limits |
+| Largest \|Ric₃\|/E_c, part of T5 | 1.27·10⁻⁸ | 1.77·10⁻⁸ |
+| **L** (0.6404) | **1.03, fails** | **0.89, fails** |
+| Largest constraint error in the bridge; from 2.4 to 2.6 | 2%; 6·10⁻⁶ | 1%; 4·10⁻⁶ |
+
+**The cause was found in the known case.** With 400 points after the hand-over, |Ric₃| at phase 2.1 is 1.28·10⁻⁵ in (0.9, 0.1, 30). With 800 points it is 1.20·10⁻⁵, the value of the direct run. Smaller time steps make it worse, so the error comes from each move of the points. It is about 7·10⁻⁷, as large as |Ric₃| itself in (0.9, 0.1, 100).
+
+**What changes:** the solver gets **1120 and 1600 points after the hand-over** instead of 400 and 560, in both cases. Everything else and all limits stay. This choice was made knowing that L failed.
