@@ -64,3 +64,39 @@ I expect one or two cases to need more points.
 Interiors without symmetry round the axis. Phases after 2.9. A proof.
 
 ## Changes
+
+### 2026-12-30T11:41Z, before any case other than (0.9, 0.1, 30) has been taken past phase 2
+
+**All eight cases failed with the method above.** The first runs, on 560, 800 and 400 points, broke off between T = 0.09 and T = 0.69, long before phase 2. No number of theirs has been looked at beyond that. There were two causes:
+
+1. **The flux tube at the pole gets narrower exponentially in T,** by a factor of about 10 for every 0.23 in (0.5, 0.5, 100). Fixed points lose it.
+2. **Fine waves** form near the equator while T is still small, and 800 points do not resolve them.
+
+**What changes:**
+
+- **Time steps.** Points with x < 0.02 are now advanced implicitly (ARK4(3)6L[2]SA of Kennedy and Carpenter), the rest explicitly with the same scheme. The equations are the same.
+- **Points.** Near the pole they are spaced evenly in ln x, down to 10⁻⁴ of the width of the tube. Elsewhere their spacing follows the solution. A run is now set by a tolerance and not by a number of points.
+- **Slices of constant K** are found on their own points, at most 0.0006 apart.
+- **The two runs that must agree to 5%:** solver before and after the bridge with 800 and 400 points, tolerance 10⁻⁶; and with 1120 and 560 points, tolerance 10⁻⁷.
+- **The start stays at 2 − 10⁻⁴.** From 2 − 10⁻³ the error of leaving out the wall, (πd)² = 10⁻⁵, is amplified at the pole to 10⁻³ in ν and spoils |Ric₃| there. This was seen in (0.9, 0.1, 30). The run from another starting phase will therefore start later, not earlier.
+
+An error of mine was found and corrected on the way, in the new implicit part only: ν had been accurate to first order in the time step. The corrected version gives fourth order. In (0.9, 0.1, 30) it reproduces phase 2 as in the table above.
+
+**What I have seen of the other cases by now.** The new code gives the solution in T and y. It has not been cut into slices of constant K. It shows how far away phase 2 is, because K there is of the order of e^(−ν), with ν the logarithm of the length scale:
+
+| | Reached T | Largest ν |
+|---|---|---|
+| (0.9, 0.1, 30), for comparison | 3.14 | 37 |
+| **(0.9, 0.1, 100)** | 2.6 | **65** |
+| (0.2, 0.9, 30) | 1.57 | 267 |
+| (0.5, 0.5, 30) | 1.41 | 498 |
+| (0, 0.6, 30) | 0.91 | 491, still growing |
+| (0.5, 0.5, 100) | 1.16 | about 620, still growing |
+| (0.2, 0.9, 100), (0.5, 0.5, 300), (0, 0.6, 100) | below 0.02 | not known yet |
+
+So in Ahrazzle's case (0.5, 0.5, 100) phase 2 is not 10⁻³⁰ away but closer to 10⁻²⁷⁰.
+
+**What I now expect:**
+
+- **(0.9, 0.1, 100)** gets through, and T1 to T7 and L hold.
+- **The others** probably stay unresolved. After phase 2 the interior has to shrink again by the same hundreds of powers of e before phase 2.5, while spikes get ever narrower. If so, I report how far phase 2 is and stop there.
