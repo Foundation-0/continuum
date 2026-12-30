@@ -128,3 +128,25 @@ Causes, and what changes:
 **The cause was found in the known case.** With 400 points after the hand-over, |Ric₃| at phase 2.1 is 1.28·10⁻⁵ in (0.9, 0.1, 30). With 800 points it is 1.20·10⁻⁵, the value of the direct run. Smaller time steps make it worse, so the error comes from each move of the points. It is about 7·10⁻⁷, as large as |Ric₃| itself in (0.9, 0.1, 100).
 
 **What changes:** the solver gets **1120 and 1600 points after the hand-over** instead of 400 and 560, in both cases. Everything else and all limits stay. This choice was made knowing that L failed.
+
+### 2026-12-30T17:45Z, after the second pair of runs: my explanation above was wrong
+
+**More points did not help.** With 1120 and 1600 points after the hand-over:
+
+| | (0.9, 0.1, 30) | (0.9, 0.1, 100) |
+|---|---|---|
+| T1 to T7 | all inside the limits, in both runs | all inside the limits, in both runs |
+| Largest \|Ric₃\|/E_c, part of T5 | 4.06·10⁻⁷ and 4.16·10⁻⁷ | 2.51·10⁻⁸ and 2.02·10⁻⁸ (20% apart) |
+| **L** (0.6404, limit 2%) | 0.642 and **0.622, fails in the finer run** | **0.818 and 0.785, fails** |
+
+So (0.9, 0.1, 100) still does not count, and "the error comes from each move of the points" does not explain it.
+
+**What I have found since, in trial runs:**
+
+1. **An error in the bridge, mine.** To keep Newton's method away from round-off, I held each slice flat for x < 10⁻⁶ (t = constant there). At a smooth pole the rates along the slice and round the axis fulfil sₙ + 2s_φ = 0. With the flat piece they miss this by up to 0.3% in (0.9, 0.1, 30), and by **up to 80% in (0.9, 0.1, 100)**. My solver then repairs the pole at its innermost points and leaves a bump in the rates there. The slices are now stored as their value at the pole plus the rest, which keeps the digits, and the flat piece is gone. The miss is below 2·10⁻⁶ up to phase 2 + 10⁻¹⁰.
+2. **The solver took over too early, with too fine a spacing.** The smoothing width of 0.02 that I had chosen makes the points follow noise at the pole. With the solver's own default (0.035) and a hand-over at phase 2 + 10⁻⁸, thirteen variants of (0.9, 0.1, 30) with 400 to 1120 points give L between 0.636 and 0.642. The bridge now counts T from π in its last part, because π − T gets as small as 10⁻⁹ there.
+3. **In (0.9, 0.1, 100) this is not enough yet.** Up to phase 2.01 all variants agree on |Ric₃| to 0.2%. After that, gradients of λ, of the twist and of the magnetic potential *along* the slice grow. They ought to be almost zero by then. What grows is therefore the error of the slice at the hand-over, and it is still too large by about a factor of 10. L comes out anywhere between 0.67 and 25.
+
+**The numbers of the earlier bridge runs in this file were computed with the error in point 1.** Phase 2 itself and T1 to T7 barely change. |Ric₃| and L after the hand-over do.
+
+**Next:** trial runs of (0.9, 0.1, 100) with a more accurate wave map (tolerances 10⁻⁸ and 10⁻⁹, or closer points). Before any run that is meant to count, its settings are entered here. The limits do not change. If the slices cannot be made accurate enough, (0.9, 0.1, 100) stays in the table as "gets across, T1 to T7 inside the limits, |Ric₃| and L not resolved".
