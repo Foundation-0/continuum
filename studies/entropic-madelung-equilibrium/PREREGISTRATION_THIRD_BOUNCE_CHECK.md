@@ -47,4 +47,10 @@ A cause for a failure, if there is one. Cases other than these three.
 
 ## Changes
 
-None.
+**2026-12-30T06:08Z, before the runs on 560, 800 and 1120 points.** One rule was unclear, and I noticed it after a first run.
+
+- **What I have seen:** one run of (0.9, 0.1, 30) through the third bounce, on 400 points. All seven numbers lie inside the limits. It decides nothing, because a case needs two grids.
+- **What was unclear:** what the error of the momentum constraint is divided by. "The sum of the sizes of the terms" can mean its own terms, or those of the energy constraint |R₃| + E + σ² + 2(E² + B²).
+- **Why it matters:** near the third bounce the slice is almost uniform, so every term of the momentum constraint is close to zero. In that run the error is about 10⁻⁵ and σ² is 30. Divided by its own terms, which are as small as the error, it comes out near 100%.
+- **What I use:** the terms of the energy constraint, for both. Ahrazzle's code does the same (`interior_solver.py`, commit `184ea79`), and it was published before my registration.
+- **What I report:** both. By the stricter reading the case would not count.
