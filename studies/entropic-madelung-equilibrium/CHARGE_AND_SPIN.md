@@ -68,7 +68,7 @@ Finest grid (COMPUTED). "Up to 1" is the first bounce, "after 1" runs to phase 1
 
 ## 3. The size of the bounce
 
-**Statement (DERIVED to leading order, not registered).** For large E_c the smallest cross-section is
+**Statement (DERIVED to leading order, not registered; the next order is below).** For large E_c the smallest cross-section is
 
 A_min ≈ A₋ · exp( (2/3) √(c₁/E_c) ),
 
@@ -113,9 +113,31 @@ The last column is the strict test, since it looks at the small correction alone
   At second order the terms in 1/E_c alone integrate to a logarithm, (2c₁/3 − Q²/(6r₋⁴)) · ln(φ²)/(3E_c), and φ² ≈ 3√(c₁E_c) at the turning point.
   The logarithm comes from the whole way in, not from the turning point alone. That is why a local balance misses it. I have C(Q) only as a number: 0.40, −0.18 and −1.15 for Q = 0.5, 0.9 and 0.99.
 - **Test (COMPUTED).** Solving the ordinary equations gives the slope of κ to better than 1% for these three charges. κ itself is 1.64, 0.30 and −3.90 at E_c = 10⁷c₁. The full equations with a = 0.001 agree with the ordinary ones to 10⁻⁵.
-- **With spin the next order is much larger.** κ is 19 for (0, 0.6) at E_c = 10⁷ and still growing. This is not a grid error: 400 points give the same. Ahrazzle had left open which of the two it is. The likely reason is the strong curvature near the ring of the Kerr black hole, but I have not derived it.
+- **With spin the next order is much larger.** κ is 19 for (0, 0.6) at E_c = 10⁷. This is not a grid error: 400 points give the same.
 
-**Where it fails.** With little charge and little spin c₁ is large. The formula needs E_c well above c₁. Ahrazzle points out a natural mark: without spin, no slice can get down to the inner horizon unless E_c ≥ 4c₁. For (0, 0.3) with E_c = 30 it is off by a factor of two. Without charge and spin there is no inner horizon and no formula, which fits the singularity of Theorem 3 in CLOCK_WALL.md.
+**The next order with spin (DERIVED by Ahrazzle, checked here).** Ahrazzle then derived κ for charge and spin together ([#106](https://github.com/Foundation-0/continuum/pull/106), `kerr_newman_kappa_spin`, commit `0dcd449`):
+
+κ = C + S · ln(E_c/c₁), S = h/(12 d c₁), C = −1/8 + c₂/(6c₁²) + h(1 + ln 3c₁)/(6 d c₁) + I₀/(3 d c₁).
+
+- **What goes in** are properties of the slices of constant K = −φ in general relativity: ln(area/A₋) = c₁/φ² + c₂/φ⁴, volume/4π = d/φ + h/φ³, and I₀, the finite part of ∫φ²·volume dφ/4π. Their README has closed forms for all but I₀.
+- **Check of these numbers (COMPUTED, `verify_bounce_size.py`).** I solved for the slices with my own code and measured all five numbers on them, without the closed forms. S and C agree with theirs to 10⁻⁴ or better in five cases.
+- **Check against the full equations.** At E_c = 10⁴c₁ my solver and theirs give the same κ to 0.001:
+
+  | Q | a | S | C | κ at E_c = 10⁴c₁, full equations: mine | Ahrazzle | Formula |
+  |---|---|---|---|---|---|---|
+  | 0.5 | 0.3 | 0.0692 | 0.110 | 0.7245 | 0.7245 | 0.747 |
+  | 0.5 | 0.6 | 0.0292 | 0.646 | 0.7210 | 0.7217 | 0.915 |
+  | 0 | 0.3 | −0.0041 | 34.07 | 10.106 | 10.106 | 34.0 |
+  | 0 | 0.6 | −0.0442 | 22.46 | 9.085 | 9.085 | 22.1 |
+  | 0 | 0.9 | −0.2673 | 19.85 | 7.288 | 7.288 | 17.4 |
+
+  Without charge the formula is still far off there. In Ahrazzle's runs the gap for (0, 0.6) closes to 21.2 against 21.6 at E_c = 10⁸c₁.
+- **Why it is large.** Nearly all of C comes from c₂ there, and c₂ from the shape of the slices next to the ring of the Kerr black hole. So the cause is general relativity, not the wall.
+- **I have not checked their derivation step by step,** only its numbers. They give no bound on the error either.
+
+**Where it fails.** Close to the largest possible spin c₁ is negative and the law does not apply. Without charge this happens above a = 0.996217 (found by Ahrazzle, checked here). They find that the bounce is then slightly smaller than the inner horizon.
+
+With little charge and little spin c₁ is large. The formula needs E_c well above c₁. Ahrazzle points out a natural mark: without spin, no slice can get down to the inner horizon unless E_c ≥ 4c₁. For (0, 0.3) with E_c = 30 it is off by a factor of two. Without charge and spin there is no inner horizon and no formula, which fits the singularity of Theorem 3 in CLOCK_WALL.md.
 
 **What it says.** To leading order, two black holes with the same inner horizon and the same c₁ bounce at the same size, whether charge or spin is responsible. For particles, with Q² + a² > M², there is no inner horizon and this formula says nothing. Section 4 still applies to them if they have an interior of this kind, which has not been shown.
 
@@ -148,7 +170,7 @@ The limit is a guarantee that holds on every slice. The formula says where these
 - **The test proposed for the theory is passed inside black holes:** it says the same about charge, about spin and about both. This holds for the limit (proved), the bounce size (derived and tested) and two bounces of the full equations (computed).
 - **Two independent calculations meet.** Ahrazzle's first-order equations and this code share no code and agree to eight digits.
 
-**Next steps:** the stretch from phase 1.9 to 2 with total spin; the third bounce; a proof that the curvature stays bounded; the next order of the formula in section 3 with spin, and an error bound for it.
+**Next steps:** the stretch from phase 1.9 to 2 with total spin; the third bounce; a proof that the curvature stays bounded; an error bound for the formula in section 3.
 
 **What would refute it:** a slice that obeys the constraints and breaks the limit; an independent calculation in which one of the nine cases becomes singular before phase 1.9; or a bounce size that stays away from the formula as E_c grows.
 
@@ -163,8 +185,9 @@ From searches on 2026-12-29 and 30, read through abstracts and summaries only:
 ## Reproduction
 
 ```bash
-python3 -I -B verify_charge_and_spin.py         # sympy and numpy; four of the nine cases on coarse grids, about 1 min on 4 cores
+python3 -I -B verify_charge_and_spin.py         # sympy and numpy; four of the nine cases on coarse grids, about 2 min on 4 cores
 python3 -I -B verify_charge_and_spin.py full    # the registered runs; about 10 min
+python3 -I -B verify_bounce_size.py              # the next order with spin, section 3; half a minute
 ```
 
-To test the script, 33 errors were planted one at a time: in the start, the equations, the limits, the formula of section 3 and the checks themselves. 32 were caught at first. A 5% error in the twist part of |Ric₃| got through. The script now also compares |Ric₃| and the magnetic part with their exact values on a slice of constant r in Kerr–Newman, where they agree to 10⁻¹², and catches that error too.
+To test `verify_charge_and_spin.py`, 33 errors were planted one at a time: in the start, the equations, the limits, the formula of section 3 and the checks themselves. 32 were caught at first. A 5% error in the twist part of |Ric₃| got through. The script now also compares |Ric₃| and the magnetic part with their exact values on a slice of constant r in Kerr–Newman, where they agree to 10⁻¹², and catches that error too. In `verify_bounce_size.py` 11 more were planted, and all were caught.
