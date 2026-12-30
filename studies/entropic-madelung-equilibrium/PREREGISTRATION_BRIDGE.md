@@ -150,3 +150,36 @@ So (0.9, 0.1, 100) still does not count, and "the error comes from each move of 
 **The numbers of the earlier bridge runs in this file were computed with the error in point 1.** Phase 2 itself and T1 to T7 barely change. |Ric₃| and L after the hand-over do.
 
 **Next:** trial runs of (0.9, 0.1, 100) with a more accurate wave map (tolerances 10⁻⁸ and 10⁻⁹, or closer points). Before any run that is meant to count, its settings are entered here. The limits do not change. If the slices cannot be made accurate enough, (0.9, 0.1, 100) stays in the table as "gets across, T1 to T7 inside the limits, |Ric₃| and L not resolved".
+
+### 2026-12-30T18:23Z, settings of the counting runs, and a blind test first
+
+**Correction to the entry above:** the miss of the pole condition is below 2·10⁻⁶ up to phase 2 + 10⁻¹¹, not 10⁻¹⁰. At 10⁻¹⁰ it is 4·10⁻⁶, at 10⁻⁹ 10⁻⁵. Of the thirteen variants of (0.9, 0.1, 30), ten take over at 10⁻⁸ and three at 10⁻¹⁰.
+
+**What I have seen in trial runs of (0.9, 0.1, 100).** The solver now takes over with its **points at rest** and **without its correction at the pole**. Both put short waves into the innermost points. L (expected 0.6404) for 400 to 1120 points after the hand-over:
+
+| Slices | hand-over at 2 + 10⁻¹⁰ | at 2 + 10⁻⁹ | at 2 + 10⁻⁸ |
+|---|---|---|---|
+| tolerance 10⁻⁷, 800 points | 7.11 | **0.6409 to 0.6411** | 1.6 to 12 |
+| tolerance 10⁻⁸, 1120 points | 1.073 to 1.076 | **0.6405** | 1.4 to 3.7 |
+
+- At 10⁻⁹ the largest |Ric₃| at phase 2.5 is 3.083 to 3.087·10⁻⁷ in all seven variants.
+- An earlier hand-over leaves too much to my solver. In a later one the slices themselves lose digits, because π − T gets too small. Both errors shrink by factors of about 3 to 8 when the tolerance goes down by 10.
+- **I chose 10⁻⁹ after seeing this table.** So these runs do not count.
+
+**Blind test.** Two more sets of slices exist that I have not evaluated: tolerance 10⁻⁹ with 800 points, and tolerance 10⁻⁷ with points closer by a factor of 1.6. If the explanation is right, then, with 800 points after the hand-over:
+
+- **B1.** From 2 + 10⁻⁹ both sets give |Ric₃| = 3.085·10⁻⁷ within 1% at phase 2.5, and L = 0.6404 within 1%.
+- **B2.** From 2 + 10⁻¹⁰ the set with tolerance 10⁻⁹ is closer to these values than both rows of the table.
+- **B3.** From 2 + 10⁻⁸ I expect no improvement from the tolerance, because round-off limits it. L then fails.
+
+**Counting runs,** started only after this entry is public, both cases:
+
+| | run 1 | run 2 |
+|---|---|---|
+| Points before the bridge, and for slices in it | 800 | 1120 |
+| Tolerance of the wave map | 10⁻⁸ | 10⁻⁹ |
+| Points after the hand-over, at rest | 800 | 1120 |
+
+- **Hand-over at phase 2 + 10⁻⁹** in both cases, smoothing width 0.035, no correction at the pole after it.
+- **Limits unchanged:** the two runs agree to 5%, constraint errors below 5%, T1 to T7 as registered, L within 2% of 0.6404.
+- **If they disagree or L fails,** the case does not count, and I do not change the settings again. It is then reported as unresolved.
