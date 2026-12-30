@@ -69,3 +69,10 @@ A cause for a failure, if there is one. Cases other than these three.
 - **(0.9, 0.1, 30):** the same grids, with the points held still from phase 2.001 on and nothing else changed. If it counts, it is reported as a second attempt, with the first one beside it.
 - **(0.5, 0.5, 100):** 1600 and 2240 points, also held still from phase 2.001 on, as "more if they stop early" allows.
 - **(0.2, 0.9, 100):** no further runs. More points gained too little there, and the charge drifts by its own size before phase 2.
+
+**2026-12-30T09:21Z, after Ahrazzle's diagnosis** (#106, commit `f60f0f2`).
+
+- **The cause of the 15%** is confirmed and now exact: my code moves its points by a fixed amount per step, whatever the size of the step.
+- **What the momentum error is divided by:** Ahrazzle confirms the terms of the energy constraint.
+- **(0.5, 0.5, 100) on 1600 and 2240 points: stopped, unresolved.** When I stopped them they had got to 2 − 10⁻¹⁵ and 2 − 10⁻¹¹ without losing accuracy. But phase 2 is tens of decades further away, so they could not have arrived.
+- **What comes next** has its own registration: [PREREGISTRATION_BRIDGE.md](PREREGISTRATION_BRIDGE.md).

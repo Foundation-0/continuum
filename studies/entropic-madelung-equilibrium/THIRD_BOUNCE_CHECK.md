@@ -16,7 +16,7 @@
 | **T6** | Smallest cross-section from 2 to 2.9 exceeds the one at 1.9 | larger | 2.2·10¹² against 4.5·10⁴ |
 | **T7** | The closed solution holds away from the pole | within 0.02 on 95% of the cross-section | on 100%, largest difference 8·10⁻⁶ |
 
-**The other two cases are unresolved.** (0.5, 0.5, 100) stops shortly before phase 2 on 800 and 1120 points. Runs on 1600 and 2240 points are under way. (0.2, 0.9, 100) stops at 2 − 10⁻¹¹ at best, and I do not expect my code to get it through.
+**The other two cases are unresolved.** (0.5, 0.5, 100) stops shortly before phase 2 on 800 and 1120 points. (0.2, 0.9, 100) stops at 2 − 10⁻¹¹ at best. [Ahrazzle found out why](https://github.com/Foundation-0/continuum/pull/106): on these slices phase 2 is tens of decades further away than any run can get. A way across is registered in [PREREGISTRATION_BRIDGE.md](PREREGISTRATION_BRIDGE.md).
 
 **What this does not show.** It is one case, with much charge and little spin. It says nothing yet about whether spin and charge behave alike at the third bounce.
 
@@ -46,8 +46,8 @@ Case (0.9, 0.1, 30). Largest values within 0.1 of each bounce, divided by E_c, a
 | Largest constraint error, 2.4 to 2.6 | 2·10⁻⁶ | 4·10⁻⁶ |
 | Counts | **no** | yes |
 
-- **What went wrong:** my code moves its points at every step, and each move adds a small error. After phase 2.1 it is larger than |Ric₃| itself. Smaller time steps mean more moves and made it much worse. The cause was found on 400 points, and the change was announced before the second attempt.
-- **A reading of the rule matters.** Both constraint errors are divided by the terms of the energy constraint, as in Ahrazzle's code. All terms of the momentum constraint are close to zero near the third bounce. **Divided by its own terms, the momentum error is near 100%, and the case would not count.** I noticed this after the first run on 400 points and wrote it down before the runs that count.
+- **What went wrong:** my code moves its points at every step, and each move adds a small error. After phase 2.1 it is larger than |Ric₃| itself. The cause was found on 400 points, and the change was announced before the second attempt. **Ahrazzle traced it to one line:** the points move by a fixed amount per step, whatever the size of the step, so smaller steps made it worse. With the points held still they get the same T1 to T7, from a port of my code in higher precision ([#106](https://github.com/Foundation-0/continuum/pull/106), commit `f60f0f2`). That confirms the arithmetic and the grid, not the equations.
+- **A reading of the rule matters.** Both constraint errors are divided by the terms of the energy constraint, as in Ahrazzle's code. All terms of the momentum constraint are close to zero near the third bounce. **Divided by its own terms, the momentum error is near 100%, and the case would not count.** I noticed this after the first run on 400 points and wrote it down before the runs that count. Ahrazzle has since confirmed this reading.
 
 ## 3. Checks
 
