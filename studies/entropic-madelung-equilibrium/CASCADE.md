@@ -97,7 +97,7 @@ At x = 0.03 and 0.1 the first four values and their times are the same as with l
 
 ## 6. Checks and limits
 
-- `verify_cascade.py` repeats (0.9, 0.1, 10) in a few minutes, and all four cases with `full`.
+- `verify_cascade.py` repeats (0.9, 0.1, 10) in a few minutes, and all four cases with `full` in about 25 minutes on four cores. With another numpy version the pairs are the same, but one late value in (0.95, 0.1, 30) no longer counts, the one off the chain.
 - **The starting slice is tested independently.** The length scale ν computed from two constraints agrees with the one from the old solver, to 10⁻³ in (0.9, 0.1, 10).
 - **Two starts** for (0.9, 0.1, 30), at 3 − 10⁻³ and 3 − 10⁻⁴, give the same first values to 0.02 (exploratory).
 - **Planted errors:** 15 errors were planted in the script one at a time. Three got through at first because checks were missing, and were caught once those were added. Four make no difference: two that change the light by 10%, and two that change the starting slice by about 10⁻⁵.
