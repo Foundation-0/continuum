@@ -1,0 +1,934 @@
+{
+ "101": {
+  "head": "5cc964c906658bd801d3234088987227ef74d7a8",
+  "base": "0a660aac0707e7ff9b3ae9bef9e82e2b8be41161",
+  "fork": "0a660aac0707e7ff9b3ae9bef9e82e2b8be41161",
+  "state": "open",
+  "draft": false,
+  "body": "6addc0a66790afc3162376cdaf626ac228e178f8336ee310ec9932599681a687",
+  "files": {
+   "studies/entropic-madelung-equilibrium/README.md": "a0bf6acd6ebc5c177b2d05dc3c5a9aa476de4731abb1dcb7e17228c51e22546b",
+   "studies/entropic-madelung-equilibrium/sources/2026-12-29-google-ai-mode.md": "e6842f54f1f1ea8a68e5997396ed9572397a7d5832dab9af60abaea3bf775741"
+  },
+  "commits": [
+   [
+    "5cc964c906658bd801d3234088987227ef74d7a8",
+    "2026-12-29T07:32:23Z",
+    "Capture entropic Madelung equilibrium research session",
+    "13aa57eea44a0164be33220dabe0af7829428b3784c6be91fb8ebc099cede5b9"
+   ]
+  ],
+  "issue": [
+   [
+    8178194690,
+    "orda-aska",
+    "2026-12-29T07:33:43Z",
+    "2026-12-29T07:33:43Z",
+    "c297c38ab5fa517b44af7070f89a13e94c0caa57a7cdf776e54c070c1c10bbe8"
+   ]
+  ],
+  "comments": [],
+  "reviews": []
+ },
+ "102": {
+  "head": "2e9959eabe8b045c8536794f34d79c5832788fb4",
+  "base": "0a660aac0707e7ff9b3ae9bef9e82e2b8be41161",
+  "fork": "0a660aac0707e7ff9b3ae9bef9e82e2b8be41161",
+  "state": "open",
+  "draft": true,
+  "body": "e9f7009102d6c8b3243f3e9a2fb044a86513e5b469af70b475bf6a38a5cc527c",
+  "files": {
+   ".github/workflows/verify-entropic-madelung-equilibrium.yml": "7399c36c3246b488417fe38d0a9ae8bcec1e1b06d16074a8215cd5dafc6a8c6c",
+   "studies/entropic-madelung-equilibrium/ANGULAR_WAVES.md": "396da86909451dd77de3bad7fe91d3a0fe0680bdec7c656d5c3d1751796e6fc6",
+   "studies/entropic-madelung-equilibrium/CERT.json": "75c7bce370ca4b109c391c27ea4052f07829a586fbe8884284da5b72b0b3212e",
+   "studies/entropic-madelung-equilibrium/CHARGE_AND_SPIN.md": "f29076b939342ed4d4e7f5b7666d6f7e06245cfa356ea1b68a1d867cf2325904",
+   "studies/entropic-madelung-equilibrium/CLOCK_WALL.md": "a82d1eff1627b5e43b3734abaa976b2805f4d2211e47f296a93a93a95544cca0",
+   "studies/entropic-madelung-equilibrium/DEFORMED_CHARGE.md": "352a9542651528858d8ed6afe2ec194419876dccd1ce951b3697be9c5fccbbc6",
+   "studies/entropic-madelung-equilibrium/DIRAC.md": "526f6e3c6bdcac7d4bde8e9f3a89f21093a9303760f9a3c5aa8e8a384d78e2b5",
+   "studies/entropic-madelung-equilibrium/MATTER_CLOCK.md": "107a20a06a65dbd6d30083e336698e6549b0d0c0e0a607bc1de62d4e81faf0ae",
+   "studies/entropic-madelung-equilibrium/PARTICLES.md": "0dbc42fb1518ee6f75f804450d984fa17de06ca582df52bda469d69c5bebaf22",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_ANGULAR_WAVES.md": "558b696ff778f46ac7fec30418ac258a27f60246f3b1a85172bb9b1623043e50",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_BRIDGE.md": "56ac2e9618d3be9dd94fdac68acdf98c68495d131f4c5a098f1772dd623f9f6b",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_CHARGE_AND_SPIN.md": "62264b2dfcb4be8da82a10cbf0bde3347a3a25377cb121090664ffc6818a6ed3",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_DEFORMED_CHARGE.md": "e9f00b2ab09b79b4e5e283e8b06d811c8b8af185f4c75befa83e1b18b0caef87",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_MATTER_CLOCK.md": "3ece3c0a3d8e024a0065eb5a61fc8468451d8d63842e7c3e8b0e7f9fd18fd3e2",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_QUANTUM_ENERGY.md": "d05207f43d7c675b8232dbdaa7c29fc5f23974e2bb623b58573fd9eadd3c379c",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_QUIET_STRETCH.md": "8400f1c5ff5c5a9d69622ed790497400b5ccdb3db1cbe5c048408d2c0a499533",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_QUIET_STRETCH_SPIN.md": "5453d7a8160887b64f580a46fb3c917e6a505e3c3c5dfd7ac576d4ee57f4adf3",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_ROTATION_4D.md": "11f1c4ee48addf6bd76b8615f0eb76635d9405b72bca784a89490c0841bbb130",
+   "studies/entropic-madelung-equilibrium/PREREGISTRATION_THIRD_BOUNCE_CHECK.md": "5e5c4ac00947068849ca69f22949b4d7786eebbe2177930492f4949fb8f0d21c",
+   "studies/entropic-madelung-equilibrium/QUANTUM_ENERGY.md": "74267d826a630a5fd20095979350a6d32dfc985eb586efd37dd82d9b1a2fc868",
+   "studies/entropic-madelung-equilibrium/QUIET_STRETCH.md": "cf9342231104cd96c7e72957f71f9d637e5ebbcac79859975e5841f776d934db",
+   "studies/entropic-madelung-equilibrium/QUIET_STRETCH_SPIN.md": "076d54daa32f6c6112fae352d735c7ed7a456b62b6d82b9723f1f3e5b6af0046",
+   "studies/entropic-madelung-equilibrium/REPAIRED_WALL.md": "04dd3a7e59ec4d379773e4a432e8fccfda4c0204f29a74bb339b954d69e6b272",
+   "studies/entropic-madelung-equilibrium/REPAIRED_WALL_PROOF.md": "e9ae7dc8a60b36369c08f6c29b3f07983eb99d521f48c0445ff5b04c7f812d0b",
+   "studies/entropic-madelung-equilibrium/ROTATING_INTERIOR.md": "7e736567ff5534174aad410fc0d703a02fddb1ae18d4acbe48267670ec11042d",
+   "studies/entropic-madelung-equilibrium/ROTATION.md": "1e5c6ab34ed46228a4e7e0f1c33f61b67f54541ed5d3a746281fb571994f0ec4",
+   "studies/entropic-madelung-equilibrium/THEOREM.md": "4861d2736735669ba705694aefe201cabd8bf3dd12b44adc315eccbd688bd4ab",
+   "studies/entropic-madelung-equilibrium/THIRD_BOUNCE_CHECK.md": "cbd9a0395c912d755ddb92d0ae522d36a11598789b5f4f23cf1defe5a440d354",
+   "studies/entropic-madelung-equilibrium/TORSION.md": "800c1b89fd308dec11f2a7f0e999ff5178ca011c3523623aff66baf822c98379",
+   "studies/entropic-madelung-equilibrium/inner_horizon.py": "811dd31d318e67fb0d927486cfeecf25165fe3ea1514e7b344219f1c3ae73400",
+   "studies/entropic-madelung-equilibrium/vacuum_modes.py": "2219d6ba0717475c9708d1265c2574c1291daaef0cf53f892266b8b272d009c4",
+   "studies/entropic-madelung-equilibrium/verify.py": "24c204ffd69223077cac87879cbeb4c5e411509c6ffd99c7cdff62007351b974",
+   "studies/entropic-madelung-equilibrium/verify_angular_waves.py": "09004ca84a1b92963f1413d0dd95e062936dcc4b74c5b2f4629d65cdb41e9680",
+   "studies/entropic-madelung-equilibrium/verify_bounce_size.py": "090d4eb4491d11c4323c17f9ec063aae461d6d9855c6687fa6614d1a847f8abf",
+   "studies/entropic-madelung-equilibrium/verify_charge_and_spin.py": "4e2c12c5b97521e0ee86d0370e2631560d17f4d31774a40137fa45f64cd933bd",
+   "studies/entropic-madelung-equilibrium/verify_clock_spin.py": "49a4e7480275eaba8c7a0631ef5cf16183e224706dd750f1c62d004d61c91a22",
+   "studies/entropic-madelung-equilibrium/verify_clock_wall.py": "fb11167582a2631f5225589a2ffbf6830d5c8536870c272381463b5ec3a8498c",
+   "studies/entropic-madelung-equilibrium/verify_deformed_charge.py": "bf63764ecf2dd74919759cd44e0fbe2adbd3a6c3fef2f94f25cb8dd0fbff1672",
+   "studies/entropic-madelung-equilibrium/verify_dirac.py": "2d579e436717ceae6da700727cf4ad4c85a84efbf1b32f89d28ed2672d0327fb",
+   "studies/entropic-madelung-equilibrium/verify_matter_clock.py": "c504898ac9c1b0e34777a838173e4d5aa8cb8ae1e56a9cc9901a5fea702f35d3",
+   "studies/entropic-madelung-equilibrium/verify_particles.py": "17c03e71f127862f6db16aeac8eaf03f8f696b8343197cf0f7c408ff06eefa2d",
+   "studies/entropic-madelung-equilibrium/verify_quantum_energy.py": "96419f0480d8d468a77cca9d85a2097c1db49bd97f5f55b6fd731fd525d59727",
+   "studies/entropic-madelung-equilibrium/verify_quiet_stretch.py": "9e54e2dd8bb5a31393df79067cec3a294afc1048a37c5003d6de88d3805b6cec",
+   "studies/entropic-madelung-equilibrium/verify_quiet_stretch_spin.py": "b1ac6ccef821d2873b2d0f53362cac14198df9f0401a0377172fa3ac7bb98dff",
+   "studies/entropic-madelung-equilibrium/verify_rotating_interior.py": "3e9877e91fd1fab4f1262ec0443876662dba0de635686a00866a3b182a1eb357",
+   "studies/entropic-madelung-equilibrium/verify_rotation.py": "5f5817670c68f921b3ca130004fd8575828793fb167e84afa49e0f3599dab182",
+   "studies/entropic-madelung-equilibrium/verify_spin_waves.py": "4ee9a9a7f2ab60d0821b23e40e1f661ae5f3db983d7f69106145b17bca5f4b43",
+   "studies/entropic-madelung-equilibrium/verify_third_bounce.py": "68e4a0d39797c6bbde7b8ee449306df4116cd077d6fd8ddde711cbb5bcb63ead",
+   "studies/entropic-madelung-equilibrium/verify_torsion.py": "fd5f4dd0e02ab58928b24b5726eb14322663066a5f9669425e84eb5ea2206c3a",
+   "studies/entropic-madelung-equilibrium/verify_unequal_axes.py": "b77029aab53d5f737ae84d76d0efbc0485410b931d30f273cc43a4e0c3c31c81",
+   "studies/entropic-madelung-equilibrium/verify_wall.py": "b2ef4a28206e6d071c706acf702b03699f3337315b1e3ed521eac65a5a7bc5f0"
+  },
+  "commits": [
+   [
+    "45d6c2daa0a7fb35fc59796e67bfccff02184dc7",
+    "2026-12-29T08:08:08Z",
+    "Resolve the entropic-Madelung inner-horizon question from PR #101",
+    "ead546da6f855f54a8a0075297eb8fcf294bea5fe29cc2b957a03bde65cc8664"
+   ],
+   [
+    "812444da857bc1e8da4c8b3a62c886fa557dc531",
+    "2026-12-29T08:23:22Z",
+    "Add working draft of a repaired logarithmic wall",
+    "d1f5788e35e0db0ad2490cc615b5ed94582f553ff3012e1747b9ea7eeee94ee4"
+   ],
+   [
+    "8cb9d1d5629f5f013a378db04c78407b7c027111",
+    "2026-12-29T08:29:31Z",
+    "Compute the inner horizon with continuous crossing fluxes",
+    "c7a05a4aac1a8eb83e2713f201640fc346e6d0995a010d3022fb84caace13e9e"
+   ],
+   [
+    "6fba5f5d059095a3b1029de36f6a045b9b6ba9e7",
+    "2026-12-29T08:35:14Z",
+    "Prove linear mass growth and a smooth inner horizon for the repaired wall",
+    "2a9e2631e5ffff8f2200d8396eb3d2a154b5b27ba6134a243ad4c4a347aae740"
+   ],
+   [
+    "14cdaf69310fb04018ddc9b900b2567d33ebe81c",
+    "2026-12-29T08:36:01Z",
+    "Credit earlier work on slower mass growth in regular black holes",
+    "a3a3524c3c9b4072c8e9b8d55d08841ec3fa8299d9b8ce5f7c2065da5ddf1e7e"
+   ],
+   [
+    "f50f816655bcb34b6f69447039738bd0c3334df7",
+    "2026-12-29T08:43:10Z",
+    "Cross-check the vacuum modes of PR #103 and state the 2-form normalization",
+    "6e304b61385cdbdc7d33fb274e2709d7ce0ccec5596ee50bbdf78f344be01c8f"
+   ],
+   [
+    "214f01f31d3fa8d16ac0b5122219f8a66d19ec59",
+    "2026-12-29T09:02:59Z",
+    "Add rotation, steps 1 and 2: covariant action and first order in spin",
+    "107c5e5e89537b3531bf2a94c031083a97bc1c9bab95ab05f541018fe620c1af"
+   ],
+   [
+    "6973c073e2cb21c4f3ef387daaac72d647ec5af8",
+    "2026-12-29T09:06:45Z",
+    "Rotation, step 3: a curvature-bounding wall breaks the non-spherical modes",
+    "341651289bf6df669dc1cac83a0900146843f35a5301e54ada7e15883a2d0f34"
+   ],
+   [
+    "4c5270bc731d588d48278e57b09db692de99b17d",
+    "2026-12-29T09:07:05Z",
+    "Remove bytecode committed by mistake",
+    "2ec9c70ea404f97faa71c3c46374daeee2076f22689fdd1dbe5c60da9a91d697"
+   ],
+   [
+    "0d70228c127ca6c84df67678913ca7be0b40263f",
+    "2026-12-29T09:14:20Z",
+    "Rotation: a no-go for any covariant theory with second-order twist modes",
+    "0a992d54c706578a2786c03bb1719a5712a9167ae55a337ca7c88f536cf50d1b"
+   ],
+   [
+    "45cd9480f9138dbe922e6fcac3297d2be9068187",
+    "2026-12-29T09:25:26Z",
+    "Compare particles and black holes under the repaired wall",
+    "4a5b7b2a1432456df41cdfc0eea0aaa313c288789b68077479fa2c2cc03a9dc3"
+   ],
+   [
+    "23d10fdedf290dfa219c106ba48f50eebbea3189",
+    "2026-12-29T09:32:11Z",
+    "Act on the review in PR #104",
+    "3b270425e96c93b13f00275f52e674bcbbc854bc09888bd9b591a0cb141db792"
+   ],
+   [
+    "865c28efd5c4e0861de59ce177e0c10042aaea57",
+    "2026-12-29T09:36:41Z",
+    "Replace the scalar wave by a Dirac field",
+    "a19ffcf9de19b7a327db8722c9f8e276cf89abdd9a1beb6d4a04d99e9b72233b"
+   ],
+   [
+    "89289def12593b3c339fa9d4722309c35f999735",
+    "2026-12-29T09:41:36Z",
+    "Test torsion at the inner horizon: it does not stop mass inflation",
+    "5270daa654db14f63e8a312ea0ff3cb925bbf9eaa160793ba6c6e50e28aeccbb"
+   ],
+   [
+    "4af10d456866a444461943603804dd51d57731cd",
+    "2026-12-29T10:29:39Z",
+    "Add the clock wall: a regular, ghost-free interior for charged black holes",
+    "6e9c3b158c7118a83457af1033d59c68553ac1bf116e7f0069c9c3dd7a8e6ef4"
+   ],
+   [
+    "3074709f024e4e2a02cd5abafa6b76575952cdfd",
+    "2026-12-29T10:35:53Z",
+    "Show that spin alone keeps the clock-wall interior regular in five dimensions",
+    "9ba8db7257caea12a2ab501c5e3fa7a0282bc4f6455b131cdaed8d59a5850163"
+   ],
+   [
+    "d4782cb29b77a4d7bd32a776f42842aa71343678",
+    "2026-12-29T10:52:34Z",
+    "Explain why the clock wall keeps waves healthy, and include spin",
+    "e4c8d332f947ac72bb5f030f739e877a57da8517c7fc40376fadafa2e5193875"
+   ],
+   [
+    "7a3b39345064a21c3ff7c32f53253946fbfb4aa2",
+    "2026-12-29T10:57:12Z",
+    "Preregister rotation inside the clock wall in four dimensions",
+    "71c85abe8374bdbdef318c462702c929c7076dbede40525623ea658ef50ccfde"
+   ],
+   [
+    "74b34a289a2372af0b47c5d5414bffac0d8d2fee",
+    "2026-12-29T11:32:57Z",
+    "Compute the rotating clock-wall interior in four dimensions",
+    "400ed158ecbc89f8e05a4f12f93521dc8397fbccaeee98f59f6b3355ec4445c0"
+   ],
+   [
+    "45d7daed1a31a3c4627b50ee0ff531defa733361",
+    "2026-12-29T12:02:48Z",
+    "Preregister the question whether matter can supply the clock",
+    "c930fdb89038577943ea3eda21677c2397ca1571edfff96f53959252fb812a20"
+   ],
+   [
+    "15b56c8c5817b91229f8bf7ac19188d3fb549a76",
+    "2026-12-29T12:21:32Z",
+    "Correct the regularity claim and settle whether matter can supply the clock",
+    "201ab0ae833525e67982ed4a8e3a66bcbcae362c6e0245bdef3b09df1096ccb0"
+   ],
+   [
+    "92c2de3bc075da65bc0aa109d0c4f51fcbc5b34c",
+    "2026-12-29T12:29:00Z",
+    "Preregister the quantum energy in the bouncing interior",
+    "62aafdaa07b6d9b914578f7a5dac801eb6075c2adfba56cb2999213c11c54b04"
+   ],
+   [
+    "ac42906a7ccdcbc3450c5321cbaea3c5b6d1bda7",
+    "2026-12-29T12:40:30Z",
+    "Work out the quantum energy in the bouncing interior in two dimensions",
+    "67677f51d68bfd24a641c3fde08c45afd2d202f7770bbe1d576ba30e3456374e"
+   ],
+   [
+    "dcdf3471e30b432e223f8bcf85d98af8e24337f1",
+    "2026-12-29T12:42:23Z",
+    "Preregister quantum waves with angular dependence at the white hole",
+    "7158052da9af460de4a5345e732fd91033064c63eeb8ef87086c8ca253ab3883"
+   ],
+   [
+    "232730ce7c40cdebc4b7d0a4e78564d216de43be",
+    "2026-12-29T13:38:11Z",
+    "Show that angular quantum waves spoil the equal-mass white hole",
+    "a320fbb5994626c1403a3d073b0b3bcc135b8844144de4fc74bd62f3e7d82042"
+   ],
+   [
+    "23435a7eb8f4180cf91e5dd20da456f1e8ab65ab",
+    "2026-12-29T13:47:40Z",
+    "Correct two claims about the clock wall after the audit in #103",
+    "dca48af5a8fadb10eb56251be406cc5b174857578ad022984730d74ad3c7d67d"
+   ],
+   [
+    "ce2e35f86b2d5e163fac54063c6bb7abdf2d45cd",
+    "2026-12-29T14:02:40Z",
+    "Prove that the smallest size set by charge needs no symmetry",
+    "b6dc9bd6dfe1be6b8010538789125f9237222dbb86577b3e78db24a3db3341be"
+   ],
+   [
+    "f286c506a7163d1a6c7c2511ed998b86ff147d75",
+    "2026-12-29T14:17:05Z",
+    "Correct the text on the smallest charge and add confirmed results",
+    "5c3d3d54c0260bf050b155347c51b5357dd6860641735b66309817e8124ad8c4"
+   ],
+   [
+    "a64e567f02d47918440c7cbccdfe14716e252cb2",
+    "2026-12-29T14:20:20Z",
+    "Correct the growth of the longest waves",
+    "a4798166809827b8c9c2378ce159a29639c8d7c33a478c77b6d102be3b230a67"
+   ],
+   [
+    "e90502837f0e82b234fe0514979343ea8d20b3e2",
+    "2026-12-29T14:39:38Z",
+    "Fix the settings of the deformed-charge runs before they count",
+    "f08c0f076f0c45b2b20a2032deabb1353fe0400ed0bbb6d952afaed2661c07f6"
+   ],
+   [
+    "8eadbedd29f94958cf0a66b54721dbd47a3498ba",
+    "2026-12-29T15:37:14Z",
+    "Show that the charged interior survives a deformation through two bounces",
+    "5db03e6d361d116dcb675debc1f1be749151df7c62c03fdc2d8fb721610bad40"
+   ],
+   [
+    "d71570d397060c323605d0b0039e18aa80bf829e",
+    "2026-12-29T15:47:05Z",
+    "State what the deformed-charge runs leave untested; sharpen Theorem 11",
+    "dcdae13e3cf22f79c5290fbfee0702d27651b49fb56e7cdbb7efae95b9a51e39"
+   ],
+   [
+    "d4400746ee13ca42502dafcd284fb93db056e16d",
+    "2026-12-29T15:50:00Z",
+    "Register the test of the quiet stretch after the second bounce",
+    "9b66176c81f5b606231b66fee6399dc222932a3f83862889b0a5d06781f05bdc"
+   ],
+   [
+    "98f43b2d9b82459f64ff5545afd41dbe5d970ab0",
+    "2026-12-29T21:32:15Z",
+    "Registration of the quiet stretch: a better method, declared before the counting runs",
+    "ac463f7bde8391b54a470d8020fd93a55759206c9d45ca68bd327d609e010e7e"
+   ],
+   [
+    "c45d297c62c49f1f78e5b90ea1c8f2dbbdad7c62",
+    "2026-12-29T23:37:49Z",
+    "Follow the deformed charged interior through the quiet stretch to phase 2",
+    "4a1a8602035c00707ac6762a7af47cf65f2489d69f4861da9f037acd5603b09a"
+   ],
+   [
+    "099c311e27e48d2568795ebd8aa2ed93a3914e31",
+    "2026-12-29T23:38:24Z",
+    "Preregister an interior with charge and spin",
+    "4077607dab769fb0262fc8de221150d09e07ad0a64efdade1c519071eb8431ec"
+   ],
+   [
+    "003355ebbf86f73f1a454b3cbe607b6be8129761",
+    "2026-12-29T23:58:08Z",
+    "Charge and spin: declare trial runs and rules before the counting runs",
+    "b928142607b68c6f4d92645fb427dbe24bbf4f83f97e128ac1524ec93648e2e3"
+   ],
+   [
+    "6d2727ece5bff2a15548d038a9ede97ae97ed0c7",
+    "2026-12-30T01:06:34Z",
+    "Charge and spin: nine Kerr-Newman interiors pass two bounces; size of the bounce",
+    "e31d0ea02b75352ae1594fc565f3a7b0c27d5040762acfe47104c7d0f61eab3b"
+   ],
+   [
+    "56f21a523eac69a3adeaff72d399342befb1722c",
+    "2026-12-30T01:23:02Z",
+    "Charge and spin: the registered runs take ten minutes, not thirty",
+    "c94df210fcd1a9c1bd845be8e1c5606c6a299f5be3cc7b523d77d0db64363843"
+   ],
+   [
+    "86f334e4bb450bee750398c290f2a1a4f9057d7b",
+    "2026-12-30T01:24:07Z",
+    "Register: the quiet stretch after the second bounce, with charge and spin",
+    "f3050be2a9a7772d5d3c70eaa46e7a5b6bac61f5fe4eb17988b447031735f875"
+   ],
+   [
+    "ba8a386bcf611e884731719e69b553f594ba3709",
+    "2026-12-30T02:10:29Z",
+    "Quiet stretch with spin: declare the new variable and the trial runs before the counting runs",
+    "c22d22e77ad1735341bdfbc4906323ecb4c1d19531895584c047e42533c2485d"
+   ],
+   [
+    "054d2054a38a88f4251f40f3fe17a42b0b98c94e",
+    "2026-12-30T02:10:40Z",
+    "Quiet stretch with spin: fix characters and one claim in the declaration",
+    "0f439f9397f619176d2a7eaba5c6f412ca5bd2c911ea9fcbedd54a4ecd273ce4"
+   ],
+   [
+    "810b0889f8c8abbad6c684394129a51faf9ecdd6",
+    "2026-12-30T02:18:08Z",
+    "Size of the bounce: the next order carries a logarithm, not a constant",
+    "4af4e31aeef18297b72533d82c063f6af60738031575dc4f40cae5567bb6bd14"
+   ],
+   [
+    "9e1dea337b88fbb535fd26b4fb9650c982cd085a",
+    "2026-12-30T02:41:31Z",
+    "CI: run the interior evolutions in a job of their own",
+    "8444657a23127288755bcdbe8f006e57926a0eec68142abe882d12128e81a77f"
+   ],
+   [
+    "d890ff3ecdd16d6e82314b07ae97451d86b1fab1",
+    "2026-12-30T04:01:29Z",
+    "Size of the bounce with spin: check of Ahrazzle's next order",
+    "15c9c693d9e7363672fcf1406adafa81f541fb22ce74109b4f3fda81914ae3a3"
+   ],
+   [
+    "c2a60851fb4f604d0e1558c8423b4a2c4f346ec4",
+    "2026-12-30T04:36:53Z",
+    "Quiet stretch with charge and spin: results of the registered runs",
+    "27d085982194c3a7a8b49eb16b88135b2c77fd9470f0e9569d76a677130d3198"
+   ],
+   [
+    "edd114cc7b7b5bfc47ed826fca4b94c8ade772a4",
+    "2026-12-30T05:56:49Z",
+    "Register an independent check of the third bounce; compare with Ahrazzle's solver",
+    "6193d059fbad7e002a1119f9bad3457b7c0f6d2b6c34e95759577cd14296f10b"
+   ],
+   [
+    "63b0e16ce1beccd08f8a5affe65eb38c386e88b2",
+    "2026-12-30T06:08:23Z",
+    "Third bounce check: say what the momentum error is divided by, before the counting runs",
+    "6686f293226857276732661846ef392bdd8cab7e11faa4ba8241eb45b4f3e824"
+   ],
+   [
+    "e9f0baca5737ad463fc3696bdff483c7ff6bd970",
+    "2026-12-30T07:14:37Z",
+    "Third bounce check: outcome of the first attempt, and what the second one changes",
+    "ef8df237d20428f87f7308686a364b82b8e6f2801c2a5e5b2ed4d3206bcf2c51"
+   ],
+   [
+    "d5c6033cc9e9f418895ff81be2364c0b10e4629d",
+    "2026-12-30T08:08:33Z",
+    "Third bounce: one case counts and passes all seven predictions of #106",
+    "6154604434262c5c676cb68a40d7fada8575b8c791c7b525b436703ae136f2ca"
+   ],
+   [
+    "c1809836d700a3f21c2c2eac407c3d71b1e15da7",
+    "2026-12-30T09:21:58Z",
+    "Register a bridge across phase 2 and the third bounce of all nine cases",
+    "3c8b13de0aa4b69dde0513dfc35c3622b0882ecca8bd577be1d6a916faa867e0"
+   ],
+   [
+    "6dd1f3531a7c2eddfe776122d7e0181a52511915",
+    "2026-12-30T11:41:53Z",
+    "Bridge: change of method registered before the counting runs, and how far phase 2 is",
+    "4ac103119e18277ffd8ccf33bf7ed041b9f6c76fd57c5d7abac035fc5993cc33"
+   ],
+   [
+    "b15ec905df897f9ea757715cb22794c371250601",
+    "2026-12-30T13:46:12Z",
+    "Bridge: second change of method registered before T1 to T7 are seen in (0.9, 0.1, 100)",
+    "e62fb96e6d62fdd619b349221bb98b08fdb13041f780f0cf3d53dd998eb39793"
+   ],
+   [
+    "2e9959eabe8b045c8536794f34d79c5832788fb4",
+    "2026-12-30T14:35:35Z",
+    "Bridge: first runs of (0.9, 0.1, 100) reach phase 2.9 but do not count; more points after the hand-over",
+    "7aeb63c55a333ebd71a5e3e6229a01579e786cdcace33ed8b5df35f723328a6f"
+   ]
+  ],
+  "issue": [
+   [
+    8179553010,
+    "orda-aska",
+    "2026-12-29T08:31:51Z",
+    "2026-12-29T08:31:51Z",
+    "b45ea10e5e677c9ce75000d23de670565a6a1af543dd6bc038b029c4d71392dd"
+   ],
+   [
+    8179654131,
+    "orda-aska",
+    "2026-12-29T08:36:05Z",
+    "2026-12-29T08:36:05Z",
+    "94d8a7ba64aefbdee6f8c54f79461bbb7c1e8fc4a940ce4221ce40a32ffe65ce"
+   ],
+   [
+    8179828250,
+    "orda-aska",
+    "2026-12-29T08:43:23Z",
+    "2026-12-29T08:43:23Z",
+    "e33aee0518bf9a2daceef69f4f92f54c7688dfddccfbd0c49345860d2099529c"
+   ],
+   [
+    8180013091,
+    "orda-aska",
+    "2026-12-29T08:51:05Z",
+    "2026-12-29T08:51:05Z",
+    "4759211a5cbd49b7824937c754aaab95bd5a242b9635510a4971d12f7917a194"
+   ],
+   [
+    8180420018,
+    "orda-aska",
+    "2026-12-29T09:07:39Z",
+    "2026-12-29T09:07:39Z",
+    "193d4c6ea4b616fa33f039cd4809201eb0c11cb56ecef70321bacb5f646bdf02"
+   ],
+   [
+    8180599070,
+    "orda-aska",
+    "2026-12-29T09:14:40Z",
+    "2026-12-29T09:14:40Z",
+    "68ac395807c519840c556e931f67e1c5439d11ec22597b468b09df61188c61f8"
+   ],
+   [
+    8180875978,
+    "orda-aska",
+    "2026-12-29T09:25:38Z",
+    "2026-12-29T09:25:38Z",
+    "9c80226a9af1fd01baffc0fe455e9ba0a3d154cb10fceb3e860a31bc1b794807"
+   ],
+   [
+    8181041317,
+    "orda-aska",
+    "2026-12-29T09:32:14Z",
+    "2026-12-29T09:32:14Z",
+    "25eb10b0621b5a933361fb180321e744c7144934813f88ad14f7d49b7e139be6"
+   ],
+   [
+    8181153635,
+    "orda-aska",
+    "2026-12-29T09:36:44Z",
+    "2026-12-29T09:36:44Z",
+    "79bdb936d5a3b86987f6cde2110a56309b4e04761f2c448ee6fab59d7f7a75b5"
+   ],
+   [
+    8181275157,
+    "orda-aska",
+    "2026-12-29T09:41:39Z",
+    "2026-12-29T09:41:39Z",
+    "3057129cb160c50efcdcdc4db6b7d2956243930e3345287c38c2b8331e18f265"
+   ],
+   [
+    8181977722,
+    "ahrazzle",
+    "2026-12-29T10:09:48Z",
+    "2026-12-29T10:09:48Z",
+    "5dd706e6dce9c4f4338476c9f9128543c38136f1c8b249c7d0e21a5d8f5aa14e"
+   ],
+   [
+    8182486132,
+    "orda-aska",
+    "2026-12-29T10:30:04Z",
+    "2026-12-29T10:30:04Z",
+    "5f3767a321f530d8aa0f10be1d4755ce83313c6872d263957cd4273c57ae8a45"
+   ],
+   [
+    8182636331,
+    "orda-aska",
+    "2026-12-29T10:35:57Z",
+    "2026-12-29T10:35:57Z",
+    "892cc1cbb2982707c00779d553e044ca333c695153b05caa687aa51ecdf1a77a"
+   ],
+   [
+    8183061729,
+    "orda-aska",
+    "2026-12-29T10:52:48Z",
+    "2026-12-29T10:52:48Z",
+    "97b5141733b048e4d1ba4708ce7ee8e31b4e067ae039b2a4641ac138f4b7ea14"
+   ],
+   [
+    8183063605,
+    "orda-aska",
+    "2026-12-29T10:52:52Z",
+    "2026-12-29T10:52:52Z",
+    "1c3a14aafc9962e401890a9150092414feca3cadeff5aae0e42df1e87fd436fa"
+   ],
+   [
+    8183120504,
+    "ahrazzle",
+    "2026-12-29T10:55:02Z",
+    "2026-12-29T10:55:02Z",
+    "249e1c2603d435cec4e979e3ff201093bc4e23d281aa62278b01eb07c21114a5"
+   ],
+   [
+    8183175378,
+    "orda-aska",
+    "2026-12-29T10:57:15Z",
+    "2026-12-29T10:57:15Z",
+    "ebbaf275885e42136d1af2b25e44a541258ee72fb6f302fe271e2c551c717a96"
+   ],
+   [
+    8184079612,
+    "orda-aska",
+    "2026-12-29T11:33:05Z",
+    "2026-12-29T11:33:05Z",
+    "0dc00be85407f76ff88bde2b54ecc76578d7882fb123f11d1cf001aa727352a6"
+   ],
+   [
+    8184759577,
+    "ahrazzle",
+    "2026-12-29T12:00:37Z",
+    "2026-12-29T12:00:37Z",
+    "d37fbea13f6d093e2f8565177e23d4fe7524685ee0c9cbe73b2c04b905a64467"
+   ],
+   [
+    8184816572,
+    "orda-aska",
+    "2026-12-29T12:02:51Z",
+    "2026-12-29T12:02:51Z",
+    "d132e635f56e725be31e85a49cbe18adba2753ce58b8f66fa09c926c70960150"
+   ],
+   [
+    8185298269,
+    "orda-aska",
+    "2026-12-29T12:21:36Z",
+    "2026-12-29T12:21:36Z",
+    "ffca9c3b0a5c53557ba3016abe4595e5309d5d8c36891dcf3e882b251402b434"
+   ],
+   [
+    8185789079,
+    "orda-aska",
+    "2026-12-29T12:40:35Z",
+    "2026-12-29T12:40:35Z",
+    "dd7fab7769c60c39179fe0cd50333be3b28c7c4c3645ffae412020b5b9bf5e7b"
+   ],
+   [
+    8185980511,
+    "ahrazzle",
+    "2026-12-29T12:47:56Z",
+    "2026-12-29T12:47:56Z",
+    "1fac5a6bdd2eadb1d6c8745ad048b616eee2438bebcb92cef4ed3f77d598c952"
+   ],
+   [
+    8188025172,
+    "orda-aska",
+    "2026-12-29T14:02:44Z",
+    "2026-12-29T14:02:44Z",
+    "8a201e953932a56e434422fd4a48d82c632aea8194c0758138093700d4cfc62e"
+   ],
+   [
+    8188233856,
+    "ahrazzle",
+    "2026-12-29T14:10:02Z",
+    "2026-12-29T14:10:02Z",
+    "966f9ac876ca7e9de1b6c6746a67657d0945ef27317a396d7736e576dea24e88"
+   ],
+   [
+    8188438504,
+    "orda-aska",
+    "2026-12-29T14:17:09Z",
+    "2026-12-29T14:17:09Z",
+    "3e4ed820688acf2279eec0415e97993c911ea61b2256603342b0a9337ffcdf2a"
+   ],
+   [
+    8189894298,
+    "ahrazzle",
+    "2026-12-29T15:08:02Z",
+    "2026-12-29T15:08:02Z",
+    "f3475bbaa9478a74b70125a53a9c478f91c056c35ef90ed89fa6062a0b109146"
+   ],
+   [
+    8191048574,
+    "orda-aska",
+    "2026-12-29T15:47:09Z",
+    "2026-12-29T15:47:09Z",
+    "85757d3d152154580fc46607a3eb0864a4bc4074291f0d8e7c0305238a9f48f9"
+   ],
+   [
+    8203601302,
+    "orda-aska",
+    "2026-12-29T23:38:38Z",
+    "2026-12-29T23:38:38Z",
+    "8c6c6e3c29353d1be6418a226f0b4235966e790cf2f65f3689be2c34d6198577"
+   ],
+   [
+    8204364253,
+    "ahrazzle",
+    "2026-12-30T00:12:05Z",
+    "2026-12-30T00:12:05Z",
+    "e4d52125daac55e6bb998d4299c834d3806b510684fb7efe37aee9f68baa2fca"
+   ],
+   [
+    8205649549,
+    "orda-aska",
+    "2026-12-30T01:06:56Z",
+    "2026-12-30T01:06:56Z",
+    "48b471f7a3645117d72f4434f4ccb8fadc1a07ad654e830f0a495c544eda66f4"
+   ],
+   [
+    8206819803,
+    "ahrazzle",
+    "2026-12-30T02:01:58Z",
+    "2026-12-30T02:01:58Z",
+    "b1e622197ec145d88ef4294650f39d7a1f94e1102047c1312e0e7445944a4bce"
+   ],
+   [
+    8207172134,
+    "orda-aska",
+    "2026-12-30T02:18:13Z",
+    "2026-12-30T02:18:13Z",
+    "09ba549aa49e274d90fbad5eac61f33afc19a3036549065f4c7f53a5c4ddf502"
+   ],
+   [
+    8209109556,
+    "ahrazzle",
+    "2026-12-30T03:50:54Z",
+    "2026-12-30T03:50:54Z",
+    "7618c7fe1498a730ba8bf64f986424f9533867b077e2e1adc2e7c77690b168f8"
+   ],
+   [
+    8209327107,
+    "orda-aska",
+    "2026-12-30T04:01:45Z",
+    "2026-12-30T04:01:45Z",
+    "1b231b39c3bac4151fdfb74a9fc1f940912d06a474102a800da000b9f7cf775a"
+   ],
+   [
+    8210054294,
+    "orda-aska",
+    "2026-12-30T04:37:19Z",
+    "2026-12-30T04:37:19Z",
+    "ad7c69724ef91dd35aa642be6223b2921d9654c455991a96b9a8af16f7aa536b"
+   ],
+   [
+    8211564617,
+    "ahrazzle",
+    "2026-12-30T05:52:09Z",
+    "2026-12-30T05:52:09Z",
+    "796b07f3bf7a66d2ede13f474b21f41ec2d9e8021abc8a1f623d01be51b52f83"
+   ],
+   [
+    8211664406,
+    "orda-aska",
+    "2026-12-30T05:57:07Z",
+    "2026-12-30T05:57:07Z",
+    "4a048dee1519ab3de84a2a4fa0cd1db468dfa637e227b08bd09da98346564ad1"
+   ],
+   [
+    8213339644,
+    "orda-aska",
+    "2026-12-30T07:15:38Z",
+    "2026-12-30T07:15:38Z",
+    "c73902c397c08555f2dee7cbae05fcd67decffabea0c7004fec1d2c6e434326a"
+   ],
+   [
+    8214535698,
+    "orda-aska",
+    "2026-12-30T08:08:56Z",
+    "2026-12-30T08:08:56Z",
+    "b6a52aba6948da64b3c1b0278c2f024006a9f919c739746f9e4120d6a32732ce"
+   ],
+   [
+    8214558573,
+    "ahrazzle",
+    "2026-12-30T08:09:54Z",
+    "2026-12-30T08:09:54Z",
+    "b17f02034751aba8dab430e1af5143cfea75a2572c3cd6b223ef40386d556bc0"
+   ],
+   [
+    8214640108,
+    "orda-aska",
+    "2026-12-30T08:13:21Z",
+    "2026-12-30T08:13:21Z",
+    "b80fa8d1ddf710d40d8fd1dadc2cd8d22dfe440617f7a7c0f78f7c072461f114"
+   ],
+   [
+    8216293232,
+    "orda-aska",
+    "2026-12-30T09:22:01Z",
+    "2026-12-30T09:22:01Z",
+    "e239147b40ba9e1bc398eb264417256d5837bb7b73bf74178fd52f820f3fa91a"
+   ],
+   [
+    8216939044,
+    "ahrazzle",
+    "2026-12-30T09:48:36Z",
+    "2026-12-30T09:48:36Z",
+    "aac5276f6fa6e9ba2e1c4217b2f1c737d7a03638aa8e974e791c078edfd646f7"
+   ],
+   [
+    8224238365,
+    "orda-aska",
+    "2026-12-30T14:36:08Z",
+    "2026-12-30T14:36:08Z",
+    "4da2c36f811802fa23d425af3f6eae1cf8f63563f4b41867a723ccd31a355c36"
+   ]
+  ],
+  "comments": [],
+  "reviews": []
+ },
+ "104": {
+  "head": "c0f35dab73a16d5ab192cf0e0631540afb578397",
+  "base": "0a660aac0707e7ff9b3ae9bef9e82e2b8be41161",
+  "fork": "0a660aac0707e7ff9b3ae9bef9e82e2b8be41161",
+  "state": "open",
+  "draft": true,
+  "body": "980d57ec60a8bde0c849dd989d7fe18405549fb4b2ea234c5fe33bf183e94236",
+  "files": {
+   "studies/entropic-madelung-equilibrium/connections/CONNECTIONS.md": "bc5b6d08c417aa3048dfb71d57106315b10d96d6e05eac4caace338fa1304d5f",
+   "studies/entropic-madelung-equilibrium/connections/check_connections.py": "8956d21773061682ad631edca8033a373413f435f324f19f296be46d63984286",
+   "studies/entropic-madelung-equilibrium/connections/lean/RefinedDefect.lean": "c7d82ab7bd4ac25f86b245532fd43409ef5ada3a66e1d13842ffa5657be2e5d4",
+   "studies/entropic-madelung-equilibrium/connections/regularity_ladder.py": "c56f0624ec17fa1ddc408c8dbcb2b1f45e991d86f09cdeeda1403f54c1d2a241"
+  },
+  "commits": [
+   [
+    "857d9b6542ee1301d00969262ef7c18ebfccc313",
+    "2026-12-29T09:06:42Z",
+    "Map the entropic Madelung packages onto open problems, with eight tested bridges",
+    "473e55407a54d9b1688c6ad3e5fffa3444c08fc768d95e8a450f68688387ad66"
+   ],
+   [
+    "91db554abb6b3e499e2761423319954106349c2e",
+    "2026-12-29T09:23:50Z",
+    "Second pass: build on the rotation result and the two new peer packages",
+    "89b11ae381cbfb7f8f3c967238d8f80351f57646f3db554af3ee89059f4ae12d"
+   ],
+   [
+    "fafe9d18cf62ecb80eade6312f666c023797e950",
+    "2026-12-29T09:51:00Z",
+    "Third pass: sum rule, de Sitter version, many-step bounds, Lean module",
+    "217bc92971f0d98812e2052c723ea69285f3c6e0bc0b4f8cac689f64b52decca"
+   ],
+   [
+    "d85e369a88e5a56e1247cc0267c121051d693951",
+    "2026-12-29T09:57:41Z",
+    "Steady flux test, and checks of the Dirac and torsion notes in #102",
+    "102d446e437529091c9f7c1cb3c97594381952e77cc9932052c67bc1c6ea5da4"
+   ],
+   [
+    "c0f35dab73a16d5ab192cf0e0631540afb578397",
+    "2026-12-29T10:04:15Z",
+    "Record that the four review points are fixed in the other packages",
+    "22c065d8cd43cf5fedf51eec29e442f2eacf187bcb4c29a2b0d772b76cda672d"
+   ]
+  ],
+  "issue": [
+   [
+    8181692494,
+    "orda-aska",
+    "2026-12-29T09:58:30Z",
+    "2026-12-29T10:04:19Z",
+    "379bf20255ecc9480da241d4031cf9b855a1df43b95e7c4feaa3a4ae00cb240f"
+   ],
+   [
+    8181978159,
+    "ahrazzle",
+    "2026-12-29T10:09:49Z",
+    "2026-12-29T10:09:49Z",
+    "c98e4673a2230c9b397402f55bc7d3d8cde48b22bb8207a9773a02aaea63b3a2"
+   ],
+   [
+    8183119255,
+    "ahrazzle",
+    "2026-12-29T10:54:59Z",
+    "2026-12-29T10:54:59Z",
+    "fae5fbd08ad76075c608fa9b8582874f8c0786d41f362090043c081088a078bd"
+   ],
+   [
+    8184760389,
+    "ahrazzle",
+    "2026-12-29T12:00:39Z",
+    "2026-12-29T12:00:39Z",
+    "a636c8bb79dac6463df3a5a9fb40e52b10f8c87f9da39f3a28e8330041c8c700"
+   ],
+   [
+    8203647245,
+    "ahrazzle",
+    "2026-12-29T23:40:41Z",
+    "2026-12-29T23:40:41Z",
+    "31a6976c04d2f00db280cf25080767fe92e8d07cd39e7829e2829f511dca71a3"
+   ]
+  ],
+  "comments": [],
+  "reviews": []
+ },
+ "106": {
+  "head": "277882825fcd1e134c853247ef7ad8d30717d4ad",
+  "base": "681c2b2fd35661b6f62709000be18d32d069f6c0",
+  "fork": "681c2b2fd35661b6f62709000be18d32d069f6c0",
+  "state": "open",
+  "draft": false,
+  "body": "03672e77048c7f9717e22e47b550ad37fb5ecb94d91494abd6a25a02a6c0c2f6",
+  "files": {
+   "studies/equilibrium-resolution-obstructions/ProofDependencies.tsv": "04bbc17f044bbf7d30d366a3f0a17927f995855cd018e3680f5ea00d612ec25b",
+   "studies/equilibrium-resolution-obstructions/R4.txt": "c85687fe9faaca631b3e4b76048cd92304242a81e19301fc230aed70641ebb10",
+   "studies/equilibrium-resolution-obstructions/README.md": "8233aace104b614f2d39c2bc1285dc4dab665df97dd9e31c1d2583a4d36176c6",
+   "studies/equilibrium-resolution-obstructions/REPORT.md": "43cc9c525dab8816cdd29cc965cf9fa4977809dea2e01e660e9c07a1a4d52060",
+   "studies/equilibrium-resolution-obstructions/SHA256SUMS": "c45df7b289ff517e2c957807be49d654c85eabfe79b59065dd37a4351c462862",
+   "studies/equilibrium-resolution-obstructions/amin_attack/OUTPUT.json": "847f125bd965f22f247511323b209186c0c28c1ff88d6553c1e2d9525ea14dfb",
+   "studies/equilibrium-resolution-obstructions/amin_attack/R4.txt": "82402e4bb081e484943aa0f75a76102e8e3c0021a5842da84cdbb3542186f2ed",
+   "studies/equilibrium-resolution-obstructions/amin_attack/README.md": "3c2332a9c3924529eb7dd26b1e2cd961ee5fbe376ceecb79820593b09004d75c",
+   "studies/equilibrium-resolution-obstructions/amin_attack/SHA256SUMS": "f58806a83a75d560c9e7e0bd08214757000b436bbf9b75bf6b2be9fe77116e6e",
+   "studies/equilibrium-resolution-obstructions/amin_attack/amin_attack.py": "11b2b5ec80ab9cce1d018df2bfa02135b491c74b7f19612fee7960e725d5b96e",
+   "studies/equilibrium-resolution-obstructions/amin_attack/run_r4.py": "a5f254be937d8889c0c324c63255740eeb156779675d5d19284f92097626cd8d",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_kappa_spin/R4.txt": "4b1d4fa5c2607d5f2fe4d2bf66763848de2a661a54dbba5261b33e3cf79b6019",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_kappa_spin/README.md": "d70a5aa3ff0cc5b327c8f908ac8e27ce1668458000947e60d2e489b41253c3fc",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_kappa_spin/SHA256SUMS": "c8c952f00f8ab8501920129b4f73d0896b117f4cf672e64bb706259cad7d1c4d",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_kappa_spin/predictions.json": "92a926c3f3fa1bc7433442a8158225093b668d4e8553b829b8e330505f3e155d",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_kappa_spin/verify_kerr_newman_kappa_spin.py": "f44251d81224b6d2f9c8e67964fa8f0b94a9fe18d8d1b5fd9bfe29e90826a22e",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/R4.txt": "3f7675a58a76168263db45c3ded4f6ab357fbed84a9ef0aa5e715988a9ebdab9",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/README.md": "6ded01aa3f298fbf90a0bdb437b0d458438eeda8d8bd3a9ad46d382c2652e14d",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/SHA256SUMS": "a29a0f1cf936aa6acb120de28835d141bf646bb0ddacc959890071dc483655c1",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/THIRD_BOUNCE_PREREGISTRATION.md": "482fcbf7976d5bda459cbf31006949013e253abe7c4877fc1e25eb6847d79810",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/bounce4/BOUNCE4_RESULTS.json": "73afc4a14c640cf7c165272a68f01825076b8ed08cd08538068933a495d3d866",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/bounce4/README.md": "ee67718ba5d81128d0d69a73925ad5345be3c56465fc5d21bc050e2aa790cb9e",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/bounce4/REPORT.md": "4452cb88789b4c289e6d5a9019ffff4287db228bbed2355a8518a03fd451b72e",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/bounce4/SHA256SUMS": "6fac7817fda6109788ffc203da7e0250b7f74c37a8ce2fe54b8c664c653b6d06",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/bounce4/solver_bounce4.py": "d0903c34fcb8c76b46708792d1ac5b6f033a8aef486ce0b33bc017b1e668e29b",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/bounce4/verify_bounce4.py": "783617a8713944af23c79bc6a9c2ec5d1a1264550f3ae6af4f65fb76df21b9f6",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/interior_solver.py": "cb8352bc633e3a88046874d1f5f0541fd08df122e0f16842320f00c932f422f6",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/results.json": "421a2e7a9edb02526e7ce1a1f6c5e4a8a6176aaaf96f1ced3cfae19a24555f10",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_phase2_polar/verify_phase2_polar.py": "f5c28a010f943a958878811d498aee9f547ff4367e663888c827d3302d55e352",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/R4.json": "f9eed14dfb308490f13dd20db3e8be13b93af6fca04b244d9f2997977b4bd141",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/README.md": "539ae07b70657b613bedec7518b4bf0da0dabd00805844d2022cac87bab25570",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/REPORT.md": "a8dc87f99db4be8a17143ee7da9a33eddb814d082291f414018ec8ccbc281a4f",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/SHA256SUMS": "46bd413e83a910a4c6472e99deb9112ef532c405c0a20ec8cedbf7cd5af72751",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/constraint_norm.py": "60810375be9b66babc4141d9212fe24d4ae95cfea85d3fa34174fbb458e4859b",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/curvature_floor.py": "93fe56d10d0d08292e42da77bf9b946d335f19f0809933bc00c70cb619526dd2",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/data/check_A_400_2.001.txt": "9c9403e0ac6af4db523c259737c6b75d24665a14e1b009dd084d974603cfd6fd",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/data/check_B_800_2-1e-4.txt": "473117dce9778d7c93cbe8b48a7567d920fd6439902d6c62d21ffa4eade69399",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/data/polar_results.json": "421a2e7a9edb02526e7ce1a1f6c5e4a8a6176aaaf96f1ced3cfae19a24555f10",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/data/pr102_phase_excerpt.txt": "57e348c3f2afc6f266e00393eaf8df59d2603502ddaf18f627b97b96f6dc903a",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/data/start_A_400.txt": "3adc8f18d3253a196d45c35e90b544e589dc87a45e78c03de0d796cbf612fedc",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/data/start_B_800.txt": "92480f08effd8a110a0c5f5ff9a510b5d600bd4609eb69487b949033e868c005",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/interior.cpp": "38138b71e4d0c9e1a1ed17b2f7d17bad2793357d494157168138aee5f3eb9158",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/mpfr_real.h": "6badf33a6393fce14869e8c70db95b0b2e5c8d47e7a36549a21de71f6e33a955",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/results_third_bounce.json": "560afd2cf75321bba8be00dc551c8e6c47d32047beaafbbfdeae55a0f586d53f",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/run_r4.py": "d1ba51c1c369b14eda81e3bca9299ccc7ad0a2e11c12ef0dd5f3c474c8b05358",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/solve_third_bounce.py": "6f7a8c9c9ee976a511a6c16858e585c600969b21b69f6dba346d2286eca70d65",
+   "studies/equilibrium-resolution-obstructions/kerr_newman_third_bounce_diagnosis/verify_third_bounce.py": "f200ad5d90d970a7e61ae584bc379f8701d066845cfb399a1fbec4010a1e44f4",
+   "studies/equilibrium-resolution-obstructions/lean/EquilibriumResolutionObstructions.lean": "c65ad05556de667133036ae7480db7374180bf83c51e97afbc44cada93863216",
+   "studies/equilibrium-resolution-obstructions/lean/lakefile.toml": "77c6c99941f83a94bee1d02732f4aad956ebf6bc0ebdc5add5faddc91eec6683",
+   "studies/equilibrium-resolution-obstructions/lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+   "studies/equilibrium-resolution-obstructions/radii.json": "c0ec219c4647ad6a50f6c6ef2a4b7742f86a92991f15683a006017f695a828e2",
+   "studies/equilibrium-resolution-obstructions/run_r4.py": "5b691120c13dccf893d0630b7ae9ac5a49a643addc1518fefa5c899732972c05",
+   "studies/equilibrium-resolution-obstructions/verify_equilibrium_obstructions_exact.py": "9ec16ec681b0523db1f0dfa646f58b0d2eb161c7793cadf86128173a00858fef"
+  },
+  "commits": [
+   [
+    "63027078b6338340e24d1bcc63bca086d8a31d0c",
+    "2026-12-29T23:14:07Z",
+    "Add equilibrium resolution obstructions study",
+    "c3b961e0625f6f753e8910d521c610ef38278210ca61f2f4fb1b8619cbe3c28d"
+   ],
+   [
+    "de05d3ce7b0aed3e33b491ea7c966941c1e58c34",
+    "2026-12-30T01:59:52Z",
+    "Add independent attack on the A_min bounce-size formula",
+    "12cb0de498e87ada5388342dddecd0a2eb961127953f31fd2c85e8994729218d"
+   ],
+   [
+    "0dcd4496cc6c6c757392d5eb4b4669e1730b188b",
+    "2026-12-30T03:49:42Z",
+    "Add next order of the first-bounce size for charge and spin",
+    "9fae942ad7a5ef750b52e804889a553cad8db930df7b88ae63ce0de4a05c0a88"
+   ],
+   [
+    "4fd5a2e30a035065f7517fcf358b772b0018647f",
+    "2026-12-30T05:26:54Z",
+    "Register predictions for the third bounce",
+    "ae5337dd8299c25a9d70658d97d29c6d286915a503cd6fa8e305727267e2271f"
+   ],
+   [
+    "184ea796ce2e6357e59b18e1955f0da2a70a4e85",
+    "2026-12-30T05:51:30Z",
+    "Add the polar solver past phase 1.99 for charge and spin",
+    "8547b3a82c419c6513f0f75823a7e998944f7cca24d1018f0a7ddf7dd2707b91"
+   ],
+   [
+    "f60f0f240e41fbadd84b51a3a23ee5ad423c047e",
+    "2026-12-30T08:08:23Z",
+    "Add third-bounce diagnosis of the charged spinning interior",
+    "6af118166a3498685c15a1d2c952a84dbab1f5d2c48eaef1945aa947ef2d12db"
+   ],
+   [
+    "277882825fcd1e134c853247ef7ad8d30717d4ad",
+    "2026-12-30T09:47:46Z",
+    "Add bounce-4 study: fourth-peak solver, verifier, and exact peak theorems",
+    "0c72ea5d7cdbf4cddfa2f13176d37b5487bc294bd2bdf0b6f1f0fe6154c78094"
+   ]
+  ],
+  "issue": [],
+  "comments": [],
+  "reviews": []
+ }
+}
