@@ -54,8 +54,8 @@ The third bounce. Whoever takes it registers it separately. Also open: deformati
 
 - **The twist is carried by the potential of the spin density.** Its equation is a total derivative that vanishes at both ends, so J is a constant of the solver. The check "J constant to 0.1%" therefore says nothing any more.
 - **In its place each case gets one more run in the old variables**, on 560 points, where J is free to drift. I report how far the two agree. This run does not decide which phases count.
-- In trial runs up to 2 − 10⁻⁵ the two versions agree to 2% or better, although J drifts by a factor of up to 10⁴ in the old one. So the drift does not show in the curvature there.
-- All other settings are those of \`CHARGE_AND_SPIN.md\`. I tried seven others in two hard cases, judged by the constraint error, and none removes the problem below.
+- In trial runs of two cases on 200 points up to 2 − 10⁻⁵, the largest curvatures agree to about 2%, although J drifts by a factor of up to 10⁴ in the old variables. So the drift hardly shows in the curvature there.
+- All other settings are those of `CHARGE_AND_SPIN.md`. I tried seven others in two hard cases, judged by the constraint error, and none removes the problem below.
 
 **What I have now seen.** Trial runs of all nine cases on 200 and 400 points, and of two on 800. So the counting runs confirm rather than test.
 
