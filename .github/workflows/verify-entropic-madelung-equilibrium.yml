@@ -146,3 +146,28 @@ jobs:
       - name: Check the quiet stretch with charge and spin
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_quiet_stretch_spin.py
+
+  verify-third-bounce:
+    name: Third Bounce (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned dependencies
+        run: python3 -m pip install "numpy==2.3.5"
+
+      - name: Check the third bounce with charge and spin
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_third_bounce.py

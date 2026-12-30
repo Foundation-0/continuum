@@ -24,7 +24,7 @@ Cases are written (Q, a, E_c). The table keeps the outcome by the rule I registe
 
 - For (0, 0.6, 100) the parts A and B say nothing new, because its runs already differ at phase 1.99.
 - With much spin and little or no charge the very end of the stretch stays open. My code loses accuracy there (section 5), and Ahrazzle's runs stop at 2 − 10⁻⁴ to 2 − 10⁻⁵·⁵. That is a limit of the code. It is no sign of a singularity, and no proof against one.
-- It is a calculation for nine cases, not a proof. The third bounce is open.
+- It is a calculation for nine cases, not a proof. The third bounce is checked for one of them in [THIRD_BOUNCE_CHECK.md](THIRD_BOUNCE_CHECK.md).
 
 ## 1. Method
 

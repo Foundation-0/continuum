@@ -23,7 +23,7 @@ Two results were not registered:
 
 - It is a calculation for nine cases, not a proof.
 - The interior is the same along z and round the axis. Without that symmetry the spin can leak away, and this has not been tested.
-- These runs end at phase 1.9. The stretch from there to phase 2 is in [QUIET_STRETCH_SPIN.md](QUIET_STRETCH_SPIN.md). The third bounce is open.
+- These runs end at phase 1.9. The stretch from there to phase 2 is in [QUIET_STRETCH_SPIN.md](QUIET_STRETCH_SPIN.md), and the third bounce of one case in [THIRD_BOUNCE_CHECK.md](THIRD_BOUNCE_CHECK.md).
 - The clock wall is an assumption. That it treats charge and spin alike is a test it could have failed, not evidence that nature does this.
 
 ## 1. Method
