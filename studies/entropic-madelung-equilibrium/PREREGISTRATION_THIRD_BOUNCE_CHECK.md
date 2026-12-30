@@ -54,3 +54,18 @@ A cause for a failure, if there is one. Cases other than these three.
 - **Why it matters:** near the third bounce the slice is almost uniform, so every term of the momentum constraint is close to zero. In that run the error is about 10⁻⁵ and σ² is 30. Divided by its own terms, which are as small as the error, it comes out near 100%.
 - **What I use:** the terms of the energy constraint, for both. Ahrazzle's code does the same (`interior_solver.py`, commit `184ea79`), and it was published before my registration.
 - **What I report:** both. By the stricter reading the case would not count.
+
+**2026-12-30T07:14Z, after the first attempt and before the second.** The rules, limits and statements stay as they are.
+
+**First attempt:**
+
+- **(0.9, 0.1, 30) on 400, 560 and 800 points: does not count.** The runs get to phase 2.9 and all seven numbers lie inside the limits on every grid. But the largest |Ric₃| between phases 2 and 2.9, one of the numbers in T5, is 4.8·10⁻⁷ E_c on 800 points and 5.6·10⁻⁷ E_c on 560. They differ by 15%, and the rule asks for 5%.
+- **(0.5, 0.5, 100) and (0.2, 0.9, 100) on 800 and 1120 points: unresolved.** The best run of the first stops at 2 − 5·10⁻¹⁸, that of the second at 2 − 10⁻¹¹.
+
+**The cause of the 15%,** found on 400 points: my code moves its grid points a little at every step, and each move adds a small error. After phase 2.1 that error is larger than |Ric₃|. With smaller time steps, and so with more moves, it got much worse: |Ric₃| went up to 0.3. With the points held still, the largest |Ric₃| is 1.22·10⁻⁵ for two step sizes that differ by a factor of 4.5, and the energy constraint gets better with smaller steps, as it should.
+
+**Second attempt:**
+
+- **(0.9, 0.1, 30):** the same grids, with the points held still from phase 2.001 on and nothing else changed. If it counts, it is reported as a second attempt, with the first one beside it.
+- **(0.5, 0.5, 100):** 1600 and 2240 points, also held still from phase 2.001 on, as "more if they stop early" allows.
+- **(0.2, 0.9, 100):** no further runs. More points gained too little there, and the charge drifts by its own size before phase 2.
