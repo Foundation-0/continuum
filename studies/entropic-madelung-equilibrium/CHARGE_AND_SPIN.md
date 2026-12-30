@@ -92,14 +92,30 @@ where A₋ is the area of the inner horizon in general relativity and c₁ is a 
 |---|---|---|---|---|---|---|---|---|
 | 0.9 | 0.1 | 0.3415 | 2.152 | +0.9% | +0.2% | 0.0% | 0.0% | 1.000 |
 | 0.7 | 0.3 | 0.2139 | 8.966 | +0.6% | −0.5% | −0.2% | 0.0% | 1.001 |
-| 0.5 | 0.5 | 0.3358 | 6.396 | +1.1% | −0.1% | −0.1% | 0.0% | 1.001 |
-| 0.2 | 0.9 | 1.1854 | 0.2325 | −0.3% | −0.3% | −0.1% | 0.0% | 1.003 |
+| 0.5 | 0.5 | 0.3358 | 6.396 | +1.1% | −0.1% | −0.1% | 0.0% | 1.001* |
+| 0.2 | 0.9 | 1.1854 | 0.2325 | −0.3% | −0.3% | −0.1% | 0.0% | 1.002* |
 | 0 | 0.6 | 0.4000 | 4.712 | −3.2% | −2.5% | −0.8% | 0.0% | 1.013 |
 | 0 | 0.3 | 0.0921 | 218.6 | **+108%** | +26% | −0.9% | −0.5% | 1.071 |
 
-The last column is the strict test, since it looks at the small correction alone.
+The last column is the strict test, since it looks at the small correction alone. The two values with a star are from 400 points, because 200 were not enough there (1.0013 and 1.0033 instead of 1.0008 and 1.0018).
 
-**Where it fails.** With little charge and little spin c₁ is large. The formula needs E_c well above c₁. For (0, 0.3) with E_c = 30 it is off by a factor of two. Without charge and spin there is no inner horizon and no formula, which fits the singularity of Theorem 3 in CLOCK_WALL.md.
+**The next order (DERIVED without spin, added 2026-12-30).** Ahrazzle attacked the formula with independent code ([#106](https://github.com/Foundation-0/continuum/pull/106), `amin_attack`). The leading order stands. With ε = √(c₁/E_c) they estimate the next one as ln(A_min/A₋) = (2/3)ε(1 + κε) with a constant κ ≈ 1.2. The form is right, but κ is not a constant.
+
+- **Why.** Their estimate adds the two effects above as if they were independent. At this order the wall also changes the rate at which the area falls, so the area has to be found from its own equation.
+- **Without spin** every slice is uniform and that equation is an ordinary one. Expanding it to second order gives
+
+  κ = C(Q) + (3d − 1)/(24d) · ln(E_c/c₁), d = √(1 − Q²).
+
+  In detail: with u = ln(A/A₋) and V = 2/R² − 2Q²/R⁴,
+
+  du/dφ = √(2E/3) · [√(1 + V/E) − √(1 − E/E_c)] / (3E/2 + V + Q²/R⁴).
+
+  At second order the terms in 1/E_c alone integrate to a logarithm, (2c₁/3 − Q²/(6r₋⁴)) · ln(φ²)/(3E_c), and φ² ≈ 3√(c₁E_c) at the turning point.
+  The logarithm comes from the whole way in, not from the turning point alone. That is why a local balance misses it. I have C(Q) only as a number: 0.40, −0.18 and −1.15 for Q = 0.5, 0.9 and 0.99.
+- **Test (COMPUTED).** Solving the ordinary equations gives the slope of κ to better than 1% for these three charges. κ itself is 1.64, 0.30 and −3.90 at E_c = 10⁷c₁. The full equations with a = 0.001 agree with the ordinary ones to 10⁻⁵.
+- **With spin the next order is much larger.** κ is 19 for (0, 0.6) at E_c = 10⁷ and still growing. This is not a grid error: 400 points give the same. Ahrazzle had left open which of the two it is. The likely reason is the strong curvature near the ring of the Kerr black hole, but I have not derived it.
+
+**Where it fails.** With little charge and little spin c₁ is large. The formula needs E_c well above c₁. Ahrazzle points out a natural mark: without spin, no slice can get down to the inner horizon unless E_c ≥ 4c₁. For (0, 0.3) with E_c = 30 it is off by a factor of two. Without charge and spin there is no inner horizon and no formula, which fits the singularity of Theorem 3 in CLOCK_WALL.md.
 
 **What it says.** To leading order, two black holes with the same inner horizon and the same c₁ bounce at the same size, whether charge or spin is responsible. For particles, with Q² + a² > M², there is no inner horizon and this formula says nothing. Section 4 still applies to them if they have an interior of this kind, which has not been shown.
 
@@ -132,7 +148,7 @@ The limit is a guarantee that holds on every slice. The formula says where these
 - **The test proposed for the theory is passed inside black holes:** it says the same about charge, about spin and about both. This holds for the limit (proved), the bounce size (derived and tested) and two bounces of the full equations (computed).
 - **Two independent calculations meet.** Ahrazzle's first-order equations and this code share no code and agree to eight digits.
 
-**Next steps:** the stretch from phase 1.9 to 2 with total spin; the third bounce; a proof that the curvature stays bounded; an error bound for the formula in section 3.
+**Next steps:** the stretch from phase 1.9 to 2 with total spin; the third bounce; a proof that the curvature stays bounded; the next order of the formula in section 3 with spin, and an error bound for it.
 
 **What would refute it:** a slice that obeys the constraints and breaks the limit; an independent calculation in which one of the nine cases becomes singular before phase 1.9; or a bounce size that stays away from the formula as E_c grows.
 
@@ -151,4 +167,4 @@ python3 -I -B verify_charge_and_spin.py         # sympy and numpy; four of the n
 python3 -I -B verify_charge_and_spin.py full    # the registered runs; about 10 min
 ```
 
-To test the script, 29 errors were planted one at a time: in the start, the equations, the limits, the formula of section 3 and the checks themselves. 28 were caught at first. A 5% error in the twist part of |Ric₃| got through. The script now also compares |Ric₃| and the magnetic part with their exact values on a slice of constant r in Kerr–Newman, where they agree to 10⁻¹², and catches that error too.
+To test the script, 33 errors were planted one at a time: in the start, the equations, the limits, the formula of section 3 and the checks themselves. 32 were caught at first. A 5% error in the twist part of |Ric₃| got through. The script now also compares |Ric₃| and the magnetic part with their exact values on a slice of constant r in Kerr–Newman, where they agree to 10⁻¹², and catches that error too.

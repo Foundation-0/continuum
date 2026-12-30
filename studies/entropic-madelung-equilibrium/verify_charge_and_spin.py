@@ -97,6 +97,48 @@ class Spinning(quiet.Interior):
         return g.at[0] @ (g.J @ f + g.Jp @ f)
 
 
+def spinless(Q, Ec, steps=6000):
+    """ln(smallest area / inner horizon) without spin.  Every slice is uniform then: two ordinary equations for ln R^2 and the shear along z."""
+    w, d = np.sqrt(2 / (3 * Ec)), np.sqrt(1 - Q * Q)
+    r = (3 + np.sqrt(9 - 8 * Q * Q)) / 4
+
+    def f(z, y):                                                    # phi = sinh(z)
+        p, q2 = np.sinh(z), Q * Q * np.exp(-2 * y[0])
+        E, K = Ec * np.sin(w * p)**2, -np.sin(2 * w * p) / (2 * w)
+        N = 1 / (1.5 * y[1]**2 + E / 2 + q2)
+        return np.array([N * (2 * K / 3 - y[1]), -K * N * y[1] + (1 - 1.5 * E * N) / 3 - N * q2]) * np.cosh(z)
+    h = np.arcsinh(min(4 * (9 * Ec * d / (1 - d)**3)**.25, np.pi / 2 / w)) / steps
+    y, z, u = np.array([2 * np.log(r), np.sqrt((2 / r**2 - 2 * Q * Q / r**4) / 1.5)]), 0., []
+    while len(u) < 40 or u[-1] < u[-5]:
+        k1 = f(z, y)
+        k2 = f(z + h / 2, y + h / 2 * k1)
+        k3 = f(z + h / 2, y + h / 2 * k2)
+        y, z = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + f(z + h, y + h * k3)), z + h
+        u.append(y[0])
+    k = int(np.argmin(u))
+    x = np.arange(k - 2, k + 3)
+    p = np.polyfit(x - k, np.array(u)[x] - u[k], 4)
+    t = 0.
+    for _ in range(20):
+        t -= np.polyval(np.polyder(p), t) / np.polyval(np.polyder(p, 2), t)
+    return u[k] + np.polyval(p, t) - 2 * np.log(1 - d)
+
+
+def next_order():
+    """ln(A_min/A_-) = 2/3 e (1 + kappa e), e = sqrt(c1/E_c): kappa grows like (3 d - 1)/(24 d) ln E_c, d = sqrt(1 - Q^2)."""
+    for Q in (.5, .9, .99):
+        d = np.sqrt(1 - Q * Q)
+        c1, k = d / (1 - d)**3, []
+        for e in (1e-3, 10**-3.5):
+            k.append((spinless(Q, c1 / e**2) / (2 / 3 * e) - 1) / e)
+        slope, want = (k[1] - k[0]) / np.log(10), (3 * d - 1) / (24 * d)
+        print("next order without spin, Q = %g: kappa = %.4f at E_c/c1 = 1e6 and %.4f at 1e7; per unit of ln E_c %.4f, derived %.4f" % (Q, *k, slope, want))
+        need(abs(slope / want - 1) < .01, "the logarithm in the next order")
+    gap = [np.log(smallest((.9, 1e-3, Ec, 200)) / (1 - np.sqrt(1 - .81))**2) - spinless(.9, Ec) for Ec in (30., 1e3)]
+    print("   the full equations with a = 0.001 against the ordinary ones: ln of the area off by %.0e and %.0e" % tuple(gap))
+    need(max(abs(v) for v in gap) < 2e-5, "the full equations without spin")
+
+
 def curvatures(Q=.5, a=.6, r=1.1, n=200):
     """On the slice of constant r in Kerr-Newman: |Ric3| from its metric, and the magnetic part of the Weyl tensor from Psi_2."""
     import sympy as sp
@@ -276,6 +318,7 @@ def main():
     off = curvatures()
     print("exact slice r = 1.1 of Kerr-Newman, Q = 0.5, a = 0.6: |Ric3| off by %.0e, magnetic part by %.0e" % off)
     need(max(abs(v) for v in off) < 1e-6, "the curvatures as measured")
+    next_order()
     sizes = [(.7, .3, 1e7, 200), (0., .6, 1e7, 200), (.2, .9, 1e7, 200)]
     if full:
         sizes = [(Q, a, Ec, 200) for Q, a in ((.9, .1), (.7, .3), (.5, .5), (.2, .9), (0., .6)) for Ec in (30., 100., 1e3, 1e5, 1e7)]
