@@ -142,3 +142,7 @@ jobs:
       - name: Check the size of the bounce with spin
         working-directory: studies/entropic-madelung-equilibrium
         run: python3 -I -B -W error verify_bounce_size.py
+
+      - name: Check the quiet stretch with charge and spin
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_quiet_stretch_spin.py

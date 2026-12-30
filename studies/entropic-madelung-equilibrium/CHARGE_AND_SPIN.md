@@ -23,7 +23,7 @@ Two results were not registered:
 
 - It is a calculation for nine cases, not a proof.
 - The interior is the same along z and round the axis. Without that symmetry the spin can leak away, and this has not been tested.
-- The stretch after phase 1.9 and the third bounce are open.
+- These runs end at phase 1.9. The stretch from there to phase 2 is in [QUIET_STRETCH_SPIN.md](QUIET_STRETCH_SPIN.md). The third bounce is open.
 - The clock wall is an assumption. That it treats charge and spin alike is a test it could have failed, not evidence that nature does this.
 
 ## 1. Method
@@ -63,7 +63,7 @@ Finest grid (COMPUTED). "Up to 1" is the first bounce, "after 1" runs to phase 1
 
 - **The second bounce is close to a uniform one.** When the space curvature and the light are negligible, the constraint gives σ² = E, whose maximum is E_c. That is what comes out.
 - **The twist does take over in the quiet stretch around phase 1**, by up to 100% of the budget. The second bounce then wipes it out, by a factor of 450 or more. I had expected spin to hold it up.
-- **The twist may come back.** In [QUIET_STRETCH.md](QUIET_STRETCH.md) it took over again before phase 2. These runs stop at phase 1.9.
+- **The twist may come back.** In [QUIET_STRETCH.md](QUIET_STRETCH.md) it took over again before phase 2. These runs stop at phase 1.9. *Added later:* it does come back in the cases that could be followed far enough ([QUIET_STRETCH_SPIN.md](QUIET_STRETCH_SPIN.md)).
 - **The interior gets old and uneven in age.** For (0.2, 0.9) with E_c = 100, 7400 units of proper time have passed at the equator at phase 1.9, but only 440 at the pole.
 
 ## 3. The size of the bounce
@@ -170,7 +170,7 @@ The limit is a guarantee that holds on every slice. The formula says where these
 - **The test proposed for the theory is passed inside black holes:** it says the same about charge, about spin and about both. This holds for the limit (proved), the bounce size (derived and tested) and two bounces of the full equations (computed).
 - **Two independent calculations meet.** Ahrazzle's first-order equations and this code share no code and agree to eight digits.
 
-**Next steps:** the stretch from phase 1.9 to 2 with total spin; the third bounce; a proof that the curvature stays bounded; an error bound for the formula in section 3.
+**Next steps:** the third bounce; a proof that the curvature stays bounded; an error bound for the formula in section 3.
 
 **What would refute it:** a slice that obeys the constraints and breaks the limit; an independent calculation in which one of the nine cases becomes singular before phase 1.9; or a bounce size that stays away from the formula as E_c grows.
 

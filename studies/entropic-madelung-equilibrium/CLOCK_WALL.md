@@ -316,7 +316,7 @@ In the clock-wall interior, a steady **negative** stream is the one thing found 
 
 **Next steps**, in order of importance:
 
-1. A proof that the curvature of a deformed charged interior stays bounded, or a case where it does not. Nine deformed cases survive two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)), and so do nine with charge, spin or both ([CHARGE_AND_SPIN.md](CHARGE_AND_SPIN.md)). In the quiet stretch after the second the curvature does not run away either, as far as they can be followed ([QUIET_STRETCH.md](QUIET_STRETCH.md)). The third bounce is open.
+1. A proof that the curvature of a deformed charged interior stays bounded, or a case where it does not. Nine deformed cases survive two bounces ([DEFORMED_CHARGE.md](DEFORMED_CHARGE.md)), and so do nine with charge, spin or both ([CHARGE_AND_SPIN.md](CHARGE_AND_SPIN.md)). In the quiet stretch after the second the curvature does not run away either, as far as they can be followed ([QUIET_STRETCH.md](QUIET_STRETCH.md)). With charge and spin seven of nine cases count, and they say the same ([QUIET_STRETCH_SPIN.md](QUIET_STRETCH_SPIN.md)). The third bounce is open.
 2. What selects the continuation: the covariant theory allows several ([MATTER_CLOCK.md](MATTER_CLOCK.md), section 4).
 3. The back-reaction of the quanta that the bounce creates. How many there are is known for a scalar field ([ANGULAR_WAVES.md](ANGULAR_WAVES.md)); what they do to the interior is not.
 4. Waves on the rotating interior in four dimensions, also without symmetry round the axis. Theorem 6 is for homogeneous interiors, which this one is not.

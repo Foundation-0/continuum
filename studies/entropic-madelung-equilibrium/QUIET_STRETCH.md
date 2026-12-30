@@ -21,6 +21,7 @@ The exception in B is small. |Ric₃| was still rising when the comparison ended
 
 - Only two of the nine cases reach phase 2 by the registered rule. In two more, time has practically stopped before the rule cuts them off (section 2). In the other five the curvature was still rising slowly at the last phase that counts, far below its earlier maximum.
 - It is a calculation for one family of deformations, not a proof.
+- Here the total spin is zero. For charge and spin together see [QUIET_STRETCH_SPIN.md](QUIET_STRETCH_SPIN.md).
 - The third bounce is open. It starts from a much larger and more uneven interior than the second.
 
 ## 1. Method
