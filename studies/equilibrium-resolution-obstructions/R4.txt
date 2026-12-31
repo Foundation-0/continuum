@@ -1,0 +1,3 @@
+{"four_step_trials":162,"graph_expansion":1,"independent_controls":170,"lazy_radius":"3/4","pinned_mutations":349,"regular_profiles":4,"scalar_rows":16,"separate_rounding":7,"status":"pass","window_lower":"997151/3256120"}
+stdout sha256 4ee176e434b5940aa30ecabb98c6451dac571c71352a95c67b9bac89b43bb52e
+3/3 identical, empty diagnostics

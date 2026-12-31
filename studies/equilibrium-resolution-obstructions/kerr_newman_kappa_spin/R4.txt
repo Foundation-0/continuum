@@ -1,0 +1,75 @@
+ok    exact: closed form of c1 equals the average of the slice series at 64 rational (r_-, a^2)
+ok    exact: closed form of h equals the average of the slice series at 64 rational (r_-, a^2)
+ok    exact: closed form of a2 equals the average of the slice series at 64 rational (r_-, a^2)
+ok    exact: a = 0 gives c1 = d/r_-^3
+ok    exact: a = 0 gives S = (3d - 1)/(24d)
+ok    exact: a = 0 gives c2 = 3d(2d - 1)/(4 r_-^6)
+ok    exact: at a = 0 the sign changes at d = 1/3, Q^2 = 8/9
+ok    exact: Q = 0 gives h/d = -1/(2 r_-), so S = -1/(24 r_- c1)
+ok    exact: u = c1/phi^2 + c2/phi^4 + (phi^2/9 + h ln(phi^2)/(9d) + const)/E_c solves the a = 0 equation of the area, order by order
+ok    exact: partial fractions behind the elementary I0 at a = 0
+ok    a = 0, Q = 0.5: C = 0.39686, S = 0.07689; distance at E_c/c1 = 1e4 to 1e8: -7.4e-03 -2.7e-03 -9.8e-04 -3.5e-04 -1.2e-04
+ok    a = 0, Q = 0.9: C = -0.17703, S = 0.02941; distance at E_c/c1 = 1e4 to 1e8: -3.9e-03 -1.4e-03 -5.1e-04 -1.8e-04 -6.4e-05
+ok    a = 0, Q = 0.99: C = -1.15085, S = -0.17037; distance at E_c/c1 = 1e4 to 1e8: 2.5e-02 9.9e-03 3.8e-03 1.4e-03 5.1e-04
+ok    a = 0.3, Q = 0: distance of kappa from C + S ln(E_c/c1) falls by the factors 0.53 0.42 0.36 per decade, E_c/c1 = 1e5 to 1e8
+ok    a = 0.3, Q = 0: kappa follows the version with the exact slice area
+ok    a = 0.6, Q = 0: distance of kappa from C + S ln(E_c/c1) falls by the factors 0.46 0.38 0.34 per decade, E_c/c1 = 1e5 to 1e8
+ok    a = 0.6, Q = 0: kappa follows the version with the exact slice area
+ok    a = 0.9, Q = 0: distance of kappa from C + S ln(E_c/c1) falls by the factors 0.43 0.36 0.33 per decade, E_c/c1 = 1e5 to 1e8
+ok    a = 0.9, Q = 0: kappa follows the version with the exact slice area
+ok    a = 0.3, Q = 0.5: distance of kappa from C + S ln(E_c/c1) falls by the factors 0.43 0.41 0.31 per decade, E_c/c1 = 1e5 to 1e8
+ok    a = 0.3, Q = 0.5: kappa follows the version with the exact slice area
+ok    a = 0.6, Q = 0.5: distance of kappa from C + S ln(E_c/c1) falls by the factors 0.37 0.35 0.32 per decade, E_c/c1 = 1e5 to 1e8
+ok    a = 0.6, Q = 0.5: kappa follows the version with the exact slice area
+ok    a = 0.3, Q = 0.5: slope fitted to the runs alone 0.0693, derived 0.0691
+ok    a = 0.6, Q = 0.5: slope fitted to the runs alone 0.0294, derived 0.0292
+ok    a = 0.1, Q = 0.9, E_c = 1e7: ln ratio / leading order: runs 1.0001, published 1.000, next order 1.0001
+ok    a = 0.3, Q = 0.7, E_c = 1e7: ln ratio / leading order: runs 1.0009, published 1.001, next order 1.0009
+ok    a = 0.5, Q = 0.5, E_c = 1e7: ln ratio / leading order: runs 1.0008, published 1.001, next order 1.0008
+ok    a = 0.9, Q = 0.2, E_c = 1e7: ln ratio / leading order: runs 1.0017, published 1.002, next order 1.0017
+ok    a = 0.6, Q = 0, E_c = 1e7: ln ratio / leading order: runs 1.0132, published 1.013, next order 1.0150
+ok    a = 0.3, Q = 0, E_c = 1e7: ln ratio / leading order: runs 1.0710, published 1.071, next order 1.1591
+ok    a = 0.1, Q = 0.9, E_c = 30: smallest area/4pi 0.404628, published 0.4046
+ok    a = 0.1, Q = 0.9, E_c = 100: smallest area/4pi 0.375808, published 0.3758
+ok    a = 0.5, Q = 0.5, E_c = 30: smallest area/4pi 0.451748, published 0.4517
+ok    a = 0.5, Q = 0.5, E_c = 100: smallest area/4pi 0.398010, published 0.3980
+ok    a = 0.5, Q = 0.5, E_c = 300: smallest area/4pi 0.370890, published 0.3709
+ok    a = 0.9, Q = 0.2, E_c = 30: smallest area/4pi 1.261455, published 1.2615
+ok    a = 0.9, Q = 0.2, E_c = 100: smallest area/4pi 1.227382, published 1.2274
+ok    a = 0.6, Q = 0, E_c = 30: smallest area/4pi 0.538225, published 0.5382
+ok    a = 0.6, Q = 0, E_c = 100: smallest area/4pi 0.474218, published 0.4742
+ok    c1 changes sign at a = 0.99621677 for Q = 0
+ok    a = 0.999: the smallest area is below the inner horizon and tends to the slice minimum
+ok    at c1 = 0: ln(A_min/A_-) tends to (18 c2)^(1/3)/6 E_c^(-2/3): ratios 0.923 0.961 0.981
+ok    I0 on the slices of constant K, nine (a, Q), computed again: C changes by less than 2e-4
+ok    the slices with a = 0.001 give C = 0.39680; the elementary a = 0 form gives 0.39686
+ok    a = 0.6, Q = 0.5: area and volume of the slices approach c1, c2 and h like 1/phi^2
+ok    a = 0.6, Q = 0: area and volume of the slices approach c1, c2 and h like 1/phi^2
+ok    a = 0: the ordinary equations again, 15 runs, agree with the stored kappa to 2e-5
+ok    full equations again on coarser grids, 20 runs: kappa agrees with the stored values to 1e-3
+ok    the constraint, which is not imposed, holds in these runs to 2e-3
+ok    control run without an error: exit status 0
+ok    planted error drop-coupling    rejected: exit status 1, 15 checks fail
+ok    planted error spin-sign        rejected: exit status 1, 17 checks fail
+ok    planted error spinless-limit   rejected: exit status 1, 3 checks fail
+ok    planted error unscaled-Ec      rejected: exit status 1, 6 checks fail
+ok    planted error shifted-flip     rejected: exit status 1, 2 checks fail
+ok    planted error drop-tilt        rejected: exit status 1, 10 checks fail
+ok    planted error old-c2           rejected: exit status 1, 13 checks fail
+ok    planted error no-c2            rejected: exit status 1, 11 checks fail
+ok    planted error no-I0            rejected: exit status 1, 7 checks fail
+ok    planted error I0-sign          rejected: exit status 1, 8 checks fail
+ok    planted error no-quartic       rejected: exit status 1, 5 checks fail
+ok    planted error no-c1-ninth      rejected: exit status 1, 7 checks fail
+ok    planted error wrong-leading    rejected: exit status 1, 6 checks fail
+ok    planted error double-log       rejected: exit status 1, 11 checks fail
+ok    planted error outer-horizon    rejected: exit status 1, 2 checks fail
+ok    planted error constant-kappa   rejected: exit status 1, 9 checks fail
+ok    planted error abs-c1           rejected: exit status 1, 1 checks fail
+ok    planted error tampered-data    rejected: exit status 1, 2 checks fail
+RESULT PASS (0 failed)
+
+mode=[-I -B] rc=0 stderr_bytes=0 stdout_sha256=4ba2b70d1dccd4fcca43bffe969d84d60c107f5472c249ed867a8a08ffa35e87
+mode=[-I -O -B] rc=0 stderr_bytes=0 stdout_sha256=4ba2b70d1dccd4fcca43bffe969d84d60c107f5472c249ed867a8a08ffa35e87
+mode=[-I -B -W error] rc=0 stderr_bytes=0 stdout_sha256=4ba2b70d1dccd4fcca43bffe969d84d60c107f5472c249ed867a8a08ffa35e87
+3/3 identical, exit status 0, nothing on stderr

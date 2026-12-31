@@ -1,0 +1,12 @@
+{
+  "scope": "Local prospective lock for independent replication. Method and limits fixed after reading the two PRs. No public timestamp. Each row stands alone.",
+  "units": "G=c=mass=1; triples are Q,a,Ec",
+  "gate": "Two independent-resolution runs through the requested endpoint. Require max relative gap <= 0.05 (both zero counts as zero) per observable and max energy-normalised Hamiltonian and momentum each < 0.05 on every measured slice. Also require absolute Q and J errors < 0.005 at the target peaks. If using a bridge include every bridge slice, repeat with a later entry, and require the same 5% agreement. Otherwise unresolved. Test both grids against inclusive bands. Report mixed outcomes as unresolved.",
+  "predictions": [
+    {"id":1,"case":["0.2","0.9","0.31"],"end":"3.9","observable":"F4 at 3.5","band":["0.015","0.060"]},
+    {"id":2,"case":["0","0.9","0.31"],"end":"3.9","observable":"F5 at 3.5","band":["0.080","0.400"]},
+    {"id":3,"case":["0.9","0.1","100"],"end":"2.9","observable":"L on fixed material grid after 2.001, additionally 2% convergence in numerator and denominator separately","band":["0.627592","0.653208"]},
+    {"id":4,"case":["0.2","0.9","0.31"],"end":"2.9","observable":"T7 area fraction at threshold 0.02 with 2.5 area weights","band":["0.08","0.50"]},
+    {"id":5,"case":["0.9","0.1","30"],"end":"2.9","observable":"max norm of spatial Ricci at 2.6 over that at 2.4, same material grid after 2.001, additionally 2% convergence in both values separately","band":["0.630","0.678"]}
+  ]
+}

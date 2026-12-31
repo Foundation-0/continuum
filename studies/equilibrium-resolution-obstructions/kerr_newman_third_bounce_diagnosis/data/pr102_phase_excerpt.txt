@@ -1,0 +1,7 @@
+Quoted lines from verify_quiet_stretch.py of PR 102 (studies/entropic-madelung-equilibrium),
+commit e9f0bac, showing that the peer's integration variable is the distance to phase 2
+(self.phi starts at -2*pi/rate and ends at 0), not the phase itself:
+
+        self.phi, self.T, self.i, self.v = -2 * np.pi / self.rate, np.zeros(2), 0, np.zeros(n)
+
+    angle = lambda d: -d * np.pi / I.rate

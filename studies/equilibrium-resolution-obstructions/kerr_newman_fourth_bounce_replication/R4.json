@@ -1,0 +1,37 @@
+{
+ "CUDA_VISIBLE_DEVICES": "",
+ "PYTHONDONTWRITEBYTECODE": "1",
+ "runs": [
+  {
+   "exit": 0,
+   "flags": [
+    "-I",
+    "-B"
+   ],
+   "sha256": "b7e89386ec9e9608f7ccbca156fd040e73aef75118f4025786a7118286b035ef",
+   "stderr_bytes": 0
+  },
+  {
+   "exit": 0,
+   "flags": [
+    "-I",
+    "-O",
+    "-B"
+   ],
+   "sha256": "b7e89386ec9e9608f7ccbca156fd040e73aef75118f4025786a7118286b035ef",
+   "stderr_bytes": 0
+  },
+  {
+   "exit": 0,
+   "flags": [
+    "-I",
+    "-B",
+    "-W",
+    "error"
+   ],
+   "sha256": "b7e89386ec9e9608f7ccbca156fd040e73aef75118f4025786a7118286b035ef",
+   "stderr_bytes": 0
+  }
+ ],
+ "stdout": "PASS exact operators | 8 grid pairs | 77 CPU records | 10 area pairs | 200 mutations killed | 0 survivors\n"
+}
