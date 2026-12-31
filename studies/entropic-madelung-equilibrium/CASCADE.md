@@ -93,7 +93,8 @@ At x = 0.03 and 0.1 the first four values and their times are the same as with l
 - **Phase 3 lies behind the chain.** There the slice has K = 0, so its volume stops changing for a moment. In a Kasner stretch the volume always changes in the same direction. The direct run shows the first reversal at the equator, too, from about 3 − 10⁻⁶ on, but with errors of 20% and more.
 - **Curvature is still small when the chain begins.** Between 3 − 10⁻³ and 3 − 10⁻⁴ of (0.9, 0.1, 30) the largest |Ric₃| stays below 10⁻⁷ E_c, on 400 and 800 points. Closer to phase 3 the errors of the direct run grow beyond 2%, so I cannot say more.
 - **The quiet picture should not be carried over phase 3 in these cases.** Ahrazzle's F-predictions for strong walls assume that the interior is even emptier at the fourth bounce. If the chain goes on, the slices carry many short waves by then. Whether they matter at the bounce is open.
-- **The weak walls behave.** In A1, C03 and D03 the fourth bounce was computed directly, and it is quiet or nearly so ([THIRD_BOUNCE_CHECK.md](THIRD_BOUNCE_CHECK.md) section 4).
+- **With weak walls the fourth bounce can be computed directly** ([THIRD_BOUNCE_CHECK.md](THIRD_BOUNCE_CHECK.md) section 4). It is quiet only in A1, the case with much charge. In C03 and D03, with much spin, the pole follows the closed solution, but |Ric₃| is still about 0.2 E_c and the twist share about 3%. (An earlier version called all three "quiet or nearly so". That was too strong.)
+- **The chain is finite.** T starts above 0 and grows, and the steps end at the latest when T is no longer small compared with x. How many there are, and whether a finer or adaptive grid could follow them, is open.
 
 ## 6. Checks and limits
 
