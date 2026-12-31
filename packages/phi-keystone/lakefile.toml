@@ -1,0 +1,7 @@
+name = "PhiKeystone"
+version = "0.1.0"
+defaultTargets = ["PhiKeystone"]
+
+[[lean_lib]]
+name = "PhiKeystone"
+globs = ["PhiKeystone", "PhiKeystone.*"]
