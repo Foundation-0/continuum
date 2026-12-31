@@ -5,11 +5,11 @@ $ python3 -I -O -B verify_avian_sync_math.py
 $ python3 -I -B -W error verify_avian_sync_math.py
 environment: CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1, Python 3.14.8
 exit status 0 in each mode; standard error empty; standard output byte-identical
-stdout sha256: 8e3b289ecfb8017c911f4dd05b4ad592984e9e9305b3540baa4ca54c23000e41
-stdout sha256: 8e3b289ecfb8017c911f4dd05b4ad592984e9e9305b3540baa4ca54c23000e41
-stdout sha256: 8e3b289ecfb8017c911f4dd05b4ad592984e9e9305b3540baa4ca54c23000e41
+original archived stdout sha256 (before C49 relabel): 8e3b289ecfb8017c911f4dd05b4ad592984e9e9305b3540baa4ca54c23000e41
+original archived stdout sha256 (before C49 relabel): 8e3b289ecfb8017c911f4dd05b4ad592984e9e9305b3540baa4ca54c23000e41
+original archived stdout sha256 (before C49 relabel): 8e3b289ecfb8017c911f4dd05b4ad592984e9e9305b3540baa4ca54c23000e41
 
-Output
+Output (archived, C49 label corrected after the original run; hashes above are not of this edited text)
 
 Exact witnesses for AvianSyncPureMath
 
