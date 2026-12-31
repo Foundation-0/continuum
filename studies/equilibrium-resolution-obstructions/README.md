@@ -18,8 +18,10 @@ What happens when you try to close a coarse description of a physical system, an
 
 `verify_equilibrium_obstructions_exact.py` replays all arithmetic in exact rational arithmetic: 162 four-step finite trials, 16 scalar rows, equality data at 17 rational latitudes, and 519 mutation rejections (349 pinned input changes, 170 independent controls). Run `python3 run_r4.py` to execute under three interpreter profiles and compare against `R4.txt`.
 
-`SHA256SUMS` covers every tracked file. `ProofDependencies.tsv` lists each theorem's axiomatic dependencies.
+The root `SHA256SUMS` covers the root study files; the related substudies below keep their own manifests. `ProofDependencies.tsv` lists each theorem's axiomatic dependencies.
 
 ## Context
 
 This study responds to the entropic Madelung equilibrium thread in #101, the rotating interior and clock wall results in #102, and the saturation exponent and coarse-graining connections in #104. The full mathematical arguments, hypotheses, and open questions are in [REPORT.md](REPORT.md).
+
+Related substudies: [amin attack](amin_attack/README.md), [kappa spin](kerr_newman_kappa_spin/README.md), [phase 2 polar](kerr_newman_phase2_polar/README.md), [bounce 4](kerr_newman_phase2_polar/bounce4/README.md), [third-bounce diagnosis](kerr_newman_third_bounce_diagnosis/README.md), and [fourth-bounce replication](kerr_newman_fourth_bounce_replication/README.md).

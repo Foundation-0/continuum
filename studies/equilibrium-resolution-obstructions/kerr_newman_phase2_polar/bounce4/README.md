@@ -8,9 +8,9 @@ Here Q is the charge, a is the spin, and E_c is the wall strength. The directory
 
 - `solver_bounce4.py` - CPU solver for the rotating interior and the charged spherical sector. Needs Python 3.10+ and a C++17 compiler for the rotating runs.
 
-- `verify_bounce4.py` - fast replay verifier, standard library only. Recomputes every recorded check from `BOUNCE4_RESULTS.json` and runs 228 negative-control mutations.
+- `verify_bounce4.py` - fast replay verifier, standard library only. Recomputes every recorded check from the reassembled `BOUNCE4_RESULTS.json.part00` through `.part06` and runs 228 negative-control mutations.
 
-- `BOUNCE4_RESULTS.json` - recorded trajectories, extrema and grid comparisons. Do not modify it; its SHA-256 is pinned in `REPORT.md`.
+- `BOUNCE4_RESULTS.json.part00` through `.part06` - ordered byte fragments of the original JSON trajectories, extrema and grid comparisons. Concatenate in name order to a scratch file to recover the original JSON byte-for-byte: `cat BOUNCE4_RESULTS.json.part* > /tmp/BOUNCE4_RESULTS.json`. The verifier checks its original SHA-256; `SHA256SUMS` pins each fragment.
 
 - `REPORT.md` - full write-up: exact theorems, numerical method, tables, and limits.
 
@@ -28,7 +28,7 @@ Here Q is the charge, a is the spin, and E_c is the wall strength. The directory
 
 - At a common lower wall E_c = 1 the third-peak twist share depends strongly on spin: 7.64e-7 at (0.9, 0.1), 0.07761 at (0.2, 0.9), and 0.07571 for pure Kerr at (0, 0.9), non-monotonic in spin at fixed Q = 0.2.
 
-- Five rotating controls at E_c = 0.3 cross phase 3 and reach a fourth peak at phase 3.9, with under 0.05% grid agreement.
+- Five rotating controls, three at E_c = 1 (A1, E1, G1) and two at E_c = 0.3 (C03, D03), cross phase 3 and reach a fourth peak at phase 3.9, with under 0.05% grid agreement.
 
 - The two high-spin E_c = 100 runs remain unresolved. The solver approaches phase 2 but angular-momentum drift at the endpoints is unacceptable, and no data are interpolated across the gap.
 

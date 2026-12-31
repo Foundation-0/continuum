@@ -18,7 +18,7 @@
 
 * **Spin matters at a common lower wall.** With \(E_c=1\), the third-peak maximum twist fraction is \(7.64\,10^{-7}\) for \((0.9,0.1)\), 0.07761 for \((0.2,0.9)\) and 0.07571 for \((0,0.9)\).
   At fixed \(Q=0.2\) it varies nonmonotonically with spin.
-  Five rotating controls including high spin and pure Kerr at \(E_c=0.3\) cross phase 3 and reach 3.9.
+  Five rotating controls including high spin and pure Kerr, three at \(E_c=1\) (A1, E1, G1) and two at \(E_c=0.3\) (C03, D03), cross phase 3 and reach 3.9.
 
   These are exploratory computations outside the registration.
   They test extrapolations of its hypotheses.
@@ -555,7 +555,7 @@ All three replay commands returned 0, wrote empty stderr and produced byte-ident
 0081c363bd6265a7329d0f2ed863e8bb6fc86ef9f57465667c8f33d87d0cff72
 ```
 
-The input JSON SHA-256 is `73afc4a14c640cf7c165272a68f01825076b8ed08cd08538068933a495d3d866`.
+The input JSON is stored as seven ordered byte fragments (`BOUNCE4_RESULTS.json.part00` through `.part06`), each below 1 MiB and individually pinned in `SHA256SUMS`. Concatenation in name order reconstructs the exact original bytes. The reassembled JSON SHA-256 is `73afc4a14c640cf7c165272a68f01825076b8ed08cd08538068933a495d3d866`.
 
 The script uses explicit exceptions and rejects bare Python assertion nodes in either source.
 

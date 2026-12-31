@@ -34,10 +34,9 @@ spin, and `E_c` from 3 to 10^7.
    `w^2 = 2/(3Ec)`; its next term `+phi^4/(324 Ec^2)` adds `+1/24 eps`.
 
 4. The exact GR link for `a = 0` (`r = 1 - d cos v`, `v - d sin v = 1/K`)
-   has next coefficient `c2 = -7d^2/(12 r_-^6) - d/(12 r_-^5)`, verified
+   has the next coefficient for the proper-time slices (not constant-K slices), `c2 = -7d^2/(12 r_-^6) - d/(12 r_-^5)`, verified
    numerically against Richardson extraction to 1e-17; it subtracts about
-   `0.11 eps`. Net patchwork residual: about `+1.2 eps`, so the formula
-   slightly underestimates `ln(A_min/A_-)`.
+   `0.11 eps`. The historical patchwork estimate is superseded by the [constant-K calculation](../kerr_newman_kappa_spin/README.md).
 
 5. Hard regime boundary, exact for `a = 0`. At `r = r_-` the homogeneous
    constraint gives `s^2 = (E - 4 c1)/6`, and the required `E` is maximized
@@ -56,7 +55,7 @@ spin, and `E_c` from 3 to 10^7.
    `(0, 0.3)`, -0.008% for `(0.9, 0.1)`); the wall link in the derivation
    carries no spin at all.
 
-8. The unknown `c2(Q, a)` moves the balance by only about +/-7% of the
+8. The historical bracketing estimate placed the `c2(Q, a)` effect at about +/-7% of the
    residual at small eps (bracketed over `0`, `-c1^2/4`, `-7c1^2/12`,
    `+c1^2/4`, minimized only where `K^2 >= 4 c1`).
 
@@ -67,16 +66,16 @@ spin, and `E_c` from 3 to 10^7.
 
 10. The spin-dominated cases at `E_c = 10^7` are 12-16x larger than the
     patchwork predicts (measured 0.3%, 1.3%, 7.1% vs predicted 0.02%, 0.08%,
-    0.6%). Either unmodeled spin channels or grid error (those runs used 200
-    points); the derivation itself cannot produce residuals that large.
+    0.6%). The earlier explanation was wrong: the [second-order calculation](../kerr_newman_kappa_spin/README.md) accounts for these spin residuals.
 
-## Sharpened formula
+## Superseded formula
 
-`A_min = A_- exp((2/3) sqrt(c1/Ec) (1 + kappa eps + O(eps^2)))` with `kappa`
-about +1.2 from the controlled terms, valid for `E_c >= 4 c1`.
-
-Below that boundary the formula has no derivation at all, which is where the
-factor-of-two failure lives.
+The earlier proposed correction with a constant kappa near 1.2 is withdrawn.
+The coefficient quoted above concerns proper-time slices, not constant-K
+slices. The [follow-up calculation](../kerr_newman_kappa_spin/README.md)
+corrects both points and shows that kappa is not constant. The condition
+`E_c >= 4 c1` was derived only for the spherical sector; it does not validate
+the withdrawn correction throughout that regime.
 
 ## Files and verification
 

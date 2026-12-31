@@ -528,7 +528,10 @@ def mutations(data):
 
 
 def main():
-    raw = (HOME / "BOUNCE4_RESULTS.json").read_bytes()
+    expected = [HOME / f"BOUNCE4_RESULTS.json.part{i:02d}" for i in range(7)]
+    need(sorted(HOME.glob("BOUNCE4_RESULTS.json.part*")) == expected, "data shard inventory")
+    raw = b"".join(path.read_bytes() for path in expected)
+    need(hashlib.sha256(raw).hexdigest() == "73afc4a14c640cf7c165272a68f01825076b8ed08cd08538068933a495d3d866", "reassembled data hash")
     data = json.loads(raw)
     for name in ("solver_bounce4.py", "verify_bounce4.py"):
         tree = ast.parse((HOME / name).read_text())
