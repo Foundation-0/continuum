@@ -22,12 +22,12 @@ Section 9 lists what is not proved. Read it before relying on a cost estimate or
 | Question | Exact answer | Theorem |
 |---|---|---|
 | Which modes oscillate? | `λ > η² / (4 J χ)` | `underdamped_root`, `overdamped_root` |
-| Up to what length does the lowest mode of a free segment oscillate? | `L < 2π sqrt(Jχ) / η` | `critical_diameter` |
+| Up to what length does the lowest nonzero mode of a free segment oscillate? | `L < 2π sqrt(Jχ) / η` | `critical_diameter` |
 | Largest step, centred friction | `Δt² (J/χ) λ_max < 4`, for every `η > 0` | `leapfrog_damped_iff` |
 | Largest step, one-sided friction | `Δt² (J/χ) λ_max < 4 - 2 η Δt / χ` | `explicit_friction_iff` |
 | Largest delay | `τ < arctan(η / (χ ω_c)) / ω_c` at `K = J λ_max` | `delay_threshold`, `network_delay_stable` |
 | Simple safe delay | `τ < η / K` | `tauCrit_lower_bound` |
-| Friction needed on a directed graph, eigenvalue `μ` | `J χ (Im μ)² < η² Re μ` | `complex_mode_stable_iff` |
+| Strict modal decay on a directed graph, nonzero eigenvalue `μ` | `J χ (Im μ)² < η² Re μ` | `complex_mode_stable_iff` |
 | Friction that relaxes the slowest mode fastest | `η = 2 sqrt(χ J λ_1)` | `relaxation_rate_bound`, `optimal_damping_attained` |
 | Is total spin conserved from every configuration? | at `η = 0`, iff `W` is symmetric | `spin_conservation_iff_symmetric` |
 | Far-field error, order `p`, ratio `ρ < 1` | `ρ^(p+1) / (1 - ρ)` relative to `Σ abs(m) / R` | `cluster_multipole_error` |
@@ -247,7 +247,7 @@ In one dimension the normalised kernel is a one-parameter subgroup with radial r
 | `hermitian_det_invariant` | `det(A X A*) = det X` | `det A = 1` |
 | `hermitian_det_minkowski` | `det [[t+z, x-iy],[x+iy, t-z]] = t² - x² - y² - z²` | |
 
-Full rank at every size means that no finite-dimensional state carries the spherical kernel exactly from point to point. The structure that survives is the determinant form on Hermitian matrices, of signature `(1,3)`.
+Full rank at every size for these distinct positive radius-sum samples excludes a fixed-rank separable representation exact on all such inputs; it does not exclude approximation, rank-deficient special configurations or arbitrary nonlinear state representations. The structure that survives is the determinant form on Hermitian matrices, of signature `(1,3)`.
 
 ## 6. Neighbour graphs
 
@@ -325,7 +325,7 @@ shadow(x, A)      = { u : x + r u ∈ A for some r > 0 }
 | `shadow_occluded` | a body inside a dilated copy of `A` adds nothing to the shadow of `A` | `α > 0` |
 | `shadow_additive_iff` | counts of two finite shadows add iff they are disjoint | |
 
-The constant 1 in the truncation bound cannot be lowered, since aligned points attain it. For an inverse-square (solid-angle) kernel, use the exact tail with its factor `p + 1 + 1/(1-r)` instead.
+The constant 1 in the truncation bound cannot be lowered, since aligned points attain it. For the aligned inverse-square example, the exact tail has its factor `p + 1 + 1/(1-r)`; no general off-axis tail is established here.
 
 A projection is not a sum over bodies once two of them share a direction. Pairwise superposition is valid for potentials and invalid for silhouettes.
 
@@ -368,7 +368,7 @@ slowCount(M,i,k)  = i + floor((k + M - i)/M)
 | `wave_spike_bound` | `wave ≤ (i+k+1) a + (b-a) slowCount(M,i,k)` | `a ≤ b`, `i < M` |
 | `slow_job_every_cycle` | every cycle `m ≥ M` contains a slow job | `M` odd |
 | `rotating_delay_gap` | over `Mq` waves the barrier loses at least `(b-a)((M-1)q - M)` | `M` odd, `q ≥ 1`, `a ≤ b` |
-| `static_period_iff` | a fixed table with period `P` is feasible iff `P ≥ T(i,k)` for all jobs | |
+| `static_period_iff` | per-stage finish-before-next-start inequality iff `P ≥ T(i,k)` for all jobs; no cross-stage precedence is established | |
 
 With constant durations the wavefront saves a fixed amount once. The saving grows with the number of waves only when the slow job moves between stages. For the rotating delay the loss per wave tends to at least `(b-a)(1 - 1/M)`.
 
@@ -376,6 +376,7 @@ With constant durations the wavefront saves a fixed amount once. The saving grow
 
 - **Existence of solutions.** The spin theorems start from a given solution. `collective_turn` shows that the hypotheses can be met; general well-posedness is not formalised.
 - **Continuum equation.** The continuum results are pointwise identities under stated differentiability, in one space dimension for `continuum_energy_balance` and `planar_torque_exact`.
+- **Segment spectrum.** The lowest nonzero free-segment eigenvalue `(π/L)²` is an input, not derived by the formalisation.
 - **Transit times.** `transit_crossover` compares the expressions `L/c` and `ηL²/J`. It does not derive an arrival time from the partial differential equation.
 - **Cost of the far field.** `farField` uses the angle between each source and the target. The addition theorem that splits it into `2n + 1` products of source and target factors is not formalised, and `cost_crossover` is arithmetic on assumed counts. It does not count the work of building expansions.
 - **Screened kernels.** The far-field bound covers `1/r`. The aligned `1/r²` kernel has its own tail. No bound is given for `exp(-γr)/r`.
@@ -399,7 +400,7 @@ Take `χ = 1`, `η = 4` and a graph with `J λ_max = 15`. The delay data are exa
 Procedure for a new instance:
 
 1. Build the neighbour relation with `knn` and symmetrise it with `unionRel`. Check connectivity separately.
-2. Compute `λ_1` (smallest nonzero) and `λ_max`. If the graph must stay directed, compute all eigenvalues `μ` and require `J χ (Im μ)² < η² Re μ`.
+2. Compute `λ_1` (smallest nonzero) and `λ_max`. The displayed strict modal criterion concerns nonzero eigenvalues only; zero eigenvalues (including their multiplicity) require separate analysis. No general stability statement for the zero modes follows from it.
 3. Choose `η`. The value `2 sqrt(χ J λ_1)` gives the best worst-case relaxation rate.
 4. Choose `Δt` from the row for the friction scheme in use, at `λ_max`.
 5. Bound the delay by `tauCrit` at `K = J λ_max`. With `η = 0` there is no admissible positive delay.

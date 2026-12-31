@@ -38,7 +38,7 @@ lake exe cache get
 sh check.sh
 ```
 
-`check.sh` replays every declaration the theorems depend on into an empty environment. `sh check.sh --full-replay` also replays the imported declarations they never use, which takes several minutes. `lean_replay.txt` records the default run; the full replay was not completed for this release.
+`check.sh` replays every declaration the theorems depend on into an empty environment. `sh check.sh --full-replay` also replays the imported declarations they never use, which takes several minutes. `lean_replay.txt` records the default run; the full replay of unused imports was not completed for this release. No CI workflow currently builds the study.
 
 Checksums:
 

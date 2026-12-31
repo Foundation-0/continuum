@@ -1731,8 +1731,9 @@ theorem cauchy_kernel_injective {n : Type*} [Fintype n] [DecidableEq n] {r s : n
     rw [Finset.prod_eq_zero (Finset.mem_erase.2 ⟨hb.symm, Finset.mem_univ j⟩) (by ring), mul_zero]
   · intro h; exact absurd (Finset.mem_univ j) h
 
-/-- The spherical kernel has full rank on every pair of `N`-point sets, so no finite-state
-transfer (rank one or otherwise) reproduces it. -/
+/-- For distinct positive radii in each list, the radius-sum cross-kernel matrix is
+injective at every finite sample size. This excludes a fixed-rank separable
+representation exact on all such inputs. -/
 theorem green3_full_rank {n : Type*} [Fintype n] [DecidableEq n] (g : ℂ) {r s : n → ℝ}
     (hr : ∀ i, 0 < r i) (hs : ∀ i, 0 < s i) (hri : Function.Injective r)
     (hsi : Function.Injective s) {c : n → ℂ}
@@ -2907,7 +2908,8 @@ theorem rotating_delay_gap {M q : ℕ} (hodd : M % 2 = 1) (hq : 1 ≤ q) {a b : 
   rw [c2, c3] at hW
   nlinarith
 
-/-- A fixed time table with period `P` must budget the worst case at every stage. -/
+/-- Per-stage finish-before-next-start is equivalent to the duration bound.
+This identity does not establish cross-stage precedence. -/
 theorem static_period_iff {M : ℕ} (T : ℕ → ℕ → ℚ) (S : ℕ → ℚ) (P : ℚ) :
     (∀ i < M, ∀ k : ℕ, S i + k * P + T i k ≤ S i + (k + 1 : ℕ) * P)
       ↔ ∀ i < M, ∀ k, T i k ≤ P := by
