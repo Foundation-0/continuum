@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   verify-exact-python-c11:
-    name: Zero-Float 5-Way Parity & 18 Mutations (Python ${{ matrix.python-version }} + C11)
+    name: Zero-Float 5-Way Parity & 24 Mutations/Checks (Python ${{ matrix.python-version }} + C11)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run full zero-float verification, 5-way parity, 18 mutations, SHA256SUMS, and hygiene
+      - name: Run full zero-float verification, 5-way parity, 24 mutations/checks, SHA256SUMS, and hygiene
         working-directory: studies/yangmills_orthogonal_bootstrap
         shell: bash
         run: |

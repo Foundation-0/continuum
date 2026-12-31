@@ -1,7 +1,7 @@
 """Strict non-vacuous mutation suite for Yang-Mills & Orthogonal Bootstrap.
 
 Stdlib-only, zero floats, zero bare asserts.
-Runs 18 strict mutations/checks hitting BOTH the pure-Python exact verifier
+Runs 24 strict mutations/checks hitting BOTH the pure-Python exact verifier
 (run_study.py / ym_ortho_exact.py) AND the independent zero-shared-code ISO C11
 verifier (ym_ortho_cert.c), verifying that every single tamper is deterministically
 rejected by BOTH independent implementations.
@@ -44,17 +44,17 @@ def run_c_verify(c_bin, res_dir):
     return proc.returncode, proc.stdout, proc.stderr
 
 
-def assert_both_reject(name, c_bin, tmp_res_dir):
+def assert_both_reject(name, c_bin, tmp_res_dir, expected=None):
     py_rejected = False
     try:
         run_study.verify_all(tmp_res_dir)
-    except Exception:
-        py_rejected = True
+    except Exception as exc:
+        py_rejected = expected is None or expected.lower() in str(exc).lower()
     if not py_rejected:
         fail(f"[{name}] Python verifier unexpectedly ACCEPTED mutated results")
     rc, out, err = run_c_verify(c_bin, tmp_res_dir)
-    if rc == 0:
-        fail(f"[{name}] C11 verifier unexpectedly ACCEPTED mutated results: {out}")
+    if rc == 0 or (expected is not None and expected.lower() not in err.lower()):
+        fail(f"[{name}] C11 verifier failed to reject for the expected reason: {out} {err}")
 
 
 def with_mutated_json(base_dir, filename, mutator):
@@ -355,11 +355,35 @@ def run_mutations(c_bin):
             fail(f"[M18] Congruence/Bareiss/LDLT disagreement: expect={expect}, got {(g1,g2,g3,c1,c2,c3)}")
     passed.append("M18_exact_weyl_virial_and_congruence_unit_checks")
 
-    print(f"YM_ORTHO_MUTATIONS_OK (passed={len(passed)}/18: {', '.join(passed)})")
+    # The following controls check target binding before certificate arithmetic.
+    # Each must fail on a named parameter/count mismatch, not an unrelated later check.
+    controls = (
+        ("M19_quartic_rr_coefficient", "brackets_1d_certs.json",
+         lambda d: d["quartic_g1"]["unconditional_hermite_rr_cert"].update(mu="2"), "parameter mismatch"),
+        ("M20_odd_observable_parity", "brackets_1d_certs.json",
+         lambda d: d["double_well_mu-5"]["unconditional_E1_hermite_rr_cert"].update(parity=0), "parameter mismatch"),
+        ("M21_2d_dual_coefficient", "ym_2d_certs.json",
+         lambda d: d["massive_YM_m1_g1"]["unconditional_dual_certs"][0].update(m2="0"), "parameter mismatch"),
+        ("M22_2d_rr_coupling", "ym_2d_certs.json",
+         lambda d: d["pure_YM_m0_g1"]["unconditional_2d_hermite_rr_cert"].update(g="2"), "parameter mismatch"),
+        ("M23_empty_benchmark_rows", "bareiss_1d_benchmarks.json",
+         lambda d: d.update(rows=[]), "count mismatch"),
+        ("M24_empty_feasible_witnesses", "brackets_1d_certs.json",
+         lambda d: d["double_well_mu-5"]["tunneling_K22_E1_island"].update(feasible_witnesses=[]), "count mismatch"),
+    )
+    for name, filename, mutator, expected in controls:
+        td = with_mutated_json(RESULTS_DIR, filename, mutator)
+        try:
+            assert_both_reject(name, c_bin, td, expected)
+        finally:
+            shutil.rmtree(td)
+        passed.append(name)
+
+    print(f"YM_ORTHO_MUTATIONS_OK (passed={len(passed)}/24: {', '.join(passed)})")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Strict 18-mutation test suite for Yang-Mills & Orthogonal Bootstrap")
+    parser = argparse.ArgumentParser(description="Strict 24-mutation/check test suite for Yang-Mills & Orthogonal Bootstrap")
     parser.add_argument("--c-bin", type=Path, default=None, help="Path to compiled ym_ortho_cert binary")
     args = parser.parse_args()
     if args.c_bin is not None:

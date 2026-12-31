@@ -31,7 +31,7 @@ cmp -s "$TMP_DIR/p1.txt" "$TMP_DIR/c1.txt"
 cmp -s "$TMP_DIR/p1.txt" "$TMP_DIR/c2.txt"
 cat "$TMP_DIR/p1.txt"
 
-echo "[3/5] Running 18 strict mutations across 3 isolated Python modes + C11..."
+echo "[3/5] Running 24 strict mutations/checks across 3 isolated Python modes + C11..."
 python3 -I -B "$STUDY_DIR/tests/test_ym_ortho_mutations.py" --c-bin "$TMP_DIR/ym_ortho_cert_o2"
 python3 -I -O -B "$STUDY_DIR/tests/test_ym_ortho_mutations.py" --c-bin "$TMP_DIR/ym_ortho_cert_o2"
 python3 -I -B -W error "$STUDY_DIR/tests/test_ym_ortho_mutations.py" --c-bin "$TMP_DIR/ym_ortho_cert_o2"

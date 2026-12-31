@@ -3438,7 +3438,7 @@ static RatMat build_2d_d4_position_congruence(size_t D_max, const char *family, 
 static size_t verify_1d_samples_file(const char *path) {
     JsonVal *root = json_load_file(path);
     const JsonVal *samples = j_req(root, "exact_verify_samples");
-    if (samples->type != J_ARR || samples->len == 0) die("No 1D samples found");
+    if (samples->type != J_ARR || samples->len != 67) die("1D sample count mismatch");
     size_t checked = 0;
     for (size_t i = 0; i < samples->len; i++) {
         const JsonVal *s = samples->arr[i];
@@ -3498,7 +3498,7 @@ static size_t verify_1d_bareiss_file(const char *path, bool print_bench) {
     JsonVal *root = json_load_file(path);
     const JsonVal *pts = j_req(root, "ground_state_points");
     const JsonVal *rows = j_req(root, "rows");
-    if (pts->type != J_ARR || rows->type != J_ARR) die("Malformed bareiss benchmarks JSON");
+    if (pts->type != J_ARR || pts->len != 2 || rows->type != J_ARR || rows->len != 96) die("1D benchmark point or row count mismatch");
 
     size_t checked = 0;
     if (print_bench) printf("C11_BAREISS_BENCH_START\n");
@@ -3583,12 +3583,29 @@ static size_t verify_1d_bareiss_file(const char *path, bool print_bench) {
     return checked;
 }
 
+/* Check the target equation and parity before treating a certificate as evidence for a label. */
+static void require_parameters(const JsonVal *cert, const char *coefficient, int64_t value,
+                               int64_t dimension, int64_t parity) {
+    BigRat actual, expected, coupling, one;
+    br_init(&actual); br_init(&expected); br_init(&coupling); br_init(&one);
+    br_parse_str(&actual, j_str(j_req(cert, coefficient)));
+    br_parse_str(&coupling, j_str(j_req(cert, "g")));
+    br_set_i64(&expected, value, 1); br_set_i64(&one, 1, 1);
+    bool ok = br_cmp(&actual, &expected) == 0 && br_cmp(&coupling, &one) == 0;
+    if (dimension >= 0) ok = ok && j_i64(j_req(cert, "dim")) == dimension;
+    if (parity >= 0) ok = ok && j_i64(j_req(cert, "parity")) == parity;
+    br_free(&actual); br_free(&expected); br_free(&coupling); br_free(&one);
+    if (!ok) die("Certificate parameter mismatch");
+}
+
 static void verify_1d_brackets_file(const char *path,
                                     char *q_lo_s, char *q_hi_s,
                                     char *dw_lo_s, char *dw_hi_s,
                                     char *dE_lo_s, char *dE_hi_s) {
     JsonVal *root = json_load_file(path);
     const JsonVal *q = j_req(root, "quartic_g1");
+    require_parameters(j_req(q, "unconditional_kms_dual_cert"), "mu", 1, 1, -1);
+    require_parameters(j_req(q, "unconditional_hermite_rr_cert"), "mu", 1, -1, 0);
     BigRat q_lo, q_hi, q_w;
     br_init(&q_lo); br_init(&q_hi); br_init(&q_w);
     verify_kms_dual_cert_json(j_req(q, "unconditional_kms_dual_cert"), &q_lo);
@@ -3604,6 +3621,9 @@ static void verify_1d_brackets_file(const char *path,
     if (strcmp(q_hi_s, j_str(j_req(j_req(q, "unconditional_hermite_rr_cert"), "E_hi_dec12"))) != 0) die("quartic_g1 E_hi_dec12 mismatch");
 
     const JsonVal *dw = j_req(root, "double_well_mu-5");
+    require_parameters(j_req(dw, "unconditional_E0_kms_dual_cert"), "mu", -5, 1, -1);
+    require_parameters(j_req(dw, "unconditional_E0_hermite_rr_cert"), "mu", -5, -1, 0);
+    require_parameters(j_req(dw, "unconditional_E1_hermite_rr_cert"), "mu", -5, -1, 1);
     BigRat dw_lo, dw_hi, dw_e1_hi, dw_w;
     br_init(&dw_lo); br_init(&dw_hi); br_init(&dw_e1_hi); br_init(&dw_w);
     verify_kms_dual_cert_json(j_req(dw, "unconditional_E0_kms_dual_cert"), &dw_lo);
@@ -3623,6 +3643,7 @@ static void verify_1d_brackets_file(const char *path,
 
     const JsonVal *isl = j_req(dw, "tunneling_K22_E1_island");
     size_t K_isl = (size_t)j_i64(j_req(isl, "K"));
+    if (K_isl != 22) die("Double-well witness K mismatch");
     BigRat mu_dw, g_dw, alpha_dw;
     br_init(&mu_dw); br_init(&g_dw); br_init(&alpha_dw);
     br_set_i64(&mu_dw, -5, 1);
@@ -3631,6 +3652,7 @@ static void verify_1d_brackets_file(const char *path,
     RatMat C_he = hermite_basis_1d(K_isl, &alpha_dw, "dyadic");
 
     const JsonVal *fw = j_req(isl, "feasible_witnesses");
+    if (fw->type != J_ARR || fw->len != 6) die("Double-well feasible witness count mismatch");
     for (size_t i = 0; i < fw->len; i++) {
         BigRat Ew, m2w;
         br_init(&Ew); br_init(&m2w);
@@ -3654,12 +3676,14 @@ static void verify_1d_brackets_file(const char *path,
     rm_free(&C_he);
 
     const JsonVal *gw = j_req(isl, "gap_ridge_infeasible_witnesses");
+    if (gw->type != J_ARR || gw->len != 14) die("Double-well gap witness count mismatch");
     for (size_t i = 0; i < gw->len; i++) {
         BigRat Ew, m2w;
         br_init(&Ew); br_init(&m2w);
         br_parse_str(&Ew, j_str(j_req(gw->arr[i], "E")));
         br_parse_str(&m2w, j_str(j_req(gw->arr[i], "m2")));
         size_t Kg = (size_t)j_i64(j_req(gw->arr[i], "K"));
+        if (Kg != 20) die("Double-well gap witness K mismatch");
         BigRat *m = moments_1d_anharmonic(&Ew, &m2w, &mu_dw, &g_dw, Kg);
         RatMat H = build_hankel_1d(m, Kg);
         RatMat ev, od;
@@ -3715,7 +3739,11 @@ static void verify_2d_certs_file(const char *path,
     for (int s = 0; s < 2; s++) {
         const JsonVal *entry = j_req(root, labels[s]);
         const JsonVal *dcerts = j_req(entry, "unconditional_dual_certs");
-        if (dcerts->type != J_ARR || dcerts->len == 0) die("Missing 2D dual certs");
+        if (dcerts->type != J_ARR || dcerts->len != (s == 0 ? 2u : 1u)) die("2D dual certificate count mismatch");
+        int64_t expected_m2 = s == 0 ? 1 : 0;
+        require_parameters(j_req(entry, "unconditional_2d_hermite_rr_cert"), "m2", expected_m2, -1, -1);
+        for (size_t i = 0; i < dcerts->len; i++)
+            require_parameters(dcerts->arr[i], "m2", expected_m2, 2, -1);
         BigRat best_lo, cur_lo, E_hi, width;
         br_init(&best_lo); br_init(&cur_lo); br_init(&E_hi); br_init(&width);
         bool have_lo = false;
@@ -3751,7 +3779,7 @@ static size_t verify_2d_samples_file(const char *path) {
     JsonVal *root = json_load_file(path);
     const JsonVal *pma = j_req(root, "position_moment_audit");
     const JsonVal *samples = j_req(pma, "exact_verify_samples");
-    if (samples->type != J_ARR || samples->len == 0) die("No 2D samples found");
+    if (samples->type != J_ARR || samples->len != 9) die("2D sample count mismatch");
     size_t checked = 0;
     for (size_t i = 0; i < samples->len; i++) {
         const JsonVal *s = samples->arr[i];

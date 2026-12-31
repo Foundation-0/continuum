@@ -33,8 +33,8 @@ import ym_ortho_exact as yme
 def verify_1d_samples(results_dir):
     data = json.loads((results_dir / "ortho_1d_cliff_audit.json").read_text(encoding="utf-8"))
     samples = data["exact_verify_samples"]
-    if not samples:
-        raise ValueError("No 1D exact verification samples found")
+    if len(samples) != 67:
+        raise ValueError("1D exact sample count mismatch")
     basis_cache = {}
     checked = 0
     for s in samples:
@@ -76,6 +76,8 @@ def verify_1d_samples(results_dir):
 def verify_1d_bareiss_bits(results_dir):
     data = json.loads((results_dir / "bareiss_1d_benchmarks.json").read_text(encoding="utf-8"))
     pts = {p["system"]: p for p in data["ground_state_points"]}
+    if set(pts) != {"quartic_g1", "double_well_mu-5"} or len(data["ground_state_points"]) != 2 or len(data["rows"]) != 96:
+        raise ValueError("1D benchmark point or row count mismatch")
     checked = 0
     for row in data["rows"]:
         p = pts[row["system"]]
@@ -125,10 +127,21 @@ def verify_1d_bareiss_bits(results_dir):
     return checked
 
 
+def require_parameters(cert, coefficient, value, label, *, dim=None, parity=None):
+    """Bind the certificate to the stated Hamiltonian and observable before checking its proof."""
+    if (yme.str_to_frac(cert[coefficient]) != Fraction(value)
+            or yme.str_to_frac(cert["g"]) != Fraction(1)
+            or (dim is not None and cert["dim"] != dim)
+            or (parity is not None and cert["parity"] != parity)):
+        raise ValueError(f"{label}: certificate parameter mismatch")
+
+
 def verify_1d_brackets(results_dir):
     data = json.loads((results_dir / "brackets_1d_certs.json").read_text(encoding="utf-8"))
     # quartic_g1
     q = data["quartic_g1"]
+    require_parameters(q["unconditional_kms_dual_cert"], "mu", 1, "quartic dual", dim=1)
+    require_parameters(q["unconditional_hermite_rr_cert"], "mu", 1, "quartic E0 RR", parity=0)
     q_lo, _, q_nblks = yme.verify_kms_dual_cert(q["unconditional_kms_dual_cert"])
     q_hi = yme.verify_1d_hermite_rr_cert(q["unconditional_hermite_rr_cert"])
     if not (q_lo < q_hi):
@@ -142,6 +155,9 @@ def verify_1d_brackets(results_dir):
 
     # double_well_mu-5
     dw = data["double_well_mu-5"]
+    require_parameters(dw["unconditional_E0_kms_dual_cert"], "mu", -5, "double-well dual", dim=1)
+    require_parameters(dw["unconditional_E0_hermite_rr_cert"], "mu", -5, "double-well E0 RR", parity=0)
+    require_parameters(dw["unconditional_E1_hermite_rr_cert"], "mu", -5, "double-well E1 RR", parity=1)
     dw_e0_lo, _, dw_nblks = yme.verify_kms_dual_cert(dw["unconditional_E0_kms_dual_cert"])
     dw_e0_hi = yme.verify_1d_hermite_rr_cert(dw["unconditional_E0_hermite_rr_cert"])
     dw_e1_hi = yme.verify_1d_hermite_rr_cert(dw["unconditional_E1_hermite_rr_cert"])
@@ -159,6 +175,8 @@ def verify_1d_brackets(results_dir):
     # Verify K=22 E1 island feasible witnesses + K=20 tunneling gap infeasible witnesses
     isl = dw["tunneling_K22_E1_island"]
     K_isl = int(isl["K"])
+    if K_isl != 22 or len(isl["feasible_witnesses"]) != 6 or len(isl["gap_ridge_infeasible_witnesses"]) != 14:
+        raise ValueError("Double-well witness count mismatch or K mismatch")
     C_he = yme.hermite_basis(K_isl, Fraction(1, 1), "dyadic")
     for w in isl["feasible_witnesses"]:
         E = yme.str_to_frac(w["E"])
@@ -177,6 +195,8 @@ def verify_1d_brackets(results_dir):
         E = yme.str_to_frac(gw["E"])
         m2 = yme.str_to_frac(gw["m2"])
         Kg = int(gw["K"])
+        if Kg != 20:
+            raise ValueError("Double-well gap witness K mismatch")
         m = yme.moments_anharmonic(E, m2, Fraction(-5, 1), Fraction(1, 1), Kg)
         H = yme.build_hankel_full(m, Kg)
         evH, odH = yme.split_even_odd(H)
@@ -212,6 +232,12 @@ def verify_2d_ym_certs(results_dir):
     out = {}
     for label in ("massive_YM_m1_g1", "pure_YM_m0_g1"):
         entry = data[label]
+        expected_m2 = 1 if label == "massive_YM_m1_g1" else 0
+        if len(entry["unconditional_dual_certs"]) != (2 if expected_m2 else 1):
+            raise ValueError(f"{label}: dual certificate count mismatch")
+        require_parameters(entry["unconditional_2d_hermite_rr_cert"], "m2", expected_m2, label + " RR")
+        for cert in entry["unconditional_dual_certs"]:
+            require_parameters(cert, "m2", expected_m2, label + " dual", dim=2)
         best_lo = None
         total_blocks = 0
         for dcert in entry["unconditional_dual_certs"]:
@@ -244,8 +270,8 @@ def verify_2d_ym_certs(results_dir):
 def verify_2d_position_samples(results_dir):
     data = json.loads((results_dir / "ym_2d_fp64_audit.json").read_text(encoding="utf-8"))
     samples = data["position_moment_audit"]["exact_verify_samples"]
-    if not samples:
-        raise ValueError("No 2D exact verification samples found")
+    if len(samples) != 9:
+        raise ValueError("2D exact sample count mismatch")
     checked = 0
     for s in samples:
         D = int(s["D"])

@@ -97,10 +97,12 @@ All lower bounds are exact rational KMS-SDP dual sum-of-squares proofs (verified
 | 2D `massive_YM_m1_g1` | $E_0$ | $[2.195860271577,\; 2.195918085301]$ | $5.78 \times 10^{-5}$ | $2.195918085200$ | Unconditional (10/10 $D_4$ KMS `LM=4, LK=5` + 2D RR `D=10`) |
 | 2D `pure_YM_m0_g1` | $E_0$ | $[1.108148309128,\; 1.108224539611]$ | $7.62 \times 10^{-5}$ | $1.108223157593$ | Unconditional (10/10 $D_4$ KMS `LM=5, LK=5` + 2-step facial reduction + 2D RR `D=12`) |
 
+The Python and C11 certificate drivers bind every reported dual and Rayleigh–Ritz certificate to the declared Hamiltonian (dimension, quadratic coefficient and coupling as applicable) and the even/odd 1D Rayleigh–Ritz observable. The replay also requires the committed sample, benchmark and witness counts. These checks do not extend the energy statements to other Hamiltonians.
+
 ## 5. Pure-`Init` Lean `4.36.0` Certificates
 
 `lean/YangMillsOrthoCerts.lean` formalises **18 theorems** over `Int` using Lean `4.36.0` `Init` alone (no Mathlib, no `sorry`, no `admit`, no `axiom`, no `native_decide`, zero `omega`, zero `Classical.choice`, zero `Quot.sound`):
-- **Arbitrary-dimension congruence invariance (Theorems 1–7):** `congruence_quadForm_eq`, `congruence_psd_preserve`, `invertible_congruence_psd_iff`, `invertible_congruence_pd_iff`, `diag_congruence_quadForm_eq`, `diag_congruence_psd_iff`, `diag_congruence_pd_iff`.
+- **Arbitrary-dimension integer congruence identities and invariance for integer invertible (unimodular) changes of basis (Theorems 1–7):** `congruence_quadForm_eq`, `congruence_psd_preserve`, `invertible_congruence_psd_iff`, `invertible_congruence_pd_iff`, `diag_congruence_quadForm_eq`, `diag_congruence_psd_iff`, `diag_congruence_pd_iff`.
 - **Virial rearrangement, facial reduction, and dual SDP soundness (Theorems 8–14):** the virial theorems take $2 K_{\mathrm{kin}} - 2 m_2 (m_{20}+m_{02}) - 4 g m_{22} = 0$ as a hypothesis and rearrange it over `Int`; the physics step $\langle [H, x D_x + y D_y] \rangle = 0$ is not formalised, and the certificate checking is done by the Python/C11 verifiers, not Lean: `ym_2d_virial_from_dilation`, `ym_2d_energy_virial_elim`, `pure_ym_2d_virial_exact`, `pure_ym_2d_energy_positive`, `ym_2d_d4_virial_exact`, `exact_diagonal_facial_reduction_soundness`, `dual_sdp_lower_bound_soundness`.
 - **Exact $2\times 2$ and $3\times 3$ Hankel–Sylvester certificates and explicit infeasibility witnesses (Theorems 15–18):** `hankel_2x2_sylvester_nonneg`, `hankel_2x2_negative_witness`, `hankel_3x3_sylvester_identity`, `hankel_3x3_sylvester_nonneg_and_witness`.
 
@@ -108,7 +110,7 @@ Every theorem passes `leanchecker --fresh` with exit code `0` and has `axioms �
 
 ## 6. Reproducing and Auditing
 
-Run the complete zero-float verification suite (compiles `c/ym_ortho_cert.c` under `-O2` and ASan/UBSan, checks 5-way byte-for-byte parity across Python `-I -B`, `-I -O -B`, `-I -B -W error`, C11 `-O2`, and C11 ASan/UBSan, executes all 18 strict mutations against both Python and C11, verifies `SHA256SUMS`, and enforces repository hygiene):
+Run the complete zero-float verification suite (compiles `c/ym_ortho_cert.c` under `-O2` and ASan/UBSan, checks 5-way byte-for-byte parity across Python `-I -B`, `-I -O -B`, `-I -B -W error`, C11 `-O2`, and C11 ASan/UBSan, executes all 24 strict mutations/checks against both Python and C11, verifies `SHA256SUMS`, and enforces repository hygiene):
 
 ```bash
 cd studies/yangmills_orthogonal_bootstrap
