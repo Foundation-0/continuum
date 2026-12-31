@@ -2,7 +2,7 @@
 
 Put two equal weights on opposite sides of a wheel. They can balance on a stand and still make the wheel wobble if one sits near the front and the other near the back. The stand tells you the weights cancel. The wobble tells you there is a second thing to measure: where along the axle each weight sits. Rounding errors in a computer can cancel in one measurement and still build up in another.
 
-The same question comes up in structures, in parts made layer by layer and in material removed by a cutter. Which quantity does a change preserve, and where does its effect go? Lean checks general algebraic statements across eight domains, and Python checks specific examples with exact numbers. Each domain also gives a way to test the proposed use in a neural network.
+The same question comes up in structures, in parts made layer by layer and in material removed by a cutter. Which quantity does a change preserve, and where does its effect go? Eight domains motivate proposed neural-network experiments. Lean checks algebraic statements and Python checks specific examples with exact numbers in seven of those domains. D2 (spherical designs and stochastic rounding) is proposal-only; neither verifier checks it.
 
 ## What counts as a transfer
 
@@ -196,13 +196,13 @@ Opening erodes by the cutter footprint and then dilates. Closing dilates and the
 
 For `S = {0,1,2,3,6}` and `B = {−1,0,1}`, the opening leaves `{0,1,2,3}`. In the machining analogy a radius `r` cannot reach features above curvature `1/r`. Leave positive stock during roughing and use a smaller cutter on the residual region.
 
-**Stage 1.** Quantize most weights at 2 or 3 bits, then retain 4-bit or half-precision weights in outlier regions selected by loss sensitivity. Test the 22 candidate spikes identified for Qwen2.5-1.5B. Require at least 10% less held-out KL divergence than single-pass uniform quantization at equal effective bits per weight.
+**Stage 1.** Quantize most weights at 2 or 3 bits, then retain 4-bit or half-precision weights in outlier regions selected by loss sensitivity. Identify candidate spikes for Qwen2.5-1.5B using calibration data before testing. Require at least 10% less held-out KL divergence than single-pass uniform quantization at equal effective bits per weight.
 
 **Structural limits kill.** Minkowski opening acts on metric sets in Euclidean space. A weight tensor represents an algebraic linear map. Its candidate finishing regions come from loss sensitivity such as `Hᵢᵢ(Δwᵢ)²`. A cutter radius measures a physical boundary.
 
 ### Regenerative chatter
 
-In the linear delay model, `m x″ + c x′ + k x = Kₜ b[x(t−τ)−x(t)]`. Set `m = k = 1` and damping to `1/4`. For frequency ratio `u), let `t = u²` and `D(t) = (1−t)² + t/4`. The real transfer is `(1−t)/D(t)`. The cleared numerator of its gap above `−4/5` is `5(1−t) + 4D(t) = (2t−3)²`. Equality occurs at `t = 3/2`, corresponding to `u = √(3/2)`. Evaluating the transfer at `u = 3/2` gives `−10/17`.
+In the linear delay model, `m x″ + c x′ + k x = Kₜ b[x(t−τ)−x(t)]`. Set `m = k = 1` and damping ratio `ζ = c/(2√(mk)) = 1/4` (so `c = 1/2`). For frequency ratio `u`, let `t = u²` and `D(t) = (1−t)² + t/4`. The real transfer is `(1−t)/D(t)`. The cleared numerator of its gap above `−4/5` is `5(1−t) + 4D(t) = (2t−3)²`. Equality occurs at `t = 3/2`, corresponding to `u = √(3/2)`. Evaluating the transfer at `u = 3/2` gives `−10/17`.
 
 For `Kₛ > 0` on the negative-real branch, the critical-depth formula `−1/(2Kₛ Re G)` gives the exact lower envelope `5/(8Kₛ)`. The delayed regeneration factor `1−exp(−iωτ)` vanishes at `ωτ ≡ 0 mod 2π`. The checked bounds concern the real transfer and depth formula.
 
@@ -243,7 +243,7 @@ Taylor's `V Tⁿ = C` gives a cost model `A/V + B V^(1/n−1)` that trades machi
 | Exploration section | Certificate key and boundary |
 | --- | --- |
 | D1 | `D1` checks scalar and block quadratics, sequential rounding and orthogonal projection. |
-| D2 | Spherical designs and stochastic rounding motivate proposed comparisons. |
+| D2 | Spherical designs and stochastic rounding motivate proposed comparisons; no Lean or Python check for this exploration domain. |
 | D3 | `D2` checks two moments and finite pitch spectra. |
 | D4 | `D3` checks bank periods, bounded companding grids and the sampled friction curve. |
 | D5 | `D4` checks discrete Cayley descent and continuous tangent identities at sample points. |

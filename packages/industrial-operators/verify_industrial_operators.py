@@ -3,7 +3,6 @@ import json
 from fractions import Fraction as Q
 from itertools import product
 from math import factorial, gcd, isqrt, lcm
-from pathlib import Path
 
 
 def require(condition, label):
@@ -691,8 +690,6 @@ def main():
                   D8=dict(minkowski=minkowski(), chatter=chatter(), scallop=scallop(),
                           skinning=skinning(), taylor_tool_life=taylor_tool_life()))
     data = json.dumps(encode(report), sort_keys=True, separators=(",", ":"), allow_nan=False)
-    Path(__file__).resolve().with_name("INDUSTRIAL_OPERATORS_CERT.json").write_bytes(
-        (data+"\n").encode("ascii"))
     print(data)
 
 

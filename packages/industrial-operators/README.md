@@ -12,7 +12,7 @@ The additive manufacturing proofs check the gyroid ceiling, the Rvachev product 
 
 ### D8. Reductive manufacturing
 
-Complementing an opening gives a closing with the reflected cutter footprint. This is the exact additive–reductive dual. The other checks give the chatter transfer minimum `−4/5` at squared frequency `3/2`, the ball-mill scallop identity and concave gouge wall, and the Taylor tool-life minimum at normalized speed 1.
+Complementing an opening gives a closing with the reflected cutter footprint. This is the exact additive–reductive dual. For the normalized chatter example with damping ratio `ζ = 1/4`, the checks give the transfer minimum `−4/5` at squared frequency `3/2`, the ball-mill scallop identity and concave gouge wall, and the Taylor tool-life minimum at normalized speed 1.
 
 Bilateral skinning leaves force `−3/4` and zero moment. One-sided skinning leaves force `−3/8` and moment `−21/64`.
 
@@ -41,7 +41,7 @@ lake env lean -DwarningAsError=true VerifyAxioms.lean
 timeout 180s lake env "$HOME/.local/bin/leanchecker" --fresh IndustrialOperators
 ```
 
-The verifier writes the same JSON bytes to stdout and to `INDUSTRIAL_OPERATORS_CERT.json`, including the final newline. The three runs must succeed, leave stderr empty and agree byte for byte.
+The verifier writes JSON only to stdout, including the final newline, and never modifies the checked-in `INDUSTRIAL_OPERATORS_CERT.json`. The three runs must succeed, leave stderr empty and agree byte for byte with each other and the committed receipt.
 
 ```sh
 set -eu
