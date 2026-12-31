@@ -6,10 +6,10 @@ Exact polynomial identities behind the trace-one Gram moment diagram
 (E, F) = (e_2(S), e_3(S)) in dimension three, in pure `Init` Lean 4.36.0.
 
 Scope. Statements are over `Int` and are homogeneous in the trace
-`s = a + b + c`. Scaling and clearing denominators therefore covers every
-rational spectrum; the trace-one forms are the specialisation `s = 1`.
-The square root `r = sqrt (1 - 3 E)` appears as a hypothesis
-`r * r = q`, `0 ≤ r`, so no real-number library is needed.
+`s = a + b + c`. The squared polynomial inequality detK_sq_le extends to rational spectra
+by clearing denominators. The separate unsquared envelope requires an
+integer r with `r * r = q`, `0 ≤ r`; not every integer or rational spectrum
+has such a square root. The trace-one integer forms specialise to `s = 1`.
 The real-spectrum statement for symmetric matrices is NOT formalised here.
 
 Notation. `a b c` are the eigenvalues of S, `s = a + b + c`,

@@ -225,7 +225,7 @@ For $B$, $K=k^*=2$. The normalized off-diagonal sums at power two are $(5/6,2/3,
 
 Finally $C_k$ converges to the indicator matrix of equality of rays, a direct sum of all-ones blocks. Including zero rows gives precisely the DNN fixed points of entrywise squaring up to permutation, since idempotent scalar entries are zero or one. Raw powers may diverge when a diagonal exceeds one. With all diagonals at most one, only entries equal to one persist. The CP tail does not require a finite raw limit.
 
-## Why 4. Why sector conditioning before squaring strictly beats pooled lifts
+## Why 4. Why sector conditioning before squaring can beat pooled lifts
 
 ### The exact strictness test
 

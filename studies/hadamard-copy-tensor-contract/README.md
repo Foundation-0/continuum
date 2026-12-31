@@ -25,7 +25,7 @@ tensor square splits canonically into `Sym^2` and `Alt^2`:
 ## Three-way locus lock on the 3D envelope
 
 The square incentre Gram at `tau = -1` (unit-bar recurrence, `H -> -1/256`),
-the `2K_2`-conditioned Clebsch block at the singular median `D = 0`
+the five-row block at the singular median `D = 0`
 (`s = (4/9, 1/3, 2/9)`, `E = 26/81`, `F = 8/243`), and the heptagon cone at
 `tau = +1` (spectrum `(1/2, 1/4, 1/4)`, `E = 5/16`, `F = 1/32`).
 
@@ -34,7 +34,7 @@ the `2K_2`-conditioned Clebsch block at the singular median `D = 0`
 - The nine-row integer seed has permanent completely positive exponent
   `k = 3` inside `CP_9`, beating the positive-diagonal dominance threshold
   `73` and the even correlation dominance test `120`.
-- The five-row Clebsch block heals immediately at `k = 2`.
+- The five-row block heals immediately at `k = 2`.
 - A rational curve `Z(s) = (G + s G_2) (+) s^2 B` stays inside `DNN \ CP`
   with an explicit neither-exposing-nor-healing gap: exposure ends between
   `(2, 3)/10^10`, healing starts between `(1/400, 1/390)`.
@@ -45,8 +45,7 @@ Exact bilinear lifts: `ReLU^2 = D(x)(x o x)`, SwiGLU `u o v = Delta^*(u x v)`,
 rank lift `3 -> 6` with Frobenius metric `(1,1,1,2,2,2)`, softmax cubic
 obstruction `-1/48`, and the `N = 3` multi-Kronecker swap residual `351 > 271`.
 Quantization: damping `H_a = (H + a hbar I)/(1 + a)` shrinks `r^2` at fixed
-`tau = +1`, while Hadamard rotation flattens `kappa_diag` at fixed
-`(E, F, tau)`. Honest disanalogies: softmax is non-polynomial, signed weights
+`tau = +1`, while an orthogonal Hadamard basis change flattens `kappa_diag` for the specific 4x4 diagonal spike tested (the inverse rotation increases it). The 3x3 `(E, F, tau)` invariants concern a separate dimension-three spectral calculation, not this spike. Honest disanalogies: softmax is non-polynomial, signed weights
 break `DNN`/`CP` cone duality, and fixed-matrix cone theorems are not SGD
 dynamics.
 

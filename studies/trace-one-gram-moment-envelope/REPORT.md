@@ -59,7 +59,7 @@ So `g` rises from 0 to `g(1/4) = 1` and falls back to 0: two axial equilibria fo
 
 At `w = 1/4`: `q = 1`, `s = 1/3`, `(E, F) = (1/3, 1/27)`, `D = 0` with corank three. The analogue of the two distinct planar thresholds is therefore one coincident threshold.
 
-Off the axis, exactly two base weights coincide. With `mu = (x^3, 1, 1, y)/T` the equilibrium conditions reduce to a quadratic `P(x, y) = 0` and a strength `Q = q^2 = y^2 (R/(LT))^3`. The derivative identity
+For the off-axis branches considered here, two base weights coincide. Completeness of this symmetry reduction is not independently established. With `mu = (x^3, 1, 1, y)/T` the equilibrium conditions reduce to a quadratic `P(x, y) = 0` and a strength `Q = q^2 = y^2 (R/(LT))^3`. The derivative identity
 
 ```
 x y (x+1) K T R P_y (d log Q / dx) = 2 (x-1)^2 B(x) C(x, y) / (x+1)     (modulo P)
@@ -91,7 +91,7 @@ Unit charges at `(1, 0, 0)` and `(-1/2, +-sqrt(3)/2, 0)`, strength `q` at `(0, 0
 | Rational strength | `1/sqrt(32)` | `541/131072` | `(10, 14)` | 24 |
 | Equal strengths | `28/25` | `1` | `(7, 11)` | 18 |
 
-All three exceed `(5 - 1)^2 = 16` and satisfy `m_2 - m_1 = 4`. At the origin, with `t = q/h^3` and `W = 3 + 2t`,
+The reported totals all exceed `(5 - 1)^2 = 16` and satisfy `m_2 - m_1 = 4`; completeness of the five-charge enumeration is not certified by the shipped verifier. At the origin, with `t = q/h^3` and `W = 3 + 2t`,
 
 ```
 S = diag(3/2, 3/2, 2t)/W,   E = (9/4 + 6t)/W^2,   F = 9t/(2 W^3),   D = -2 ((3/2 - 2t)/W)^3,
@@ -101,7 +101,7 @@ and `t = 3/4` is the isotropic end of the singular segment. Each case has `t < 3
 
 ## 6. What is verified
 
-Lean (`lean/`, pure `Init`, Lean 4.36.0, `lake build` rc=0): `det_identity`, `det_identity_trace_one`, `detK_eq_zero_iff`, `segment_det_zero`, `disc_identity`, `detK_sq_le`, `detK_abs_le`, `envelope`, `envelope_trace_one`, `envelope_tight_iff`, `branch_upper`, `branch_lower`, plus order lemmas. `VerifyAxioms.lean` lists the axioms of all 22 theorems: no `sorry`, no user axioms, and only the standard `propext`, `Classical.choice`, `Quot.sound` (introduced by `grind`). `leanchecker --fresh TraceOneGram.Envelope` exits 0.
+Lean (`lean/`, pure `Init`, Lean 4.36.0, `lake build` rc=0): `det_identity`, `det_identity_trace_one`, `detK_eq_zero_iff`, `segment_det_zero`, `disc_identity`, `detK_sq_le`, `detK_abs_le`, `envelope`, `envelope_trace_one`, `envelope_tight_iff`, `branch_upper`, `branch_lower`, plus order lemmas. The independent replay of `VerifyAxioms.lean` reports 106/106 axiom-free theorems (including `Tusi4DSimplex`), no `sorry`, `native_decide` or `grind`; `leanchecker --fresh` passed for `TraceOneGram` and `TraceOneGram.Tusi4DSimplex`. `detK_sq_le` gives the squared polynomial inequality for all integer triples. `envelope` and its trace-one variant use the hypothesis that an integer square root of q is available; they do not alone cover every rational spectrum.
 
 Python (`verify_trace_one_gram_envelope.py`, 52 exact checks, 12 of them negative controls that must be rejected):
 

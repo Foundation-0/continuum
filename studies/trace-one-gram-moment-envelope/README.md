@@ -11,7 +11,7 @@ For a three-dimensional equilibrium problem with unit directions `u_i` and weigh
 | Sharp envelope, `r = sqrt(1 - 3E)`, `0 <= E <= 1/3` | `max(0, 1 - 3r^2 - 2r^3) <= 27F <= 1 - 3r^2 + 2r^3` |
 | Singular segment | `F = (9E - 2)/27`, `2/9 <= E <= 1/3` |
 | Regular tetrahedron, one variable strength | one coincident threshold at `q = 1`; equilibrium counts `5 / 1 / 3` for `q < 1`, `q = 1`, `q > 1` |
-| Five charges (three unit, two of strength `q`) | exact counts `24 / 24 / 18` for the three tested cases, each above `(5-1)^2 = 16` |
+| Five charges (three unit, two of strength `q`) | reported counts `24 / 24 / 18` for the three cases (atlas not shipped, completeness unverified), each above `(5-1)^2 = 16` |
 
 The envelope boundaries are the double-eigenvalue spectra, and `1 - 3r^2 -+ 2r^3` factor as `(1 +- 2r)(1 -+ r)^2`, so the lower curve meets `F = 0` at `E = 1/4`.
 
@@ -34,7 +34,7 @@ The proofs cover both triple-root orientations. The quartic discriminant vanishe
 | :--- | :--- |
 | `REPORT.md` | Statements, proofs in outline, tables, and an explicit list of what is and is not verified |
 | `verify_trace_one_gram_envelope.py` | Exact-rational verifier (standard library only, no floats, no bare `assert`) |
-| `lean/` | Pure-`Init` Lean 4.36.0 proofs of the envelope and the four-variable product bound |
+| `lean/` | Pure-`Init` Lean 4.36.0 proofs of the squared envelope bound, conditional unsquared form and the four-variable product bound |
 
 ## Reproducing locally
 
@@ -52,7 +52,7 @@ The three Python invocations print byte-identical output ending in `all 52 check
 
 ## Scope
 
-The Lean package proves the polynomial identities and the sharp envelope for integer eigenvalue triples (homogeneous in the trace, with `r` supplied as a hypothesis `r*r = q`). It does not formalise the real spectral theorem for symmetric matrices, the Coulomb geometry, or the five-charge equilibrium enumeration. The five-charge counts come from an interval-arithmetic atlas that is not re-run here; the verifier checks only the internal consistency of the published table.
+The Lean package proves polynomial identities and the squared discriminant bound for all integer eigenvalue triples. Clearing denominators extends that polynomial inequality to rational spectra. The separate unsquared envelope requires a nonnegative integer `r` satisfying `r*r = q`; this applies only when `q = s^2 - 3E` is a perfect square at the integer scale, not to every rational spectrum. It does not formalise the real spectral theorem for symmetric matrices, the Coulomb geometry, or the five-charge equilibrium enumeration. The five-charge counts come from an interval-arithmetic atlas that is not re-run here; the verifier checks only the internal consistency of the published table.
 
 ## License
 
