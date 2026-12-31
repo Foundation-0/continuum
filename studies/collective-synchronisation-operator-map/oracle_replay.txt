@@ -110,7 +110,7 @@ Checks
         wave_constant constant_gap
   C48 P5 exact PASS  rotating delay, odd M: every late cycle has a slow job; barrier loss >= (b-a)((M-1)q - M)
         slowCount_wave_step slowCount_stage_step wave_spike_bound slow_job_every_cycle rotating_delay_gap
-  C49 P5 exact PASS  fixed time table with period P is feasible iff P covers the worst duration
+  C49 P5 exact PASS  per-stage non-overlap inequality iff each duration is at most P
         static_period_iff
 
 Negative controls (each must fail for the named reason)

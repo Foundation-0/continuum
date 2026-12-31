@@ -26,6 +26,6 @@
 
 ## Evidence and limits
 
-The archived default replay records acceptance of all 46366 declarations the theorems depend on, starting from an empty environment; a second checker agrees. The additional replay of unused imports was not completed. The script passes 49 checks (46 exact, 3 floating point) and rejects 35 of 35 false claims for the predicted reason.
+The archived default replay of the pre-docstring-edit source records acceptance of all 46366 used declarations and second-checker agreement. This receipt does not replay the current source; the README lists both source hashes and the exact scope of the changes. The additional replay of unused imports was not completed. The archived oracle run passed 49 checks (46 exact, 3 floating point) and rejected 35 controls. The C49 label in the transcript was mechanically corrected without rerunning the oracle.
 
 Many of these facts are classical, and no novelty is claimed. Well-posedness, screened kernels and the cost of building expansions are not proved; section 9 of the operator map has the full list.

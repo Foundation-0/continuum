@@ -38,7 +38,7 @@ lake exe cache get
 sh check.sh
 ```
 
-`check.sh` replays every declaration the theorems depend on into an empty environment. `sh check.sh --full-replay` also replays the imported declarations they never use, which takes several minutes. `lean_replay.txt` records the default run; the full replay of unused imports was not completed for this release. No CI workflow currently builds the study.
+`check.sh` replays every declaration the theorems depend on into an empty environment. `sh check.sh --full-replay` also replays the imported declarations they never use, which takes several minutes. The archived `lean_replay.txt` records the default replay of the source at `4f0286ae` (SHA-256 `f0952b210d2fccc665880d6820fe3aa06d103a69b547e32e7e3b45964b1ac1ef`). The current Lean source has SHA-256 `012b124c06fdef60e0bae0669cb90c3387614720d612a894ac79b30bc913b578`; the only changes are two docstrings. This is not a new replay of the current source. The additional replay of unused imports was not completed. No CI workflow currently builds the study. The archived `oracle_replay.txt` has one mechanically relabelled line (C49) to correct the description of its unchanged check; it is not a newly generated replay. The archived results otherwise remain byte-identical.
 
 Checksums:
 

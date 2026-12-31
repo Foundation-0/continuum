@@ -1525,7 +1525,7 @@ def verify_time_table(T, M, W, P):
         need(T(i, k) <= P, "period-below-worst-case", f"stage {i} wave {k}")
 
 
-@check(5, "fixed time table with period P is feasible iff P covers the worst duration",
+@check(5, "per-stage non-overlap inequality iff each duration is at most P",
        "static_period_iff")
 def _():
     rng = Rng(55)
