@@ -1,0 +1,8 @@
+# Pilot design fixed after source inspection and before this replay
+
+Existing π anchors and φ studies were visible. This is a reproducibility and counterexample exercise, N0, with no blind discovery claim. Use CPU, exact rational intervals, independent algebraic normal forms and Lean. Fail closed on undecided comparisons. Use the same inputs for φ, π, e, √2, 1+√2 and the root ρ>1 of X³−X−1.
+
+* Replay the positive integer greedy table 1 through 10, the fractional-only name of 1 at 30 places, 20 continued fraction entries, and six weighted even-zeta denominators. Keep physical periods fixed for the phase test. Evaluate the unit, inverse, quadratic carry and conjugate action separately.
+* Compare exact 8-bit raw fixed-width digit registers on [0,1), uniform recoding and binary. Charge ceil(log₂ alphabet) bits per raw digit. Measure reachable cells, maximum cell radius and minimum gap of the signed cyclic triples (0,±1,±β) at unit norm. A tie after unrestricted recoding counts as a tie.
+* Test rigid rotations in turns at 8, 16, 64, 128, 256 points and q‖qβ‖ through q=256. Test nearest stride modulo 256 and repeated-buffer cuts at eight buffers. No selection of a winning horizon. Distinguish greedy returns from rigid rotations. Check metallic grids up to 48 and reduced fractions with q≤24 against exact orbits. Test magnitude-log reset fibers independently of digit entropy.
+* Try to break the assertions with altered inputs or certificates. Require at least ten explicit rejections and byte equality across Python modes. Do not infer an infinite property from a prefix, a dynamical law from a quotient, or device performance from a register model.
