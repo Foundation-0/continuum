@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "TraceOneGram"
+version = "0.1.0"
+license = "Apache-2.0"
+defaultTargets = ["TraceOneGram"]
+
+[[lean_lib]]
+name = "TraceOneGram"
+globs = ["TraceOneGram", "TraceOneGram.*"]
