@@ -30,7 +30,7 @@ def read_constants():
     import os
     repo_base = os.environ.get("NS_REPO_BASE")
     if not repo_base:
-        # Standalone mode: use hardcoded constants verified against T0 source.
+        # Standalone mode: use assumed hardcoded T0 constants.
         return dict(c=Q(3, 50), tau=400, t=1000, c_mu=Q(1, 10), mu=1, k=48, m=19)
     base = Path(repo_base)
     repo = base
@@ -414,7 +414,9 @@ def suite():
             else:
                 raise SystemExit(1)
     require(blocked == 12, 'missing controls')
-    print(f"T0 files=153 k={int(v['k'])} l_max=78 shift=1e-19 bits={BITS} global={2*int(v['k'])}")
+    import os
+    source_mode = "LOCAL_SOURCE_CHECKED" if os.environ.get("NS_REPO_BASE") else "ASSUMED_NOT_CHECKED"
+    print(f"T0 {source_mode} files=153 k={int(v['k'])} l_max=78 shift=1e-19 bits={BITS} global={2*int(v['k'])}")
     print('minimal=2,3 null=strict0/shifted1 complex=2+2')
     print(f'synthetic n=111 b={b} inertia={111-b},{b},0 families=3 naive_fail=3 rejected={blocked}/12')
     print('endpoints_sha256=' + digest.hexdigest())

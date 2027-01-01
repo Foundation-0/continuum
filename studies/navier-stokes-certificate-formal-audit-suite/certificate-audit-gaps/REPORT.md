@@ -1,35 +1,17 @@
 # Certificate Audit Gap Closure
 
-## What this proves
+## What this checks
 
-Standalone Lean 4.37.1 formalisation (`import Init` only, zero Mathlib, zero
-`sorry`, zero custom axioms). Closes three primary unformalised trust gaps in
-the upstream `navier-stokes-certificate-audit` repository:
+Standalone rational algebra with conditional lemmas and modeled examples, motivated by three issues attributed to the upstream certificate audit. The cited upstream source locations and transcribed library error budgets were not fetched or independently checked here.
 
-(A) cuBLAS P4 Strassen-Free Closure: algorithm-agnostic a-posteriori residual
-enclosure, exact `Checked` / `CheckedSigned` bridge, ball-input and bilinear-form
-perturbation transfer, Ozaki / split-mantissa exact-integer and CRT accumulation
-closure, and explicit 2x2 Strassen + complex-3M adversarial counterexamples.
+- (A) The enclosure lemma assumes the exact product-to-oracle residual bound. It transfers that bound into ball notation and related algebra; obtaining a sound radius without the exact product remains open. The Python example constructs its radius from the exact residual and checks consistency, not an implementation's certificate.
+- (B) The row-cap lemma concerns the defined clampedPassRows model, not an upstream implementation or a verified device execution. The Schur and pivot lemmas concern specified algebraic objects. The m-front lemma telescopes assumed scalar inequalities along a chain, not a general tree; it neither relates the negative count to negative-square terms nor proves the count bound. The count bound and root coercivity are explicit open premises of the follow-on lemma.
+- (C) ULP-to-relative-error and ball-radius arithmetic, and comparisons on supplied error-table constants. This does not verify actual library behavior or upstream source attribution.
+- (D) The combined lemma bundles results under their respective hypotheses, including the residual certificate, assumed front inequalities, count bound and root coercivity. It does not close an end-to-end certificate gap.
 
-(B) N27 65,536-Row Pass Bound and Inductive Block-Elimination / Tree
-Schur-Complement Soundness: unconditional 65,536-row clamp eliminating OOB
-`row_exp` reads, H200 unclamped overflow witness, exact Schur-complement
-quadratic-form identity, row-sum perturbation inequality, pivot-invertibility
-margin guard, and m-front inductive tree elimination telescoping.
+## Scope
 
-(C) Zimmermann Adversarial ULP Gate: exact Muller ULP-to-relative-error and
-computable ball-radius conversion, pair-arithmetic runtime reference gate,
-kernel-verified budget clearance for all 9 active CUDA fp64 elementary functions,
-and formal rejection guards for finite glibc 2.44 `sinh` and CUDA fp64 Bessel
-errors.
-
-(D) Interlocking Master Theorem (`end_to_end_audit_gap_closure`).
-
-## Honesty boundary
-
-We prove unconditional algebraic, rational, and enclosure theorems. We audit
-upstream Lean and certificate structure. We do not prove 3D Navier-Stokes
-blow-up independently.
+No proof that the upstream computation satisfies these premises is supplied. No PDE theorem or dataset replay is claimed.
 
 ## Verification
 

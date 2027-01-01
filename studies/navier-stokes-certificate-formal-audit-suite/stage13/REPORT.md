@@ -15,9 +15,7 @@ maps and coverage by positive gains. The principal conclusions are `signedBound`
 ## Honesty boundary
 
 We prove unconditional algebraic and rational theorems about signed elimination
-trees. We do not prove 3D Navier-Stokes blow-up independently. We do not replay
-the 1.36 TB H200 dataset locally. The Python verifiers perform bounded verification
-of the 80,670-file `alpha1/SHA256SUMS` manifest and `count/*.json` metadata only.
+trees. We do not prove 3D Navier-Stokes blow-up independently. The Python verifiers check finite examples. Standalone mode uses assumed T0 constants; optional NS_REPO_BASE mode checks a local source inventory and selected literals, but its successful replay has not been performed here. Neither script reads the manifest, count JSON metadata or the 1.36 TB H200 dataset.
 
 ## Verification
 

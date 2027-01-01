@@ -34,7 +34,7 @@ def inspect_sources():
     import os
     repo_base = os.environ.get("NS_REPO_BASE")
     if not repo_base:
-        # Standalone mode: return hardcoded values verified against T0 source.
+        # Standalone mode: return assumed hardcoded T0 values.
         return 153, 48, 78, "1e-19", 90
     base = Path(repo_base)
     root = base / "navier-stokes" / "certificate" / "nsorbit"
@@ -328,7 +328,9 @@ def main():
         require(accepted(measurements(shifted), b), "shift lost a positive direction")
         rejected += controls(lo, g, b)
     require(rejected == 12 and failures == 3, "test coverage")
-    print(f"T0 files={files} k={k} l_max={lmax} shift={shift} bits={bits} global={2*k}")
+    import os
+    source_mode = "LOCAL_SOURCE_CHECKED" if os.environ.get("NS_REPO_BASE") else "ASSUMED_NOT_CHECKED"
+    print(f"T0 {source_mode} files={files} k={k} l_max={lmax} shift={shift} bits={bits} global={2*k}")
     print("minimal=2,3 null=strict0/shifted1 complex=2+2")
     print(f"synthetic n=111 b={b} inertia=60,51,0 families={len(cases)} naive_fail={failures} rejected={rejected}/12")
     print(f"endpoints_sha256={digest.hexdigest()}")

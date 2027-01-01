@@ -2,7 +2,7 @@
 FluidBlowupFidelityBridge.lean
 
 Standalone Lean 4.37.1 formalization (`import Init` ONLY, zero Mathlib, zero `sorry`,
-zero custom axioms) for (`tristanbuckmaster/fluid_lean` vs `tristanbuckmaster/navier-stokes`
+zero custom axioms) motivated by unverified source correspondences to (`tristanbuckmaster/fluid_lean` vs `tristanbuckmaster/navier-stokes`
 ):
 
   Part 1: Exact Rational Layer `Q` (pure `Init`, zero floats, zero custom axioms).
@@ -12,9 +12,9 @@ zero custom axioms) for (`tristanbuckmaster/fluid_lean` vs `tristanbuckmaster/na
             and fractional NS locking (`α = 2s - 1`, `s = 501/500 => α = 251/250`).
           - Continuous self-similar vs rotating discretely self-similar (DSS) dichotomy
             `W(s + P, y) = R (W s (R⁻¹ y))`, twist period-doubling (`m = 2`, Remark 7.3),
-            and NRS/Tsai Liouville obstruction forcing strict `s`-dependence.
-          - 3D vortex-stretching antisymmetric cancellation (`fluid_lean` #3) and
-            forced multi-scale `Staircase` blow-up divergence (`fluid_lean`).
+            and nonsteadiness conditional on an assumed Liouville obstruction.
+          - Integer 3×3 tensor antisymmetric cancellation and unboundedness of an assumed
+            positive doubling sequence.
   Part 3: `small_third` (`ε ≤ 1`) Guard Theorem:
           - Exact algebraic identity `LHS_quad - LHS_lin = 8 * P_half * c_act * ε * (ε - 1)`.
           - Guard sufficiency (`0 ≤ ε ≤ 1` => linear `(7.27)` implies `small_third`).
@@ -463,7 +463,7 @@ theorem vortex_stretching_eq_strain (J : Fin 3 → Fin 3 → Int) (ω : Fin 3 �
   have s20 := hsplit 2 0; have s21 := hsplit 2 1; have s22 := hsplit 2 2
   omega
 
-/-- Discrete multi-scale `Staircase` blow-up model (`fluid_lean` cascade amplitude growth). -/
+/-- Positive integer sequence with doubling assumed at each step. -/
 structure DiscreteStaircase where
   A : Nat → Nat
   A0_pos : 0 < A 0
@@ -936,7 +936,7 @@ end ModelLabelsLosslessness
 
 /-! ## Part 6: Master Combined Fidelity Bridge Theorem -/
 
-/-- Master combined theorem bundling every structural comparison and live-gap closure. -/
+/-- Combined algebraic and conditional statements, not upstream verification. -/
 theorem fluid_blowup_fidelity_bridge :
     (∀ α : Q, InviscidBalanced α (Q.two *q α)) ∧
     (∀ α β : Q, ViscousBalanced α β Q.one → (α ≈q Q.one) ∧ (β ≈q Q.two)) ∧

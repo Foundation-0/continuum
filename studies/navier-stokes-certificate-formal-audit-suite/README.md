@@ -1,16 +1,11 @@
 # Navier-Stokes Certificate Formal Audit Suite
 
 Four standalone Lean 4.37.1 modules (`import Init` only, zero Mathlib, zero
-`sorry`, zero custom axioms) with eight dual exact Python verifiers, formalising
-and auditing the Buckmaster Navier-Stokes Full-T0 certificate structure.
+`sorry`, zero custom axioms) with eight dual exact Python verifiers, checking stand-alone algebra and finite examples motivated by the Buckmaster Navier-Stokes Full-T0 certificate structure.
 
 ## What this is
 
-This suite proves unconditional algebraic, rational, and enclosure theorems
-about the certificate structure underlying a claimed 3D Navier-Stokes blow-up
-result. It audits upstream Lean formalisations and certificate data. It does
-not prove 3D Navier-Stokes blow-up independently, and it does not replay the
-1.36 TB H200 dataset locally.
+This suite proves algebraic lemmas and conditional enclosure statements, with finite arithmetic examples. It does not establish that upstream certificate data satisfy the premises, nor does it prove 3D Navier-Stokes blow-up. Upstream source references are historical pointers; no upstream source replay or dataset verification is claimed.
 
 ## Contents
 
@@ -33,22 +28,18 @@ R4 modes: `-I -B`, `-I -O -B`, and `-I -B -W error`. Zero bare `assert` statemen
 ```
 # Lean (per module)
 lean -o Module.olean Module.lean
-leanchecker --fresh Module
+LEAN_PATH=. leanchecker --fresh Module
 
 # Python (per verifier, from its folder)
-python3 -I -B verify_*.py
-python3 -I -O -B verify_*.py
-python3 -I -B -W error verify_*.py
+for verifier in verify_*.py; do
+  python3 -I -B "$verifier"
+  python3 -I -O -B "$verifier"
+  python3 -I -B -W error "$verifier"
+done
 ```
 
-Some verifiers accept an optional `NS_REPO_BASE` environment variable pointing
-to upstream repository clones for additional source-level audits. All
-mathematical checks pass standalone without it.
+Only the two Stage 13 verifiers implement an optional `NS_REPO_BASE` mode for checking a local upstream source inventory and selected source constants. That successful mode has not been replayed here. Standalone uses assumed constants. The fluid-fidelity verifier does not implement a source audit and rejects that variable when set.
 
 ## Honesty boundary
 
-Law 4: we prove unconditional algebraic, rational, and enclosure theorems. We
-audit upstream Lean and certificate structure. We do not prove 3D Navier-Stokes
-blow-up independently. We do not replay the 1.36 TB H200 dataset; the Python
-verifiers perform bounded 24 MiB Range-stream verification of the 80,670-file
-`alpha1/SHA256SUMS` manifest and `count/*.json` metadata only.
+The supplied Python scripts do not read or range-stream the 80,670-file `alpha1/SHA256SUMS` manifest, `count/*.json` metadata, or the 1.36 TB H200 dataset. No such verification is claimed. The upstream implementation, source correspondences and analytic premises remain unverified.

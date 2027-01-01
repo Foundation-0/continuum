@@ -3,8 +3,8 @@
 ## What this proves
 
 Standalone Lean 4.37.1 formalisation (`import Init` only, zero Mathlib, zero
-`sorry`, zero custom axioms) comparing `tristanbuckmaster/fluid_lean` and
-`tristanbuckmaster/navier-stokes`:
+`sorry`, zero custom axioms) motivated by `tristanbuckmaster/fluid_lean` and
+`tristanbuckmaster/navier-stokes`; source correspondences are unverified:
 
 Part 1: Exact Rational Layer `Q` (pure `Init`, zero floats, zero custom axioms).
 
@@ -14,9 +14,7 @@ viscous parabolic locking (`alpha = 1`) and fractional NS locking
 (`alpha = 2s - 1`, `s = 501/500` gives `alpha = 251/250`).
 
 Continuous self-similar vs rotating discretely self-similar (DSS) dichotomy,
-twist period-doubling (`m = 2`), and NRS/Tsai Liouville obstruction forcing
-strict `s`-dependence. 3D vortex-stretching antisymmetric cancellation and
-forced multi-scale `Staircase` blow-up divergence.
+twist period-doubling (`m = 2`), and nonsteadiness given an assumed Liouville obstruction; the obstruction itself is not proved. Integer 3×3 tensor antisymmetric cancellation and unboundedness of an assumed positive doubling sequence. No actual PDE staircase or divergence is established.
 
 Part 3: `small_third` (`epsilon <= 1`) Guard Theorem. Exact algebraic identity
 `LHS_quad - LHS_lin = 8 * P_half * c_act * eps * (eps - 1)`. Guard sufficiency
@@ -33,8 +31,7 @@ Part 6: Master Combined Fidelity Bridge Theorem + axiom audit.
 
 ## Honesty boundary
 
-We prove unconditional algebraic, rational, and enclosure theorems and audit
-upstream Lean and certificate structure. We do not prove 3D Navier-Stokes
+We prove stand-alone algebraic identities and conditional statements; the upstream code and data are not audited by these verifiers. We do not prove 3D Navier-Stokes
 blow-up independently and do not replay the 1.36 TB H200 dataset locally.
 
 ## Verification

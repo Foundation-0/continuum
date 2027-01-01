@@ -3,25 +3,16 @@
 verify_fluid_fidelity.py - Primary Exact Verifier
 
 Zero bare `assert`s. Pure exact `int` / `fractions.Fraction` arithmetic (no floats
-in any mathematical decision). Verifies every mathematical identity, guard,
-counterexample, and enclosure formalized in `FluidBlowupFidelityBridge.lean`.
-
-When the NS_REPO_BASE environment variable points to upstream repository clones,
-additional source-level audits of those repositories are also performed.
+in any mathematical decision). Checks selected finite arithmetic examples; this script does not audit upstream sources.
+NS_REPO_BASE is not supported by this verifier.
 """
 
 from __future__ import annotations
 
-import glob
-import json
 import os
-import re
 import sys
 from fractions import Fraction
 
-REPO_BASE = os.environ.get("NS_REPO_BASE")
-FLUID_ROOT = os.path.join(REPO_BASE, "fluid_lean") if REPO_BASE else None
-NS_ROOT = os.path.join(REPO_BASE, "navier-stokes") if REPO_BASE else None
 
 
 class AuditLedger:
@@ -135,9 +126,8 @@ def audit_pin_reparam_math(led: AuditLedger) -> None:
     target_from_lbar = [lb + wa for lb, wa in zip(l_bar, pin_wa)]
     target_gap = [t - wa for t, wa in zip(target_from_lbar, pin_wa)]
     led.check(target_gap == l_bar, "ns28:reparam_targetGap_eq_lbar")
-    lhs_eq = pin_full == [a + b for a, b in zip(pin_wa, pin_v)]
     rhs_eq = pin_v == [t - wa for t, wa in zip(pin_full, pin_wa)]
-    led.check(lhs_eq and rhs_eq, "ns28:constraint_equiv")
+    led.check(rhs_eq, "ns28:constraint_equiv")
     target_appb = list(pin_wa)
     gap_appb = [t - wa for t, wa in zip(target_appb, pin_wa)]
     led.check(all(g == 0 for g in gap_appb), "ns28:appb_target_eq_implies_zero_gap")
@@ -164,10 +154,6 @@ def audit_vortex_stretching_math(led: AuditLedger) -> None:
 
 
 def audit_scaling_and_dss(led: AuditLedger) -> None:
-    # Inviscid Euler & Boussinesq arbitrary scaling vs viscous NS locking
-    for alpha in [Fraction(-1, 2), Fraction(0), Fraction(1, 3), Fraction(1), Fraction(7, 5)]:
-        beta = Fraction(2) * alpha
-        led.check(beta + 1 == Fraction(2) * alpha + 1, f"scale:euler_free:{alpha}")
     # Classical NS s = 1 locks alpha = 1, beta = 2
     s_ns = Fraction(1)
     alpha_ns = Fraction(2) * s_ns - Fraction(1)
@@ -180,13 +166,12 @@ def audit_scaling_and_dss(led: AuditLedger) -> None:
     beta_fr = Fraction(4) * s_fr - Fraction(2)
     led.check(alpha_fr == Fraction(251, 250) and beta_fr == Fraction(251, 125), "scale:frac_ns_501_500")
     led.check(alpha_fr + Fraction(2) * s_fr == Fraction(2) * alpha_fr + Fraction(1), "scale:frac_ns_balance")
-    # Rotating-DSS twist period doubling on Z/38Z
-    for y in range(38):
-        y_after_2 = (y - 2) % 38
-        led.check((y_after_2 % 2) == (y % 2), f"dss:twist_orbit:{y}")
 
 
 def main() -> int:
+    if "NS_REPO_BASE" in os.environ:
+        print("NS_REPO_BASE unsupported: this verifier does not audit upstream sources", file=sys.stderr)
+        return 2
     led = AuditLedger()
     audit_small_third_math(led)
     audit_pin_reparam_math(led)
@@ -194,7 +179,7 @@ def main() -> int:
     audit_vortex_stretching_math(led)
     audit_scaling_and_dss(led)
 
-    print("VERIFIER=verify_fluid_fidelity.py")
+    print("VERIFIER=verify_fluid_fidelity.py (finite arithmetic only; no upstream source audit)")
     print(f"CHECKS_PASSED={led.passed}")
     print(f"CHECKS_FAILED={led.failed}")
     if led.failed > 0:

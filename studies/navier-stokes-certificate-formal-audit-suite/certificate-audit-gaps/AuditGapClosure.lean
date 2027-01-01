@@ -1,32 +1,12 @@
 import Init
 
 /-!
-# AuditGapClosure: Formal Closure of the Remaining Audit Gaps in `navier-stokes-certificate-audit`
-
-Standalone Lean 4.37.1 formalisation (`import Init` ONLY, zero Mathlib, zero `sorry`, zero custom axioms).
-
-Closes the three primary unformalised trust gaps catalogued in
-`tristanbuckmaster/navier-stokes-certificate-audit`:
-- **(A) `cuBLAS P4` Strassen-Free Closure (`ASSUMPTIONS.md:26`, `Assumptions.md:90`, `CUDA.md §(c)-(d)`):**
-  Algorithm-agnostic a-posteriori residual enclosure, exact `Checked` / `CheckedSigned` bridge,
-  ball-input & bilinear-form perturbation transfer, Ozaki / split-mantissa exact-integer & CRT
-  accumulation closure, and explicit `2×2` Strassen + complex-3M adversarial counterexamples.
-- **(B) `N27` 65,536-Row Pass Bound & Inductive Block-Elimination / Tree Schur-Complement Soundness
-  (`ASSUMPTIONS.md:37`, `Assumptions.md:182 N27(f)`, `LIMITS.md:10,24`, `elimination/numeric.py:98`,
-  `elimination/factor.py:148,170,938`):**
-  Unconditional 65,536-row clamp eliminating OOB `row_exp` reads, H200 unclamped overflow witness,
-  exact Schur-complement quadratic-form identity, Buckmaster Lemma 3 row-sum perturbation inequality,
-  pivot-invertibility margin guard + Schur ball radius inflation + Sylvester sign preservation,
-  `m`-front inductive tree elimination telescoping (general in the front count),
-  and minimal `2×2` counterexample + universal unboundedness theorem when the pivot guard is removed.
-- **(C) Zimmermann Adversarial ULP Gate (`ASSUMPTIONS.md:22,29-30`, `Assumptions.md:43-44,167`,
-  `CUDA.md §(b)`, Gladman/Innocente/Mather/Ozaki/Zimmermann Aug 2026 Table 3):**
-  Exact Muller ULP-to-relative-error & computable ball-radius conversion, pair-arithmetic runtime
-  reference gate, kernel-verified budget clearance for all 9 active `nsorbit` CUDA fp64 elementary
-  functions (`exp`, `log`, `sin`, `cos`, `tan`, `acos`, `atan2`, `pow`, `hypot`), and formal rejection
-  guards for finite glibc 2.44 `sinh` and CUDA fp64 Bessel errors, and LLVM 22.1.8
-  `pow` returning `-Inf` (which violates `NonNegOrInf`).
-- **(D) Interlocking Master Theorem (`end_to_end_audit_gap_closure`).**
+Auxiliary rational lemmas and finite models motivated by the upstream certificate audit.
+No upstream source locations or transcribed ULP table values are verified here.
+The matrix enclosure assumes a sound residual certificate; the clamped row model
+does not establish implementation behavior. Elimination telescopes assumed scalar
+inequalities along a chain, without deriving the negative count or root coercivity.
+The combined statement bundles these open premises; it is not an end-to-end audit closure.
 -/
 
 namespace AuditGapClosure
@@ -914,7 +894,7 @@ def mkBallMat {m n : Nat} (C_hat R : MatQ m n) : BallMatQ m n :=
     Given ANY completely unconstrained matrix-product oracle `oracle` (even Strassen-like, Winograd,
     3M, or adversarial!) paired with an explicit a-posteriori residual enclosure certificate
     `|matMul A B i j - oracle A B i j| ≤ R i j`, the output ball matrix encloses `matMul A B`
-    unconditionally, with zero assumptions on `oracle`'s internal algorithm. -/
+    under the supplied residual-bound hypothesis with no assumptions on the oracle's algorithm. Producing a sound R without the exact product is not proved. -/
 theorem cublas_p4_algorithm_agnostic_enclosure {m k n : Nat}
     (oracle : MatQ m k → MatQ k n → MatQ m n)
     (A : MatQ m k) (B : MatQ k n) (R : MatQ m n)
@@ -1590,13 +1570,10 @@ def sumFinNat : {m : Nat} → (Fin m → Nat) → Nat
   | 0, _ => 0
   | m + 1, f => sumFinNat (fun i : Fin m => f i.castSucc) + f (Fin.last m)
 
-/-- **Theorem B2d (`m`-Front Inductive Tree Elimination Telescoping - Inequality (E) of `numeric.md:72`):**
-    For an arbitrary chain/tree of `m` fronts (connecting leaves `leaf_f` and child complements via
-    `F_in(f) = leaf(f) + S_out(f-1)`), the theorem proves by exact induction on `m` that:
-    1. Every pivot retains strictly positive coercive weight `g_f = τ_f - λ_f > 0`;
-    2. Total negative count `N_neg = ∑_{f < m} n_f` matches the exact sum of negative-square terms;
-    3. Global Inequality (E) telescopes cleanly:
-       `S_init + ∑_{f < m} leaf_f + ∑_{f < m} neg_sq_f ≥ ∑_{f < m} (τ_f - λ_f) * piv_sq_f + S_root`. -/
+/-- Telescoping of assumed scalar front inequalities along a chain. Valid includes
+    the positive pivot weight and each local inequality; hlink relates consecutive fronts.
+    The conclusion is the global scalar inequality and positivity of the weights.
+    No negative-count relation to neg_sq or general tree assembly is proved. -/
 theorem n27_tree_elimination_inductive_soundness :
     ∀ (m : Nat) (steps : Fin m → ElimFrontStep) (leaf : Fin m → Q) (S_init S_root : Q),
       (∀ f, (steps f).Valid) →
@@ -1683,9 +1660,9 @@ theorem n27_tree_elimination_inductive_soundness :
       unfold prevSteps prevLeaf Q.eqv Q.add Q.neg; simp only; grind
     exact Q.le_trans (Q.le_of_eqv eL) (Q.le_trans hcancel (Q.le_of_eqv eR))
 
-/-- **Theorem B2e (Coercivity Closure for Stage 13 `n_- ≤ b`, `c_0 = 3/50`):**
-    Combines `n27_tree_elimination_inductive_soundness` with `N_neg ≤ b` (side-condition count `b = 48`)
-    and root coercivity `S_root ≥ c_0 * norm_kept` to certify global coercivity. -/
+/-- Conditional chain inequality with root coercivity. Both the side-condition
+    count bound hside and root coercivity hcoerc are assumed; the former is returned
+    unchanged. This does not establish either premise for Stage 13. -/
 theorem n27_coercivity_closure {m : Nat} (steps : Fin m → ElimFrontStep) (leaf : Fin m → Q)
     (S_init S_root norm_kept c0 : Q) (b_side : Nat)
     (hvalid : ∀ f, (steps f).Valid)
@@ -2011,15 +1988,11 @@ theorem zimmermann_hazard_rejection_guards :
   exact ⟨by decide, by decide, rfl, fun h => h⟩
 
 
-/-! ## Section 5 (Pillar D): Master Interlocking End-to-End Audit-Gap Closure Theorem -/
+/-! ## Section 5 (Pillar D): Bundled conditional arithmetic lemmas -/
 
-/-- **Master Theorem D (`end_to_end_audit_gap_closure`):**
-    Simultaneously closes:
-    - `P4` (cuBLAS Strassen-free enclosure for ANY black-box matrix oracle `oracle`),
-    - `N27(f)` (unconditional `65,536`-row pass bound for all elimination passes),
-    - `N27` Stage-13 inductive `m`-front tree Schur elimination & coercivity (`n_- ≤ b`, `g_f > 0`),
-    - Zimmermann adversarial ULP gate (all 9 active CUDA fp64 functions cleared + runtime reference
-      enclosure + all 3 library hazards rejected). -/
+/-- Bundled conditional lemmas: residual certificate, clamped row model, assumed
+    front inequalities, count and root coercivity, and ULP-budget arithmetic.
+    No upstream implementation, data, or end-to-end analytic certificate is verified. -/
 theorem end_to_end_audit_gap_closure
     {m k n fronts : Nat}
     -- Pillar A inputs: unconstrained matrix oracle + residual certificate
