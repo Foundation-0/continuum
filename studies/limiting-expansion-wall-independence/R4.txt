@@ -1,0 +1,3 @@
+{"closed_form_checks":10918,"closed_form_groups":8,"jet_identities":10,"mutations_rejected":12,"status":"pass"}
+stdout sha256 f0fc23533a6c5806f1b68ab40ca4de86cdc8ffae8e894aa518f63dcfbe8753c6
+3/3 identical, empty diagnostics
