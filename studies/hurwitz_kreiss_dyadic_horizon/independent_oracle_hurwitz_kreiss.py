@@ -544,7 +544,7 @@ def verify_ulp_cliff_oracle():
 # ---------------------------------------------------------------------------
 
 def verify_shell_flux_oracle():
-    """Verify source-free iff nu=0 for the shell-flux identity.
+    """Illustrate the uncorrected sink sign and scalar cancellation.
 
     The balance is: d rho/dt + d Pi/d sigma = -2 nu e^{2 alpha sigma} rho.
     The RHS is the function sigma -> -2 nu e^{2 alpha sigma} times rho.
@@ -596,7 +596,7 @@ def verify_shell_flux_oracle():
     # The integrand 2*nu*e^{2*alpha*sigma} is positive for all sigma
     # when nu>0, so its integral over [0,1] is positive.
     check(nu_pos > 0, "nu positive for obstruction")
-    return {"source_free_iff_nu0": True, "plus_sign_correct": True}
+    return {"uncorrected_sink_zero_iff_nu0": True, "plus_sign_correct": True}
 
 
 # ---------------------------------------------------------------------------

@@ -487,7 +487,7 @@ def verify_ulp_cliff():
 
 
 def verify_shell_flux():
-    """Verify viscous shell-flux identity and source-free iff nu=0."""
+    """Sample the correction integral derivative and uncorrected sink cases."""
     # Balance: d rho/dt + d Pi/d sigma = -2 nu e^{2 alpha sigma} rho
     # Corrected flux: Pi_nu = Pi + integral^sigma 2 nu e^{2 alpha s} rho ds
     # Then d Pi_nu/d sigma = d Pi/d sigma + 2 nu e^{2 alpha sigma} rho
@@ -548,11 +548,11 @@ def verify_shell_flux():
     # At nu>0 pick sigma=0, rho=1: RHS = -2 nu != 0.
     check(source_free_at_nu0, "source-free at nu=0")
     check(not source_free_at_nu_pos, "not source-free at nu>0")
-    return {"max_residual": max_residual, "source_free_iff_nu0": True}
+    return {"max_residual": max_residual, "uncorrected_sink_zero_iff_nu0": True}
 
 
 def verify_nxn_asymptotic():
-    """Verify nu^h K -> sup Re(zeta) ||B (S B)^h|| for strictly upper S."""
+    """Check a supplied entry formula and a scalar cancellation example."""
     # Test case: S = E_12 + E_23 (3x3), A = I.
     # h = 2 (the (1,3) entry of B(SB)^2 is nonzero).
     # Predicted limit: ||S^2|| * 2^2 / (1^2 * 3^3) = 1 * 4 / 27 = 4/27.
