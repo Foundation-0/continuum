@@ -4,7 +4,7 @@
 
 ## Source audit
 
-I checked all 43 contiguous quotations against the numbered raw lines of all 16 files in the [source ledger](UNIFIED_BLOWUP_COMPUTATION_EQUILIBRIUM.md). The file keys below use that ledger's paths relative to `refs/preprints/`. I also read the surrounding passages, including the additional unquoted ranges. These checks concern what the manuscripts say and the validity of the stated extractions. They give no independent certification of the manuscripts' global proofs.
+The original audit reports checking all 43 contiguous quotations against the numbered raw lines of all 16 files in the [source ledger](UNIFIED_BLOWUP_COMPUTATION_EQUILIBRIUM.md). That source snapshot is not included or pinned, so the quotation check cannot be independently replayed from this repository. The file keys below use that ledger's paths relative to `refs/preprints/`. I also read the surrounding passages, including the additional unquoted ranges. These checks concern what the manuscripts say and the validity of the stated extractions. They give no independent certification of the manuscripts' global proofs.
 
 | Lines checked | What survives extraction and where it stops |
 |---|---|

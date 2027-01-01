@@ -8,6 +8,8 @@ These are theorems about a constructed system. Stage A identifies exact pieces o
 
 The source is the supplied `openai/math` preprint snapshot. In the citations below `F1:162`, for example, means line 162 of the indicated `build/main.tex`, counting from one. Each quoted fragment is contiguous on that line. Ranges give context. The five Newtonian papers are ordered as in N5:368-375.
 
+The source snapshot is not included or hash-pinned in this repository. The following references and quotations are historical notes, not independently replayable from this release. Theorems 1–3 have separate written arguments.
+
 | File | Path under `refs/preprints/` |
 |---|---|
 | F1 | `Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/build/main.tex` |
@@ -59,7 +61,7 @@ The source is the supplied `openai/math` preprint snapshot. In the citations bel
 1. For $A\ne0$ in the noiseless scalar example F4, specialize G4's displayed finite system by $T=A,\ B=1,\ C=1/A,\ D_1=-1,\ D_{k>1}=0,\ b_i=A u_i$. Consistency gives $x_i/A-u_{i-1}=x_{i-1}$. The full-past law $u_i=-A(y_i+u_{i-1})$ is precisely F4's predictor after multiplication by $A$. With forcing the reading differs by $f_i/A$. In general left and right inverses of reading and actuation give $T(I-BB^-C^-C)=0$. A permutation of all cells cannot realize this merger on an injectively encoded nontrivial state. A spare blank cell register suffices for a projected reset by swapping.
 2. The shear $U_s$ appears literally in F4 and on the indicated pair in N3. In G4 take $A=-I+kN,\ N(x,y)=(y,0)$. Then $I+\sigma A=(1-\sigma)U_{k\sigma/(1-\sigma)}$ for sufficiently small positive $\sigma$ with $k$ fixed. The exact equality is on the prescribed linear block. Dividing by $1-\sigma$ recovers the same shear. This fixes the normalization and preserves the paper's order of choices. It gives no guarantee of a prescribed large shear within the allowable small parameter interval.
 
-The supplied workspace's earlier four-family comparison already records the first predictor identity and the reset obstruction. The work below concerns the switched product, its coupling to a computation, and its finite-resolution consequences.
+An earlier four-family comparison (not included in this repository; provenance unverified here) reportedly records the first predictor identity and the reset obstruction. The work below concerns the switched product, its coupling to a computation, and its finite-resolution consequences.
 
 ## Stage B · Theorem 1: a switched amplification and transition theorem
 
@@ -265,7 +267,7 @@ This repeated conditional averaging is an additional operation. The unmodified p
 ### Sharp negative controls and minimality
 
 * With $m=1,\ s=1$ we have $R^*(1)=1$. At $r=0$ the cell $(0,*)$ gives $(0,0),(1,1)$ after the shear, hence one observable bit. At $r=1$ every cell is a point. After two steps the original macrostate returns even at $r=0$. This is the smallest nontrivial square dyadic example and the smallest equal-cell partition allowing splitting, since it needs two cells each of size at least two. For general unequal cells, three states suffice. Use $\{a,b\},\{c\}$, swap $b,c$, and start uniformly on the pair. No partition of at most two states has both a nonsingleton cell and another cell.
-* With $s=0$ every resolution closes. With $s=2$ modulo four and $r=1$, the shear is nontrivial but the invisible difference two is killed. Thus a nonzero shear need not cost a bit.
+* With $s=0$ every resolution closes. With $m=2$, $s=2$ modulo four and $r=1$, the shear is nontrivial but the invisible difference two is killed. Thus a nonzero shear need not cost a bit.
 * Keep the same dynamics but retain the **high** $r$ bits instead. Conditional $y$'s form a consecutive block of size $2^{m-r}$. Addition of $S y$ repeats with period $2^{m-\nu_m(S)}$. A block shorter than the period has distinct images, and a longer block consists of complete periods since both lengths are powers of two. Entropy is $\min(m-r,m-\nu_m(S))$. For nonzero cumulative shear modulo $2^m$, reversible tracking now requires $r=m$. This shows explicitly why $R^*$ must specify the observation.
 
 ## Theorem 3: obstruction to physical inference · `NO_FORCED_LINK`
