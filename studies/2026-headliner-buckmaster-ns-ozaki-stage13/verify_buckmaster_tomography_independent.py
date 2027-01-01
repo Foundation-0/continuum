@@ -209,7 +209,6 @@ def elimination():
     for end in (c-1, c+1):
         demand((1-sharp_trace)*(F(end, d)-sharp_trace) > F(off, d)**2,
                "lower eigenvalue at endpoints")
-    demand(30+33+1 == 64 and 29 < 30, "trial accounting")
 
 
 def symmetric_boxes():
@@ -265,14 +264,7 @@ def observations():
     return trials
 
 
-def reported_errors():
-    # Three significant figures rounded upwards. Column assignments are audited
-    # against the printed table, not inferred from flattened token offsets.
-    entries = ((194, 17), (242, 31), (819, 30), (308, 18),
-               (173, 19), (118, 19), (117, 19))
-    for digits, power in entries:
-        lower, upper = (digits-1)*10**power, digits*10**power
-        demand(F(51, 10) < lower < upper, "display interval")
+def synthetic_rounding_checks():
     # For a normal exact result m*2^e the error measured in u is 2*ulp_error/m.
     for a in (F(3), F(5), F(31, 10), F(51, 10)):
         ulps = a/2
@@ -290,11 +282,8 @@ def reported_errors():
     excess = 20*radius_input/(1-radius_input)-135
     demand(excess == F(155, 4*2**53-1) < F(1, 2**46), "rounded support")
     demand((131056//128)*128*(128**2) == 2145386496 < 2**31, "signed byte partial sum")
-    demand(2*(40100+699616+96) == 1479624, "exception counts")
     # The normal conversion fails on the smallest subnormal.
     demand(F(1, 2**1074) > F(51, 10)*F(1, 2**53)*F(1, 2**1074), "subnormal")
-    demand(11+6+91 == 108 and 442225+790561+403341 == 1636127 and
-           8507446086618+2471333260560+1201180009512 == 12179959356690, "replay totals")
 
 
 def package():
@@ -330,8 +319,8 @@ def main():
     elimination()
     print("Symmetric boxes", symmetric_boxes())
     print("Register observations", observations())
-    reported_errors()
-    print("Exact congruence, rounding, thresholds and replay totals passed")
+    synthetic_rounding_checks()
+    print("Exact congruence, rounding and thresholds passed")
     if sys.argv[1:]:
         package()
         print("Eight manifest entries and reviewed Lean source passed")

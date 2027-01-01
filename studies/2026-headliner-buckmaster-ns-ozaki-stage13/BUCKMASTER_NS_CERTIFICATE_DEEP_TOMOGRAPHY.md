@@ -103,7 +103,7 @@ establish the displayed finite comparison and its weaker relative variant since 
 
 For exact \(T\), rounding it once to nearest is one possible source of \(C\). When \(J\ge1\) and the nonzero exact result and its rounded value are in the normal range, \(|C-T|\le u|T|\le uS\). For a result below the normal range the absolute error is at most \(\eta/2\), sufficient on loss lines. For zero use zero. On the remaining cases the explicit test
 
-decides acceptance for that candidate. Exact binary64 conversion can be implemented by comparing the two adjacent dyadics with the integer numerator after a shift, choosing the nearer and breaking ties by even parity. The earlier underflow example explains why an interface that can reject a call is necessary.
+decides acceptance for that candidate. Exact binary64 conversion can be implemented by comparing the two adjacent dyadics with the integer numerator after a shift, choosing the nearer and breaking ties by even parity. An interface implementing the stipulated predicate must be able to reject calls outside its domain.
 
 This is a prospective arithmetic replacement; no substitution in an external certificate or its audit has been made.
 

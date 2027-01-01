@@ -27,12 +27,12 @@ python3 -I -O -B verify_buckmaster_tomography_independent.py
 python3 -I -B -W error verify_buckmaster_tomography_independent.py
 ```
 
-Observed on Python 3.14.8 in isolation, comparing the captured bytes directly within each group. All six exits were zero. Every run had 0 B on standard error and created no `.pyc` files or `__pycache__` directories (PYCACHE=0).
+Replayed after removal of unsupported figures on Python 3.12.16 in isolation, comparing the captured bytes directly within each group. All six exits were zero. Every run had 0 B on standard error and created no `.pyc` files or `__pycache__` directories (PYCACHE=0).
 
 | Script | Standard output in each mode | SHA-256 of standard output |
 |---|---:|---|
-| Primary | 352 B | `537b477765410234bd33bbd584e22f96ebab68cb8ac773297b1a1b3187d79d13` |
-| Independent | 195 B | `e12a4d55dcf119a92a2b862e7f9d46c3fde3805ffdac8ba010c2601324bea9e8` |
+| Primary | 333 B | `87b29e8ccecc33137ba261a9c473338c45df8978559f9748e1140ed992b61672` |
+| Independent | 180 B | `fbaa551be64570524cdb7a1eb0cf4e122484c7865dc464cbabdb62b454bada27` |
 
 With all eight payload files and the manifest together, the two package checks are
 
@@ -49,6 +49,6 @@ recovery expression. The identity check is independent of the local token tests.
 
 The primary verifier checks 3,529 dot products, strict capacity limits, modular wide reconstruction, 864 limb multiply-add examples, the exact finite-output comparison, split and fused rounding, the last pivot and its interval, sign vertices, uncertain block updates and the ulp conversions. The independent checks include 163,708 cell corners, 94,356 signed
 
-residual pairs, 216 symmetric boxes and 640 register cases. The library observations in the verifier fixtures are unverified transcribed inputs, not claims about named libraries. The scripts only check arithmetic conversion of those numbers.
+residual pairs, 216 symmetric boxes and 640 register cases. The unverified library observations, encoded source arguments and replay-accounting equalities have been removed from both scripts. The remaining rounding conversions are synthetic arithmetic checks.
 
 The worked example restores coercivity on its specified pinned plane. The local arithmetic proofs do not establish or refute any external computation. The hypothetical finite-product predicate requires an implementation correspondence proof. No external source status, library benchmark validity or cause of sample failures is asserted.

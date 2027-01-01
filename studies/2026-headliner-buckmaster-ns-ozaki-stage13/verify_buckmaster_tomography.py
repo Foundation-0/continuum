@@ -275,23 +275,6 @@ def test_ulps():
         check((2*k+1)*U < bound < (2*k+F(11, 10))*U, "rounded reference")
     check(F(151, 100)*U < F(155, 100)*U < 3*U, "vector trials")
     check(ETA/(ETA/4) > 5*U, "subnormal exception")
-    # Three significant digits rounded upwards. These are transcribed observations.
-    table = {
-        "glibc.sinh": (194, 17), "MSVC.j0": (242, 31), "MSVC.j1": (819, 30),
-        "MSVC.y0": (819, 30), "MSVC.y1": (242, 31), "CUDA.j0": (308, 18),
-        "CUDA.j1": (173, 19), "CUDA.y0": (118, 19), "CUDA.y1": (117, 19),
-    }
-    for mantissa, exponent in table.values():
-        low, high = (mantissa-1)*10**exponent, mantissa*10**exponent
-        check(1 < U*low < U*high and low > F(51, 10), "observed ulp threshold")
-    # Positive arguments force a positive over-range power, even using x^2.
-    x = F(int("1b4234939ab74a", 16)) * pow2(997-52)
-    y = F(int("159ccddd614389", 16)) * pow2(62-52)
-    check(x > 1 and y > 2 and x*x > pow2(1024), "pow sign")
-    z = F(int("12b705c15abeb9", 16)) * pow2(5-52)
-    check(37 < z < 38, "sinh argument")
-    # sinh(z)>z, sinh(z)<exp(38)<3^38 since e<3.
-    check(3**38 < 1 << 1023, "sinh normal")
 
 
 LEAN_SHA = "fa145782bf37f95b3964c427ea062fe2fc6a6f4a988c38c286780fc29941aa0f"
@@ -334,7 +317,7 @@ def main():
     print("PASS Ozaki", n, "dot products | 32 64 128 | endpoint and capacity")
     print("PASS finite product contract | mixed blocks | underflow | zero and sign")
     print("PASS Schur | pivot 7/2^56 | interval [6,8]/2^56 | inertia and sign vertices")
-    print("PASS ulp conversions and transcribed observations | no library replay")
+    print("PASS synthetic ulp conversions | no library replay")
     print("PASS Lean source hygiene and identity |", mutations, "source mutations rejected")
 
 
