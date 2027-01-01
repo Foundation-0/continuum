@@ -945,7 +945,7 @@ ALL_CHECKS = [
     ("P4-08", "IV: critical norm + K*sqrt(h)<=R<=1 hypothesis [boundary test]", p4_08_critical_norm),
     ("P4-09", "IV: synchronization t=1+n^{-2}t_c [arithmetic example]", p4_09_synchronization),
     ("P4-10", "IV: tag bounds F^{-0.99},F^{-0.9} [direction test]", p4_10_tag_bounds),
-    ("P4-11", "IV: viscosity reduction [concrete PDE test + mutant]", p4_11_viscosity_reduction),
+    ("P4-11", "IV: viscosity reduction [exponent and literal comparisons]", p4_11_viscosity_reduction),
     ("P5-01", "V: u_1(t;af)=a*u_{1/a}(at;f) [concrete function test]", p5_01_amplitude_scaling),
     ("P5-02", "V: u_nu=nu*S_{nu*t}(f/nu) [concrete function test]", p5_02_viscosity_relation),
     ("P5-03", "V: dilation D_l w(x)=l*w(l*x) [composition test]", p5_03_dilation),

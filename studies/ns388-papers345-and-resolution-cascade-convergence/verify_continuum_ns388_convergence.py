@@ -747,12 +747,13 @@ def run_repeated_forgetting() -> None:
 
 NO_FORCED_LINK_REGISTRY = [
     ("continuum-local-resolution-operator",
-     "NO_FORCED_LINK: no local-resolution averaging kernel exists in the continuum "
-     "repo (thesis/, src/, tools/, studies/); only the unexecuted delta_emg proposal "
-     "(thesis/continuum.md:71-75) exists."),
+     "NO_FORCED_LINK: studies/equilibrium-resolution-obstructions/REPORT.md section 4.2 "
+     "defines block coarse-graining and uniform lift; no connection to an NS388 "
+     "operator is established here."),
     ("continuum-equilibrium-entropy-operator",
-     "NO_FORCED_LINK: no equilibrium-entropy functional is defined or computed in the "
-     "continuum repo; only literature quotes (Crooks-Seifert, Ryu-Takayanagi)."),
+     "NO_FORCED_LINK: studies/equilibrium-resolution-obstructions/REPORT.md sections 4.1-4.4 "
+     "define coarse entropy and relative-entropy identities with a many-step budget; "
+     "no connection to an NS388 operator is established here."),
     ("ns388-shell-cascade-discrete-map",
      "NO_FORCED_LINK: Family 388 shell cascades are smooth-cutoff PDE constructions "
      "with unspecified constants; no iterable discrete shell-to-shell operator exists."),

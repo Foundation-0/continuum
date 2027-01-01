@@ -65,7 +65,7 @@ The following are analytic PDE claims that depend on infinite-dimensional functi
 
 10. The actual cascade construction (the transcribed formulas and examples do not establish the fluid realization)
 
-Additional NO_FORCED_LINK boundaries in the convergence stream: no local-resolution operator exists in the continuum repo, no equilibrium-entropy functional is instantiated, no discrete shell-cascade map exists.
+Additional NO_FORCED_LINK boundaries: [equilibrium-resolution-obstructions](../equilibrium-resolution-obstructions/REPORT.md), §§4.1–4.4, defines local block coarse-graining, uniform lift and coarse entropy/relative-entropy identities with a many-step budget. No connection to an NS388 operator is established here; no discrete shell-cascade map is identified in this study.
 
 No exact pressure-feedback threshold exists, the mod-10007 certificate shares no operator with coarse-graining, the Pinsker `sqrt(2D)` bound is not decidable in pure rational arithmetic.
 

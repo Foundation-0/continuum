@@ -13,7 +13,7 @@ The preprint files are not included or pinned in this repository. No NS388 opera
 | Stream | Exact operators found | Status |
 |---|---|---|
 | `continuum` thesis (`thesis/continuum.md:71-75`) | Coarse-graining commutation defect `delta_emg^(k) = sup_x d(pi_k(T_k x), T_{k+1}(pi_k x))` | **Proposal only**, unexecuted (`thesis/README.md:11,13`) |
-| `continuum` repo elsewhere | No local-resolution kernel, no equilibrium-entropy functional, no resolution-refinement operator, no entropy-monotonicity claim anywhere in `thesis/ src/ tools/ studies/` | **Absent** |
+| [Equilibrium resolution obstructions](../equilibrium-resolution-obstructions/REPORT.md#42-what-a-finite-partition-sees), §§4.1–4.4 | Block coarse-graining pi, uniform lift J, Pi = J pi, coarse entropy/relative entropy and a many-step entropy budget | **Present in this repository**; no identification with an NS388 operator established here |
 | Equilibrium draft (`studies/finite-resolution-equilibrium/`) | Thm 1.1 entropy gain `H(Pi Phi mu)-H(mu) = D(Phi mu\|\|Pi Phi mu) >= 0`: **load-bearing hypothesis: Phi is a permutation** (exact non-invertible counterexample in check A6: collapse map on uniform Z/4 gives gain `-ln2 < 0` while `D = +ln2`); Thm 1.2 chain rule; Thm 2.1 defect `R = (pi Phi - Phi_macro pi)`, `R mu = pi Phi(mu - Pi mu)`, `\|\|R mu\|\|_1 <= \|\|mu - Pi mu\|\|_1`; discrete Mori-Zwanzig identity; Obstruction A (periodicity, repeated forgetting) | **Historical draft, absent from this repository**; not independently replayable |
 | Family 388 (unforced 3D NS I-V) | Only fully discrete object: Paper III mod-10007 integer-minor certificate (output table d = 4785 / 2802 / 5721). Shell cascades, pressure-feedback gains, amplification factors `e^Lambda = n^A` are analytic PDE estimates with unspecified constants | **Analytic**; no iterable discrete cascade operator |
 | Family 390 IV (focused-wave stabilization) | Local value+gradient measurement at foci, quadratic-term control; analytic construction | **Analytic**; no discrete operator extracted |
@@ -67,11 +67,8 @@ The preprint files are not included or pinned in this repository. No NS388 opera
 
 ## 3. NO_FORCED_LINK boundaries (zero vocabulary smuggling; all marked in-script, J1/J2)
 
-1. **continuum local-resolution operator**: absent from the repo; only the unexecuted
-   `delta_emg` proposal exists. Any "continuum local-resolution operator bridges to NS388"
-   claim is vocabulary smuggling.
-2. **continuum equilibrium-entropy operator**: absent; only literature quotes
-   (Crooks-Seifert, Ryu-Takayanagi), never instantiated in repo code.
+1. **Local-resolution connection to NS388**: block coarse-graining and uniform lift are defined in [equilibrium-resolution-obstructions, §4.2](../equilibrium-resolution-obstructions/REPORT.md#42-what-a-finite-partition-sees); this study has not established a connection to an NS388 operator.
+2. **Coarse-entropy connection to NS388**: [the same study, §§4.1–4.4](../equilibrium-resolution-obstructions/REPORT.md#41-a-sharp-rate-including-its-sign-convention) gives coarse entropy, relative-entropy identities and a many-step budget. No NS388 operator is identified with these quantities here.
 
 3. **NS388 shell-cascade discrete map**: none exists; shells are smooth-cutoff annuli,
    cascade ratios are "approximately" PDE constructions.

@@ -431,7 +431,7 @@ Both require the non-expanding directions to be contracting for stability. **Che
 
 ## 5. NO_FORCED_LINK Demarcation
 
-### Proved algebraically in finite dimensions (this report):
+### Finite arithmetic checks and transcriptions (not PDE proofs):
 
 | # | Structure | Type | Verified |
 |---|-----------|------|----------|
@@ -503,7 +503,7 @@ The following are **analytic PDE claims** that depend on infinite-dimensional fu
 
 ```
 Script:    verify_ns388_papers345.py (v2)
-SHA-256:   69ccd9a93610a3b976feb8e8abbeb6d394f6184c36ef3d04004de804bf371fd6
+SHA-256:   see SHA256SUMS.txt
 Checks:    37/37 PASS
 Modes:     -I -B, -I -O -B, -I -B -W error: byte-identical stdout
 Stderr:    0 bytes in all 3 modes
