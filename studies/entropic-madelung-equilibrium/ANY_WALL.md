@@ -39,7 +39,7 @@ Two identities do all the work (CHECKED, for every E):
 
 *Proof.* By the lemma r³s falls at least at the rate r_min/3. So it passes zero once and goes to −∞. Since s is bounded, r → ∞. Let r ≥ 2|Q| from time T on. Then (ar²s)˙ ≥ a/6, while ar²s stays negative. So ∫a dt from T on is at most 6ar²|s| at time T. This bounds the length, as in Theorem 8 of CLOCK_WALL.md. The rate ȧ/a is bounded and ∫a dt is finite, so a → 0. ∎
 
-This proof is shorter than that of Theorem 8 and does not need the relation K² ≤ (3/2)E used there. By Ahrazzle's argument that relation holds whenever E ≥ 0 and E″ ≤ 4/3. So that condition on the slope is not needed here either.
+This proof is shorter than that of Theorem 8 and does not need the relation K² ≤ (3/2)E used there. By Ahrazzle's argument that relation holds whenever E ≥ 0 and E″ ≤ 4/3. So Theorem A does not need E″ ≤ 4/3 either.
 
 **What such a ray feels (PROVED).** Along it, G_kk = −(2/3)(1 − (3/4)E″) φ̇ p²/a² (CHECKED). If E″ is bounded, this is unbounded, except possibly if the clock comes to rest at a finite φ, or if E → 0 as φ → ∞.
 
