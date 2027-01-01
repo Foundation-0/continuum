@@ -33,7 +33,7 @@ $$
 
 These ratios are independent of representatives. The set of tests need not be finite. A finite proof can cover it by identities of forms, bounds on tails and inequalities on coefficients. Sampling finitely many rays cannot substitute for that proof. Coordinate changes transport both forms and both subspaces.
 
-A **Hardware-Certified Inference-to-Continuum Verification System** $(S,E,Q,R^*)$ has the following data.
+A **Rational inference-to-continuum certificate interface** $(S,E,Q,R^*)$ has the following data.
 
 * $S:\mathbb Q\to\mathbb Q$ scores a displacement. The measured energy of an amplitude $t$ on a test $v$ is $S(t)q_B(v)$. This multiplication is the specified coupling. A physical identification of the amplitude and the form must be supplied.
 
@@ -61,7 +61,7 @@ $$
  a_i,b_i\ge0,\qquad |e_{i+1}(v)|\le a_i|e_i(v)|+b_i .
 $$
 
-All arithmetic, conversions and final extraction must be covered. A starting uncertainty can be entered as a first stage with gain zero. Section 4 gives the evidence needed to construct such a path. Set $\eta_0=0$, $\eta_{i+1}=a_i\eta_i+b_i$ and $\eta_{\rm hw}=\eta_L=\eta$.
+All arithmetic, conversions and final extraction must be covered. A starting uncertainty can be entered as a first stage with gain zero. Section 4 gives the evidence needed to construct such a path. Set $\eta_0=0$, $\eta_{i+1}=a_i\eta_i+b_i$ and $\eta_{\rm arith}=\eta_L=\eta$.
 
 **H3. Two certified blocks.** With $\gamma=\gamma_{\rm coerc}$ and $\delta=\delta_{\rm defect}$,
 
@@ -160,7 +160,7 @@ This excludes divergence of these two quantities under the stated control. A con
 
 ## 4. Constructing an arithmetic certificate
 
-Use a specified rounding semantics as in `ArithModel` and view `Prog` as the set of possible successful returns. Bind is relational composition. Require an actual successful trace and check its membership, including ordering, data identity, failed guards and all intermediate ranges. A universal bound for an empty return set cannot certify a run.
+Specify rounding semantics as a relation whose outputs are the set of possible successful returns. Bind is relational composition. Require an actual successful trace and check its membership, including ordering, data identity, failed guards and all intermediate ranges. A universal bound for an empty return set cannot certify a run.
 
 A guarantee for every run requires coverage of every allowed return. Library tests and a machine description alone do not establish membership.
 
@@ -264,25 +264,7 @@ The arithmetic drift and elimination failure are synthetic.
 
 ## 7. Evidence and limits
 
-The following locators refer to the supplied snapshots. The proofs above use the displayed hypotheses directly.
-
-1. The inference manuscript’s *Paper-to-Lean map* (`manuscript/CLAIMS.md`, results 1 to 3) distinguishes a consistent premise from identification under a chosen equivalence.
-
-   In the determination text, `Physics/Cascade/Opening.lean`, `Balanced`, `Matches` and `Score.Facts` use the pairing and fix the even part. `Determination.lean`, fields `counting` and `informative`, singles out $d=2$ for informative sets. Counting just one of the two trivial sets as well permits $d=1$.
-
-   The heat result `Equilibrium.Heat.exact_class` in `Physics/Thermal/Boundary.lean` concerns its specified answer relation and consistency premise. The heat step in Section 5 is a finite illustration.
-
-2. L. Alpöge and T. Buckmaster, *Finite-time blow-up for the Navier-Stokes equations*, accompanying formal package, `NOTICE`, `CoerciveChallenge.lean` and `CellLayerChallenge.lean`. The implication in `Solution.lean`, lines 350 to 354, needs an instance of `CellSystemCondition` with fifteen conditions.
-
-   The accompanying audit, `ASSUMPTIONS.md`, distinguishes specification, source, tested and measured evidence. See also `ArithModel.lean` and `Audit/Common/Prog.lean`. The separate verification report (`STATUS.md`, summary and Stage 13) dated 31 December 2026 records 328 of 866 conditions proved, with 0 of 64 at Stage 13 and 29 of 30 structural conditions in a trial.
-
-   This status concerns that separate effort. It supplies no completed elimination here.
-
-3. B. Gladman, V. Innocente, J. Mather, K. Ozaki and P. Zimmermann, *Accuracy of Mathematical Functions in Single, Double, Double Extended, and Quadruple Precision*, August 2026, Sections 1 to 3. Exhaustive unary binary32 results concern the tested configurations. Larger formats and bivariate searches give largest known errors.
-
-   Upward rounding of a table entry cannot prove coverage of unseen arguments. *Exact graph state for late queries and noisy cycle observations*, Theorem 3, gives the five-lane recovery argument with the fault condition on the aggregated cycle.
-
-4. *Shear, bounded transfer and the resolution of a cascade*, Theorems 2 and 3, separates an observation horizon from fine evolution. *The Guarded Contractive Quotient & Finite-Defect Obstruction Calculus*, Parts I and III, supplies the storage identity and the requirement that decorated observations agree on fibres.
+The source material that motivated the original analysis is not included with this release and does not have retrievable pinned identifiers here. No claim about the contents, results, status or authorship of those external artifacts is made. The statements above use only the explicitly displayed hypotheses. The finite calculations and local proof source can be examined directly.
 
 **NO_FORCED_LINK.** The necessary and sufficient statement is the robust box criterion. The scalar formalisation covers the score, the radius, preservation, transfer, sharpness and four omissions. The analytic extension, physical interpretation, coverage of computer program executions and the verification of any external data are separate obligations.
 

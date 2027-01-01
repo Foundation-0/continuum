@@ -8,43 +8,9 @@ The numerical record has to concern the same oriented tests as the analytic esti
 
 A projected trajectory may be predictable while the value being certified still varies inside an observation cell. These are independent ways a formally positive number could mislead a reader.
 
-## Checks against the supplied sources
+## Provenance and limitations
 
-Locations below use file names and line numbers in the supplied snapshots. The source review concerns the cited statements and their hypotheses. It does not repeat the underlying scientific computations.
-
-* **Inference.** In `Determination.lean` lines 666 to 679 the score statement uses reversal-invariant normalised weights, unit calibration and matrix matching. The definitions and axis computation in `Physics/Cascade/Opening.lean` lines 18 to 40 and 104 to 126 require a symmetric bilinear pairing and a complete shifted reading. The specified loss sum determines the even part.
-
-  For example, adding \(t^3/(1+t^2)\) to \(t^2\) leaves the sum unchanged and gives a nonnegative asymmetric loss since \(|t|/(1+t^2)\le 1/2\). The separate counting result permits \(d=1\) when exactly one of the empty and full sets counts. Counting informative sets alone gives \(d+2=4\). Neither dimension follows from evenness.
-
-* **Data for the comparison.** `Physics/Inference/Scores.lean` lines 427 to 451 and 465 to 476 distinguish attainable patterns, squared averages and matching through a symmetric additive pairing and a complete profile. `Physics/Thermal/Boundary.lean` lines 491 to 514 and 579 to 589 require the specified readings, evolution and extension to a thermal profile.
-
-  A two-site averaging calculation does not discharge these conditions. In `manuscript/CLAIMS.md` lines 7 to 13, graph determination, probability calibration and finite relative entropy have distinct hypotheses. The logarithmic cost there cannot supply a quadratic loss here.
-
-* **Arithmetic.** `Statements/ArithModel.lean` lines 7 to 38 and 158 to 218 specify representations, exceptional values and rounding operations. `Audit/Common/Prog.lean` lines 5 to 16 and 46 to 60 treat a call as a set of possible results. Universal soundness on an empty set would be vacuous.
-
-  A reported run needs membership and the error guarantee must cover the allowed outcomes of the relevant operations.
-
-* **Evidence.** `ASSUMPTIONS.md` lines 3 to 12, 16 to 35 and 41 distinguish specification, source, tests and measurement. In particular, the entries at lines 22 and 26 are run-specific, and line 27 requires every partial sum to fit.
-
-  In *Accuracy of Mathematical Functions in Single, Double, Double Extended, and Quadruple Precision*, text lines 25 to 29, 59 to 78, 100 to 111 and 121 to 136 distinguish exhaustive unary binary32 testing from searches in other regimes. The latter find lower bounds on worst error, with the displayed figures rounded upwards.
-
-  Neither the wrong binary nor a sampled maximum can justify an upper bound for a new run. A half-unit error alone also leaves the tie rule unresolved.
-
-* **Analysis.** The fluid certificate package in `lean/NOTICE` lines 5, 7 and 17 separates sufficient estimates from existence of certificate data. The condition appears in `lean/CellLayerChallenge.lean` lines 7027 to 7047. The implications in `lean/Solution.lean` lines 338 to 355 require the full cell system condition.
-
-  The separate verification in `STATUS.md` lines 3 to 27 and 243 to 257 records 328 of 866 conditions proved and zero of 64 in stage 13. The 29 trial checks of structural conditions do not count towards that total. A failure to establish a bound in a sample proves no sign reversal.
-
-* **Protected observations.** *Exact graph state for late queries and noisy cycle observations*, lines 75 to 99, permits at most one corrupted lane in each aggregate cycle residual. Subtracting a path removes a common vertex offset. One bad lane per edge need not satisfy the cycle premise.
-
-  The received values \((0,0,2,6,0)\) differ in two places from zero and in one place from the evaluations of \((i-1)(i-2)\). A decoder designed for one error must return the latter intercept, two.
-
-* **Resolution.** *Shear, bounded transfer and the resolution of a cascade*, lines 213 to 246 and 259 to 275, treats fixed words and low-bit observations. For a dyadic register of size \(2^m\), an unseen difference is a multiple of \(2^r\). A cumulative shear \(s\) annihilates every such difference precisely when \(2^m\mid s2^r\).
-
-The entire path needs this condition for every prefix.
-
-  Two successive unit shears modulo two restore the endpoint even though the first step separates a cell. Repeated conditional averaging changes the experiment.
-
-* **Recovery.** *The Guarded Contractive Quotient & Finite-Defect Obstruction Calculus*, lines 17 to 28, 34 to 45 and 62 to 68, distinguishes constancy of observations, booked quadratic loss and decoding. A zero map can define a deterministic quotient and still erase its input. A left inverse on reachable states or an adequate record is a separate requirement.
+The original source reconciliation used local snapshots which are not identifiable from the shipped material. The source-specific citations and status figures have therefore been withdrawn. The mathematical checks below use the displayed hypotheses and the local certificate only. Neither a third-party computation nor an external attribution is verified by this package.
 
 ## Independent mathematical checks
 
@@ -91,9 +57,9 @@ Each example removes one grouped condition. This establishes irredundancy for th
 
 ## Formal source review
 
-The in-memory check uses Lean 4.34.1 with pre-existing matching Mathlib objects. The file is supplied as `uncompiled_source`. The checker accepted the source on standard input with warnings treated as errors and emitted no module. The dependency queries are appended after the final namespace closes. None of the five prohibited tokens occurs, even in comments.
+The earlier author-side record reports an in-memory check with Lean 4.34.1 and matching Mathlib objects; the original environment and output are unavailable for replay here. The file is supplied as `uncompiled_source`. The checker accepted the source on standard input with warnings treated as errors and emitted no module. The dependency queries are appended after the final namespace closes. None of the five prohibited tokens occurs, even in comments.
 
-The sixteen theorem dependency lists contain only subsets of `propext`, `Classical.choice` and `Quot.sound`. The independent script binds the reviewed source bytes to a digest in its bundle check. Matching that digest alone would establish only file identity.
+The earlier record reports that the sixteen theorem dependency lists contain only subsets of `propext`, `Classical.choice` and `Quot.sound`. The independent script binds the reviewed source bytes to a digest in its bundle check. Matching that digest alone would establish only file identity.
 
 | Lines of `CertifiedInferenceContinuum.lean` | What was checked |
 | --- | --- |

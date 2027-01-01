@@ -17,7 +17,7 @@ The worked calculation gives a lower bound of one quarter with arithmetic radius
 | `verify_headliner_2026.py` | Exact companion calculations and source mutation checks |
 | `verify_headliner_2026_independent.py` | Independent computations and optional package check |
 | `RECURSIVE_WHY_PEEL_HEADLINER_2026.md` | Recursive review sieve, counterexamples and stopping conditions |
-| `HEADLINER_2026_ADVERSARIAL_AUDIT.md` | Independent review of hypotheses, sources and proofs |
+| `HEADLINER_2026_ADVERSARIAL_AUDIT.md` | Independent review of local hypotheses and proofs |
 | `HEADLINER_2026_RECEIPT.md` | Scope, reproduction instructions and output fingerprints |
 | `README.md` | Study summary, contents and verification scope |
 
@@ -25,7 +25,7 @@ The worked calculation gives a lower bound of one quarter with arithmetic radius
 
 ## Proof status
 
-**uncompiled_source.** The release contains source only. The independent auditor checked all 16 theorem declarations in memory with Lean 4.34.1 and matching Mathlib through standard input, with warnings treated as errors and no emitted module. The dependency inspection found only subsets of the standard logical dependencies recorded in the audit.
+**uncompiled_source.** The release contains source only. An earlier author-side receipt reports a standard-input check with Lean 4.34.1 and matching Mathlib. The original environment, logs and dependency output are not shipped and this observation cannot be replayed from this package. The independent PR reviewer read the statements but did not build them. No elaboration or axiom claim is made for this revision.
 
 No project build or accelerator computation was used. The companion Python source checks are static and give no proof of elaboration on their own.
 

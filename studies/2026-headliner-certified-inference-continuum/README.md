@@ -8,7 +8,7 @@ The main paper gives the proofs, error calculus and limits. The source file cont
 
 ## Verification scope
 
-`CertifiedInferenceContinuum.lean` is `uncompiled_source`. An independent reviewer checked all 16 theorem declarations in memory with warnings treated as errors and no emitted module. This release did not run a project build.
+`CertifiedInferenceContinuum.lean` is `uncompiled_source`. The earlier author-side report of an in-memory check is not reproducible from the shipped materials. The independent PR reviewer read the statements but did not build the source; the file is still uncompiled. No external hardware or certificate execution is certified.
 
 The formal scope covers rational score rigidity, error propagation, readout preservation, the master bridge, the sharp box and four omission witnesses. The continuum extension, physical interpretation and any fluid certificate remain conditional on separate evidence.
 
