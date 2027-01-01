@@ -1,0 +1,194 @@
+{
+  "study": "yangmills_orthogonal_bootstrap",
+  "exact_1d_brackets": {
+    "quartic_g1_E0": [
+      "1.392349042879",
+      "1.392351641532"
+    ],
+    "quartic_g1_E0_ref": 1.39235164153,
+    "double_well_mu-5_E0": [
+      "-3.410148764604",
+      "-3.410142761167"
+    ],
+    "double_well_mu-5_E0_ref": -3.410142761239,
+    "double_well_mu-5_E1_hi_unconditional": "-3.250675362279",
+    "double_well_mu-5_DeltaE_hi_unconditional": "0.159473402325",
+    "double_well_mu-5_DeltaE_ref": 0.159467398951
+  },
+  "heuristic_1d_estimates": {
+    "double_well_mu-5_DeltaE_K22_heuristic_lower_edge": "0.158142761167",
+    "note": "Lower edge from the K=22 island feasibility edge E1_lo = -3.252. Heuristic, not certified. Only the DeltaE upper bound in exact_1d_brackets is unconditional."
+  },
+  "exact_2d_ym_brackets": {
+    "massive_YM_m1_g1_E0": [
+      "2.195860271577",
+      "2.195918085301"
+    ],
+    "massive_YM_m1_g1_E0_ref": 2.1959180852,
+    "pure_YM_m0_g1_E0": [
+      "1.108148309128",
+      "1.108224539611"
+    ],
+    "pure_YM_m0_g1_E0_ref": 1.108223157593
+  },
+  "pooled_1d_cliff": {
+    "quartic_g1": {
+      "n_points": 1800,
+      "exact_congruence_matches": 1800,
+      "exact_congruence_mismatches": 0,
+      "bases": {
+        "mono": {
+          "flips": 30,
+          "n": 1800,
+          "rate": 0.016667
+        },
+        "herm_dyadic": {
+          "flips": 0,
+          "n": 1800,
+          "rate": 0.0,
+          "mcnemar_b": 30,
+          "mcnemar_c": 0,
+          "mcnemar_p": 1.862645149230957e-09,
+          "fisher_p": 1.648992575465528e-09
+        },
+        "herm_isqrt": {
+          "flips": 0,
+          "n": 1800,
+          "rate": 0.0,
+          "mcnemar_b": 30,
+          "mcnemar_c": 0,
+          "mcnemar_p": 1.862645149230957e-09,
+          "fisher_p": 1.648992575465528e-09
+        },
+        "cheb": {
+          "flips": 0,
+          "n": 1800,
+          "rate": 0.0,
+          "mcnemar_b": 30,
+          "mcnemar_c": 0,
+          "mcnemar_p": 1.862645149230957e-09,
+          "fisher_p": 1.648992575465528e-09
+        },
+        "leg": {
+          "flips": 0,
+          "n": 1800,
+          "rate": 0.0,
+          "mcnemar_b": 30,
+          "mcnemar_c": 0,
+          "mcnemar_p": 1.862645149230957e-09,
+          "fisher_p": 1.648992575465528e-09
+        }
+      }
+    },
+    "double_well_mu-5": {
+      "n_points": 1800,
+      "exact_congruence_matches": 1800,
+      "exact_congruence_mismatches": 0,
+      "bases": {
+        "mono": {
+          "flips": 185,
+          "n": 1800,
+          "rate": 0.102778
+        },
+        "herm_dyadic": {
+          "flips": 1,
+          "n": 1800,
+          "rate": 0.000556,
+          "mcnemar_b": 185,
+          "mcnemar_c": 1,
+          "mcnemar_p": 3.813224798486638e-54,
+          "fisher_p": 2.7463172826937443e-56
+        },
+        "herm_isqrt": {
+          "flips": 4,
+          "n": 1800,
+          "rate": 0.002222,
+          "mcnemar_b": 183,
+          "mcnemar_c": 2,
+          "mcnemar_p": 7.017149292273913e-52,
+          "fisher_p": 1.1279875190374267e-51
+        },
+        "cheb": {
+          "flips": 0,
+          "n": 1800,
+          "rate": 0.0,
+          "mcnemar_b": 185,
+          "mcnemar_c": 0,
+          "mcnemar_p": 4.078315292499078e-56,
+          "fisher_p": 2.7878285808894216e-58
+        },
+        "leg": {
+          "flips": 0,
+          "n": 1800,
+          "rate": 0.0,
+          "mcnemar_b": 185,
+          "mcnemar_c": 0,
+          "mcnemar_p": 4.078315292499078e-56,
+          "fisher_p": 2.7878285808894216e-58
+        }
+      }
+    }
+  },
+  "pooled_2d_cliff": {
+    "massive_YM_m1_g1": {
+      "n_points": 300,
+      "exact_congruence_matches": 300,
+      "exact_congruence_mismatches": 0,
+      "bases": {
+        "mono": {
+          "flips": 0,
+          "n": 300,
+          "rate": 0.0
+        },
+        "herm_dyadic": {
+          "flips": 0,
+          "n": 300,
+          "rate": 0.0,
+          "mcnemar_b": 0,
+          "mcnemar_c": 0,
+          "mcnemar_p": 1.0,
+          "fisher_p": 1.0
+        },
+        "cheb": {
+          "flips": 0,
+          "n": 300,
+          "rate": 0.0,
+          "mcnemar_b": 0,
+          "mcnemar_c": 0,
+          "mcnemar_p": 1.0,
+          "fisher_p": 1.0
+        }
+      }
+    },
+    "pure_YM_m0_g1": {
+      "n_points": 300,
+      "exact_congruence_matches": 300,
+      "exact_congruence_mismatches": 0,
+      "bases": {
+        "mono": {
+          "flips": 32,
+          "n": 300,
+          "rate": 0.106667
+        },
+        "herm_dyadic": {
+          "flips": 0,
+          "n": 300,
+          "rate": 0.0,
+          "mcnemar_b": 32,
+          "mcnemar_c": 0,
+          "mcnemar_p": 4.656612873077393e-10,
+          "fisher_p": 1.9452115174161738e-10
+        },
+        "cheb": {
+          "flips": 37,
+          "n": 300,
+          "rate": 0.123333,
+          "mcnemar_b": 16,
+          "mcnemar_c": 21,
+          "mcnemar_p": 0.5113757815852296,
+          "fisher_p": 0.6089977309300398
+        }
+      }
+    }
+  }
+}
