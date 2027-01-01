@@ -1,0 +1,166 @@
+diff -ruN a/certificate/nsorbit/final.py b/certificate/nsorbit/final.py
+--- a/certificate/nsorbit/final.py	2027-01-01 04:45:14.908847008 -0600
++++ b/certificate/nsorbit/final.py	2027-01-01 04:45:14.922482221 -0600
+@@ -241,8 +241,8 @@
+     require(all(compared[name]["range_events"] == 0 for name in
+                 ("weights", "exterior", "plane_patches", "holds", "cell_models", "bounds_second_model")),
+             "no range event in the producing stages")
+-    require(isinstance(weights["first_tail_level"], int)
+-            and fields["largest_force_mode"] <= weights["first_tail_level"],
++    require(isinstance(weights["last_level"], int)
++            and fields["largest_force_mode"] <= weights["last_level"],
+             "no piece of the weights contains a mode of a forcing field")
+     require(isinstance(count["lb"], int) and count["lb"] <= weights["first_tail_level"],
+             "l_b <= first_tail_level")
+diff -ruN a/certificate/nsorbit/plane/admissible_charge.py b/certificate/nsorbit/plane/admissible_charge.py
+--- a/certificate/nsorbit/plane/admissible_charge.py	2027-01-01 04:45:14.912762667 -0600
++++ b/certificate/nsorbit/plane/admissible_charge.py	2027-01-01 04:46:04.488826319 -0600
+@@ -12,6 +12,9 @@
+ 
+ 
+ 
++import math
++from fractions import Fraction
++
+ import numpy as np
+ 
+ from ..arith.checks import require
+@@ -20,6 +23,69 @@
+ SHARES = (0., .125, .25, .5, .75, .9)
+ 
+ 
++
++def _downward_endpoint(value):
++    """Midpoint between a binary64 value and the next smaller one.
++
++    A positive real that rounds to the stored value is at least this large.
++    The result is an exact rational, so the later square does not round.
++    """
++    number = abs(float(value))
++    if number == 0.0 or not math.isfinite(number):
++        return Fraction(0)
++    smaller = math.nextafter(number, 0.0)
++    return (Fraction(number) + Fraction(smaller)) / 2
++
++
++def _grid_outside(rho0, rho1, z0, z1, side):
++    """Exact closest-corner test on a dyadic square inside [0, side]^2.
++
++    None means the box is not that grid. A corner on the circle is not outside.
++    """
++    width = float(rho1) - float(rho0)
++    height = float(z1) - float(z0)
++    if not (width > 0.0 and width == height):
++        return None
++    scale_f = float(side) / width
++    scale = int(round(scale_f))
++    if scale <= 0 or float(scale) != scale_f or (scale & (scale - 1)) != 0:
++        return None
++    i_index = int(round(float(rho0) / width))
++    j_index = int(round(float(z0) / width))
++    if i_index < 0 or j_index < 0:
++        return None
++    if (i_index * float(side)) / scale != float(rho0):
++        return None
++    if (j_index * float(side)) / scale != float(z0):
++        return None
++    close = (i_index * side) * (i_index * side) + (j_index * side) * (j_index * side)
++    return close > 165 * 165 * scale * scale
++
++
++def _strict_exterior(box, square_side):
++    """Cells whose closest corner is strictly outside |y| = 165.
++
++    On the certificate grid the comparison is integer arithmetic. Off that
++    grid the squared distance is a downward rational bound, so a binary64
++    product cannot mark a boundary cell as strict exterior.
++    """
++    side_f = float(square_side)
++    side = int(round(side_f))
++    on_grid = float(side) == side_f and side > 0
++    flags = np.zeros(len(box), dtype=bool)
++    for index in range(len(box)):
++        rho0 = float(box[index, 0])
++        rho1 = float(box[index, 1])
++        z0 = float(box[index, 2])
++        z1 = float(box[index, 3])
++        decided = _grid_outside(rho0, rho1, z0, z1, side) if on_grid else None
++        if decided is None:
++            lower = _downward_endpoint(rho0) ** 2 + _downward_endpoint(z0) ** 2
++            decided = lower > 165 * 165
++        flags[index] = bool(decided)
++    return flags
++
++
+ def _cells_near_plane(box, z0, height_fraction):
+ 
+     return [p for p in range(len(box))
+@@ -52,10 +118,23 @@
+ 
+     require(tail_passed, "the tail tests of the weights passed")
+     levels = enc.levels
+-    require(len(levels) == 1 and bool(np.all(np.asarray(cc.zone) == 1))
+-            and bool(np.all(np.asarray(cc.table.top_block) == levels[0])),
+-            "one level: every cell resolves exactly the blocks |l| <= l_*")
+-    l_star = levels[0]
++    zone = np.asarray(cc.zone)
++    top_block = np.asarray(cc.table.top_block)
++    if len(levels) == 1:
++        require(bool(np.all(zone == 1)) and bool(np.all(top_block == levels[0])),
++                "one level: every cell resolves exactly the blocks |l| <= l_*")
++        l_star = levels[0]
++    else:
++        require(len(levels) >= 2
++                and bool(np.all((zone >= 1) & (zone <= len(levels))))
++                and bool(np.all(top_block == np.asarray(levels)[zone - 1])),
++                "every cell resolves exactly the blocks |l| <= l_zone")
++        # Strict exterior: closest corner outside |y| = 165, by an exact grid
++        # test or a downward rational square. A corner on the circle is not exterior.
++        strict_exterior = _strict_exterior(cc.box, cc.H)
++        require(bool(np.all(strict_exterior | (zone == len(levels)))),
++                "a cell that meets |y| <= 165 uses the highest zone")
++        l_star = int(levels[-1])
+     number_of_layers = int(layers)
+     share_taken = float(fraction)
+     require(1 <= n_max <= l_star and number_of_layers >= 1 and 0 < share_taken < 1,
+@@ -119,7 +198,10 @@
+     smallest_charge = 9e99
+     for v_q in range(l_star + 1 - n_max, l_star + 1):
+         e_c, e_omega, a_omega, a_s, B_q, _ = cc.coefficient_bounds(l_star + 1, v_q)
+-        require(bool(np.all(e_omega >= 0)) and bool(np.all(enc.class_functions[(1, 0)][1] >= enc.c)),
++        tail_class = enc.level(l_star + 1)
++        mode_class = enc.level(v_q)
++        require(bool(np.all(e_omega >= 0))
++                and bool(np.all(enc.class_functions[(tail_class, mode_class)][1] >= enc.c)),
+                 "e^omega >= 0 and theta >= c")
+         for n in range(l_star + 1 - v_q, n_max + 1):
+             k = n * m
+diff -ruN a/certificate/nsorbit/weights/functions.py b/certificate/nsorbit/weights/functions.py
+--- a/certificate/nsorbit/weights/functions.py	2027-01-01 04:45:14.915927530 -0600
++++ b/certificate/nsorbit/weights/functions.py	2027-01-01 04:45:14.922597370 -0600
+@@ -70,7 +70,7 @@
+ 
+     levels = wf["lev"]
+     J = len(levels)
+-    require(J == 1, "there is not exactly one tail level")
++    require(J >= 1, "there is not at least one tail level")
+     require(all(float(l).is_integer() for l in levels) and levels[0] >= 0 and np.all(np.diff(levels) > 0)
+             and len(wf["pieces"]) == J, "the levels are not increasing integers >= 0, one per piece")
+     for name in POSITIVE_NUMBERS:
+diff -ruN a/certificate/nsorbit/weights/tail.py b/certificate/nsorbit/weights/tail.py
+--- a/certificate/nsorbit/weights/tail.py	2027-01-01 04:45:14.918913357 -0600
++++ b/certificate/nsorbit/weights/tail.py	2027-01-01 04:45:14.922635045 -0600
+@@ -106,8 +106,12 @@
+     require(0 < c <= wf["c"] * (1 + 1e-15), "the constant of the tests lies in (0, c of the weight functions]")
+     BT, BX = pot["t_grid"], pot["x_grid"]
+     harmonics, closure = _check_potentials(pot, wf, spline_breaks(wf))
++    # The highest piece is the one whose support can meet the forcing ball.
++    # With one level, levels[-1] is levels[0].
++    forcing_level = levels[-1]
+     for n, l in forcing_modes:
+-        require(abs(l) <= levels[0] and abs(l - n) <= levels[0], "no mode of a forcing field lies in a piece")
++        require(abs(l) <= forcing_level and abs(l - n) <= forcing_level,
++                "no mode of a forcing field lies in a piece")
+     m = int(pot["m"])
+     a_pot = float(pot["a_frame"])
+     a_hi = a_pot if a_hi is None else float(a_hi)
