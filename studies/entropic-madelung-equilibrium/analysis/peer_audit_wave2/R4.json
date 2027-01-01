@@ -1,0 +1,66 @@
+{
+  "coarse_graining_multistep.py": {
+    "checks": "13/13 checks passed",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "91b14a1bacb94de75ea6e0fbfe168962165250ba3705e0babfd2ba508ba06ed9",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "3f2262de455c01cc13aa2d98dfb0bcf2a3f2d13ba379e1049b76a29574ec1923"
+  },
+  "dirac_torsion_wallstrom.py": {
+    "checks": "23/23 checks passed",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "f95c79f197765b1e4e4a6c798b2a093a30bbd9581ac779f97dfc9b2cc38d4c72",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "eb9bc698368bb463c6e94be6bae164659f7daf0f8d35395534060e5c9e79e936"
+  },
+  "steady_flux_ds.py": {
+    "checks": "23/23 checks passed",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "09b6330db4535ac6be1f379b318eeb04a5082daf58ef4a70f38c1910761bfd12",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "11d9b636ee7d7e4e7e5e3ee7e5d5f9b1d004079a92dce1537799da023fd9e378"
+  },
+  "sum_rule_wald.py": {
+    "checks": "27/27 checks passed",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "d8b09c3ba2b62ac69943dfb4028949e16a9e34a71f59886f43a5680158b7a57d",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "5f282a8bb7e168bdacc58a25c8777d2b2da4aec0d501793565d527b270469134"
+  }
+}

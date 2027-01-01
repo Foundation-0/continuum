@@ -1,0 +1,50 @@
+{
+  "clockwall_5d_spin.py": {
+    "checks": "checks 31/31",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "9ac8e91f9c2ae01bcbf691a78c9d9ef9b892dca4eaedcd21ae92eee90706585e",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "b39723a78a15421fe8b8ab4cd9c4d8430024d277a0bce742f007c9f10601ae1a"
+  },
+  "clockwall_action.py": {
+    "checks": "checks 35/35",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "ecf898b0eb8f95551fd6eb265a684becdf3ce10ceea5c9f2dccaa278f425ad84",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "be5d529d1518a282eefec0064fa815e9397755ec783b310b074c058d23d249cd"
+  },
+  "clockwall_bg_flux.py": {
+    "checks": "checks 31/31",
+    "exit_zero": true,
+    "modes": [
+      "-I -B",
+      "-I -O -B",
+      "-I -B -W error"
+    ],
+    "no_assert_statement": true,
+    "no_failed_check": true,
+    "no_host_path": true,
+    "script_sha256": "b5e3e9a62ff6a5017cc5503213261344d7a78e1feb9f895fe9c159398137fbaf",
+    "stderr_empty": true,
+    "stdout_identical": true,
+    "stdout_sha256": "0093c26903a0d50fedb1a4f82f03d29f36e0be1cb2b5c5d6d657a8a79c66b6a3"
+  }
+}
