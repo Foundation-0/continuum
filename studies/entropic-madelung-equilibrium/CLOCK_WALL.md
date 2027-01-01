@@ -2,6 +2,8 @@
 
 **Status:** work in progress, 2026-12-29. Not peer reviewed. No novelty is claimed. Labels as in [REPAIRED_WALL.md](REPAIRED_WALL.md): PROVED, CHECKED, COMPUTED, HAND, KNOWN. Here CHECKED and COMPUTED mean [`verify_clock_wall.py`](verify_clock_wall.py), [`verify_matter_clock.py`](verify_matter_clock.py) for Theorems 8 and 9, [`verify_clock_spin.py`](verify_clock_spin.py) and [`verify_unequal_axes.py`](verify_unequal_axes.py) in section 6 and for Theorem 11 and [`verify_spin_waves.py`](verify_spin_waves.py) in section 7. Units G = c = 1.
 
+> **Update, 2027-01-01.** Most results here do not depend on the sin² form. Theorems 2, 3, 8 and 9 hold for a whole class of walls, and the first three need little more than 0 ≤ E ≤ E_c ([ANY_WALL.md](ANY_WALL.md)).
+
 ## The question
 
 Every wall so far tried to make the **inner** horizon safe, and every one failed. [ROTATION.md](ROTATION.md) showed why: healthy waves leave no room for a second horizon in an uncharged black hole. So turn it around. Is there a healthy theory in which the inner horizon never forms?
@@ -81,7 +83,9 @@ The curvature seen by observers at rest in the slices stays below a fixed bound.
 
 **Theorem 3 (PROVED).** Let Q = μ = 0 and start with s > 0, as a black hole does. Once r < √(8/E_c), r reaches zero in finite time and the curvature diverges.
 
-*Proof.* Now 6s² = E + 2/r² ≥ 2/r², so s never changes sign, and it starts positive. Then ṙ = r(K/3 − s) ≤ r√(E_c/24) − 1/√3, which is negative for r < √(8/E_c) and stays so. ∎
+*Proof.* Now 6s² = E + 2/r² ≥ 2/r², so s never changes sign, and it starts positive. Then ṙ = r(K/3 − s) ≤ r√(E_c/24) − 1/√3, which which is negative for r < √(8/E_c) and stays so. ∎
+
+The condition on r is not needed. r always gets that small, for this wall and for any other ([ANY_WALL.md](ANY_WALL.md), Theorem C).
 
 | Q | E_c | μ | Ends at t | Smallest r | Floor r_min | Outcome (M = 1, COMPUTED) |
 |---|---|---|---|---|---|---|
@@ -345,4 +349,5 @@ python3 -I -B verify_clock_spin.py     # sympy and numpy; about 4 s
 python3 -I -B verify_spin_waves.py     # numpy; about 3 s
 python3 -I -B verify_unequal_axes.py   # sympy and numpy; about a minute and a half
 python3 -I -B verify_matter_clock.py   # sympy and numpy; about 20 s
+python3 -I -B verify_any_wall.py       # sympy; about 10 s
 ```
