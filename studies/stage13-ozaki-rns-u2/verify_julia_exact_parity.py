@@ -185,8 +185,10 @@ def main():
         "julia_source_round_int64 0",
         "gram_checksum %d" % checksum,
     ]
-    lines.extend(run_julia(checksum))
-    lines.append("JULIA_EXACT_PARITY_PASS")
+    julia_lines = run_julia(checksum)
+    lines.extend(julia_lines)
+    lines.append("JULIA_EXACT_PARITY_PASS" if "julia_selfcheck_ran 1" in julia_lines
+                 else "JULIA_EXACT_PARITY_SKIPPED")
     print("\n".join(lines))
 
 

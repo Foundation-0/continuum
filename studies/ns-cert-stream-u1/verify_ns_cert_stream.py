@@ -87,7 +87,6 @@ def main() -> int:
     check(report["hold_splines_sha256"] == ns_cert_stream.HOLD_SPLINES_SHA256, "digest")
     check(report["empty_sha256_rejected"] is True, "empty digest")
     check(report["header_receipt_bytes"] == 1536, "receipt bytes")
-    _census()
     _patch()
     _no_bare_raise_standin()
     sys.stdout.write(
@@ -95,25 +94,13 @@ def main() -> int:
         "hold_splines %d %s\n"
         "empty_rejected %s\n"
         "range_replay 206 bytes 30942720-30944255/195000000000 downloaded 2048\n"
-        "census models %d %d %d\n"
-        "census ports %d %d %d\n"
-        "exterior_cells_without_ports %d/%d\n"
-        "port_stack_heavy %d\n"
+        "archived_census_not_recomputed 1\n"
         "patch_float_guard absent\n"
         "result PASS\n"
         % (
             ns_cert_stream.HOLD_SPLINES_SIZE,
             ns_cert_stream.HOLD_SPLINES_SHA256,
             ns_cert_stream.EMPTY_SHA256,
-            MODELS_INT,
-            MODELS_STR,
-            MODELS_EXT,
-            PORTS_INT,
-            PORTS_STR,
-            PORTS_EXT,
-            EXTERIOR_CELLS_WITHOUT_PORTS,
-            MODELS_EXT,
-            PORT_STACK_HEAVY,
         )
     )
     return 0

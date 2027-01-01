@@ -44,7 +44,12 @@ def main():
     lines = []
     lines.extend(guard_lines())
     lines.extend(algebraic_lines())
-    lines.append("julia_oracle_checksum_matches 1")
+    lines.append("python_oracle_checksum_matches 1")
+    verifier.scan_julia_source(verifier.JULIA_FILE.read_text(encoding="utf-8"))
+    julia_lines = verifier.run_julia(oracle_checksum)
+    lines.extend(julia_lines)
+    lines.append("JULIA_EXACT_PARITY_PASS" if "julia_selfcheck_ran 1" in julia_lines
+                 else "JULIA_EXACT_PARITY_SKIPPED")
     lines.append("RNS_STAGE13_REGRESSIONS_PASS")
     print("\n".join(lines))
 

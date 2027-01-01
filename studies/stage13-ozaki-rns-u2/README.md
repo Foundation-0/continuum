@@ -9,14 +9,14 @@ A residue number system replaces wide integer arithmetic with parallel operation
 | Component | File | Result |
 | --- | --- | --- |
 | Symmetric Ozaki Gram oracle (Julia) | `SymmetricOzakiSchurExact.jl` | 6 slices of 17 bits at order 152,642, 21 upper-triangle products, rejects unsafe binary64 inputs |
-| Python/Julia parity check | `verify_julia_exact_parity.py` | Matches 102-bit `BigInt`, `Int128`, and `Rational{BigInt}` checksums; scans for `round(Int64` |
+| Python/Julia parity check | `verify_julia_exact_parity.py` | When Julia is available, matches 102-bit `BigInt`, `Int128`, and `Rational{BigInt}` checksums; scans for `round(Int64` |
 | Residue table and stage-13 guards | `stage13_guards.py` | Verifies 58-channel 180-bit Gaussian plan, `K_BLOCK_MAX = 131056`, and 131-bit deletion and Cauchy gates |
 | Algebraic packing references | `algebraic_reference.py` | Dynamic-program optimality proof for 58-channel Gaussian and 57-channel Eisenstein covers; 8-mul Hurwitz and 32-mul Zorn mod-256 references |
-| Combined regression runner | `test_rns_stage13_regressions.py` | Runs all Python guards, algebraic references, and the Julia parity oracle together |
+| Combined regression runner | `test_rns_stage13_regressions.py` | Runs all Python guards, algebraic references, source scan, and optional Julia parity oracle; reports skipped when absent |
 
 ## Residue table and stage-13 bounds
 
-The shipped complex modulus table in `residue_product.py` (SHA-256 `abed2cbbc414926dd67afe7dc1d95f9b92c461a9421a1e5008829b1083be71fc`) selects 20 split moduli and 6 inert moduli for 58 channels at 180 bits. An exhaustive dynamic program over all pairwise coprime moduli up to 256 confirms no cover of `2^189 + 2^169` uses fewer than 58 channels.
+The reference complex modulus table attributed to `residue_product.py` (SHA-256 `abed2cbbc414926dd67afe7dc1d95f9b92c461a9421a1e5008829b1083be71fc`) selects 20 split moduli and 6 inert moduli for 58 channels at 180 bits. If the pinned source is unavailable, the standalone transcription is checked and no upstream cross-check is claimed. An exhaustive dynamic program over all pairwise coprime moduli up to 256 confirms no cover of `2^189 + 2^169` uses fewer than 58 channels.
 
 At stage-13 order `n = 152642`, binary64 exactness allows `beta = floor((53 - ceil(log2(n))) / 2) = 17` bits per slice. Six slices cover 102 bits, and forming `A A^T` over the upper triangle takes 21 slice products.
 

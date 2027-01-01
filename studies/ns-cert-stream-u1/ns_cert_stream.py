@@ -77,6 +77,7 @@ INDEX_FIELDS = (
     "global_offset",
     "data_offset",
     "size",
+    "header_size_field",
     "part_start",
     "part_offset",
     "typeflag",
@@ -167,6 +168,7 @@ def strict_exterior_flags(boxes, square_side: float) -> list:
     on_grid = float(side) == side_f and side > 0
     flags = []
     for rho0, rho1, z0, z1 in boxes:
+        require(0 <= rho0 <= rho1 and 0 <= z0 <= z1, "box must be in nonnegative quadrant")
         decided = _grid_strict_exterior(rho0, rho1, z0, z1, side) if on_grid else None
         if decided is None:
             lower = _downward_endpoint(rho0) ** 2 + _downward_endpoint(z0) ** 2
@@ -1623,6 +1625,14 @@ def _test_pax_size_override(tmp: str) -> None:
     require(len(entries) == 1, "pax override produced %d entries" % len(entries))
     require(entries[0]["size"] == 80, "ustar zero size was kept")
     require(entries[0]["name"] == "alpha1/count/demo.bin", "pax member name")
+    index = os.path.join(sub, "index.ndjson")
+    build_index(VirtualSplitStream(LocalFileBackend(paths, sizes), sizes), index)
+    entry = query_index(index, "alpha1/count/demo.bin")
+    require(entry["header_size_field"] == 0 and entry["size"] == 80, "pax index raw size")
+    dest = os.path.join(sub, "extracted")
+    extract_member(VirtualSplitStream(LocalFileBackend(paths, sizes), sizes), entry, dest)
+    with open(dest, "rb") as handle:
+        require(handle.read() == payload, "pax index extraction")
 
 
 def _cell_geometry(cells_doc: dict) -> dict:
@@ -2109,7 +2119,7 @@ def _cmd_extract(args) -> int:
             "global_offset": args.global_offset,
             "data_offset": args.global_offset + BLOCK,
             "size": args.size,
-            "header_size_field": args.size,
+            "header_size_field": args.header_size_field if args.header_size_field is not None else args.size,
             "part_start": part_start,
             "part_offset": part_offset,
             "typeflag": "0",
@@ -2177,6 +2187,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     extract.add_argument("--name", default=None)
     extract.add_argument("--global-offset", type=int, default=None)
     extract.add_argument("--size", type=int, default=None)
+    extract.add_argument("--header-size-field", type=int, default=None, help="Raw tar size field for an explicit PAX-overridden entry")
     extract.add_argument("--out", required=True)
     extract.add_argument("--budget", type=int, default=DEFAULT_PROBE_BUDGET)
     extract.add_argument("--expected-sha256", default=None)

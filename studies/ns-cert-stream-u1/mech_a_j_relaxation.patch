@@ -25,7 +25,7 @@ diff -ruN a/certificate/nsorbit/plane/admissible_charge.py b/certificate/nsorbit
  import numpy as np
  
  from ..arith.checks import require
-@@ -20,6 +23,69 @@
+@@ -20,6 +23,71 @@
  SHARES = (0., .125, .25, .5, .75, .9)
  
  
@@ -84,6 +84,8 @@ diff -ruN a/certificate/nsorbit/plane/admissible_charge.py b/certificate/nsorbit
 +        rho1 = float(box[index, 1])
 +        z0 = float(box[index, 2])
 +        z1 = float(box[index, 3])
++        require(0 <= rho0 <= rho1 and 0 <= z0 <= z1,
++                "box must be in nonnegative quadrant")
 +        decided = _grid_outside(rho0, rho1, z0, z1, side) if on_grid else None
 +        if decided is None:
 +            lower = _downward_endpoint(rho0) ** 2 + _downward_endpoint(z0) ** 2
@@ -95,7 +97,7 @@ diff -ruN a/certificate/nsorbit/plane/admissible_charge.py b/certificate/nsorbit
  def _cells_near_plane(box, z0, height_fraction):
  
      return [p for p in range(len(box))
-@@ -52,10 +118,23 @@
+@@ -52,10 +120,23 @@
  
      require(tail_passed, "the tail tests of the weights passed")
      levels = enc.levels
@@ -123,7 +125,7 @@ diff -ruN a/certificate/nsorbit/plane/admissible_charge.py b/certificate/nsorbit
      number_of_layers = int(layers)
      share_taken = float(fraction)
      require(1 <= n_max <= l_star and number_of_layers >= 1 and 0 < share_taken < 1,
-@@ -119,7 +198,10 @@
+@@ -119,7 +200,10 @@
      smallest_charge = 9e99
      for v_q in range(l_star + 1 - n_max, l_star + 1):
          e_c, e_omega, a_omega, a_s, B_q, _ = cc.coefficient_bounds(l_star + 1, v_q)

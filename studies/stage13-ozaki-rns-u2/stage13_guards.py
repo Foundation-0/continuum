@@ -319,7 +319,8 @@ def entry_from_float(value):
 def certify_lines():
     from algebraic_reference import gaussian_split
 
-    namespace = load_residue_namespace(locate_residue_product())
+    pinned = locate_residue_product()
+    namespace = load_residue_namespace(pinned)
     plan = namespace["choose_moduli"](180, True)
     split_count = sum(1 for _prime, kind in plan if kind == 1)
     inert_count = sum(1 for _prime, kind in plan if kind == 2)
@@ -425,13 +426,14 @@ def certify_lines():
     check(len(moduli_131) == 18, "131-bit modulus count")
 
     lines = [
-        "residue_reference_spec_verified 1",
+        "residue_pinned_source_loaded %d" % (pinned is not None),
+        "residue_standalone_spec_checked 1",
         "k_block_max 131056",
         "complex_180_split 20",
         "complex_180_inert 6",
         "complex_180_channels 58",
         "complex_256_prefix_channels 89",
-        "odd_split_matches_shipped_root_test 1",
+        "odd_split_matches_%s_root_test 1" % ("pinned" if pinned is not None else "standalone"),
         "modulus_2_not_a_split_channel 1",
         "ozaki_beta 17",
         "ozaki_slices 6",

@@ -350,21 +350,21 @@ class TarMemberScanner:
         name = header["name"]
         size = int(header["size"])
         typeflag = header["typeflag"]
-        if self.override_name:
-            name = self.override_name
-            self.override_name = None
-        if self.pending_longname and typeflag in ("0", "\0", "7"):
-            name = self.pending_longname
-            self.pending_longname = None
-        if self.override_size is not None:
-            size = self.override_size
-            self.override_size = None
         if typeflag in ("x", "g", "L", "K"):
             self.capture = bytearray()
             self.hasher = None
             self.current = {"kind": typeflag, "name": name}
             self._copy(size, "meta")
             return
+        if self.override_name:
+            name = self.override_name
+            self.override_name = None
+        if self.pending_longname is not None:
+            name = self.pending_longname
+            self.pending_longname = None
+        if self.override_size is not None:
+            size = self.override_size
+            self.override_size = None
         if typeflag in ("0", "\0", "7"):
             self.current = {
                 "name": name,
@@ -400,7 +400,7 @@ class TarMemberScanner:
                     self.override_size = int(records["size"])
                 if "path" in records:
                     self.override_name = records["path"]
-            elif flag in ("L", "K"):
+            elif flag == "L":
                 self.pending_longname = bytes(self.capture).split(b"\0", 1)[0].decode("utf-8", "replace")
         elif kind == "file" and self.current is not None:
             digest = self.hasher.hexdigest() if self.hasher is not None else sha256_hex(b"")
@@ -908,7 +908,26 @@ def _test_refuse_empty(tmp: Path) -> None:
         fail("zero-byte hold_splines.npz matched the published checksum")
 
 
+def _test_gnu_metadata_names() -> None:
+    for kind in ("directory", "link"):
+        buffer = io.BytesIO()
+        with tarfile.open(fileobj=buffer, mode="w", format=tarfile.GNU_FORMAT) as archive:
+            special = tarfile.TarInfo("d" * 150 if kind == "directory" else "link")
+            special.type = tarfile.DIRTYPE if kind == "directory" else tarfile.SYMTYPE
+            if kind == "link":
+                special.linkname = "t" * 150
+            archive.addfile(special)
+            actual = tarfile.TarInfo("real.npz")
+            actual.size = 3
+            archive.addfile(actual, io.BytesIO(b"abc"))
+        scanner = TarMemberScanner()
+        scanner.feed(buffer.getvalue())
+        check(len(scanner.members) == 1 and scanner.members[0]["name"] == "real.npz",
+              "GNU metadata changed next regular member")
+
+
 def run_self_test() -> dict:
+    _test_gnu_metadata_names()
     _test_live_header_receipt()
     _test_pax_zero_ustar()
     _test_base256_size()
