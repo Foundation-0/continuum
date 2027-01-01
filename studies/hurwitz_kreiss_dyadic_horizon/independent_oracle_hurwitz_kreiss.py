@@ -1,6 +1,6 @@
-"""Independent oracle for Hurwitz Kreiss constants, dyadic horizons and shell flux.
+"""Exact-arithmetic companion checks for selected statements.
 
-Zero shared code with verify_hurwitz_kreiss_horizon.py.
+Some formulas and matrix-construction code duplicate verify_hurwitz_kreiss_horizon.py; this is not an independent implementation.
 Uses only fractions.Fraction and integer arithmetic. No floats anywhere.
 Zero bare assert statements. Deterministic byte-identical stdout across
 -I -B, -I -O -B, and -I -B -W error.
@@ -490,8 +490,7 @@ def verify_dyadic_oracle():
 def verify_ulp_cliff_oracle():
     """Verify bin-escape iff Gamma * 2^{-B} > 1, exact rational.
 
-    Gamma = 9.449407874211548 is irrational in general. We use a rational
-    approximation that preserves the cliff location between B=3 and B=4.
+    The supplied decimal Gamma = 9.449407874211548 is rational. This historical fixture uses a rational surrogate preserving the cliff location between B=3 and B=4.
     The exact condition: a ball of radius 2^{-(B+1)} centred at 1/2,
     stretched by Gamma, has half-width w = Gamma * 2^{-(B+1)}.
     It meets more than one unit bin iff the interval [1/2-w, 1/2+w]

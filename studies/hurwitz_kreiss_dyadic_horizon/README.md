@@ -38,11 +38,11 @@ On the real axis, with `h=1/x`, the least singular value is `f(h)=(sqrt((2+mh)²
 
 For a strictly upper-triangular nilpotent `S` and fixed positive diagonal `A`, write `L = S - nu A` and `B = (zeta I + A)^{-1}` for `Re(zeta) > 0`. The weighted resolvent at `z = nu zeta` expands as a finite sum of terms `nu^{-j} Re(zeta) B (S B)^j`.
 
-Let `h` be the largest index `j` for which `B (S B)^j` is not identically zero after all signed paths are summed. Then `nu^h K` tends to `sup_{Re(zeta) > 0} Re(zeta) ||B (S B)^h||` as `nu` tends to zero.
+Let `h` be the largest index `j` for which `B (S B)^j` is not identically zero after all signed paths are summed. Then `nu^h K` tends to `sup_{Re(zeta) > 0} Re(zeta) ||B (S B)^h||` as `nu` tends to zero from above with A fixed, using the spectral norm.
 
 The leading constant is strictly positive. For `A = a I` and `h >= 1` this constant equals `||S^h|| h^h / (a^h (h+1)^{h+1})`, attained at `zeta = a/h`.
 
-Graph depth alone can overestimate the exponent: a signed diamond with paths `1 -> 2 -> 4` and `1 -> 3 -> 4` of opposite unit products has `S^2 = 0`, so equal middle rates give `h = 1` while unequal middle rates give `h = 2` with the same shear.
+Graph depth alone can overestimate the exponent: a signed diamond with paths `1 -> 2 -> 4` and `1 -> 3 -> 4` of opposite unit products has `S^2 = 0`, so equal middle rates give `h = 1` while unequal middle rates give `h = 2` with the same shear. The asymptotic leading-order description is not uniform as the middle rates merge; the leading h=2 constant tends to zero.
 
 ## Rational-minor certification of gain windows
 
