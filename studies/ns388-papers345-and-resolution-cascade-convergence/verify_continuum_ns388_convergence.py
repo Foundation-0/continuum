@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exact int/Fraction verifier: continuum coarse-graining operators x shell-cascade convergence.
+"""Exact int/Fraction verifier: synthetic coarse-graining examples, not NS388 operators.
 
-Bridges tested (all claims exact, zero floats, zero bare asserts):
+Finite examples tested (zero floats, zero bare asserts):
   A. Finite-resolution entropy identity      H(Pi Phi mu) - H(mu) = D(Phi mu || Pi Phi mu) >= 0
   B. Nested-resolution chain rule            D(mu||Pi2 mu) = D(mu||Pi1 mu) + D(Pi1 mu||Pi2 mu)
   C. Commutation defect                      R mu = (pi Phi - Phi_macro pi) mu = pi Phi (mu - Pi mu)
@@ -480,9 +480,20 @@ def run_mori_zwanzig_checks() -> None:
     ]
     R_pres = mat_mul(Pi, mat_mul(U_pres, Q))
     zero_mat = [[Fraction(0)] * n for _ in range(n)]
-    check("E2_defect_zero_iff_block_preserving",
-          mat_eq(R_pres, zero_mat) and not mat_eq(R_mix, zero_mat),
-          "R=0 for block-preserving U, R!=0 for mixing U")
+    # Pi U Q = Pi U - Pi U Pi. Vanishing means ker(Pi) is U-invariant,
+    # not that U commutes with Pi. Noncommuting zero-defect counterexample.
+    m = (1, 1, 0, 0)
+    hvec = (1, -1, 0, 0)
+    U_tri = [[Fraction(i == j) + Fraction(hvec[i] * m[j], 2)
+              for j in range(n)] for i in range(n)]
+    R_tri = mat_mul(Pi, mat_mul(U_tri, Q))
+    identity = all(mat_eq(mat_mul(Pi, mat_mul(V, Q)),
+                          mat_sub(mat_mul(Pi, V), mat_mul(mat_mul(Pi, V), Pi)))
+                   for V in (U_pres, U, U_tri))
+    check("E2_defect_kernel_invariance_not_commutation",
+          identity and mat_eq(R_pres, zero_mat) and not mat_eq(R_mix, zero_mat)
+          and mat_eq(R_tri, zero_mat) and not mat_eq(mat_mul(Pi, U_tri), mat_mul(U_tri, Pi)),
+          "Pi U Q = Pi U - Pi U Pi; noncommuting U can have zero defect")
 
 # ---------------------------------------------------------------------------
 # E: resolution-horizon masking paradox
@@ -774,21 +785,21 @@ NO_FORCED_LINK_REGISTRY = [
      "the feedback instance H (shear x4/step, checks H1-H6)."),
 ]
 
-FORCED_LINK_REGISTRY = [
+SYNTHETIC_EXAMPLE_REGISTRY = [
     ("commutation-defect-formalism",
-     "FORCED_LINK (exact identity, checks D1/D2/G/H): the thesis delta_emg proposal "
+     "SYNTHETIC_EXAMPLE (exact identity, checks D1/D2/G/H): the thesis delta_emg proposal "
      "d(pi T, T_macro pi) and the finite-resolution defect R = (pi Phi - Phi_macro pi) "
-     "are the same operator shape; the bridge to cascade onset is the defect/hidden-"
-     "entropy witness, verified exactly."),
+     "have a similar operator shape; the finite example uses a defect/hidden-"
+     "entropy witness, not derived from NS388."),
     ("mori-zwanzig-memory-as-feedback",
-     "FORCED_LINK (exact identity, check E1/E2): the per-step defect R = Pi U Q and the "
+     "SYNTHETIC_EXAMPLE (exact identity, check E1/E2): the per-step defect R = Pi U Q and the "
      "memory terms [Pi U (Q U)^s Pi] are the exact discrete form of sub-grid -> macro "
-     "feedback; pressure-feedback shape = nonzero memory terms."),
+     "feedback in this synthetic model; no NS388 pressure operator is used."),
     ("masking-paradox",
-     "FORCED_LINK (exact instance, checks F/G): macro-observable entropy can look "
+     "SYNTHETIC_EXAMPLE (exact instance, checks F/G): macro-observable entropy can look "
      "monotone/contractive while sub-grid shear amplifies by > 1."),
     ("early-warning-witness",
-     "FORCED_LINK (exact instance, check H): the commutation-defect witness fires "
+     "SYNTHETIC_EXAMPLE (exact instance, check H): the commutation-defect witness fires "
      "strictly before macro energy explosion (exact crossover index n*)."),
 ]
 
@@ -798,14 +809,14 @@ def run_registry_checks() -> None:
     for name, _ in NO_FORCED_LINK_REGISTRY:
         if not name or not isinstance(name, str):
             ok = False
-    for name, _ in FORCED_LINK_REGISTRY:
+    for name, _ in SYNTHETIC_EXAMPLE_REGISTRY:
         if not name:
             ok = False
     check("J1_registry_wellformed", ok,
-          f"{len(NO_FORCED_LINK_REGISTRY)} NO_FORCED_LINK, {len(FORCED_LINK_REGISTRY)} FORCED_LINK")
+          f"{len(NO_FORCED_LINK_REGISTRY)} NO_FORCED_LINK, {len(SYNTHETIC_EXAMPLE_REGISTRY)} SYNTHETIC_EXAMPLE")
     # every registry entry must carry an explicit reason string
     reasons_ok = all(len(reason) > 40 for _, reason in NO_FORCED_LINK_REGISTRY)
-    reasons_ok = reasons_ok and all(len(reason) > 40 for _, reason in FORCED_LINK_REGISTRY)
+    reasons_ok = reasons_ok and all(len(reason) > 40 for _, reason in SYNTHETIC_EXAMPLE_REGISTRY)
     check("J2_registry_reasons_present", reasons_ok)
 
 # ---------------------------------------------------------------------------
@@ -887,7 +898,7 @@ def render_report(include_selfcheck: bool, selfcheck_lines: list[str],
     passed = sum(1 for v in CHECKS.values() if v)
     lines.append(f"SUMMARY {passed}/{total} checks passed")
     lines.append(f"NO_FORCED_LINK boundaries: {len(NO_FORCED_LINK_REGISTRY)}")
-    lines.append(f"FORCED_LINK bridges: {len(FORCED_LINK_REGISTRY)}")
+    lines.append(f"SYNTHETIC_EXAMPLE entries: {len(SYNTHETIC_EXAMPLE_REGISTRY)}")
     if include_selfcheck:
         lines.extend(selfcheck_lines)
     overall = (passed == total) and (selfcheck_ok or not include_selfcheck)

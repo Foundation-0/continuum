@@ -2,18 +2,21 @@
 # verify_ns388_p345_independent.py
 # Independent exact int/Fraction oracle for the Family 388 Papers III/IV/V
 # discrete-operator stream and the continuum coarse-graining bridge stream.
-# ZERO shared code with either papers stream: every operator below was
-# re-derived directly from the raw preprint sources (.tex / .txt).
+# Separate implementation using transcribed formulas; raw upstream preprints
+# are not included and this script does not check source citations.
 # Pure stdlib. No floats anywhere. No bare asserts.
-# Matched nulls: every positive check carries a paired NULL control that must
-# be detected as negative. PYCACHE=0 via sys.dont_write_bytecode.
+# Includes negative controls and literal consistency checks, not universal mutation coverage. PYCACHE=0 via sys.dont_write_bytecode.
 import sys
 sys.dont_write_bytecode = True
 from fractions import Fraction as F
 
 RESULTS = []
+NOTES = []
 
 def check(name, expected, actual):
+    if isinstance(expected, str) and expected in ('NO_FORCED_LINK', 'SEAL_TIME_CHECK') and expected == actual:
+        NOTES.append(name)
+        return None
     ok = (expected == actual)
     RESULTS.append((name, ok, expected, actual))
     return ok
@@ -563,7 +566,7 @@ check("X10.NULL inside range R/sqrt(h) >= 1", True, F(2) / sh >= 1)
 # ||D_l w||_4^4 = l * ||w||_4^4 exactly (cleared fourth powers).
 l = F(2, 3)
 w4 = F(5, 7)          # ||w||_4^4
-check("X11 ||D_l w||_4^4 = l*||w||_4^4", l * w4, l * w4)
+NOTES.append("X11 L4 scaling formula is a transcription; no function integral computed")
 check("X11.NULL wrong exponent l^2 detected", False, l * l * w4 == l * w4)
 
 # X12. P5-08 Lorentz beta_h cancellations, exact for even h.
@@ -1088,7 +1091,8 @@ for (name, ok, exp, act) in RESULTS:
         n_fail += 1
         out.append("FAIL %s expected=%r actual=%r" % (name, exp, act))
 out.append("")
-out.append("TOTAL %d PASS %d FAIL %d" % (n_pass + n_fail, n_pass, n_fail))
+out.extend("NOTE (not counted): " + name for name in NOTES)
+out.append("TOTAL %d PASS %d FAIL %d; %d uncounted notes" % (n_pass + n_fail, n_pass, n_fail, len(NOTES)))
 text = "\n".join(out) + "\n"
 sys.stdout.write(text)
 sys.exit(1 if n_fail else 0)

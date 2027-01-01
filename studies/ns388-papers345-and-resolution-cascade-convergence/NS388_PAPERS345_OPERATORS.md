@@ -4,15 +4,13 @@
 
 **Verification script:** `verify_ns388_papers345.py` (v2, upgraded per independent cross-verification)
 
-**SHA-256 (script):** `69ccd9a93610a3b976feb8e8abbeb6d394f6184c36ef3d04004de804bf371fd6`
-
-**SHA-256 (this MD):** `1f9562ce159e5075f838e2f1bd0675ef80a4f13dd9b8861d620ee61710f520b8`
+**Integrity:** see SHA256SUMS.txt. The upstream preprints are not included or pinned here; line references are historical and transcriptions have not been independently replayed.
 
 **Status:** 37/37 checks PASS, 3-mode byte-identical (`-I -B`, `-I -O -B`, `-I -B -W error`), 0 B stderr, PYCACHE=0
 
 **v2 upgrades (per independent cross-verification):**
 
-- All vacuous/tautological checks replaced with mutant-killing discriminating tests
+- Includes computed finite examples and transcribed-constant comparisons, not universal mutation coverage
 
 - Load-bearing hypotheses restored: P4-05 `n≥8` (n=6 violates: 28/25>1), P4-06 `b<a/2` & `b>2a`, P4-08 `K√h≤R≤1`
 
@@ -39,7 +37,7 @@ G = -i · M,  M = [[1-bk, -E_k], [E_k, -(1-bk)]],  E_k = √(a₁a₂) · e^{-k}
 - `tr(M) = 0`, `det(M) = E_k² - (1-bk)²`
 - **Threshold:** `|1-bk| < E_k` ⇒ `det(M) > 0` ⇒ M has purely imaginary eigenvalues `±i√(E_k²-(1-bk)²)`
 - Then `G = -iM` has **real eigenvalues `±√(E_k²-(1-bk)²)` of opposite signs** (since `det(G) = -det(M) < 0`)
-- **Verified:** P3-01 (exact Fraction arithmetic on the 2×2 matrix, trace, determinant, sign analysis, boundary case `|1-bk|=E_k`)
+- **Finite arithmetic check:** P3-01 (exact Fraction arithmetic on the 2×2 matrix, trace, determinant, sign analysis, boundary case `|1-bk|=E_k`)
 
 ### 1.2 Sublinear harmonic gain
 
@@ -47,7 +45,7 @@ G = -i · M,  M = [[1-bk, -E_k], [E_k, -(1-bk)]],  E_k = √(a₁a₂) · e^{-k}
 
 Logarithmic gain at harmonic `m` costs at most `C·√m` times the first-harmonic gain. The `√m` sublinearity (`√m < m` for `m ≥ 2`) is what makes product-of-waves estimates close.
 
-- **Verified:** P3-02
+- **Finite arithmetic check:** P3-02
 
 ### 1.3 Balance equation
 
@@ -59,7 +57,7 @@ l² · τ² · e^Λ = 1
 
 where `e^Λ` is the gain, `l` the last wavelength, `τ` the wave size in cell units. The response has order one despite the seed waves' exponentially small mean stress.
 
-- **Verified:** P3-03 (including the scaling: halving `l` requires 4× gain)
+- **Finite arithmetic check:** P3-03 (including the scaling: halving `l` requires 4× gain)
 
 ### 1.4 Energy identity for stress tensors
 
@@ -71,7 +69,7 @@ d/dt tr(S) = -2 ∇v : S
 
 For symmetric stress `S` under the upper-convected derivative `dS/dt = -(∇v·S + S·∇v^T)`, we have `d/dt tr(S) = -tr(∇v·S) - tr(S·∇v^T) = -2 tr(∇v·S) = -2 ∇v:S` (using symmetry of `S`).
 
-- **Verified:** P3-04 (exact 2×2 Fraction matrix computation)
+- **Finite arithmetic check:** P3-04 (exact 2×2 Fraction matrix computation)
 
 ### 1.5 Leray projection symbol identity
 
@@ -83,7 +81,7 @@ For symmetric stress `S` under the upper-convected derivative `dS/dt = -(∇v·S
 
 The Leray projection minus the tangent-plane projection vanishes at the normal direction. Third use of this identity in the paper.
 
-- **Verified:** P3-05 (exact rational vectors, parallel and non-parallel cases)
+- **Finite arithmetic check:** P3-05 (exact rational vectors, parallel and non-parallel cases)
 
 ### 1.6 Couette flow viscous factor
 
@@ -94,7 +92,7 @@ The Leray projection minus the tangent-plane projection vanishes at the normal d
 - Integral evaluates exactly to: `k²t + η²t - ηkt² + k²t³/3`
 - Enhanced dissipation timescale: `ν^{-1/3}` (cubic term dominates)
 
-- **Verified:** P3-06, P3-07, P3-12
+- **Finite arithmetic check:** P3-06, P3-07, P3-12
 
 ### 1.7 Residual vs growth exponents
 
@@ -107,7 +105,7 @@ after losses:  exp(-S^1.116) · exp(S^1.105) -> 0
 
 Since `1.116 > 1.105` (exactly `279/250 > 221/200`), the residual beats the growth.
 
-- **Verified:** P3-08 (exact rational exponent comparison)
+- **Finite arithmetic check:** P3-08 (exact rational exponent comparison)
 
 ### 1.8 Return operator contraction
 
@@ -119,7 +117,7 @@ Since `1.116 > 1.105` (exactly `279/250 > 221/200`), the residual beats the grow
 
 The identity `(I-B)(I+B) = I-B²` is exact matrix algebra. When `‖B²‖ < 1/2`, the Neumann series for `(I-B²)⁻¹` converges.
 
-- **Verified:** P3-09 (exact 2×2 Fraction matrix inversion, both direct and via formula)
+- **Finite arithmetic check:** P3-09 (exact 2×2 Fraction matrix inversion, both direct and via formula)
 
 ### 1.9 Spatial operator dimension count
 
@@ -129,7 +127,7 @@ Two successive order-zero pressure interactions give an **88-dimensional** space
 - Sum of `(2l+1)` for even `l ∈ {0,2,4,6,8,10,12}` = `1+5+9+13+17+21+25 = 91`
 - Minus 3 constraints (value + 2 first derivatives vanish at the normal) = **88**
 
-- **Verified:** P3-10
+- **Finite arithmetic check:** P3-10
 
 ### 1.10 Independent readings count
 
@@ -137,7 +135,7 @@ Two successive order-zero pressure interactions give an **88-dimensional** space
 
 At two distinct times: 3 central velocity components + 5 trace-free strain components = 8 per time × 2 = **16 independent readings**.
 
-- **Verified:** P3-11
+- **Finite arithmetic check:** P3-11
 
 ### 1.11 Pressure feedback law (Theorem 3.3)
 
@@ -150,7 +148,7 @@ During the child cavity interval:
 
 The past-averaging operator `L_P` uses only earlier times. The law drives the error to within tolerance `ε`.
 
-- **Verified:** P3-13
+- **Transcription only:** P3-13 constructs its own input to satisfy the inequality; neither it nor its contrasting constructions establish Theorem 3.3.
 
 ---
 
@@ -169,7 +167,7 @@ t_i = 1 + n⁻² · t_{i+1}     (1 ≤ t_i ≤ E)
 
 Fixed point: `t_i = E` satisfies `E = 1 + n⁻²E`. Unrolling `d` steps: `t_i = Σ_{j=0}^{d-1} n^{-2j} + n^{-2d}·E = E`.
 
-- **Verified:** P4-01
+- **Finite arithmetic check:** P4-01
 
 ### 2.2 Epoch timing
 
@@ -181,7 +179,7 @@ Inside slot `i`, epoch `i+j`:
 - Epochs are contiguous: end of epoch `j` = start of epoch `j+1`
 - Sum of all lengths = `Σ n^{-2j} = 1/(1-n⁻²) = E`
 
-- **Verified:** P4-02
+- **Finite arithmetic check:** P4-02
 
 ### 2.3 Frame units and energy scaling
 
@@ -193,7 +191,7 @@ In a frame of length `ℓ`:
 - Copy at `ℓ/n` requires fraction `1/n` of energy, velocity `n` times larger
 - Viscosity `ν = V⁻²` where `V` is a power of `n`
 
-- **Verified:** P4-03
+- **Finite arithmetic check:** P4-03
 
 ### 2.4 Child coordinate scaling
 
@@ -206,7 +204,7 @@ n⁻¹ · (v(t, o(t) + x_c/n) - o'(t))
 
 Frame correction applied once to total velocity; Biot-Savart components get no `o'` correction.
 
-- **Verified:** P4-04
+- **Finite arithmetic check:** P4-04
 
 ### 2.5 Direct transfer lemma
 
@@ -221,7 +219,7 @@ Dimension sums behind the bounds:
 - Regular degree `j`: dimension `2j+3`; sum `Σ(2j+3)(3/8)^j = 168/25`
 - Exterior order `l`: dimension `2l+1`; sum `n·Σ_{l≥1}(2l+1)(3n/4)^{-l-2} = O(n⁻²)`
 
-- **Verified:** P4-05 (exact closed-form for regular sum, boundedness of `S_ext·n²`)
+- **Finite arithmetic check:** P4-05 (exact closed-form for regular sum, boundedness of `S_ext·n²`)
 
 ### 2.6 Truncation bounds
 
@@ -232,7 +230,7 @@ Dimension sums behind the bounds:
 
 Both decay geometrically in `q` when the radius ratio is `< 1`.
 
-- **Verified:** P4-06
+- **Finite arithmetic check:** P4-06
 
 ### 2.7 Type I blowup rate
 
@@ -244,7 +242,7 @@ Both decay geometrically in `q` when the radius ratio is `< 1`.
 
 Energy on parabolic ball of radius `√(T-t)`: `~ C²(T-t)^{1/2} -> 0`.
 
-- **Verified:** P4-07
+- **Finite arithmetic check:** P4-07
 
 ### 2.8 Critical norm growth (Corollary 1.2)
 
@@ -257,7 +255,7 @@ Energy on parabolic ball of radius `√(T-t)`: `~ C²(T-t)^{1/2} -> 0`.
 
 where `h = T-t`. The algebraic identity `(R/√h)·(√h/R) = 1` underlies the log decomposition.
 
-- **Verified:** P4-08
+- **Finite arithmetic check:** P4-08
 
 ### 2.9 Slot synchronization
 
@@ -269,7 +267,7 @@ t = 1 + n⁻² · t_c,   0 ≤ t_c ≤ E,   E = (1-n⁻²)⁻¹
 
 Affine map with slope `n⁻²`. `t_c=0 ⇒ t=1` (issue), `t_c=E ⇒ t=E` (common formal end).
 
-- **Verified:** P4-09
+- **Finite arithmetic check:** P4-09
 
 ### 2.10 Tag duration bounds
 
@@ -280,7 +278,7 @@ Affine map with slope `n⁻²`. `t_c=0 ⇒ t=1` (issue), `t_c=E ⇒ t=E` (common
 - Since `0.99 > 0.9`, we have `F^{-0.99} < F^{-0.9}` for `F > 1`
 - Integral bound: `∫_A |f| ≤ |A| + 2F^{-0.25}‖f‖_p`
 
-- **Verified:** P4-10
+- **Finite arithmetic check:** P4-10
 
 ### 2.11 Viscosity reduction
 
@@ -288,7 +286,7 @@ Affine map with slope `n⁻²`. `t_c=0 ⇒ t=1` (issue), `t_c=E ⇒ t=E` (common
 
 Reduce to viscosity one via `ν⁻¹u(t/ν, x)` and `ν⁻²p(t/ν, x)`. All terms in the NSE scale as `ν⁻²` except the Laplacian which scales as `ν⁻¹`, and `ν⁻²·ν = ν⁻¹` balances.
 
-- **Verified:** P4-11
+- **Finite arithmetic check:** P4-11
 
 ---
 
@@ -306,7 +304,7 @@ u₁(t; αf) = α · u_{1/α}(αt; f)
 
 A change of amplitude `α` equals a change of viscosity to `1/α` and time unit to `α`.
 
-- **Verified:** P5-01 (algebraic consistency of the scaling exponents)
+- **Finite arithmetic check:** P5-01 (algebraic consistency of the scaling exponents)
 
 ### 3.2 Viscosity relation
 
@@ -316,7 +314,7 @@ A change of amplitude `α` equals a change of viscosity to `1/α` and time unit 
 u_ν(t; f) = ν · S_{νt}(f/ν) = ν · u₁(νt; f/ν)
 ```
 
-- **Verified:** P5-02 (consistent with P5-01 via `α = 1/ν`)
+- **Finite arithmetic check:** P5-02 (consistent with P5-01 via `α = 1/ν`)
 
 ### 3.3 Dilation operator
 
@@ -328,7 +326,7 @@ D_ℓ w(x) = ℓ · w(ℓx)
 
 Properties: `D_ℓ D_m = D_{ℓm}`; `‖D_ℓ w‖₄ = ℓ^{1/4} ‖w‖₄` (since `ℓ⁴·ℓ⁻³ = ℓ`).
 
-- **Verified:** P5-03
+- **Finite arithmetic check:** P5-03
 
 ### 3.4 Returning profile condition
 
@@ -340,7 +338,7 @@ W(s) = D_ℓ v(-ℓ²/2),   ℓ = e^{-s},   W(s+D) = R·W(s)
 
 for some period `D > 0` and rotation `R ∈ SO(3)`. When `l -> l*r`, physical time `t = -ℓ²/2` scales as `r²`.
 
-- **Verified:** P5-04 (including rotation matrix orthogonality `R^T R = I`, `det(R) = 1`)
+- **Finite arithmetic check:** P5-04 (including rotation matrix orthogonality `R^T R = I`, `det(R) = 1`)
 
 ### 3.5 Spectral counts and transverse rank
 
@@ -359,7 +357,7 @@ transverse rank = N - b
 - Neutral directions: `N - N₊ = 4 = b` (pose directions)
 - Codimension of prescribing `(T, x*, π)`: `1 + 3 + 4 = 8`
 
-- **Verified:** P5-05, P5-10
+- **Finite arithmetic check:** P5-05, P5-10
 
 ### 3.6 Perturbation scaling
 
@@ -369,7 +367,7 @@ transverse rank = N - b
 - Time perturbation `ΔT` costs `ΔT/ℓ²` in rescaled time
 - As `l -> 0`: site grows as `1/ℓ`, time grows as `1/ℓ²` (time expands faster)
 
-- **Verified:** P5-06
+- **Finite arithmetic check:** P5-06
 
 ### 3.7 Late-kick threshold
 
@@ -381,7 +379,7 @@ After a late kick `b` at time `t < T`, tracking resumes if either:
 
 The exponent `1/8`: `(1/2)⁸ = 1/256`, so `(T-t)^{1/8} = 1/2` when `T-t = 1/256`.
 
-- **Verified:** P5-07
+- **Finite arithmetic check:** P5-07
 
 ### 3.8 Lorentz space β_h
 
@@ -397,7 +395,7 @@ b_j(f) = 2^{-j} · ‖Δ_j f‖_∞
 - For `h=4`: `β₄⁴ = Σ r · b*(r)⁴`
 - `β₂` is the `Ḃ^{-1}_{∞,2}` norm; `β_∞` gives `Ḃ^{-1}_{∞,q}` smallness
 
-- **Verified:** P5-08
+- **Finite arithmetic check:** P5-08
 
 ### 3.9 Basin convergence rate
 
@@ -409,7 +407,7 @@ b_j(f) = 2^{-j} · ‖Δ_j f‖_∞
 
 Since `e^{-αs} = (e^{-s})^α = ℓ^α`, the error decays as a power of `ℓ`.
 
-- **Verified:** P5-09
+- **Finite arithmetic check:** P5-09
 
 ---
 
@@ -449,7 +447,7 @@ Both require the non-expanding directions to be contracting for stability. **Che
 | P3-10 | 88-dim even angular polynomials | dimension count | PASS |
 | P3-11 | 16 independent readings | combinatorial count | PASS |
 | P3-12 | Enhanced dissipation `ν^{-1/3}` | scaling | PASS |
-| P3-13 | Feedback law error bound | inequality | PASS |
+| P3-13 | Feedback law error bound | constructed example only | NOT VERIFIED |
 | P4-01 | Time recursion `E = (1-n⁻²)⁻¹` | geometric series | PASS |
 | P4-02 | Epoch timing contiguity | geometric series | PASS |
 | P4-03 | Frame units and energy scaling | dimensional analysis | PASS |
@@ -497,7 +495,7 @@ The following are **analytic PDE claims** that depend on infinite-dimensional fu
 
 10. **The actual cascade construction**: the discrete clock/transfer operators verified here are the *scaffolding*; the actual fluid realization requires the full PDE proof.
 
-**Boundary:** The finite-dimensional algebraic structures verified above are the **bare operators** extracted from the papers. They are necessary components of the proofs but are **not sufficient** to establish the PDE claims. The gap between the discrete operators and the infinite-dimensional PDE results is exactly the **NO_FORCED_LINK** boundary.
+**Boundary:** The preceding checks address transcribed formula arithmetic and finite examples; they neither establish source fidelity nor prove that these formulas are necessary components of the actual PDE arguments. The gap between the discrete operators and the infinite-dimensional PDE results is exactly the **NO_FORCED_LINK** boundary.
 
 ---
 
@@ -512,7 +510,7 @@ Stderr:    0 bytes in all 3 modes
 PYCACHE:   0 entries
 Floats:    0 in exact-claim paths (int/Fraction only)
 Asserts:   0 bare asserts (all checks via named VerificationError)
-v2:        All checks now mutant-killing (discriminating tests)
+v2:        Includes literal and constructed-example groups; no universal mutation claim
 v2:        Load-bearing hypotheses restored (n>=8, b<a/2, b>2a, K*sqrt(h)<=R<=1)
 v2:        P3-08 limit direction tested (S>1 vs 0<S<1)
 v2:        P5-05 spectral values marked NO_FORCED_LINK

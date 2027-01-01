@@ -1,22 +1,22 @@
 # NS388 Papers III-V and resolution-cascade convergence
 
-This study verifies the discrete mathematical operators inside three unforced 3D Navier-Stokes preprints (Papers III, IV, V) and tests whether they share exact structure with the continuum coarse-graining formalism. All 377 checks pass in pure integer and rational arithmetic. The infinite-dimensional PDE claims are explicitly marked as not verified here.
+This study checks finite arithmetic examples motivated by transcriptions of three unforced 3D Navier–Stokes preprints and synthetic coarse-graining examples. The upstream manuscripts are not included or pinned, so source fidelity is not replayable here. No PDE theorem or exact bridge to an NS388 operator is established.
 
 ## What is here
 
-**Discrete operators from Papers III, IV, V.** 37 exact checks cover the shear-instability generator, sublinear harmonic gain, balance equations, energy identities, Leray projection symbols, Couette flow integrals, return operator contractions, and dimension counts.
+**Transcribed formulas attributed to Papers III, IV, V.** 37 check groups (including literal and constructed-example comparisons) cover the shear-instability generator, sublinear harmonic gain, balance equations, energy identities, Leray projection symbols, Couette flow integrals, return operator contractions, and dimension counts.
 
 Further checks cover cascade clock recursions, frame scaling laws, direct transfer bounds, truncation estimates, viscosity reduction, amplitude-viscosity scaling, dilation operators, and returning profile conditions.
 
-The remaining checks cover spectral count algebra, perturbation scaling, kick thresholds, Lorentz space formulas, and basin convergence rates. Every check is mutant-killing: each one fails under a targeted perturbation.
+The remaining checks cover spectral count algebra, perturbation scaling, kick thresholds, Lorentz space formulas, and basin convergence rates. Some checks contrast alternative values; others are literal or circular constructions. No universal mutation coverage is claimed; P3-13 is transcription only.
 
-**Convergence bridges and obstructions.** 46 exact checks test whether the continuum coarse-graining commutation defect shares structure with the Navier-Stokes cascade operators.
+**Synthetic coarse-graining calculations and registry.** 46 checks include finite examples and hygiene/registry checks; no NS388 operator enters them.
 
-Four bridges are verified exactly: the commutation-defect formalism, the Mori-Zwanzig memory identity as pressure feedback, the resolution-horizon masking paradox, and an early-warning witness that fires strictly before macro energy explosion.
+Four example themes are the commutation-defect formula, generic Mori-Zwanzig projection identity, finite masking, and early-warning in a chosen feedback recurrence. Zero defect is equivalent to kernel invariance, not commutation.
 
-Ten boundaries are marked NO_FORCED_LINK, meaning no exact shared operator exists.
+Ten boundaries are marked NO_FORCED_LINK, meaning no exact shared operator is established here.
 
-**Independent re-derivation.** 294 checks re-derive every claim from the raw preprint sources with zero shared code. Matched nulls throughout: every positive check carries a paired negative control.
+**Separate finite arithmetic implementation.** 278 comparisons pass; 16 marker or reflexive entries are now uncounted notes. It includes negative controls and literal checks, does not read the source preprints, and does not establish source fidelity.
 
 ## Verification
 
@@ -33,12 +33,12 @@ sha256sum -c SHA256SUMS.txt
 
 | File | Role |
 | :--- | :--- |
-| `NS388_PAPERS345_OPERATORS.md` | Discrete operators extracted from Papers III, IV, V with line-level citations |
-| `CONTINUUM_NS388_CONVERGENCE.md` | Bridges and obstructions between coarse-graining and cascade operators |
+| `NS388_PAPERS345_OPERATORS.md` | Transcribed formulas with historical line references |
+| `CONTINUUM_NS388_CONVERGENCE.md` | Synthetic examples and comparison boundaries |
 | `RECURSIVE_WHY_PEEL_NS388_P345.md` | Independent audit method: provenance, discrimination, boundary, and exactness sieves |
-| `verify_ns388_papers345.py` | 37-check verifier for Papers III-V discrete operators |
-| `verify_continuum_ns388_convergence.py` | 46-check verifier for convergence bridges and obstructions |
-| `verify_ns388_p345_independent.py` | 294-check independent re-derivation with matched nulls |
+| `verify_ns388_papers345.py` | 37 check groups on transcribed formulas |
+| `verify_continuum_ns388_convergence.py` | 46-check synthetic verifier (includes hygiene and registry) |
+| `verify_ns388_p345_independent.py` | 278-comparison separate arithmetic implementation; 16 uncounted notes |
 | `SHA256SUMS.txt` | Checksums for all files in this directory |
 
 ## NO_FORCED_LINK boundaries
@@ -63,7 +63,7 @@ The following are analytic PDE claims that depend on infinite-dimensional functi
 
 9. All exponential-in-shear stability estimates
 
-10. The actual cascade construction (the discrete operators verified here are scaffolding, not the fluid realization)
+10. The actual cascade construction (the transcribed formulas and examples do not establish the fluid realization)
 
 Additional NO_FORCED_LINK boundaries in the convergence stream: no local-resolution operator exists in the continuum repo, no equilibrium-entropy functional is instantiated, no discrete shell-cascade map exists.
 

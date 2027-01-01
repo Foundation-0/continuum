@@ -10,7 +10,7 @@ asserts, zero floats in exact paths, 3-mode byte-identical stdout,
 0 B stderr, PYCACHE=0.
 
 v2 upgrades per independent cross-verification:
-- Vacuous/tautological checks replaced with mutant-killing discriminating tests
+- Includes computed examples, negative controls and transcribed-constant comparisons
 - Load-bearing hypotheses restored (n>=8, b<a/2, b>2a, K*sqrt(h)<=R<=1)
 - P3-08 limit direction tested (S>1 vs 0<S<1)
 - P5-05 spectral values N_+=4,N=8 marked NO_FORCED_LINK
@@ -922,28 +922,28 @@ def x_03_spectral_gap():
 
 
 ALL_CHECKS = [
-    ("P3-01", "III: 2x2 shear generator + opposite-sign threshold [mutant-killing]", p3_01_shear_generator),
-    ("P3-02", "III: sublinear sqrt(m) vs linear discrimination [mutant-killing]", p3_02_sublinear_gain),
-    ("P3-03", "III: balance l^2*tau^2*e^Lambda=1 [mutant-killing]", p3_03_balance),
+    ("P3-01", "III: 2x2 shear generator + opposite-sign threshold [arithmetic example]", p3_01_shear_generator),
+    ("P3-02", "III: sublinear sqrt(m) vs linear discrimination [arithmetic example]", p3_02_sublinear_gain),
+    ("P3-03", "III: balance l^2*tau^2*e^Lambda=1 [arithmetic example]", p3_03_balance),
     ("P3-04", "III: energy identity d/dt tr(S)=-2 nabla v:S [symmetry mutant]", p3_04_energy_identity),
     ("P3-05", "III: Leray symbol identity at normal [parallel vs non-parallel]", p3_05_leray_symbol),
-    ("P3-06", "III: Couette viscous integral via Riemann sum [mutant-killing]", p3_06_couette_viscous),
-    ("P3-07", "III: Couette peak time t=eta/k [mutant-killing]", p3_07_couette_peak),
-    ("P3-08", "III: residual>growth exponent + S>1 direction test [mutant-killing]", p3_08_residual_vs_growth),
-    ("P3-09", "III: return operator ||B^2||<1/2, (I-B)^{-1} [mutant-killing]", p3_09_return_operator),
-    ("P3-10", "III: 88-dim even angular polynomials deg<=12 [mutant-killing]", p3_10_88dim),
-    ("P3-11", "III: 16 readings (3+5)x2 [mutant-killing]", p3_11_sixteen_readings),
-    ("P3-12", "III: enhanced dissipation nu^{-1/3} [mutant-killing]", p3_12_enhanced_dissipation),
-    ("P3-13", "III: pressure feedback law [wrong-sign mutant]", p3_13_feedback_law),
-    ("P4-01", "IV: time recursion E=(1-n^{-2})^{-1} [mutant-killing]", p4_01_time_recursion),
-    ("P4-02", "IV: epoch timing E(1-n^{-2j}) [mutant-killing]", p4_02_epoch_timing),
-    ("P4-03", "IV: frame units + energy~l [mutant-killing]", p4_03_frame_units),
-    ("P4-04", "IV: child scaling n^{-1}(v-o') [mutant-killing]", p4_04_child_scaling),
+    ("P3-06", "III: Couette viscous integral via Riemann sum [arithmetic example]", p3_06_couette_viscous),
+    ("P3-07", "III: Couette peak time t=eta/k [arithmetic example]", p3_07_couette_peak),
+    ("P3-08", "III: residual>growth exponent + S>1 direction test [arithmetic example]", p3_08_residual_vs_growth),
+    ("P3-09", "III: return operator ||B^2||<1/2, (I-B)^{-1} [arithmetic example]", p3_09_return_operator),
+    ("P3-10", "III: 88-dim even angular polynomials deg<=12 [arithmetic example]", p3_10_88dim),
+    ("P3-11", "III: 16 readings (3+5)x2 [arithmetic example]", p3_11_sixteen_readings),
+    ("P3-12", "III: enhanced dissipation nu^{-1/3} [arithmetic example]", p3_12_enhanced_dissipation),
+    ("P3-13", "III: constructed pressure-feedback transcription only", p3_13_feedback_law),
+    ("P4-01", "IV: time recursion E=(1-n^{-2})^{-1} [arithmetic example]", p4_01_time_recursion),
+    ("P4-02", "IV: epoch timing E(1-n^{-2j}) [arithmetic example]", p4_02_epoch_timing),
+    ("P4-03", "IV: frame units + energy~l [arithmetic example]", p4_03_frame_units),
+    ("P4-04", "IV: child scaling n^{-1}(v-o') [arithmetic example]", p4_04_child_scaling),
     ("P4-05", "IV: direct transfer + n>=8 hypothesis [n=6 violates]", p4_05_direct_transfer),
     ("P4-06", "IV: truncation + b<a/2, b>2a hypotheses [boundary test]", p4_06_truncation),
-    ("P4-07", "IV: Type I rate (T-t)^{-1/2} [mutant-killing]", p4_07_type_I),
+    ("P4-07", "IV: Type I rate (T-t)^{-1/2} [arithmetic example]", p4_07_type_I),
     ("P4-08", "IV: critical norm + K*sqrt(h)<=R<=1 hypothesis [boundary test]", p4_08_critical_norm),
-    ("P4-09", "IV: synchronization t=1+n^{-2}t_c [mutant-killing]", p4_09_synchronization),
+    ("P4-09", "IV: synchronization t=1+n^{-2}t_c [arithmetic example]", p4_09_synchronization),
     ("P4-10", "IV: tag bounds F^{-0.99},F^{-0.9} [direction test]", p4_10_tag_bounds),
     ("P4-11", "IV: viscosity reduction [concrete PDE test + mutant]", p4_11_viscosity_reduction),
     ("P5-01", "V: u_1(t;af)=a*u_{1/a}(at;f) [concrete function test]", p5_01_amplitude_scaling),
@@ -951,11 +951,11 @@ ALL_CHECKS = [
     ("P5-03", "V: dilation D_l w(x)=l*w(l*x) [composition test]", p5_03_dilation),
     ("P5-04", "V: returning profile W(s+D)=R.W(s) [orthogonality mutant]", p5_04_returning_profile),
     ("P5-05", "V: spectral counts algebra [NO_FORCED_LINK values]", p5_05_spectral_counts),
-    ("P5-06", "V: perturbation scaling Dz/l,DT/l^2 [mutant-killing]", p5_06_perturbation_scaling),
-    ("P5-07", "V: kick threshold (T-t)^{1/8} [mutant-killing]", p5_07_kick_threshold),
+    ("P5-06", "V: perturbation scaling Dz/l,DT/l^2 [arithmetic example]", p5_06_perturbation_scaling),
+    ("P5-07", "V: kick threshold (T-t)^{1/8} [arithmetic example]", p5_07_kick_threshold),
     ("P5-08", "V: Lorentz beta_h [rearrangement mutant]", p5_08_lorentz_beta),
-    ("P5-09", "V: basin convergence O(e^{-alpha*s})=O(l^alpha) [mutant-killing]", p5_09_basin_convergence),
-    ("P5-10", "V: pose dimension b=4/3 [mutant-killing]", p5_10_pose_dimension),
+    ("P5-09", "V: basin convergence O(e^{-alpha*s})=O(l^alpha) [arithmetic example]", p5_09_basin_convergence),
+    ("P5-10", "V: pose dimension b=4/3 [arithmetic example]", p5_10_pose_dimension),
     ("X-01", "X: viscosity reduction P4<->P5 [round-trip test]", x_01_viscosity_consistency),
     ("X-02", "X: cascade scaling P4<->P5 [spatial/temporal match]", x_02_cascade_scaling),
     ("X-03", "X: spectral gap P3<->P5 [contraction + algebra]", x_03_spectral_gap),
@@ -966,8 +966,8 @@ def main():
     print("verify_ns388_papers345.py v2: exact int/Fraction verification")
     print("Family 388 Papers III, IV, V: discrete operators & cascades")
     print("Upstream: openai/math preprints, 2026-12-28 edition")
-    print("Upgrades: mutant-killing tests, restored hypotheses, NO_FORCED_LINK marks")
-    print(f"Total checks: {len(ALL_CHECKS)}")
+    print("Includes arithmetic examples, literal checks, restored hypotheses, NO_FORCED_LINK marks")
+    print(f"Total groups: {len(ALL_CHECKS)} (includes literal and transcription-only groups, not theorem proofs)")
     print("")
     passed = failed = 0
     for cid, desc, fn in ALL_CHECKS:
