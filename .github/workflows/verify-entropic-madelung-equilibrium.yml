@@ -1,0 +1,252 @@
+name: Verify Entropic Madelung Inner-Horizon Theorem
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/entropic-madelung-equilibrium/**"
+      - ".github/workflows/verify-entropic-madelung-equilibrium.yml"
+  pull_request:
+    paths:
+      - "studies/entropic-madelung-equilibrium/**"
+      - ".github/workflows/verify-entropic-madelung-equilibrium.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: ""
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify-study:
+    name: Symbolic Verification (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned dependencies
+        run: python3 -m pip install "sympy==1.14.0" "numpy==2.3.5"
+
+      - name: Run the study verification
+        working-directory: studies/entropic-madelung-equilibrium
+        shell: bash
+        run: |
+          set -euo pipefail
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags verify.py > "${RUNNER_TEMP}/cert.out"
+            cmp "${RUNNER_TEMP}/cert.out" CERT.json
+          done
+
+      - name: Check the vacuum modes
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error vacuum_modes.py
+
+      - name: Check the repaired wall
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_wall.py
+
+      - name: Run the inner-horizon comparison
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error inner_horizon.py
+
+      - name: Check the rotating extension
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_rotation.py
+
+      - name: Check particles and charged black holes
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_particles.py
+
+      - name: Check the Dirac field
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_dirac.py
+
+      - name: Check torsion at the inner horizon
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_torsion.py
+
+      - name: Check the clock wall
+        working-directory: studies/entropic-madelung-equilibrium
+        run: |
+          python3 -I -B -W error verify_clock_wall.py
+          python3 -I -B -W error verify_clock_spin.py
+          python3 -I -B -W error verify_spin_waves.py
+
+      - name: Check the rotating interior in four dimensions
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_rotating_interior.py
+
+      - name: Check whether matter can supply the clock
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_matter_clock.py
+
+      - name: Check which results hold for every wall
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_any_wall.py
+
+      - name: Check the quantum energy in the bouncing interior
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_quantum_energy.py
+
+      - name: Check quantum waves with angular dependence at the white hole
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_angular_waves.py
+
+      - name: Check that spin is lost when two axes of the interior differ
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_unequal_axes.py
+
+  verify-interiors:
+    name: Interior Evolution (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned dependencies
+        run: python3 -m pip install "sympy==1.14.0" "numpy==2.3.5"
+
+      - name: Check that the charged interior survives a deformation
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_deformed_charge.py
+
+      - name: Check the quiet stretch after the second bounce
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_quiet_stretch.py
+
+      - name: Check the interior with charge and spin
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_charge_and_spin.py
+
+      - name: Check the size of the bounce with spin
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_bounce_size.py
+
+      - name: Check the quiet stretch with charge and spin
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_quiet_stretch_spin.py
+
+  verify-third-bounce:
+    name: Third Bounce (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned dependencies
+        run: python3 -m pip install "numpy==2.3.5"
+
+      - name: Check the third bounce with charge and spin
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_third_bounce.py
+
+  verify-bridge:
+    name: Bridge Across Phase 2 (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned dependencies
+        run: python3 -m pip install "numpy==2.3.5"
+
+      - name: Check the bridge across phase 2
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_bridge.py
+
+  verify-fourth-bounce:
+    name: Fourth Bounce (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned dependencies
+        run: python3 -m pip install "numpy==2.3.5"
+
+      - name: Check the fourth bounce with charge and spin
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_fourth_bounce.py
+
+  verify-cascade:
+    name: Velocity Rule After a Bounce (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned dependencies
+        run: python3 -m pip install "numpy==2.3.5"
+
+      - name: Check how the velocities reverse after a bounce
+        working-directory: studies/entropic-madelung-equilibrium
+        run: python3 -I -B -W error verify_cascade.py
