@@ -1,0 +1,13 @@
+916c2f084617166b7ec4f5c99e1fb88cec142843cec564a9779333460a0fd8b4  refs/openai_dec31_preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/build/main.tex
+f00cc706eaa5903ca45e5f6eccbcfeab223c0ba465204ad290e9f75a1ce8b071  refs/openai_dec31_preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026/build/main.tex
+8191ad1c8ed17a532ee4a69a1a32105f51adbdc37b03f3844a61bb9af8267a24  refs/openai_dec31_preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-III-Pressure-feedback-in-a-viscous-shear-flow-December-28-2026/build/main.tex
+f822d2d8b71d25151c238e9b3a76cd5e5ac76de265005aba6fa0c23c9c7c08f3  refs/openai_dec31_preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/build/main.tex
+1717dd3eb058eb581c9306c38d8128c9154b63166371971f35fb8a71000d0616  refs/openai_dec31_preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/build/main.tex
+0654982134d40ceb7b9a400249400702e1e961561de1feb6eb98efa6d8788467  refs/openai_dec31_preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex
+8ee0fb051a5e0de4e77c658243ccac0c03e654541b35f2fb23b53b71e9840745  refs/openai_dec31_preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/build/main.tex
+774d40d872491a0ccc9a69740deaac63b4b9bc678e2d079e4c1b01e2f12ff766  refs/openai_dec31_preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/build/main.tex
+44c8805fb3f5dac2e29d0bb95bef34f4ebbee813b6c38b7b02f396b9078690c8  refs/openai_dec31_preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/build/main.tex
+0c076957e2a4bb8702ae2669a475db8cfdee563899b2cc25ab8d479aa9e80cde  refs/openai_dec31_preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/build/main.tex
+ce756dea172a27251ed428fbfc05df9f3eb64e8af3129787ec7a30b0dc6c1c06  refs/openai_dec31_preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/build/main.tex
+f26ba7189d475609aec49d9cbd3591ba9ded6617fec156c18fb20a321437b0a4  refs/twopass_analytic/TWOPASS_ANALYTIC_THEOREMS.md
+8af0b01e74018e0dfec70fd81800ad2cb8278406db0c4195060499f31abce00a  refs/ns388_p345_continuum/CONTINUUM_NS388_CONVERGENCE.md
