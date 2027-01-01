@@ -18,26 +18,11 @@ The static reconstruction of an arbitrary conserved scalar has a different crite
 
 ## Source map
 
-Quotations identify the inputs. The arguments below give the finite results independently.
+The motivating research intake is [PR #101](https://github.com/Foundation-0/continuum/pull/101), continued in #102 and #104. The finite proofs below are self-contained, not dependent on any external text.
 
-* The research intake in PR #101 asks “can entropy be considered a local artifact of the equilibrium principle then” and describes “the boundary between what a system or observer can resolve and what is averaged out.” It calls this “exploratory source” and requests “the strongest proved statement, a counterexample, or the exact obstruction”.
+C2 builds on the exact finite witnesses in [PR #108, pinned study](https://github.com/Foundation-0/continuum/blob/3d7f233f8cf10a59d0cbf1a6fcd9bcfcc35297fe/studies/ns388-gr390-exact-operator-frontier/NS388_GR390_ANALYTIC_FRONTIER.md): the dwell-32 crossing (line 111), tail margins 925/112896 and -1891/1849600 (lines 158–159), and coefficient runs 26, 30, 8, 1 (line 284). C2 recomputes these finite witnesses and adds the residual feedback. The old local reference snapshot used different line numbers.
 
-* A companion verification note uses “the even lift” and compares a fine law with its block average. It includes “If it is monotone, it is constant.” Here we use a **pair** of observation times. A companion draft distinguishes “the Markov update” and “the initial hidden part”. C1 measures what repeated conditioning erases.
-
-* A hardware measurement note reports “**64 B read beats** into **128 B SLC lines**” and `1 - (2*M_13) / (H_13 + M_13)`.
-  As an ideal unit check, one hit and one miss give naive fraction $1/2$ and corrected fraction $0$.
-  A kernel note gives the expression `(xs - (q << 3) - q - r) & 31`, a permutation modulo 32 for **fixed** $q,r$.
-  The first example changes a counting convention.
-  The second only relabels.
-
-  C1 fixes the unit as one transition per weighted state and is invariant under relabeling.
-  Neither hardware measurement is evidence for an entropy law.
-
-* A companion two-pass analytic note specifies `$R=U^{-1}DU$ and $M=RD$`, retains the cross term `$J=KC+y^2AB$`, gives “two disjoint windows” and the unweighted triple, and treats the “analytic sufficiency step” as a norm bound. C3 proves information sufficiency separately, without attributing a fiber theorem to that source. We use $R$ for resolution and write out the matrix product.
-
-* A companion analytic frontier note warns that “Commutation **also** requires” a second block, specifies the shell weight and the “transposed **whole** two-pass map”, gives the planar matrix and “The integer threshold is **32**.”, distinguishes the full gap “from the Schur margin”, and gives the coefficient transform and the weighted run lengths.
-
-  C2 inserts a measured residual into the tail link and verifies the dwell threshold even with that feedback.
+The original development consulted additional companion notes, including hardware counting and relabeling examples, but their exact public versions are not established here. The optional historical quotation audit requires an unshipped local refs tree; it is skipped in the repository-only replay. The arithmetic examples here stand on their own and are not evidence for a physical entropy law.
 
 ## C1. Exact emergence of apparent transition entropy
 

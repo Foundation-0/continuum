@@ -5,7 +5,7 @@
 - C2 gives opposite full gap signs for two and three tails and first safe integer dwell 32.
 
 - C3 proves the equivalence for the conserved cycle mean on laws and the phase label. A fixed scalar requires fiber constancy.
-- [Primary verifier](verify_continuum_synthesis.py) covers 395 systems under two weight rules and rejects 12 single changes.
+- [Primary verifier](verify_continuum_synthesis.py) covers 395 systems under two weight rules. The original authors reported a separate one-off manual run of 12 single-change mutations (listed in the sieve); no mutation harness is shipped and that run is not reproduced by the normal command.
 - [Independent verifier](verify_continuum_synthesis_independent.py) covers 6635 systems. See the [audit](CONTINUUM_SYNTHESIS_ADVERSARIAL_AUDIT.md).
 
 - Both scripts use standard library integers and fractions. No bare assertions or floating constants occur.

@@ -34,6 +34,8 @@ sha256sum -c SHA256SUMS.txt
 
 Both verifiers also run under `-I -O -B` and `-I -B -W error` with byte-identical stdout, zero stderr and no bytecode cache. The primary verifier checks 395 permutation-partition pairs under two weight rules; the independent verifier enumerates 6635 systems.
 
+The repository-only commands skip historical source-quotation checks because the optional refs tree is not included. They also do not replay the separately reported manual mutation runs. C2’s antecedent is pinned in the full study.
+
 ## Scope
 
 **NO_FORCED_LINK.** These are finite permutation, conditional expectation and prescribed linear transport results.

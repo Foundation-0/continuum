@@ -49,7 +49,7 @@ A changed answer under a new metric, observation or target specifies a dependenc
 
 ### Rejection record
 
-In the [primary verifier](verify_continuum_synthesis.py) each row below was changed separately in memory with optimization enabled. Each change reached the named failing check. The on-disk verifier contains the unmodified expressions.
+In the reported one-off manual mutation run (no harness shipped), in the [primary verifier](verify_continuum_synthesis.py) each row below was changed separately in memory with optimization enabled. Each change reached the named failing check. The on-disk verifier contains the unmodified expressions.
 
 | Single change | First rejection |
 |---|---|

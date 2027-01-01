@@ -124,7 +124,7 @@ The cycle $0012$ attains these minima with defects $1/4$ and current $3/4$.
 
 ## Adversarial controls
 
-Each built-in rejection requires a specific failure. In a further optimized run I changed one expression at a time in memory in the independent verifier. All thirteen changes reached a failing arithmetic check.
+Each built-in rejection requires a specific failure. In a reported one-off optimized run (without a shipped mutation harness) I changed one expression at a time in memory in the independent verifier. All thirteen changes reached a failing arithmetic check.
 
 | Mutation | Rejecting test |
 |---|---|
@@ -144,7 +144,7 @@ Each built-in rejection requires a specific failure. In a further optimized run 
 
 ## Operational sieve and reproduction
 
-I checked the [four tests](RECURSIVE_WHY_PEEL_CONTINUUM_SYNTHESIS.md) against the four operational headings and replayed all twelve primary mutations under optimization. Each failed at the named test.
+I checked the [four tests](RECURSIVE_WHY_PEEL_CONTINUUM_SYNTHESIS.md) against the four operational headings and reported a separate manual replay of the twelve primary mutations under optimization; each failed at the named test. This historical run is not repeated by the repository-only commands.
 
 * **T1** checked invalid dynamics and measures, both invariant bit slices, the indicator perturbation, the tridiagonal solve and the full spectral shift.
 
