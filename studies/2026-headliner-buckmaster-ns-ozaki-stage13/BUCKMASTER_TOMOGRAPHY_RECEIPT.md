@@ -2,9 +2,9 @@
 
 ## Contents and scope
 
-* [Certificate study](BUCKMASTER_NS_CERTIFICATE_DEEP_TOMOGRAPHY.md) covers the assumptions, 25 product sites, error tables, integer replacement, Schur criterion and worked example.
+* [Certificate study](BUCKMASTER_NS_CERTIFICATE_DEEP_TOMOGRAPHY.md) covers the stipulated arithmetic bounds, integer replacement, Schur criterion and worked example.
 
-* [Recursive analysis](RECURSIVE_WHY_PEEL_BUCKMASTER_NS.md) examines the profile argument and proves the limits of inference from the comparison data.
+* [Recursive analysis](RECURSIVE_WHY_PEEL_BUCKMASTER_NS.md) gives self-contained examples of information lost by finite observations.
 
 * [Arithmetic source](ArithModelOzakiClosure.lean) is `uncompiled_source` targeting Lean 4.34.1 with Std. The [independent audit](BUCKMASTER_TOMOGRAPHY_ADVERSARIAL_AUDIT.md) records the standard-input check with warnings fatal and the dependency checks of all 16 theorems. No compiled module is distributed.
 
@@ -12,9 +12,7 @@
 
 * [Checksums](SHA256SUMS.txt) cover every other file in this folder, including this record and the [README](README.md). A manifest cannot authenticate itself. Check its provenance separately if needed.
 
-The source survey covers read-only local snapshots. All 169 file and line references in the study, 31 in the recursive analysis and 50 in the independent audit resolve, counting by line feeds. These counts include repeated references and the audit's eight references to the supplied Lean source. The companion analysis also uses numbered results in the local
-
-paper. No full certificate computation, external repository modification, GPU work or project build was performed.
+The original file/line survey was an author-side observation on unpinned local snapshots and cannot be replayed. Those source references and counts have been removed. No external run or project build is claimed.
 
 ## Reproduction
 
@@ -51,8 +49,6 @@ recovery expression. The identity check is independent of the local token tests.
 
 The primary verifier checks 3,529 dot products, strict capacity limits, modular wide reconstruction, 864 limb multiply-add examples, the exact finite-output comparison, split and fused rounding, the last pivot and its interval, sign vertices, uncertain block updates and the ulp conversions. The independent checks include 163,708 cell corners, 94,356 signed
 
-residual pairs, 216 symmetric boxes and 640 register cases. The library observations are transcribed inputs. These scripts do not call those libraries to reproduce their numerical errors.
+residual pairs, 216 symmetric boxes and 640 register cases. The library observations in the verifier fixtures are unverified transcribed inputs, not claims about named libraries. The scripts only check arithmetic conversion of those numbers.
 
-The checked run has evidence beyond the generic product trials. The proposed arithmetic removes a structural product assumption for replaced calls under specific word, input and conversion conditions. There is no production integration. The worked example restores coercivity on the specified pinned plane. The cause of the Julia sample difficulties remains
-
-undetermined. The comparison source titles describe unforced flow. The separate forced comparison and resolution result concern the sufficiency of the stated observations. None of these findings establishes or refutes the reported blow-up computation independently.
+The worked example restores coercivity on its specified pinned plane. The local arithmetic proofs do not establish or refute any external computation. The hypothetical finite-product predicate requires an implementation correspondence proof. No external source status, library benchmark validity or cause of sample failures is asserted.

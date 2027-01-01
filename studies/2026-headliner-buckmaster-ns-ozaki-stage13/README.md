@@ -1,12 +1,12 @@
 # Navier-Stokes certificate arithmetic study
 
-This study checks exact integer replacements for matrix products and examines how strict positivity can be lost during elimination. It is for readers assessing the arithmetic assumptions and numerical evidence behind a Navier-Stokes breakdown certificate.
+This study checks exact integer replacements for matrix products and examines how strict positivity can be lost during elimination. The package is a local arithmetic study, not an audit of an external Navier–Stokes breakdown certificate. Unpinned external-source claims have been withdrawn.
 
 ## Contents
 
-- [Certificate study](BUCKMASTER_NS_CERTIFICATE_DEEP_TOMOGRAPHY.md) reviews the product contract, an exact integer replacement and the final pivot.
+- [Certificate study](BUCKMASTER_NS_CERTIFICATE_DEEP_TOMOGRAPHY.md) states a hypothetical finite-product predicate, an exact integer replacement and a worked pivot.
 
-- [Recursive analysis](RECURSIVE_WHY_PEEL_BUCKMASTER_NS.md) separates the profile argument, forcing comparisons and resolution thresholds.
+- [Recursive analysis](RECURSIVE_WHY_PEEL_BUCKMASTER_NS.md) gives self-contained counterexamples about finite observations and forcing.
 
 - [Arithmetic source](ArithModelOzakiClosure.lean) contains the formal algebraic statements and proofs.
 
@@ -20,4 +20,4 @@ Both verifiers run standalone in three isolated interpreter modes. The runs exit
 
 The arithmetic source is uncompiled and preserved byte-for-byte. The sealed audit records a check through standard input with warnings treated as errors and dependency reports for all 16 theorems. Those reports used only `propext`, `Classical.choice` and `Quot.sound`. This shipment did not run a fresh elaboration, a project build or a full certificate replay.
 
-No production integration is claimed. The cause of the reported sample failures remains open. These files do not independently establish or refute the reported blow-up computation.
+No production integration is claimed. These files do not establish or refute any external blow-up computation or sample failure.
