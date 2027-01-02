@@ -1,0 +1,110 @@
+name: Verify causal-gram (Pure-Init Lean 4.36.0 + exact rational oracle)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/causal-gram/**"
+      - ".github/workflows/verify-causal-gram.yml"
+  pull_request:
+    paths:
+      - "packages/causal-gram/**"
+      - ".github/workflows/verify-causal-gram.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lean:
+    name: Lean 4.36.0 lake build + VerifyAxioms + Audit + leanchecker --fresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify binary
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          LEAN_BIN_SHA256: "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$LEAN_BIN_SHA256" "$LEAN_DIR/bin/lean" | sha256sum -c -
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0,"
+          test -x "$LEAN_DIR/bin/leanchecker"
+
+      - name: Build, audit axioms and replay the kernel from scratch
+        working-directory: packages/causal-gram
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          LEAN_NUM_THREADS: "2"
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean -j2 -DwarningAsError=true VerifyAxioms.lean | tee "$RUNNER_TEMP/axioms.out"
+          # Every listed theorem must report an empty axiom set, and nothing else may be printed.
+          test -s "$RUNNER_TEMP/axioms.out"
+          if grep -v "does not depend on any axioms" "$RUNNER_TEMP/axioms.out"; then
+            echo "VerifyAxioms.lean reported a non-empty axiom set" >&2
+            exit 1
+          fi
+          lake env lean -j2 -DwarningAsError=true Audit.lean
+          LEAN_PATH="$PWD/.lake/build/lib/lean" leanchecker --fresh CausalGram
+
+  verify-python:
+    name: Independent rational oracle, 3-mode parity (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run the oracle under -I -B, -I -O -B and -I -B -W error
+        working-directory: packages/causal-gram
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          trap 'rm -rf "${d:?}"' EXIT
+          python3 -I -B verify_causal_gram.py > "$d/a.json"
+          python3 -I -O -B verify_causal_gram.py > "$d/b.json"
+          python3 -I -B -W error verify_causal_gram.py > "$d/c.json"
+          cmp "$d/a.json" "$d/b.json"
+          cmp "$d/a.json" "$d/c.json"
+          tail -n 1 "$d/a.json" | grep -Fq '"result": "PASS"'
+          test -z "$(find . -name __pycache__)"
